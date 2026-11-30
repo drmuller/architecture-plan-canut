@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import {boxProject,cloneProjected} from './surface-materials.js?v=385a95c91432';
+import {boxProject,cloneProjected} from './surface-materials.js?v=4999fc5b7217';
 
 // Dimensions are metres. Bevels stay within the specified furniture envelope.
 export function softBoxGeometry(w,h,d,r=.03){
@@ -49,7 +49,7 @@ export function createFurnitureMaterials(){
 export const EXTENDING_TABLE={length:1.2,extendedLength:2.4,width:.9,leafWidth:.82,height:.76,top:.029,rail:.04,legs:.66};
 // Small round pedestal table, and the medium table lamp that stands on it: 40 cm across,
 // adjustable from 50 to 62 cm on a telescopic stem and shown part-way.
-export const SIDE_TABLE={diameter:.45,height:.50};
+export const SIDE_TABLE={diameter:.45,height:.25};
 export const TABLE_LAMP={diameter:.40,height:.56,lowest:.50,highest:.62};
 // Armless single chair that folds out into a bed, in broad corduroy on four turned legs.
 export const FOLDING_ARMCHAIR={width:.77,depth:.89,height:.80};

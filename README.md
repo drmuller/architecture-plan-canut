@@ -131,7 +131,7 @@ Six kinds of piece follow the product sheets of the furniture chosen for the apa
 - **Coffee table**: 110.5 × 55.5 × 35.5 cm, a single bent sheet of 13 mm clear glass with a 104 × 45 cm glass shelf 13.5 cm above the floor on chrome clips. Its **Glass** colour can be changed, for a smoked or amber tint.
 - **Counter stools**: 88 cm tall, seat at 67 cm.
 - **Dining chairs** (six): 49.5 × 54.5 × 79.5 cm in steel tube with arms, fabric seat at 48 cm and velvet backrest. Two stand along each side with their seats 19 cm under the top, and one at each end. Opening or closing the table moves the end chairs with it.
-- **Side table and lamp**: a small round green table by the sofa carrying a white table lamp after the medium Pipistrello: 40 cm across, 50–62 cm tall (shown at 56 cm). It lights up in the evening.
+- **Side table and lamp**: a small, low round green table (25 cm high) by the sofa carrying a white table lamp after the medium Pipistrello: 40 cm across, 50–62 cm tall (shown at 56 cm). It lights up in the evening.
 - **Living-room sofa**: three-seat lounge sofa, 198 × 99 cm, 83 cm high with its back cushions, seat at 40 cm, 6 cm armrests, on slim metal legs, in light beige.
 - **Window-side armchair**: armless folding chair in rust corduroy on wooden legs, 77 × 89 × 80 cm. Its shape follows the owners' photographs; only those three dimensions were given.
 
