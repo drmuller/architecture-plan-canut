@@ -33,6 +33,10 @@ The model fills the window. A top bar holds the view tools (**Views**, **Walk**,
 
 The ball at the bottom right is a thumbstick: push it and the view keeps orbiting that way, release and it springs back. It also works as a compass. The N, E, S and W markers and the ▲ top marker follow the real camera, and tapping one brings that side to the front (▲ gives a top view). In walkthrough the ball turns your head instead. When it has keyboard focus, the arrow keys steer it.
 
+### Room names
+
+Room names and areas are hidden by default. Switch them on under **Display → Room names & areas**, or press **L**. The choice is remembered on the device.
+
 ### Camera scrollbars
 
 Two scrollbars frame the 3D view. The one along the bottom turns the camera right round the point it is looking at, keeping its distance and height. The one up the right-hand side is a lift: it only changes the camera's height (30 cm to 30 m, on a scale where the middle is ceiling height), keeping its place and the direction it looks in. Both follow the camera when it is moved any other way.
