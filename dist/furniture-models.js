@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import {boxProject,cloneProjected} from './surface-materials.js?v=0b7c4f76abfa';
+import {boxProject,cloneProjected} from './surface-materials.js?v=0c9240bf522e';
 
 // Dimensions are metres. Bevels stay within the specified furniture envelope.
 export function softBoxGeometry(w,h,d,r=.03){
@@ -17,6 +17,7 @@ export function createFurnitureMaterials(){
  const weave=texture(128,(ctx,size)=>{ctx.fillStyle='#808080';ctx.fillRect(0,0,size,size);for(let y=0;y<size;y+=4)for(let x=0;x<size;x+=4){const over=((x+y)/4)%2;ctx.fillStyle=over?'#c9c9c9':'#484848';ctx.fillRect(x,y,over?4:2,over?2:4);if(random()>.86){ctx.fillStyle='rgba(255,255,255,.35)';ctx.fillRect(x,y,3,1);}}},1/.085);
  const pile=texture(256,(ctx,size)=>{ctx.fillStyle='#f0f0f0';ctx.fillRect(0,0,size,size);for(let i=0;i<5200;i++){const v=random()>.5?255:150;ctx.fillStyle=`rgba(${v},${v},${v},${.08+random()*.2})`;ctx.fillRect(random()*size,random()*size,1+random()*2,1+random()*2);}ctx.strokeStyle='rgba(95,95,95,.55)';ctx.lineWidth=3;for(let i=-size;i<size*2;i+=64){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i+size/2,size/2);ctx.lineTo(i,size);ctx.stroke();}},1/.9,true);
  const pileRelief=texture(128,(ctx,size)=>{ctx.fillStyle='#808080';ctx.fillRect(0,0,size,size);for(let i=0;i<2600;i++){const v=random()>.5?255:0;ctx.fillStyle=`rgba(${v},${v},${v},${.12+random()*.3})`;ctx.fillRect(random()*size,random()*size,1.5,1.5);}},1/.12);
+ const ribs=(relief)=>texture(64,(ctx,size)=>{for(let y=0;y<size;y++){const wave=.5-.5*Math.cos(y/16*Math.PI*2),v=Math.round(relief?40+190*wave:150+105*Math.pow(wave,.6));ctx.fillStyle=`rgb(${v},${v},${v})`;ctx.fillRect(0,y,size,1);}},1/.072,!relief);
  const local=(material,grainAxis='z')=>boxProject(material,{space:'local',grain:grainAxis});
  return {
  wood:local(new THREE.MeshStandardMaterial({color:'#bb956a',map:grain,bumpMap:grainRelief,bumpScale:.35,roughness:.5})),
@@ -33,6 +34,8 @@ export function createFurnitureMaterials(){
  paper:new THREE.MeshStandardMaterial({color:'#f2ead8',roughness:.9,side:THREE.DoubleSide}),
  glow:new THREE.MeshStandardMaterial({color:'#fff3d6',emissive:'#ffd9a0',emissiveIntensity:0,roughness:.6}),
  seam:new THREE.MeshStandardMaterial({color:'#898477',roughness:1}),
+ // Jumbo corduroy: ribs 18 mm apart that run across the width of the piece.
+ cord:local(new THREE.MeshStandardMaterial({color:'#bb6440',map:ribs(false),bumpMap:ribs(true),bumpScale:2.2,roughness:.92}),'y'),
  // Dark-stained oak and rubberwood; it keeps its own colour instead of following the joinery.
  timber:local(new THREE.MeshStandardMaterial({color:'#8d5f3c',map:grain,bumpMap:grainRelief,bumpScale:.3,roughness:.46})),
  // Clear tempered glass, its green polished edge, and chrome fittings.
@@ -42,6 +45,14 @@ export function createFurnitureMaterials(){
 }
 // Dimensions of the two product pieces, in metres, as printed on their sheets.
 export const EXTENDING_TABLE={length:1.2,extendedLength:2.4,width:.9,leafWidth:.82,height:.76,top:.029,rail:.04,legs:.66};
+// Armless single chair that folds out into a bed, in broad corduroy on four turned legs.
+export const FOLDING_ARMCHAIR={width:.77,depth:.89,height:.80};
+// Dining chair: steel tube frame with arms, fabric seat and velvet backrest.
+export const DINING_CHAIR={width:.495,depth:.545,height:.795,seatHeight:.48,seatWidth:.46,seatDepth:.455,frameHeight:.43,armHeight:.73,backWidth:.46,backHeight:.23,tube:.017};
+// Three-seat lounge sofa with two thin armrests and loose back cushions. The model's
+// origin lies 41.5 cm in front of its back, where the earlier sofa had it, so that a
+// saved layout keeps the back against the same wall.
+export const LOUNGE_SOFA={width:1.98,depth:.99,height:.83,backHeight:.69,seatHeight:.40,seatDepth:.48,seatWidth:1.86,arm:.06,clearance:.14,originToBack:.415};
 export const GLASS_COFFEE_TABLE={length:1.105,depth:.555,height:.355,glass:.013,shelf:{length:1.04,depth:.45,thickness:.01,clearance:.135}};
 // Closed, the second panel is stored under the first; extended, both lie in the surface.
 export function setTableExtended(table,extended){const state=table.userData.extending,{length:L,height:H,top:T}=EXTENDING_TABLE,[first,second]=state.panels;state.extended=Boolean(extended);
@@ -77,6 +88,52 @@ export function furnitureBuilder(materials){
  }
  function table(w,d,h){const g=new THREE.Group();soft(g,0,h,0,w,.05,d,materials.wood,'wood',.024);soft(g,0,h-.10,0,w-.15,.10,d-.15,materials.wood,'wood',.02);
  for(const x of [-w/2+.10,w/2-.10])for(const z of [-d/2+.12,d/2-.12])rod(g,[x*1.03,.01,z*1.02],[x,h,z],.024,.041);return g;
+ }
+ // Dining chair after the supplied product sheet: 49.5 x 54.5 x 79.5 cm, seat 46 x 45.5 cm
+ // at 48 cm, backrest 46 x 23 cm, arms 25 cm above the seat, 17 mm steel tube. Each rear
+ // leg rises forward past the seat to the front of the arm, which then runs back and
+ // round behind the backrest. The seat faces +z.
+ function armDiningChair(){const g=new THREE.Group(),c=DINING_CHAIR,r=c.tube/2,frame=materials.metal.clone(),seat=cloneProjected(materials.cloth),velvet=cloneProjected(materials.cloth),glide=materials.metal.clone();
+ frame.color.set('#566170');frame.metalness=.25;frame.roughness=.55;seat.color.set('#9b8272');velvet.color.set('#c5a892');velvet.roughness=.72;velvet.bumpScale=.3;glide.color.set('#1d1f1c');glide.metalness=0;glide.roughness=.8;
+ const tube=(a,b)=>rod(g,a,b,r,r,frame,'frame'),joint=p=>mesh(g,new THREE.SphereGeometry(r,12,8),frame,p,'frame');
+ const footX=.485/2-r,footZ=c.depth/2-r,armX=c.width/2-r,armY=c.armHeight-r,railY=c.frameHeight-r,rise=(railY-.012)/(armY-.012),rear=[];
+ for(const sx of [-1,1]){const backFoot=[sx*footX,.012,-footZ],bend=[sx*armX,armY,-footZ+.213],armBack=[sx*(armX-.003),armY-.004,-footZ],frontFoot=[sx*footX,.012,footZ],frontTop=[sx*(footX-.008),railY,footZ-.047],meet=[sx*(footX+(armX-footX)*rise),railY,-footZ+.213*rise];
+ tube(backFoot,bend);tube(bend,armBack);tube(frontFoot,frontTop);tube(frontTop,meet);for(const p of [bend,armBack,frontTop])joint(p);rear.push(armBack,frontTop,meet);
+ for(const foot of [backFoot,frontFoot])mesh(g,new THREE.CylinderGeometry(r+.002,r+.002,.012,12),glide,[foot[0],.006,foot[2]],null);}
+ tube(rear[0],rear[3]);tube(rear[1],rear[4]);tube(rear[2],rear[5]);
+ // The backrest hangs on the rear rail by a small loop.
+ const loop=mesh(g,new THREE.TorusGeometry(.04,.0065,8,20,Math.PI),frame,[0,armY-.004,-footZ],'frame');loop.rotation.z=Math.PI;
+ soft(g,0,c.frameHeight,.0175,c.seatWidth-.02,.012,c.seatDepth-.025,frame,'frame',.005);
+ soft(g,0,c.seatHeight-.042,.0175,c.seatWidth,.042,c.seatDepth,seat,'upholstery',.02);
+ const back=soft(g,0,c.height-c.backHeight,-.225,c.backWidth,c.backHeight,.05,velvet,'backrest',.022);back.rotation.x=-.1;
+ return g;
+ }
+ // Armchair after the owners' photographs and its stated size, 77 x 89 x 80 cm: a mattress
+ // folded double as the seat, rolled over at the front, a slim reclined back, a loose
+ // buttoned cushion, and four splayed wooden legs. It faces +z.
+ function foldingArmchair(){const g=new THREE.Group(),{width:W,depth:D,height:H}=FOLDING_ARMCHAIR,cord=materials.cord||materials.cloth,wood=materials.timber||materials.wood,legs=.18,layer=.135,roll=.14,back=-D/2+.17,front=D/2;
+ for(const sx of [-1,1])for(const [top,foot] of [[front-.14,front-.10],[-D/2+.13,-D/2+.09]])rod(g,[sx*.325,.009,foot],[sx*.29,legs+.02,top],.013,.022,wood,'timber');
+ for(const y of [legs,legs+layer+.01])soft(g,0,y,(back+front-roll)/2,W,layer,front-roll-back,cord,'upholstery',.05);
+ soft(g,0,legs,front-roll,W,layer*2+.01,roll*2,cord,'upholstery',roll-.004);
+ const rest=soft(g,0,legs+.01,-.32,W-.03,.60,.13,cord,'upholstery',.05);rest.rotation.x=-.2;
+ const cushion=soft(g,0,legs+layer*2+.005,-.165,.60,.30,.13,cord,'bedding',.055);cushion.rotation.x=-.28;
+ for(const sx of [-1,1]){const button=mesh(cushion,new THREE.SphereGeometry(.012,10,8),cord,[sx*.13,.02,.062],'bedding');button.scale.z=.5;}
+ return g;
+ }
+ // Lounge sofa after the supplied product sheet: 198 x 99 cm, 83 cm high with its back
+ // cushions, backrest 69 cm, seat 186 cm wide at 40 cm, 6 cm armrests, 14 cm clear
+ // underneath on slim metal legs. Two seat pads, two back cushions and two small ones.
+ function loungeSofa(){const g=new THREE.Group(),s=LOUNGE_SOFA,fabric=cloneProjected(materials.linen||materials.cloth),metal=materials.chrome||materials.metal,back=-s.originToBack,front=back+s.depth,frameDepth=s.depth-.02,inner=s.seatWidth;
+ fabric.color.set('#d9d1bf');
+ for(const x of [-s.width/2+.09,s.width/2-.09])for(const z of [back+.09,front-.11]){rod(g,[x,.006,z],[x,s.clearance+.01,z],.014,.014,metal,null);mesh(g,new THREE.CylinderGeometry(.02,.02,.006,16),metal,[x,.003,z],null);}
+ soft(g,0,s.clearance,back+frameDepth/2,s.width,.16,frameDepth,fabric,'upholstery',.03);
+ soft(g,0,s.clearance+.14,back+.045,inner,s.backHeight-s.clearance-.14,.09,fabric,'upholstery',.035);
+ for(const sx of [-1,1]){soft(g,sx*(s.width-s.arm)/2,s.clearance+.02,back+frameDepth/2,s.arm,s.backHeight-s.clearance-.02,frameDepth,fabric,'upholstery',.028);
+ // Seat pads overhang the frame a little at the front.
+ soft(g,sx*inner/4,s.seatHeight-.10,back+.09+(s.depth-.09)/2,inner/2-.008,.10,s.depth-.09,fabric,'upholstery',.045);
+ const cushion=soft(g,sx*inner/4,.385,back+.21,inner/2-.03,.43,.22,fabric,'upholstery',.085);cushion.rotation.x=-.16;
+ const small=soft(g,sx*inner/4,.40,back+.42,.56,.26,.15,fabric,'bedding',.065);small.rotation.x=-.2;}
+ return g;
  }
  // Extending dining table after the supplied product sheet: 120-240 x 90 x 76 cm.
  // The frame is 120 x 90: two 4 cm side rails, level with the top, on legs 66 cm tall that
@@ -161,7 +218,7 @@ export function furnitureBuilder(materials){
  function books(){const g=new THREE.Group();[['#8a9a86',.24,.17,.028],['#c9b79a',.22,.16,.022],['#55646b',.19,.14,.03]].reduce((y,[colour,w,d,h],i)=>{const cover=materials.seam.clone();cover.color.set(colour);const book=soft(g,(i-1)*.012,y,0,w,h,d,cover,null,.004);book.rotation.y=(i-1)*.22;return y+h;},0);return g;}
  function bowl(){const g=new THREE.Group(),profile=[[0,0],[.07,0],[.15,.07],[.16,.085],[.145,.085],[.065,.02],[0,.02]].map(([x,y])=>new THREE.Vector2(x,y));mesh(g,new THREE.LatheGeometry(profile,28),materials.ceramic||materials.linen,[0,0,0],null);
  const fruit=materials.seam.clone();fruit.color.set('#d99a3f');fruit.roughness=.6;for(const [x,z] of [[-.05,.01],[.045,.03],[0,-.05]])mesh(g,new THREE.SphereGeometry(.04,14,10),fruit,[x,.06,z],null);return g;}
- return {sofa,chair,bed,table,extendingTable,glassCoffeeTable,wardrobe,stool,rug,plant,floorLamp,pendant,vase,books,bowl};
+ return {sofa,loungeSofa,foldingArmchair,chair,armDiningChair,bed,table,extendingTable,glassCoffeeTable,wardrobe,stool,rug,plant,floorLamp,pendant,vase,books,bowl};
 }
 // Each editable part gets private material instances; adjacent chairs never share tint.
 export function isolateFurnitureMaterials(object){const clones=new Map(),parts={};object.traverse(mesh=>{const part=mesh.userData.furniturePart;if(!mesh.isMesh||!part)return;const key=part+':'+mesh.material.uuid;if(!clones.has(key)){const m=cloneProjected(mesh.material);clones.set(key,m);(parts[part]??=[]).push({material:m,original:m.color.clone()});}mesh.material=clones.get(key);});return parts;}

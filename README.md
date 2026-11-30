@@ -33,6 +33,10 @@ The model fills the window. A top bar holds the view tools (**Views**, **Walk**,
 
 The ball at the bottom right is a thumbstick: push it and the view keeps orbiting that way, release and it springs back. It also works as a compass. The N, E, S and W markers and the ▲ top marker follow the real camera, and tapping one brings that side to the front (▲ gives a top view). In walkthrough the ball turns your head instead. When it has keyboard focus, the arrow keys steer it.
 
+### Camera scrollbars
+
+Two scrollbars frame the 3D view. The one along the bottom turns the camera right round the point it is looking at; the one up the right-hand side raises or lowers the camera on the same arc, from eye level to straight overhead. Neither changes what is looked at or how far away it is, and both follow the camera when it is moved any other way. Drag the thumb, press the track to jump there, or use the arrow keys when a bar has focus. They are hidden in walkthrough.
+
 ### Section cut
 
 **Cut** slices the model with a plane that faces the camera at the moment it is created. After that the plane keeps its orientation: it only moves **forward or backward**, with the slider, the − / + buttons (hold to keep moving), the orange handle in the model, the mouse wheel over the bar, or the `[` and `]` keys. Cut faces are filled dark, as in a drawn section, and what is cut away casts no shadow.
@@ -115,11 +119,18 @@ Selection also works inside **Walk**: click to select, or Shift-click to add/rem
 
 Movable sofas, armchairs, chairs, beds, wardrobes, tables and the desk use rounded edges, padded cushions, timber legs, handles, fabric weave and wood grain. The reconstruction keeps the existing furniture IDs, positions, rotations and nominal sizes; these are illustrative furniture models, not identified manufacturer products, with the exceptions below.
 
-Three pieces follow the product sheets of the furniture chosen for the apartment (dimensions in `dist/furniture-models.js`, checked by `tests/product-tables.test.mjs` and `tests/stool.test.mjs`):
+Six kinds of piece follow the product sheets of the furniture chosen for the apartment (dimensions in `dist/furniture-models.js`, checked by `tests/product-tables.test.mjs`, `tests/product-seating.test.mjs` and `tests/stool.test.mjs`):
 
 - **Dining table**: extending table, 120–240 × 90 × 76 cm, in dark-stained wood. A 120 × 90 frame on tapered legs carries two framed panels of 120 × 82 cm. Closed, one is stored under the other; extended, they lie end to end, so the top is 82 cm wide where it overhangs the frame. It is shown extended. Select it and press **Close to 120** / **Extend to 240** (or use **Table length** in the Furniture tab) to switch. The chairs are not moved. The state is saved with the design.
 - **Coffee table**: 110.5 × 55.5 × 35.5 cm, a single bent sheet of 13 mm clear glass with a 104 × 45 cm glass shelf 13.5 cm above the floor on chrome clips. Its **Glass** colour can be changed, for a smoked or amber tint.
 - **Counter stools**: 88 cm tall, seat at 67 cm.
+- **Dining chairs** (six): 49.5 × 54.5 × 79.5 cm in steel tube with arms, fabric seat at 48 cm and velvet backrest. Three stand along each side of the table.
+- **Living-room sofa**: three-seat lounge sofa, 198 × 99 cm, 83 cm high with its back cushions, seat at 40 cm, 6 cm armrests, on slim metal legs, in light beige.
+- **Window-side armchair**: armless folding chair in rust corduroy on wooden legs, 77 × 89 × 80 cm. Its shape follows the owners' photographs; only those three dimensions were given.
+
+### Delete, duplicate and put back
+
+Select a piece, then use the copy and bin buttons on its toolbar, **Duplicate** / **Delete** in the Furniture tab, or the keyboard (Ctrl/Cmd+D, Delete or Backspace). A copy appears beside the original, already selected so it can be dragged into place; it has its own colours and can itself be copied or deleted. Up to 40 copies are kept. Deleting a standard piece moves it to a **Removed** group at the foot of the furniture list, where **Put back** restores it; deleting a copy removes it for good. **Undo** reverses either. The person is hidden rather than deleted (Display → Person). Copies and removals are part of the layout: they are saved on the device, exported, and shared like positions. Designs saved before this, including ones that still list the two former end chairs, load unchanged.
 
 Click a piece in the model, or choose it in the **Furniture** list (which also flies the camera to it). Choose **Wood & frame**, **Upholstery / fabric**, or **Bedding / scatter cushions** where available, then use the colour picker, swatches or saved colours. Only the selected piece changes. **Restore colours** restores that piece’s original palette independently of its position. Colour overrides are included in automatic local saves, JSON exports and explicit shared saves. Older designs load with the new default furniture palette. No database migration is required. In walkthrough, arrow keys keep turning the head; Esc deselects furniture before exiting.
 
@@ -140,6 +151,6 @@ Three counter stools stand on the living-room side of the kitchen peninsula, who
 
 ## Source layout and tests
 
-`dist/app.js` builds the model and wires the interface. Focused modules sit beside it: `render-pipeline.js` (lighting, occlusion, section fill), `solar.js` (sun position and civil time), `daylight.js`, `building-intro.js` (the neighbourhood and the opening sequence), `textures.js`, `surface-materials.js`, `section-cut.js`, `view-joystick.js`, `character-model.js`, `furniture-models.js`, `walkthrough.js` and the design format and sharing modules. `scripts/build.py` inlines everything, including the Three.js add-ons, into the root `index.html`; keep each `import` on one line and one `export` per declaration so it can do so.
+`dist/app.js` builds the model and wires the interface. Focused modules sit beside it: `render-pipeline.js` (lighting, occlusion, section fill), `solar.js` (sun position and civil time), `daylight.js`, `building-intro.js` (the neighbourhood and the opening sequence), `textures.js`, `surface-materials.js`, `section-cut.js`, `view-joystick.js`, `view-sliders.js` (the camera scrollbars), `character-model.js`, `furniture-models.js`, `walkthrough.js` and the design format and sharing modules. `scripts/build.py` inlines everything, including the Three.js add-ons, into the root `index.html`; keep each `import` on one line and one `export` per declaration so it can do so.
 
 `npm test` covers the geometry, the design format and sharing, the walkthrough, and the pure logic of the section cut, the camera ball, the sun and daylight model, the introduction's timeline and the scale figure.
