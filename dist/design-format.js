@@ -18,14 +18,16 @@ const furniture=input.furniture.map(item=>{if(!record(item)||!ids.delete(item.id
 for(const id of ids){const d=spec.furnitureDefaults?.[id];if(!d)bad('The furniture list does not match this apartment.');furniture.push({id,x:d.x,z:d.z,angle:d.angle});}
 const ceilings={box:number(input.ceilings.box,2.4,3.4,'box ceiling'),main:number(input.ceilings.main,3.5,4.5,'main ceiling')};
 const result={format:DESIGN_FORMAT,version:1,units:'metres',materials,textures,furniture,ceilings};
-if(input.furnitureColours!==undefined){if(!record(input.furnitureColours))bad('Invalid furniture colours');const colours={};for(const [id,parts] of Object.entries(input.furnitureColours)){if(!spec.furnitureIds.includes(id)||!record(parts))bad('Unknown furniture colour target');colours[id]={};for(const [part,colour] of Object.entries(parts)){if(!['wood','upholstery','bedding','frame','backrest','hair','skin','top','bottoms','shoes'].includes(part)||typeof colour!=='string'||!/^#[0-9a-f]{6}$/i.test(colour))bad('Invalid furniture colour');colours[id][part]=colour;}}result.furnitureColours=colours;}
+if(input.furnitureColours!==undefined){if(!record(input.furnitureColours))bad('Invalid furniture colours');const colours={};for(const [id,parts] of Object.entries(input.furnitureColours)){if(!spec.furnitureIds.includes(id)||!record(parts))bad('Unknown furniture colour target');colours[id]={};for(const [part,colour] of Object.entries(parts)){if(!['wood','upholstery','bedding','frame','backrest','timber','glass','hair','skin','top','bottoms','shoes'].includes(part)||typeof colour!=='string'||!/^#[0-9a-f]{6}$/i.test(colour))bad('Invalid furniture colour');colours[id][part]=colour;}}result.furnitureColours=colours;}
 // The scale figure's pose is optional; older designs show her standing.
 if(input.figure!==undefined){if(!record(input.figure)||!['stand','sit'].includes(input.figure.pose))bad('Invalid figure pose');result.figure={pose:input.figure.pose};}
+// The dining table extends; designs that do not say are shown extended.
+if(input.diningTable!==undefined){if(!record(input.diningTable)||typeof input.diningTable.extended!=='boolean')bad('Invalid dining table state');result.diningTable={extended:input.diningTable.extended};}
 if(input.recentColours!==undefined){if(!Array.isArray(input.recentColours)||input.recentColours.length>12||input.recentColours.some(c=>typeof c!=='string'||!/^#[0-9a-f]{6}$/i.test(c)))bad('Invalid saved colour palette');result.recentColours=[...new Set(input.recentColours.map(c=>c.toLowerCase()))];}
 if(JSON.stringify(result).length>MAX_DESIGN_BYTES)bad('This design is too large (maximum 8 MB).');
 return result;
 }
-export function designFingerprint(design){return JSON.stringify({materials:design.materials,textures:design.textures,furniture:design.furniture,ceilings:design.ceilings,recentColours:design.recentColours,furnitureColours:design.furnitureColours,figure:design.figure});}
+export function designFingerprint(design){return JSON.stringify({materials:design.materials,textures:design.textures,furniture:design.furniture,ceilings:design.ceilings,recentColours:design.recentColours,furnitureColours:design.furnitureColours,figure:design.figure,diningTable:design.diningTable});}
 
 // References preserve a formerly shared texture without duplicating it per wall.
 export function resolveDesignTexture(textures,key){

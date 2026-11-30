@@ -287,7 +287,7 @@ footer,.panel-toggle{display:none}
 .float-bar,.float-bar.docked,.cut-bar{left:8px;right:114px;bottom:calc(var(--sheet) + 26px);width:auto;margin:0;max-width:none}
 .float-bar{flex-wrap:wrap}
 .float-bar b{flex:1 1 100%;max-width:none;padding:4px 8px}
-.float-bar button{flex:1}
+.float-bar button{flex:1 0 auto}
 .cut-bar{flex-wrap:wrap;gap:8px;padding:8px 10px}
 .cut-title{flex:1}
 .cut-track{flex:1 1 100%;order:3}

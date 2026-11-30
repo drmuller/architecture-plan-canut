@@ -1,17 +1,17 @@
-import {createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours} from './furniture-models.js?v=938384afccaa';
-import {buildCharacter,createCharacterMaterials,setCharacterPose} from './character-model.js?v=938384afccaa';
-import {nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=938384afccaa';
-import {configureTiles,boxProject} from './surface-materials.js?v=938384afccaa';
-import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=938384afccaa';
-import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=938384afccaa';
-import {createPipeline,tagSolids} from './render-pipeline.js?v=938384afccaa';
-import {daylightFor,formatTime,compassPoint} from './daylight.js?v=938384afccaa';
-import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=938384afccaa';
-import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=938384afccaa';
-import {createSectionCut,dragToTravel} from './section-cut.js?v=938384afccaa';
-import {createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=938384afccaa';
-import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=938384afccaa';
-import {DESIGN_FORMAT,MAX_DESIGN_BYTES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=938384afccaa';
+import {createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=0b7c4f76abfa';
+import {buildCharacter,createCharacterMaterials,setCharacterPose} from './character-model.js?v=0b7c4f76abfa';
+import {nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=0b7c4f76abfa';
+import {configureTiles,boxProject} from './surface-materials.js?v=0b7c4f76abfa';
+import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=0b7c4f76abfa';
+import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=0b7c4f76abfa';
+import {createPipeline,tagSolids} from './render-pipeline.js?v=0b7c4f76abfa';
+import {daylightFor,formatTime,compassPoint} from './daylight.js?v=0b7c4f76abfa';
+import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=0b7c4f76abfa';
+import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=0b7c4f76abfa';
+import {createSectionCut,dragToTravel} from './section-cut.js?v=0b7c4f76abfa';
+import {createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=0b7c4f76abfa';
+import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=0b7c4f76abfa';
+import {DESIGN_FORMAT,MAX_DESIGN_BYTES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=0b7c4f76abfa';
 import * as THREE from 'three';
 import {OrbitControls} from './vendor/OrbitControls.js';
 const $=id=>document.getElementById(id), wrap=$('canvas-wrap'),query=new URLSearchParams(location.search);
@@ -248,9 +248,12 @@ bed(1.14,Z(912),1.6,2,Math.PI/2,'bed-1','Bedroom 1 · bed');bed(5.08,Z(952),.9,2
 function sofa(parent,x,z,width=2.3,rot=0){return placeFurniture(detailedFurniture.sofa(width),parent,x,z,rot);}
 registerFurniture(sofa(furn,9.05,Z(892),2.35,Math.PI/2),'sofa-living','Living room · sofa');registerFurniture(sofa(furn,8.1,Z(900),1.65,-Math.PI/2),'sofa-office','Office · sofa');
 function chair(x,z,rot,id,label){return registerFurniture(placeFurniture(detailedFurniture.chair(),furn,x,z,rot),id,label);}
-registerFurniture(placeFurniture(detailedFurniture.table(1,2.4,.74),furn,12.63,Z(793)),'dining-table','Dining table');
-for(const [i,z]of[Z(722),Z(795),Z(868)].entries()){chair(11.88,z,Math.PI/2,'chair-west-'+i,'Dining chair · west '+(i+1));chair(13.38,z,-Math.PI/2,'chair-east-'+i,'Dining chair · east '+(i+1))}chair(12.63,Z(793)-1.49,0,'chair-north','Dining chair · kitchen end');chair(12.63,Z(793)+1.49,Math.PI,'chair-south','Dining chair · window end');
-registerFurniture(placeFurniture(detailedFurniture.coffee(),furn,10.07,Z(875)),'coffee-table','Coffee table');
+// The dining table is the owners' extending table (120-240 x 90 cm), shown extended:
+// eight chairs fit, and the end chairs sit clear of the legs under the overhanging top.
+const diningTable=registerFurniture(placeFurniture(detailedFurniture.extendingTable(),furn,12.63,Z(793)),'dining-table','Dining table');
+for(const [i,z]of[Z(722),Z(795),Z(868)].entries()){chair(11.93,z,Math.PI/2,'chair-west-'+i,'Dining chair · west '+(i+1));chair(13.33,z,-Math.PI/2,'chair-east-'+i,'Dining chair · east '+(i+1))}chair(12.63,Z(793)-1.49,0,'chair-north','Dining chair · kitchen end');chair(12.63,Z(793)+1.49,Math.PI,'chair-south','Dining chair · window end');
+// The owners' glass coffee table (110.5 x 55.5 cm), its long side along the sofa.
+registerFurniture(placeFurniture(detailedFurniture.glassCoffeeTable(),furn,10.07,Z(875)),'coffee-table','Coffee table');
 registerFurniture(sofa(furn,10.85,Z(746),.82,Math.atan2(10.07-10.85,Z(875)-Z(746))),'armchair-north','Armchair · kitchen side');registerFurniture(sofa(furn,10.85,Z(968),.82,Math.atan2(10.07-10.85,Z(875)-Z(968))),'armchair-south','Armchair · window side');
 registerFurniture(placeFurniture(detailedFurniture.table(1.15,.60,.73),furn,6.45,Z(1023)),'desk','Office · desk');chair(6.45,Z(982),0,'desk-chair','Office · desk chair');
 // Three counter stools on the living-room side of the kitchen peninsula.
@@ -264,7 +267,7 @@ registerFurniture(placeFurniture(detailedFurniture.plant(1.2),furn,8.15,Z(1012))
 const readingLamp=registerFurniture(placeFurniture(detailedFurniture.floorLamp(),furn,8.98,Z(760)),'lamp-living','Living room · floor lamp');
 // Table-top accents travel with the furniture they sit on.
 const accent=(id,item,x,y,z)=>{item.position.set(x,y,z);movableObjects.find(o=>o.userData.furniture.id===id).add(item);};
-accent('dining-table',detailedFurniture.vase(),0,.79,-.45);accent('coffee-table',detailedFurniture.books(),-.08,.465,.06);
+accent('dining-table',detailedFurniture.vase(),0,EXTENDING_TABLE.height,-.45);accent('coffee-table',detailedFurniture.books(),-.04,GLASS_COFFEE_TABLE.height,.2);
 const fruitBowl=detailedFurniture.bowl();fruitBowl.position.set(13.35,.895,Z(460)-.12);furn.add(fruitBowl);
 // A person gives the rooms their scale: a young woman, 1.65 m, with long brown hair.
 const person=registerFurniture(placeFurniture(buildCharacter(createCharacterMaterials()),furn,12.4,3.62,.62),'person','Person · 1.65 m');
@@ -370,7 +373,7 @@ let selectedFurniture=null,furnitureDrag=null,rotationGesture=false,hoveredFurni
 const layoutHistory=[],pickRay=new THREE.Raycaster(),pointerNDC=new THREE.Vector2(),floorPlane=new THREE.Plane(new THREE.Vector3(0,1,0),0);
 function rayFromPointer(event){const rect=renderer.domElement.getBoundingClientRect();pointerNDC.set((event.clientX-rect.left)/rect.width*2-1,-(event.clientY-rect.top)/rect.height*2+1);pickRay.setFromCamera(pointerNDC,camera);}
 function effectivelyVisible(object){for(let p=object;p;p=p.parent)if(!p.visible)return false;return true;}
-function solidHit(hit){const material=Array.isArray(hit.object.material)?hit.object.material[hit.face?.materialIndex??0]:hit.object.material;return effectivelyVisible(hit.object)&&!(material.transparent&&material.opacity<.5)&&!(section.active&&section.plane.distanceToPoint(hit.point)<0);}
+function solidHit(hit){const material=Array.isArray(hit.object.material)?hit.object.material[hit.face?.materialIndex??0]:hit.object.material;return effectivelyVisible(hit.object)&&!(material.transparent&&material.opacity<.5&&!hit.object.userData.solidPick)&&!(section.active&&section.plane.distanceToPoint(hit.point)<0);}
 function pickFurniture(event){if(!furn.visible)return null;scene.updateMatrixWorld(true);rayFromPointer(event);const hit=pickRay.intersectObjects(movableObjects,true).find(solidHit);if(!hit)return null;const blocker=pickRay.intersectObjects([architecture,roof,boxRoof,joists,beam],true).find(solidHit);if(blocker&&blocker.distance<hit.distance-.025)return null;let root=hit.object;while(root&&!root.userData.furniture)root=root.parent;return root?{object:root,point:hit.point}:null;}
 function surfaceAt(event){scene.updateMatrixWorld(true);rayFromPointer(event);const hit=pickRay.intersectObjects([architecture,furn,roof,boxRoof,joists,beam],true).find(solidHit);if(!hit)return null;const material=Array.isArray(hit.object.material)?hit.object.material[hit.face.materialIndex]:hit.object.material,picked=material?.userData.surfaceKey,key=surfaceAliases[picked]||picked;return key?{key,point:hit.point.clone()}:null;}
 // Double-click/double-tap flies the orbit centre to that point and moves closer.
@@ -503,7 +506,7 @@ function saveLayout(){queueDesignSave();invalidate();try{localStorage.setItem('i
 function setUndo(available){$('undo-layout').disabled=$('undo-top').disabled=!available;}
 function rememberLayout(snapshot=layoutSnapshot()){layoutHistory.push(snapshot);if(layoutHistory.length>30)layoutHistory.shift();setUndo(true);}
 function syncObjectFields(){if(!selectedFurniture)return;const o=selectedFurniture;$('object-x').value=o.position.x.toFixed(2);$('object-z').value=o.position.z.toFixed(2);const deg=normalizedAngle(o.rotation.y);$('object-angle').value=Math.round(deg);$('object-angle-value').value=Math.round(deg)+'°';}
-const furniturePartLabels={wood:'Wood & frame',upholstery:'Upholstery / fabric',bedding:'Bedding / scatter cushions',frame:'Frame / pot',backrest:'Backrest',hair:'Hair',top:'Jumper',bottoms:'Jeans',shoes:'Shoes',skin:'Skin'};
+const furniturePartLabels={timber:'Wood',glass:'Glass',wood:'Wood & frame',upholstery:'Upholstery / fabric',bedding:'Bedding / scatter cushions',frame:'Frame / pot',backrest:'Backrest',hair:'Hair',top:'Jumper',bottoms:'Jeans',shoes:'Shoes',skin:'Skin'};
 function furnitureColourUI(rebuild=false){if(!selectedFurniture)return;const id=selectedFurniture.userData.furniture.id,parts=furnitureParts.get(id),menu=$('furniture-part'),names=Object.keys(parts);$('furniture-finishes').hidden=!names.length;if(!names.length)return;if(rebuild||!parts[menu.value]){menu.replaceChildren();for(const key of names){const option=document.createElement('option');option.value=key;option.textContent=furniturePartLabels[key]||key;menu.append(option);}menu.value=parts.upholstery?'upholstery':parts.top?'top':names[0];}
 const part=menu.value;$('furniture-colour').value=furnitureColours[id]?.[part]||'#'+parts[part][0].original.getHexString();$('furniture-colour-value').textContent=$('furniture-colour').value;$('furniture-colour-reset').disabled=!furnitureColours[id];}
 function setFurnitureColour(colour,remember=true){if(!selectedFurniture)return;const id=selectedFurniture.userData.furniture.id,part=$('furniture-part').value;if(!part)return;(furnitureColours[id]??={})[part]=colour;applyFurnitureColours(furnitureParts.get(id),furnitureColours[id]);if(remember)saveRecentColour(colour);furnitureColourUI();queueDesignSave();invalidate();}
@@ -514,9 +517,12 @@ for(const colour of ['#b6b1a4','#7b8d78','#bd8065','#587d8b','#bb956a','#424b48'
 // The person can stand or sit; the pose travels with the design.
 function setPose(pose,save=true){setCharacterPose(person,pose);person.userData.bounds=null;$('person-pose').value=person.userData.pose;$('person-pose').syncSegmented?.();$('bar-pose-label').textContent=person.userData.pose==='sit'?'Stand':'Sit';if(save)queueDesignSave();invalidate();}
 $('person-pose').onchange=()=>setPose($('person-pose').value);$('bar-pose').onclick=()=>setPose(person.userData.pose==='sit'?'stand':'sit');
+// The dining table opens from 1.20 m to 2.40 m. The chairs are left where they stand.
+function setTableLength(extended,save=true){setTableExtended(diningTable,extended);$('table-length').value=extended?'extended':'closed';$('table-length').syncSegmented?.();$('bar-extend-label').textContent=extended?'Close to 120':'Extend to 240';if(save)queueDesignSave();invalidate();}
+$('table-length').onchange=()=>setTableLength($('table-length').value==='extended');$('bar-extend').onclick=()=>setTableLength(!diningTable.userData.extending.extended);
 function selectFurniture(object){if(object===selectedFurniture)return;selectedFurniture=object;if(object)clearSurfaceSelection();$('object-controls').hidden=!object;
 document.querySelectorAll('#object-list button').forEach(row=>row.classList.toggle('active',row.dataset.id===object?.userData.furniture.id));
-if(object){$('object-name').textContent=object.userData.furniture.label;$('pose-row').hidden=$('bar-pose').hidden=object!==person;syncObjectFields();furnitureColourUI(true);showPanel('layout',false);document.querySelector('#object-list button.active')?.scrollIntoView({block:'nearest'});}
+if(object){$('object-name').textContent=object.userData.furniture.label;$('pose-row').hidden=$('bar-pose').hidden=object!==person;$('extend-row').hidden=$('bar-extend').hidden=object!==diningTable;syncObjectFields();furnitureColourUI(true);showPanel('layout',false);document.querySelector('#object-list button.active')?.scrollIntoView({block:'nearest'});}
 syncSelectionBar();syncSurfaceBar();updateHint();invalidate(false);}
 function syncSelectionBar(){$('selection-bar').hidden=!selectedFurniture;if(selectedFurniture)$('selection-bar-name').textContent=selectedFurniture.userData.furniture.label;}
 // Browsable furniture list, grouped by room.
@@ -662,7 +668,7 @@ const designSpec={surfaces:Object.keys(defaults),surfaceDefaults:Object.fromEntr
 const designStorage=new Promise((resolve,reject)=>{try{const request=indexedDB.open('ivry-designs',1);request.onupgradeneeded=()=>request.result.createObjectStore('designs');request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);request.onblocked=()=>reject(new Error('Close older editor tabs and try saving again.'));}catch(error){reject(error)}});
 designStorage.catch(()=>{});
 async function designStore(mode,key,value){const db=await designStorage;return new Promise((resolve,reject)=>{const tx=db.transaction('designs',mode),store=tx.objectStore('designs');let result;const req=mode==='readwrite'?store.put(value,key):store.get(key);req.onsuccess=()=>result=req.result;tx.oncomplete=()=>resolve(result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Save was interrupted'));});}
-function captureDesign(){const textures={},sources=new Map();for(const [key,texture]of Object.entries(customTextures)){if(!texture.userData.exportData)texture.userData.exportData=texture.image.toDataURL('image/webp',.86);const data=texture.userData.exportData;textures[key]=sources.has(data)?'@'+sources.get(data):data;if(!sources.has(data))sources.set(data,key);}return validateDesign({format:DESIGN_FORMAT,version:1,units:'metres',materials:structuredClone(state),recentColours:[...recentColours],furnitureColours:structuredClone(furnitureColours),textures,furniture:layoutSnapshot(),ceilings:{box:boxH,main:mainH},...(person.userData.pose==='stand'?{}:{figure:{pose:person.userData.pose}})},designSpec);}
+function captureDesign(){const textures={},sources=new Map();for(const [key,texture]of Object.entries(customTextures)){if(!texture.userData.exportData)texture.userData.exportData=texture.image.toDataURL('image/webp',.86);const data=texture.userData.exportData;textures[key]=sources.has(data)?'@'+sources.get(data):data;if(!sources.has(data))sources.set(data,key);}return validateDesign({format:DESIGN_FORMAT,version:1,units:'metres',materials:structuredClone(state),recentColours:[...recentColours],furnitureColours:structuredClone(furnitureColours),textures,furniture:layoutSnapshot(),ceilings:{box:boxH,main:mainH},...(person.userData.pose==='stand'?{}:{figure:{pose:person.userData.pose}}),...(diningTable.userData.extending.extended?{}:{diningTable:{extended:false}})},designSpec);}
 function queueDesignSave(){if(applyingDesign)return;designEpoch++;if(!designReady)return;window.ivrySharing?.changed();clearTimeout(designSaveTimer);$('design-status').textContent='Saving a recovery copy on this device…';designSaveTimer=setTimeout(()=>saveCompleteDesign(false),650);}
 async function saveCompleteDesign(notify=true){clearTimeout(designSaveTimer);try{await designStore('readwrite','current',{design:captureDesign(),savedAt:new Date().toISOString(),sharedBase:window.ivrySharing?.base()||null});$('design-status').textContent='Saved on this device at '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+'. Export a file for a portable backup.';if(notify)toast('Complete design saved on this device');return true;}catch(error){$('design-status').textContent='Local save failed: '+error.message+'. Export a design file to keep your changes.';if(notify)toast('Could not save locally. Please export the design.');return false;}}
 function decodeDesignTexture(data){return new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>{if(image.width>4096||image.height>4096){reject(new Error('An imported texture is larger than 4096 pixels.'));return}const canvas=document.createElement('canvas');canvas.width=image.width;canvas.height=image.height;canvas.getContext('2d').drawImage(image,0,0);const texture=new THREE.CanvasTexture(canvas);texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=8;texture.userData.exportData=data;resolve(texture)};image.onerror=()=>reject(new Error('An imported texture could not be decoded.'));image.src=data;});}
@@ -670,7 +676,7 @@ async function applyCompleteDesign(input,{markChanged=true}={}){
 const design=validateDesign(input,designSpec),startEpoch=designEpoch,decoded=new Map();const entries=await Promise.all(Object.keys(design.textures).map(async key=>{const data=resolveDesignTexture(design.textures,key);if(!decoded.has(data))decoded.set(data,decodeDesignTexture(data));const source=await decoded.get(data);return[key,source.clone()];}));for(const promise of decoded.values())(await promise).dispose();
 if(designEpoch!==startEpoch){entries.forEach(([,texture])=>texture.dispose());throw new Error('The design changed while loading. Try again.');}
 applyingDesign=true;
-try{furnitureColours=structuredClone(design.furnitureColours||{});for(const [id,parts] of furnitureParts)applyFurnitureColours(parts,furnitureColours[id]);state=structuredClone(design.materials);recentColours=design.recentColours||recentColours;for(const m of Object.values(state))if(m.tint!=='#ffffff'&&!recentColours.includes(m.tint))recentColours=[...recentColours,m.tint].slice(0,12);renderRecentColours();for(const key of Object.keys(customTextures))delete customTextures[key];for(const [key,texture]of entries){texture.needsUpdate=true;customTextures[key]=texture;}Object.keys(state).forEach(applyMaterial);restoreSnapshot(design.furniture);setPose(design.figure?.pose||'stand',false);$('box-height').value=design.ceilings.box;$('main-height').value=design.ceilings.main;heights();surfaceUI();syncObjectFields();furnitureColourUI();layoutHistory.length=0;setUndo(false);try{localStorage.setItem('ivry-recent-colours-v1',JSON.stringify(recentColours));localStorage.setItem('ivry-finishes-v1',JSON.stringify(state));localStorage.setItem('ivry-layout-v1',JSON.stringify(layoutSnapshot()));}catch{}}
+try{furnitureColours=structuredClone(design.furnitureColours||{});for(const [id,parts] of furnitureParts)applyFurnitureColours(parts,furnitureColours[id]);state=structuredClone(design.materials);recentColours=design.recentColours||recentColours;for(const m of Object.values(state))if(m.tint!=='#ffffff'&&!recentColours.includes(m.tint))recentColours=[...recentColours,m.tint].slice(0,12);renderRecentColours();for(const key of Object.keys(customTextures))delete customTextures[key];for(const [key,texture]of entries){texture.needsUpdate=true;customTextures[key]=texture;}Object.keys(state).forEach(applyMaterial);restoreSnapshot(design.furniture);setPose(design.figure?.pose||'stand',false);setTableLength(design.diningTable?.extended??true,false);$('box-height').value=design.ceilings.box;$('main-height').value=design.ceilings.main;heights();surfaceUI();syncObjectFields();furnitureColourUI();layoutHistory.length=0;setUndo(false);try{localStorage.setItem('ivry-recent-colours-v1',JSON.stringify(recentColours));localStorage.setItem('ivry-finishes-v1',JSON.stringify(state));localStorage.setItem('ivry-layout-v1',JSON.stringify(layoutSnapshot()));}catch{}}
 finally{applyingDesign=false;}
 invalidate();if(markChanged)queueDesignSave();
 }
@@ -768,7 +774,7 @@ let hintsOff=false;try{hintsOff=localStorage.getItem('ivry-hints-off')==='1';}ca
 function updateHint(){const text=walkthrough?.active?'Drag to look around · Click a floor dot to move · The ball turns your head':selectedFurniture?(touchFirst?'Drag the piece to move it · Drag the round handle to turn it':'Drag the piece to move it · Round handle turns it · Arrow keys nudge · Esc deselects'):selectedSurfaces.size?'Pick a colour for the selection · Shift-click adds more surfaces':focusedSurface?'Pick a finish in the panel, or a quick colour beside your click':section.active?'Drag the orange handle or the slider to move the cut · [ and ] step 10 cm':touchFirst?'Drag to orbit · Pinch to zoom · Tap anything to select it · Hold a piece to grab it':'Drag to orbit · Scroll to zoom · Right-drag to pan · Click anything to select it';$('hint').textContent=text;$('hint-chip').hidden=hintsOff;}
 $('hint-close').onclick=()=>{hintsOff=true;try{localStorage.setItem('ivry-hints-off','1');}catch{}updateHint();};
 
-surfaceUI();renderRecentColours();choose('wall-mode',$('wall-mode').value);setPose('stand',false);setQuality(view.quality);applyDaylight();refreshCut();updateHint();showPanel('materials',false);
+surfaceUI();renderRecentColours();choose('wall-mode',$('wall-mode').value);setPose('stand',false);setTableLength(true,false);setQuality(view.quality);applyDaylight();refreshCut();updateHint();showPanel('materials',false);
 // The introduction plays once per browser tab; ?intro=1 forces it and ?intro=0 skips it.
 let introSeen=false;try{introSeen=sessionStorage.getItem('ivry-intro')==='seen';}catch{}
 if(query.get('intro')==='1'||(query.get('intro')!=='0'&&!introSeen&&!matchMedia('(prefers-reduced-motion: reduce)').matches))startIntro();

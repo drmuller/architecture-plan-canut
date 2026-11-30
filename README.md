@@ -113,7 +113,13 @@ Selection also works inside **Walk**: click to select, or Shift-click to add/rem
 
 ## Furniture detail and individual colours
 
-Movable sofas, armchairs, chairs, beds, wardrobes, tables and the desk use rounded edges, padded cushions, timber legs, handles, fabric weave and wood grain. The reconstruction keeps the existing furniture IDs, positions, rotations and nominal sizes; these are illustrative furniture models, not identified manufacturer products.
+Movable sofas, armchairs, chairs, beds, wardrobes, tables and the desk use rounded edges, padded cushions, timber legs, handles, fabric weave and wood grain. The reconstruction keeps the existing furniture IDs, positions, rotations and nominal sizes; these are illustrative furniture models, not identified manufacturer products, with the exceptions below.
+
+Three pieces follow the product sheets of the furniture chosen for the apartment (dimensions in `dist/furniture-models.js`, checked by `tests/product-tables.test.mjs` and `tests/stool.test.mjs`):
+
+- **Dining table**: extending table, 120–240 × 90 × 76 cm, in dark-stained wood. A 120 × 90 frame on tapered legs carries two framed panels of 120 × 82 cm. Closed, one is stored under the other; extended, they lie end to end, so the top is 82 cm wide where it overhangs the frame. It is shown extended. Select it and press **Close to 120** / **Extend to 240** (or use **Table length** in the Furniture tab) to switch. The chairs are not moved. The state is saved with the design.
+- **Coffee table**: 110.5 × 55.5 × 35.5 cm, a single bent sheet of 13 mm clear glass with a 104 × 45 cm glass shelf 13.5 cm above the floor on chrome clips. Its **Glass** colour can be changed, for a smoked or amber tint.
+- **Counter stools**: 88 cm tall, seat at 67 cm.
 
 Click a piece in the model, or choose it in the **Furniture** list (which also flies the camera to it). Choose **Wood & frame**, **Upholstery / fabric**, or **Bedding / scatter cushions** where available, then use the colour picker, swatches or saved colours. Only the selected piece changes. **Restore colours** restores that piece’s original palette independently of its position. Colour overrides are included in automatic local saves, JSON exports and explicit shared saves. Older designs load with the new default furniture palette. No database migration is required. In walkthrough, arrow keys keep turning the head; Esc deselects furniture before exiting.
 

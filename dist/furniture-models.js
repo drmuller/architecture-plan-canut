@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import {boxProject,cloneProjected} from './surface-materials.js?v=938384afccaa';
+import {boxProject,cloneProjected} from './surface-materials.js?v=0b7c4f76abfa';
 
 // Dimensions are metres. Bevels stay within the specified furniture envelope.
 export function softBoxGeometry(w,h,d,r=.03){
@@ -32,8 +32,20 @@ export function createFurnitureMaterials(){
  leaf:new THREE.MeshStandardMaterial({color:'#4c7a45',roughness:.55,side:THREE.DoubleSide}),
  paper:new THREE.MeshStandardMaterial({color:'#f2ead8',roughness:.9,side:THREE.DoubleSide}),
  glow:new THREE.MeshStandardMaterial({color:'#fff3d6',emissive:'#ffd9a0',emissiveIntensity:0,roughness:.6}),
- seam:new THREE.MeshStandardMaterial({color:'#898477',roughness:1})};
+ seam:new THREE.MeshStandardMaterial({color:'#898477',roughness:1}),
+ // Dark-stained oak and rubberwood; it keeps its own colour instead of following the joinery.
+ timber:local(new THREE.MeshStandardMaterial({color:'#8d5f3c',map:grain,bumpMap:grainRelief,bumpScale:.3,roughness:.46})),
+ // Clear tempered glass, its green polished edge, and chrome fittings.
+ glass:new THREE.MeshStandardMaterial({color:'#d3e9e2',transparent:true,opacity:.27,roughness:.04,envMapIntensity:1.7,depthWrite:false}),
+ glassEdge:new THREE.MeshStandardMaterial({color:'#4f9c86',transparent:true,opacity:.82,roughness:.1,envMapIntensity:1.4}),
+ chrome:new THREE.MeshStandardMaterial({color:'#dfe2e3',roughness:.14,metalness:1})};
 }
+// Dimensions of the two product pieces, in metres, as printed on their sheets.
+export const EXTENDING_TABLE={length:1.2,extendedLength:2.4,width:.9,leafWidth:.82,height:.76,top:.029,rail:.04,legs:.66};
+export const GLASS_COFFEE_TABLE={length:1.105,depth:.555,height:.355,glass:.013,shelf:{length:1.04,depth:.45,thickness:.01,clearance:.135}};
+// Closed, the second panel is stored under the first; extended, both lie in the surface.
+export function setTableExtended(table,extended){const state=table.userData.extending,{length:L,height:H,top:T}=EXTENDING_TABLE,[first,second]=state.panels;state.extended=Boolean(extended);
+ first.position.set(0,H-T,extended?-L/2:0);second.position.set(0,extended?H-T:H-T*2-.006,extended?L/2:0);table.userData.bounds=null;return table;}
 export function furnitureBuilder(materials){
  const mesh=(parent,geometry,material,position,part)=>{const m=new THREE.Mesh(geometry,material);m.position.set(...position);m.castShadow=m.receiveShadow=true;if(part)m.userData.furniturePart=part;parent.add(m);return m;};
  const soft=(g,x,y,z,w,h,d,mat,part,r=.025)=>mesh(g,softBoxGeometry(w,h,d,r),mat,[x,y+h/2,z],part);
@@ -66,7 +78,41 @@ export function furnitureBuilder(materials){
  function table(w,d,h){const g=new THREE.Group();soft(g,0,h,0,w,.05,d,materials.wood,'wood',.024);soft(g,0,h-.10,0,w-.15,.10,d-.15,materials.wood,'wood',.02);
  for(const x of [-w/2+.10,w/2-.10])for(const z of [-d/2+.12,d/2-.12])rod(g,[x*1.03,.01,z*1.02],[x,h,z],.024,.041);return g;
  }
- function coffee(){const g=new THREE.Group();mesh(g,new THREE.CylinderGeometry(.40,.395,.035,64),materials.wood,[0,.4475,0],'wood');mesh(g,new THREE.CylinderGeometry(.38,.39,.012,64),materials.wood,[0,.424,0],'wood');for(let i=0;i<3;i++){const a=i*Math.PI*2/3;rod(g,[Math.sin(a)*.28,.01,Math.cos(a)*.28],[Math.sin(a)*.18,.42,Math.cos(a)*.18],.019,.032);}return g;}
+ // Extending dining table after the supplied product sheet: 120-240 x 90 x 76 cm.
+ // The frame is 120 x 90: two 4 cm side rails, level with the top, on legs 66 cm tall that
+ // taper to 5 x 3.5 cm at the foot. Between the rails lie two framed panels of
+ // 120 x 82 x 2.9 cm. Closed, one lies on the other; extended, they sit end to end, so the
+ // top is 240 cm long and 82 cm wide where it overhangs the frame. Length runs along z.
+ function extendingTable(extended=true){const g=new THREE.Group(),timber=materials.timber||materials.wood,{length:L,width:W,height:H,top:T,rail,legs}=EXTENDING_TABLE,inner=W-rail*2;
+ // A leg keeps its two outer faces upright; only the inner faces lean.
+ const post=(sx,sz)=>{const geo=new THREE.BoxGeometry(1,1,1),p=geo.attributes.position;for(let i=0;i<p.count;i++){const up=p.getY(i)>0,x=up?rail:.035,z=up?.075:.05;p.setXYZ(i,p.getX(i)*sx>0?0:-sx*x,up?legs:0,p.getZ(i)*sz>0?0:-sz*z);}geo.computeVertexNormals();return geo;};
+ for(const sx of [-1,1]){for(const sz of [-1,1]){mesh(g,post(sx,sz),timber,[sx*W/2,0,sz*L/2],'timber');soft(g,sx*(W-rail)/2,legs,sz*(L/2-.0375),rail,H-legs,.075,timber,'timber',.004);}
+ soft(g,sx*(W-rail)/2,legs+.008,0,rail,H-legs-.008,L-.148,timber,'timber',.004);}
+ // A stretcher joins the legs at each end, just under the stored panel.
+ for(const sz of [-1,1])soft(g,0,.625,sz*(L/2-.018),inner,.06,.022,timber,'timber',.005);
+ // Each panel is veneer inside a solid edging; the joints show as fine lines.
+ const panel=()=>{const p=new THREE.Group(),w=inner-.004,side=.045,end=.04;for(const sx of [-1,1])soft(p,sx*(w-side)/2,0,0,side,T,L,timber,'timber',.003);for(const sz of [-1,1])soft(p,0,0,sz*(L-end)/2,w-side*2,T,end,timber,'timber',.003);soft(p,0,0,0,w-side*2,T,L-end*2,timber,'timber',.003);g.add(p);return p;};
+ g.userData.extending={panels:[panel(),panel()],extended:null};setTableExtended(g,extended);return g;
+ }
+ // Coffee table after the supplied product sheet: 110.5 x 55.5 x 35.5 cm. One sheet of
+ // 13 mm tempered glass is bent into a bridge; a glass shelf of 104 x 45 x 1 cm hangs
+ // 13.5 cm above the floor on four chrome clips, and chrome caps protect the corners.
+ // Length runs along z.
+ function glassCoffeeTable(){const g=new THREE.Group(),{length:L,depth:D,height:H,glass:T,shelf}=GLASS_COFFEE_TABLE,R=.045,pane=materials.glass||materials.linen||materials.cloth,edge=materials.glassEdge||pane,chrome=materials.chrome||materials.metal;
+ const outline=new THREE.Shape();outline.moveTo(-L/2,0);outline.lineTo(-L/2,H-R);outline.absarc(-L/2+R,H-R,R,Math.PI,Math.PI/2,true);outline.lineTo(L/2-R,H);outline.absarc(L/2-R,H-R,R,Math.PI/2,0,true);outline.lineTo(L/2,0);outline.lineTo(L/2-T,0);outline.lineTo(L/2-T,H-R);outline.absarc(L/2-R,H-R,R-T,0,Math.PI/2,false);outline.lineTo(-L/2+R,H-T);outline.absarc(-L/2+R,H-R,R-T,Math.PI/2,Math.PI,false);outline.lineTo(-L/2+T,0);outline.closePath();
+ // The outline is drawn along x and swept along z, then turned so its length follows z.
+ const sweep=(depth,x)=>{const geo=new THREE.ExtrudeGeometry(outline,{depth,bevelEnabled:false,curveSegments:10});geo.translate(0,0,-depth/2);geo.rotateY(Math.PI/2);geo.translate(x,0,0);return geo;};
+ // Clear glass throws no solid shadow, but it can still be clicked.
+ const clear=m=>{m.castShadow=false;m.userData.solidPick=true;return m;};
+ clear(mesh(g,sweep(D,0),pane,[0,0,0],'glass'));for(const sx of [-1,1])mesh(g,sweep(.002,sx*(D/2-.0007)),edge,[0,0,0],'glass');
+ const y=shelf.clearance;clear(mesh(g,new THREE.BoxGeometry(shelf.depth,shelf.thickness,shelf.length),pane,[0,y+shelf.thickness/2,0],'glass'));
+ for(const sx of [-1,1])mesh(g,new THREE.BoxGeometry(.002,shelf.thickness,shelf.length),edge,[sx*(shelf.depth/2+.0003),y+shelf.thickness/2,0],'glass');
+ for(const sz of [-1,1]){mesh(g,new THREE.BoxGeometry(shelf.depth,shelf.thickness,.002),edge,[0,y+shelf.thickness/2,sz*(shelf.length/2+.0003)],'glass');
+ for(const sx of [-1,1]){
+ // Clip: a pin through the side pane and a jaw gripping the shelf edge.
+ rod(g,[sx*.16,y+shelf.thickness/2,sz*(L/2+.004)],[sx*.16,y+shelf.thickness/2,sz*(shelf.length/2-.004)],.008,.008,chrome,null);mesh(g,new THREE.BoxGeometry(.02,.024,.016),chrome,[sx*.16,y+shelf.thickness/2,sz*(shelf.length/2+.004)],null);
+ mesh(g,new THREE.BoxGeometry(.034,.016,T+.006),chrome,[sx*(D/2-.017),.008,sz*(L-T)/2],null);}}
+ return g;}
  function wardrobe(w,d){const g=new THREE.Group();soft(g,0,.08,0,w,2.6,d,materials.wood,'wood',.012);const count=Math.max(2,Math.round(w/.5));for(let i=0;i<count;i++){const x=-w/2+(i+.5)*w/count;soft(g,x,.10,d/2+.007,w/count-.007,2.56,.018,materials.wood,'wood',.006);rod(g,[x+w/count/2-.055,1.05,d/2+.035],[x+w/count/2-.055,1.23,d/2+.035],.006,.006,materials.metal,null);}soft(g,0,.01,0,w-.09,.075,d-.06,materials.metal,null,.01);return g;}
  // Counter stool after the supplied product sheet: 88 cm tall, 67 cm seat, 3 cm cushion,
  // 20 x 40 cm backrest, 48 x 51 cm leg footprint and footrest ring at 19.5 cm.
@@ -115,7 +161,7 @@ export function furnitureBuilder(materials){
  function books(){const g=new THREE.Group();[['#8a9a86',.24,.17,.028],['#c9b79a',.22,.16,.022],['#55646b',.19,.14,.03]].reduce((y,[colour,w,d,h],i)=>{const cover=materials.seam.clone();cover.color.set(colour);const book=soft(g,(i-1)*.012,y,0,w,h,d,cover,null,.004);book.rotation.y=(i-1)*.22;return y+h;},0);return g;}
  function bowl(){const g=new THREE.Group(),profile=[[0,0],[.07,0],[.15,.07],[.16,.085],[.145,.085],[.065,.02],[0,.02]].map(([x,y])=>new THREE.Vector2(x,y));mesh(g,new THREE.LatheGeometry(profile,28),materials.ceramic||materials.linen,[0,0,0],null);
  const fruit=materials.seam.clone();fruit.color.set('#d99a3f');fruit.roughness=.6;for(const [x,z] of [[-.05,.01],[.045,.03],[0,-.05]])mesh(g,new THREE.SphereGeometry(.04,14,10),fruit,[x,.06,z],null);return g;}
- return {sofa,chair,bed,table,coffee,wardrobe,stool,rug,plant,floorLamp,pendant,vase,books,bowl};
+ return {sofa,chair,bed,table,extendingTable,glassCoffeeTable,wardrobe,stool,rug,plant,floorLamp,pendant,vase,books,bowl};
 }
 // Each editable part gets private material instances; adjacent chairs never share tint.
 export function isolateFurnitureMaterials(object){const clones=new Map(),parts={};object.traverse(mesh=>{const part=mesh.userData.furniturePart;if(!mesh.isMesh||!part)return;const key=part+':'+mesh.material.uuid;if(!clones.has(key)){const m=cloneProjected(mesh.material);clones.set(key,m);(parts[part]??=[]).push({material:m,original:m.color.clone()});}mesh.material=clones.get(key);});return parts;}
