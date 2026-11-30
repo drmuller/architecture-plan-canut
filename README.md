@@ -35,7 +35,9 @@ The ball at the bottom right is a thumbstick: push it and the view keeps orbitin
 
 ### Camera scrollbars
 
-Two scrollbars frame the 3D view. The one along the bottom turns the camera right round the point it is looking at; the one up the right-hand side raises or lowers the camera on the same arc, from eye level to straight overhead. Neither changes what is looked at or how far away it is, and both follow the camera when it is moved any other way. Drag the thumb, press the track to jump there, or use the arrow keys when a bar has focus. They are hidden in walkthrough.
+Two scrollbars frame the 3D view. The one along the bottom turns the camera right round the point it is looking at, keeping its distance and height. The one up the right-hand side is a lift: it only changes the camera's height (30 cm to 30 m, on a scale where the middle is ceiling height), keeping its place and the direction it looks in. Both follow the camera when it is moved any other way.
+
+As in most 3D viewers, one finger (or the left button) has one job and two fingers (or the right button) the other. The tool button above the zoom buttons switches a drag between turning the view and moving it across the floor. Pinch or scroll zooms towards the pointer; double-tap or double-click goes closer to that spot. Drag the thumb, press the track to jump there, or use the arrow keys when a bar has focus. They are hidden in walkthrough.
 
 ### Section cut
 
@@ -121,12 +123,19 @@ Movable sofas, armchairs, chairs, beds, wardrobes, tables and the desk use round
 
 Six kinds of piece follow the product sheets of the furniture chosen for the apartment (dimensions in `dist/furniture-models.js`, checked by `tests/product-tables.test.mjs`, `tests/product-seating.test.mjs` and `tests/stool.test.mjs`):
 
-- **Dining table**: extending table, 120–240 × 90 × 76 cm, in dark-stained wood. A 120 × 90 frame on tapered legs carries two framed panels of 120 × 82 cm. Closed, one is stored under the other; extended, they lie end to end, so the top is 82 cm wide where it overhangs the frame. It is shown extended. Select it and press **Close to 120** / **Extend to 240** (or use **Table length** in the Furniture tab) to switch. The chairs are not moved. The state is saved with the design.
+- **Dining table**: extending table, 120–240 × 90 × 76 cm, in dark-stained wood. A 120 × 90 frame on tapered legs carries two framed panels of 120 × 82 cm. Closed, one is stored under the other; extended, they lie end to end, so the top is 82 cm wide where it overhangs the frame. It is shown closed. Select it and press **Extend to 240** / **Close to 120** (or use **Table length** in the Furniture tab) to switch. The state is saved with the design.
 - **Coffee table**: 110.5 × 55.5 × 35.5 cm, a single bent sheet of 13 mm clear glass with a 104 × 45 cm glass shelf 13.5 cm above the floor on chrome clips. Its **Glass** colour can be changed, for a smoked or amber tint.
 - **Counter stools**: 88 cm tall, seat at 67 cm.
-- **Dining chairs** (six): 49.5 × 54.5 × 79.5 cm in steel tube with arms, fabric seat at 48 cm and velvet backrest. Three stand along each side of the table.
+- **Dining chairs** (six): 49.5 × 54.5 × 79.5 cm in steel tube with arms, fabric seat at 48 cm and velvet backrest. Two stand along each side with their seats 19 cm under the top, and one at each end. Opening or closing the table moves the end chairs with it.
+- **Side table and lamp**: a small round green table by the sofa carrying a white table lamp after the medium Pipistrello: 40 cm across, 50–62 cm tall (shown at 56 cm). It lights up in the evening.
 - **Living-room sofa**: three-seat lounge sofa, 198 × 99 cm, 83 cm high with its back cushions, seat at 40 cm, 6 cm armrests, on slim metal legs, in light beige.
 - **Window-side armchair**: armless folding chair in rust corduroy on wooden legs, 77 × 89 × 80 cm. Its shape follows the owners' photographs; only those three dimensions were given.
+
+### The selected piece's menu and groups
+
+Selecting a piece opens its menu at the right of the view (a strip above the panel on phones): turn, edit, group, duplicate, delete, original place.
+
+**Group** links pieces so they move and turn together: press Group, tap the other pieces (or their names in the list), then Done. Tapping a member again takes it out; Shift-click does the same without the button. **Ungroup** undoes the whole group. The dining table and its six chairs are one group by default. Groups are saved with the layout.
 
 ### Delete, duplicate and put back
 

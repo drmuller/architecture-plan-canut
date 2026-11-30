@@ -1,6 +1,6 @@
 // Two scrollbar-like sliders for the camera. The one along the bottom turns the view
-// around the point it is looking at; the one up the side raises or lowers the camera on
-// the same arc. Neither changes what is looked at, nor the distance to it.
+// around the point it is looking at. The one up the side is a lift: it changes the
+// camera's height and nothing else.
 // Offsets are camera position minus target; angles follow OrbitControls.
 
 // Heading of the camera around its target, in degrees from -180 to 180.
@@ -13,9 +13,18 @@ return {x:radius*Math.sin(polar)*Math.sin(theta),y:radius*Math.cos(polar),z:radi
 // Slider travel 0-1 for heading: the middle is heading 0.
 export function headingFromFraction(fraction){return Math.max(0,Math.min(1,fraction))*360-180;}
 export function fractionFromHeading(degrees){return ((degrees+180)%360+360)%360/360;}
-// Slider travel 0-1 for height: 0 is the lowest the camera may go, 1 is overhead.
-export function polarFromFraction(fraction,minPolar,maxPolar){return maxPolar-(maxPolar-minPolar)*Math.max(0,Math.min(1,fraction));}
-export function fractionFromPolar(polar,minPolar,maxPolar){return Math.max(0,Math.min(1,(maxPolar-polar)/(maxPolar-minPolar)));}
+// Slider travel 0-1 for height, in metres. The scale is geometric, so half the bar covers
+// the heights of a person in a room and the other half the views from above.
+export function heightFromFraction(fraction,lowest,highest){return lowest*Math.pow(highest/lowest,Math.max(0,Math.min(1,fraction)));}
+export function fractionFromHeight(height,lowest,highest){return Math.max(0,Math.min(1,Math.log(Math.max(height,1e-6)/lowest)/Math.log(highest/lowest)));}
+// Lift the camera to a height without turning it. Orbiting needs a point to turn about:
+// it is taken where the unchanged line of sight meets the floor. Only when that would fall
+// outside the bounds (the camera would be looking past the model) is the nearest point
+// inside them used, which turns the view back towards the model.
+export function pedestal(position,target,height,bounds,reachLimit=59){
+const dx=target.x-position.x,dy=target.y-position.y,dz=target.z-position.z,distance=Math.hypot(dx,dy,dz)||1,direction={x:dx/distance,y:dy/distance,z:dz/distance};
+const reach=Math.max(.36,Math.min(reachLimit,direction.y<-.03?(height-bounds.min.y)/-direction.y:distance)),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+return {position:{x:position.x,y:height,z:position.z},target:{x:clamp(position.x+direction.x*reach,bounds.min.x,bounds.max.x),y:clamp(height+direction.y*reach,bounds.min.y,bounds.max.y),z:clamp(position.z+direction.z*reach,bounds.min.z,bounds.max.z)}};}
 
 // A track with a thumb, driven by pointer or keyboard. Range inputs are not used because
 // a vertical one cannot be styled on every tablet.

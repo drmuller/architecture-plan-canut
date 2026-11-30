@@ -85,12 +85,19 @@ button.room-label:hover{background:#fff;color:var(--green);box-shadow:0 3px 14px
 .zoom button{width:40px;height:38px;display:grid;place-items:center;border:0;border-bottom:1px solid var(--line);background:none;font-size:20px;line-height:1}
 .zoom button:last-child{border:0}
 .zoom button:hover{background:#f1f4ee}
+#drag-tool[aria-pressed="true"]{background:var(--green);color:#fff}
 .handle{position:absolute;z-index:6;width:40px;height:40px;transform:translate(-50%,-50%);display:grid;place-items:center;padding:0;border:2px solid var(--accent);border-radius:50%;background:#fff;color:var(--accent);box-shadow:0 4px 14px rgba(20,50,110,.28);pointer-events:auto;touch-action:none;cursor:grab}
 .handle.active{cursor:grabbing;background:var(--accent);color:#fff}
 .cut-handle{width:46px;height:46px;border-color:var(--cut);color:var(--cut);box-shadow:0 4px 16px rgba(150,50,25,.32);cursor:ew-resize}
 .cut-handle.active{background:var(--cut);color:#fff}
 .float-bar{position:absolute;z-index:7;display:flex;align-items:center;gap:4px;padding:5px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);max-width:calc(100% - 24px)}
-.float-bar.docked{left:14px;right:148px;bottom:86px;width:fit-content;margin-inline:auto}
+/* The menu of the selected piece or surface: a panel at the right of the view. */
+.float-bar.docked{top:66px;right:52px;width:200px;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:5px;padding:8px;max-height:calc(100% - 400px);min-height:120px;overflow-y:auto}
+.float-bar.docked b{grid-column:1/-1;max-width:none;padding:2px 4px 5px;white-space:normal}
+.float-bar.docked button{grid-column:1/-1;justify-content:flex-start;padding:0 11px}
+.float-bar.docked #bar-rotate-left,.float-bar.docked #bar-rotate-right{grid-column:auto;justify-content:center}
+.float-bar.docked .quick-colours{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:7px;padding:2px 4px 4px}
+.float-bar.docked .quick-custom{grid-column:1/-1}
 .float-bar.dragging{opacity:0;pointer-events:none}
 .float-bar b{padding:0 8px 0 9px;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:230px}
 .float-bar button{height:38px;min-width:38px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 9px;border:0;border-radius:9px;background:#f1f4ee;font-size:13px;white-space:nowrap}
@@ -208,6 +215,7 @@ details .range-label{margin:14px 0 2px;font-size:13px}
 .object-actions svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .wide.danger{background:#fbf1ee;border-color:#eccfc6;color:#a2452c}
 #bar-delete{color:#a2452c}
+#bar-group.active{background:var(--green);color:#fff}
 /* Camera scrollbars: turn along the bottom, height up the right side. */
 .view-slider{position:absolute;z-index:5;touch-action:none;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .view-slider i{position:absolute;border-radius:6px;background:rgba(255,255,255,.66);box-shadow:inset 0 0 0 1px rgba(40,60,40,.16)}
@@ -217,7 +225,7 @@ details .range-label{margin:14px 0 2px;font-size:13px}
 .view-slider.horizontal i{left:0;right:0;top:9px;height:8px}
 .view-slider.horizontal b{top:2px;width:64px;height:22px;left:calc(var(--f,0)*(100% - 64px))}
 .view-slider.horizontal b::after{content:'↔';font-size:15px}
-.view-slider.vertical{right:14px;top:66px;bottom:272px;width:26px}
+.view-slider.vertical{right:14px;top:66px;bottom:310px;width:26px}
 .view-slider.vertical i{top:0;bottom:0;left:9px;width:8px}
 .view-slider.vertical b{left:2px;width:22px;height:64px;bottom:calc(var(--f,0)*(100% - 64px))}
 .view-slider.vertical b::after{content:'↕';font-size:15px}
@@ -279,7 +287,6 @@ dialog>button:first-child{float:right;margin-bottom:10px;padding:8px 14px;border
 .walk-flash{position:absolute;inset:0;z-index:3;background:#e9eee4;opacity:0;pointer-events:none}
 .walk-flash.jumping{animation:walk-jump .26s ease-out}
 @keyframes walk-jump{from{opacity:.75}to{opacity:0}}
-.walkthrough .float-bar.docked{bottom:auto;top:16px}
 .walkthrough .cut-bar{bottom:calc(var(--walk-h,86px) + 26px)}
 
 @media(min-width:1500px){main{grid-template-columns:minmax(0,1fr) 380px}}
@@ -297,7 +304,7 @@ dialog>button:first-child{float:right;margin-bottom:10px;padding:8px 14px;border
 main{display:block;overflow:hidden;overflow:clip}
 #viewport{position:absolute;inset:0}
 .view-slider.horizontal{left:8px;right:114px;bottom:calc(var(--sheet) + 20px)}
-.view-slider.vertical{right:8px;top:64px;bottom:calc(var(--sheet) + 236px)}
+.view-slider.vertical{right:8px;top:64px;bottom:calc(var(--sheet) + 268px)}
 #inspector{position:absolute;z-index:20;left:0;right:0;bottom:0;height:min(64%,560px);border:0;border-radius:18px 18px 0 0;box-shadow:0 -6px 30px rgba(31,46,27,.18);transform:translateY(calc(100% - var(--sheet) - 14px));transition:transform .26s cubic-bezier(.3,.8,.3,1)}
 #inspector.open{transform:none}
 body.panel-hidden #inspector{display:flex}
@@ -311,7 +318,8 @@ footer,.panel-toggle{display:none}
 .camera-cluster{right:8px;bottom:calc(var(--sheet) + 26px);gap:6px;transform:scale(.84);transform-origin:bottom right}
 .hint-chip{top:8px;bottom:auto;left:8px;max-width:calc(100% - 16px);font-size:12px}
 #toast{top:64px;max-width:calc(100% - 24px)}
-.float-bar,.float-bar.docked,.cut-bar{left:8px;right:114px;bottom:calc(var(--sheet) + 54px);width:auto;margin:0;max-width:none}
+.cut-bar{left:8px;right:114px;bottom:calc(var(--sheet) + 54px);width:auto;margin:0;max-width:none}
+.float-bar.docked{top:64px;right:46px;max-height:calc(100% - var(--sheet) - 380px)}
 .float-bar{flex-wrap:wrap}
 .float-bar b{flex:1 1 100%;max-width:none;padding:4px 8px}
 .float-bar button{flex:1 0 auto}
@@ -328,7 +336,6 @@ footer,.panel-toggle{display:none}
 .intro{padding:10px 10px calc(var(--sheet) + 26px)}
 .intro-card b{font-size:14px}
 .walk-panel small{display:none}
-.walkthrough .float-bar.docked{top:8px;bottom:auto;right:8px}
 .walkthrough .cut-bar{bottom:calc(var(--sheet) + var(--walk-h,84px) + 36px)}
 #swatches{grid-template-columns:repeat(4,1fr)}
 #save-dialog{padding:18px}
@@ -336,6 +343,14 @@ footer,.panel-toggle{display:none}
 .save-buttons #save-local{grid-column:auto}
 .room-label{font-size:11px;padding:4px 7px}
 .room-label span{font-size:9.5px}
+}
+/* Phones have no room at the side: the menu is a strip above the sheet, icons only. */
+@media(max-width:599px){
+.float-bar.docked{top:auto;left:8px;right:114px;bottom:calc(var(--sheet) + 54px);width:auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:5px;max-height:none;min-height:0;overflow:visible}
+.float-bar.docked b{flex:1 1 100%;padding:4px 8px}
+.float-bar.docked button{flex:1 0 auto;justify-content:center;padding:0 9px}
+.float-bar .side-label{display:none}
+.walkthrough .float-bar.docked{top:8px;bottom:auto;right:8px}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important}.walk-flash.jumping{animation:none}}</style></head><body>
 <svg hidden aria-hidden="true"><defs>
@@ -358,7 +373,7 @@ footer,.panel-toggle{display:none}
 <symbol id="i-plan" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 11h7V4M11 15v5M15 11h5"/></symbol>
 <symbol id="i-flip" viewBox="0 0 24 24"><path d="M12 3v18" stroke-dasharray="2.4 2.4"/><path d="M9 7 4 12l5 5V7ZM15 7l5 5-5 5V7Z"/></symbol>
 <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></symbol>
-<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></symbol>
+<symbol id="i-move" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></symbol><symbol id="i-group" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><path d="M11 7h4a2 2 0 0 1 2 2v4M7 11v4a2 2 0 0 0 2 2h4" stroke-dasharray="2 2"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></symbol>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="m4 11 8-7 8 7v9h-5v-6H9v6H4v-9Z"/></symbol>
 <symbol id="i-panel" viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M15 5v14"/></symbol>
 </defs></svg>
@@ -376,9 +391,9 @@ footer,.panel-toggle{display:none}
 </nav>
 <div class="appbar-actions"><button class="icon-button" id="undo-top" disabled title="Undo the last furniture move (Ctrl+Z)" aria-label="Undo the last furniture move"><svg><use href="#i-undo"/></svg></button><button class="icon-button" id="export" title="Save this view as a PNG picture" aria-label="Save this view as a PNG picture"><svg><use href="#i-camera"/></svg></button><button id="save-share" class="primary">Save &amp; share</button></div></header>
 <main><section id="viewport" aria-label="Interactive apartment model"><div id="canvas-wrap"></div><div id="labels"></div><div id="handles"><button id="rotate-handle" class="handle" hidden aria-label="Drag to turn the selected piece" title="Drag to turn · Shift for free rotation"><svg><use href="#i-rotate-right"/></svg></button><button id="cut-handle" class="handle cut-handle" hidden aria-label="Drag to move the cut forward or backward" title="Drag to move the cut"><svg viewBox="0 0 24 24"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M4 12h16"/></svg></button></div><div id="loading">Building your apartment…</div><div id="intro" class="intro" hidden><div class="intro-card"><span class="intro-eyebrow">LYON · CROIX-ROUSSE</span><b id="intro-caption" role="status"></b></div><button id="intro-skip">Skip intro</button></div>
-<div id="turn-bar" class="turn-bar"></div><div id="height-bar" class="height-bar"></div><div class="camera-cluster"><div id="joystick-mount"></div><div class="zoom" role="group" aria-label="Zoom"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="home" aria-label="Back to the overview" title="Back to the overview"><svg><use href="#i-home"/></svg></button></div></div>
-<div id="selection-bar" class="float-bar" role="toolbar" aria-label="Selected furniture" hidden><b id="selection-bar-name"></b><button id="bar-rotate-left" aria-label="Turn 15° anticlockwise" title="Turn 15° anticlockwise (Shift+R)"><svg><use href="#i-rotate-left"/></svg></button><button id="bar-rotate-right" aria-label="Turn 15° clockwise" title="Turn 15° clockwise (R)"><svg><use href="#i-rotate-right"/></svg></button><button id="bar-pose" hidden title="Switch between standing and sitting"><svg><use href="#i-chair"/></svg><span id="bar-pose-label">Sit</span></button><button id="bar-extend" hidden title="Switch the table between 120 cm and 240 cm"><svg><use href="#i-ruler"/></svg><span id="bar-extend-label">Close to 120</span></button><button id="bar-edit" title="Colours and exact position"><svg><use href="#i-palette"/></svg><span>Edit</span></button><button id="bar-duplicate" aria-label="Duplicate this piece" title="Duplicate (Ctrl+D)"><svg><use href="#i-copy"/></svg></button><button id="bar-delete" aria-label="Delete this piece" title="Delete (Del)"><svg><use href="#i-trash"/></svg></button><button id="bar-reset" aria-label="Put back in its original place" title="Put back in its original place"><svg><use href="#i-reset"/></svg></button><button id="bar-close" aria-label="Deselect" title="Deselect (Esc)"><svg><use href="#i-close"/></svg></button></div>
-<div id="surface-bar" class="float-bar" role="toolbar" aria-label="Selected surfaces" hidden><b id="surface-bar-name"></b><div id="surface-bar-colours" class="quick-colours"></div><label class="quick-custom" title="Choose any colour"><input type="color" id="surface-bar-tint" value="#ffffff" aria-label="Custom colour for the selection"></label><button id="surface-bar-edit" title="All finishes"><svg><use href="#i-palette"/></svg><span>Finishes</span></button><button id="surface-bar-close" aria-label="Deselect" title="Deselect (Esc)"><svg><use href="#i-close"/></svg></button></div>
+<div id="turn-bar" class="turn-bar"></div><div id="height-bar" class="height-bar"></div><div class="camera-cluster"><div id="joystick-mount"></div><div class="zoom" role="group" aria-label="View tools"><button id="drag-tool" aria-pressed="false" aria-label="Switch dragging between turning and moving the view"><svg><use href="#i-rotate-right"/></svg></button><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="home" aria-label="Back to the overview" title="Back to the overview"><svg><use href="#i-home"/></svg></button></div></div>
+<div id="selection-bar" class="float-bar" role="toolbar" aria-label="Selected furniture" hidden><b id="selection-bar-name"></b><button id="bar-rotate-left" aria-label="Turn 15° anticlockwise" title="Turn 15° anticlockwise (Shift+R)"><svg><use href="#i-rotate-left"/></svg><span class="side-label">15°</span></button><button id="bar-rotate-right" aria-label="Turn 15° clockwise" title="Turn 15° clockwise (R)"><svg><use href="#i-rotate-right"/></svg><span class="side-label">15°</span></button><button id="bar-pose" hidden title="Switch between standing and sitting"><svg><use href="#i-chair"/></svg><span id="bar-pose-label">Sit</span></button><button id="bar-extend" hidden title="Switch the table between 120 cm and 240 cm"><svg><use href="#i-ruler"/></svg><span id="bar-extend-label">Close to 120</span></button><button id="bar-edit" title="Colours and exact position"><svg><use href="#i-palette"/></svg><span>Edit<span class="side-label"> colours &amp; position</span></span></button><button id="bar-group" title="Group with other pieces: tap them to add or remove"><svg><use href="#i-group"/></svg><span id="bar-group-label">Group</span></button><button id="bar-ungroup" hidden title="Undo this group"><svg><use href="#i-close"/></svg><span>Ungroup</span></button><button id="bar-duplicate" aria-label="Duplicate this piece" title="Duplicate (Ctrl+D)"><svg><use href="#i-copy"/></svg><span class="side-label">Duplicate</span></button><button id="bar-delete" aria-label="Delete this piece" title="Delete (Del)"><svg><use href="#i-trash"/></svg><span class="side-label">Delete</span></button><button id="bar-reset" aria-label="Put back in its original place" title="Put back in its original place"><svg><use href="#i-reset"/></svg><span class="side-label">Original place</span></button><button id="bar-close" aria-label="Deselect" title="Deselect (Esc)"><svg><use href="#i-close"/></svg><span class="side-label">Deselect</span></button></div>
+<div id="surface-bar" class="float-bar" role="toolbar" aria-label="Selected surfaces" hidden><b id="surface-bar-name"></b><div id="surface-bar-colours" class="quick-colours"></div><label class="quick-custom" title="Choose any colour"><input type="color" id="surface-bar-tint" value="#ffffff" aria-label="Custom colour for the selection"></label><button id="surface-bar-edit" title="All finishes"><svg><use href="#i-palette"/></svg><span>Finishes</span></button><button id="surface-bar-close" aria-label="Deselect" title="Deselect (Esc)"><svg><use href="#i-close"/></svg><span class="side-label">Deselect</span></button></div>
 <div id="cut-bar" class="cut-bar" role="toolbar" aria-label="Section cut" hidden><div class="cut-title"><svg><use href="#i-cut"/></svg><b>Section cut</b><output id="cut-readout" for="cut-slider">0.00 m</output></div><div class="cut-track"><button id="cut-back" aria-label="Move the cut 10 cm backward" title="Backward 10 cm ( [ )">−</button><input id="cut-slider" type="range" min="0" max="1" step="0.01" value="0" aria-label="Cut position"><button id="cut-forward" aria-label="Move the cut 10 cm forward" title="Forward 10 cm ( ] )">+</button></div><div class="cut-actions"><button id="cut-upright" aria-pressed="true" title="Stand the cut upright, or match the exact camera tilt">Upright</button><button id="cut-flip" title="Show the other side"><svg><use href="#i-flip"/></svg><span>Flip</span></button><button id="cut-reaim" title="Cut again, facing the current view"><svg><use href="#i-target"/></svg><span>Re-aim</span></button><button id="cut-remove" title="Remove the cut"><svg><use href="#i-trash"/></svg><span>Remove</span></button></div></div>
 <div class="hint-chip" id="hint-chip"><span id="hint"></span><button id="hint-close" aria-label="Hide tips"><svg><use href="#i-close"/></svg></button></div><div id="toast" role="status"></div><button id="panel-toggle" class="panel-toggle" aria-label="Show or hide the side panel" title="Show or hide the side panel" aria-pressed="true"><svg><use href="#i-panel"/></svg></button></section>
 <aside id="inspector"><button id="sheet-handle" class="sheet-handle" aria-label="Open or close the panel"><i></i></button><div class="tabs" role="tablist"><button class="active" data-tab="materials" role="tab"><svg><use href="#i-palette"/></svg><span>Finishes</span></button><button data-tab="layout" role="tab"><svg><use href="#i-chair"/></svg><span>Furniture</span></button><button data-tab="space" role="tab"><svg><use href="#i-ruler"/></svg><span>Space</span></button><button data-tab="plan" role="tab"><svg><use href="#i-plan"/></svg><span>Plan</span></button></div>
@@ -59063,6 +59078,8 @@ const ids=new Set(spec.furnitureIds);if(!Array.isArray(input.furniture))bad('The
 const bases=new Set(spec.copyBases||[]),retired=new Set(spec.retiredFurnitureIds||[]),copies=new Set(),furniture=[];
 for(const item of input.furniture){if(!record(item)||typeof item.id!=='string')bad('Unknown or duplicate furniture item');if(retired.has(item.id))continue;
 const place={id:item.id,x:number(item.x,-2,16,'furniture X'),z:number(item.z,-2,11,'furniture Y'),angle:number(item.angle,-100*Math.PI,100*Math.PI,'rotation')};
+// Pieces sharing a group name move together; null means the piece was taken out of its group.
+if(item.group!==undefined){if(item.group!==null&&(typeof item.group!=='string'||!/^[a-z][a-z0-9-]{0,23}$/.test(item.group)))bad('Invalid furniture group');place.group=item.group;}
 if(item.of!==undefined){if(!bases.has(item.of)||!item.id.startsWith(item.of+'~')||!/^[1-9][0-9]{0,2}$/.test(item.id.slice(item.of.length+1))||copies.has(item.id)||copies.size>=MAX_FURNITURE_COPIES)bad('Unknown or duplicate furniture item');copies.add(item.id);furniture.push({...place,of:item.of});continue;}
 if(!ids.delete(item.id))bad('Unknown or duplicate furniture item');
 if(item.removed!==undefined){if(item.removed!==true)bad('Invalid furniture state');place.removed=true;}
@@ -59658,9 +59675,9 @@ draw(quaternion);return stick.active||dirty;
 }
 
 return {stickVector,orbitOffset,compassDirections,createViewJoystick};})();
-const {headingOf,polarOf,orbitTo,headingFromFraction,fractionFromHeading,polarFromFraction,fractionFromPolar,createSlider}=(()=>{// Two scrollbar-like sliders for the camera. The one along the bottom turns the view
-// around the point it is looking at; the one up the side raises or lowers the camera on
-// the same arc. Neither changes what is looked at, nor the distance to it.
+const {headingOf,polarOf,orbitTo,headingFromFraction,fractionFromHeading,heightFromFraction,fractionFromHeight,pedestal,createSlider}=(()=>{// Two scrollbar-like sliders for the camera. The one along the bottom turns the view
+// around the point it is looking at. The one up the side is a lift: it changes the
+// camera's height and nothing else.
 // Offsets are camera position minus target; angles follow OrbitControls.
 
 // Heading of the camera around its target, in degrees from -180 to 180.
@@ -59673,9 +59690,18 @@ return {x:radius*Math.sin(polar)*Math.sin(theta),y:radius*Math.cos(polar),z:radi
 // Slider travel 0-1 for heading: the middle is heading 0.
 function headingFromFraction(fraction){return Math.max(0,Math.min(1,fraction))*360-180;}
 function fractionFromHeading(degrees){return ((degrees+180)%360+360)%360/360;}
-// Slider travel 0-1 for height: 0 is the lowest the camera may go, 1 is overhead.
-function polarFromFraction(fraction,minPolar,maxPolar){return maxPolar-(maxPolar-minPolar)*Math.max(0,Math.min(1,fraction));}
-function fractionFromPolar(polar,minPolar,maxPolar){return Math.max(0,Math.min(1,(maxPolar-polar)/(maxPolar-minPolar)));}
+// Slider travel 0-1 for height, in metres. The scale is geometric, so half the bar covers
+// the heights of a person in a room and the other half the views from above.
+function heightFromFraction(fraction,lowest,highest){return lowest*Math.pow(highest/lowest,Math.max(0,Math.min(1,fraction)));}
+function fractionFromHeight(height,lowest,highest){return Math.max(0,Math.min(1,Math.log(Math.max(height,1e-6)/lowest)/Math.log(highest/lowest)));}
+// Lift the camera to a height without turning it. Orbiting needs a point to turn about:
+// it is taken where the unchanged line of sight meets the floor. Only when that would fall
+// outside the bounds (the camera would be looking past the model) is the nearest point
+// inside them used, which turns the view back towards the model.
+function pedestal(position,target,height,bounds,reachLimit=59){
+const dx=target.x-position.x,dy=target.y-position.y,dz=target.z-position.z,distance=Math.hypot(dx,dy,dz)||1,direction={x:dx/distance,y:dy/distance,z:dz/distance};
+const reach=Math.max(.36,Math.min(reachLimit,direction.y<-.03?(height-bounds.min.y)/-direction.y:distance)),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+return {position:{x:position.x,y:height,z:position.z},target:{x:clamp(position.x+direction.x*reach,bounds.min.x,bounds.max.x),y:clamp(height+direction.y*reach,bounds.min.y,bounds.max.y),z:clamp(position.z+direction.z*reach,bounds.min.z,bounds.max.z)}};}
 
 // A track with a thumb, driven by pointer or keyboard. Range inputs are not used because
 // a vertical one cannot be styled on every tablet.
@@ -59697,7 +59723,7 @@ mount.addEventListener('keydown',event=>{const delta={ArrowRight:step,ArrowUp:st
 return {set(fraction,text){if(grab===null||text!==undefined)show(grab===null?fraction:value,text);},get value(){return value;},get dragging(){return grab!==null;}};
 }
 
-return {headingOf,polarOf,orbitTo,headingFromFraction,fractionFromHeading,polarFromFraction,fractionFromPolar,createSlider};})();
+return {headingOf,polarOf,orbitTo,headingFromFraction,fractionFromHeading,heightFromFraction,fractionFromHeight,pedestal,createSlider};})();
 const {nextSurfaceSelection,rememberColour,selectionGeometry}=(()=>{// Pure selection and palette operations shared by the UI and regression tests.
 function nextSurfaceSelection(current,key,additive=false){const next=new Set(additive?current:[]);if(additive&&next.has(key))next.delete(key);else next.add(key);return next;}
 function rememberColour(colours,colour){const normalized=colour.toLowerCase();if(!/^#[0-9a-f]{6}$/.test(normalized))throw new Error('Invalid colour');return [normalized,...colours.filter(c=>c.toLowerCase()!==normalized)].slice(0,12);}
@@ -59710,7 +59736,7 @@ return geometry;
 }
 
 return {nextSurfaceSelection,rememberColour,selectionGeometry};})();
-const {softBoxGeometry,createFurnitureMaterials,EXTENDING_TABLE,FOLDING_ARMCHAIR,DINING_CHAIR,LOUNGE_SOFA,GLASS_COFFEE_TABLE,setTableExtended,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours}=(()=>{
+const {softBoxGeometry,createFurnitureMaterials,EXTENDING_TABLE,SIDE_TABLE,TABLE_LAMP,FOLDING_ARMCHAIR,DINING_CHAIR,LOUNGE_SOFA,GLASS_COFFEE_TABLE,setTableExtended,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours}=(()=>{
 // Dimensions are metres. Bevels stay within the specified furniture envelope.
 function softBoxGeometry(w,h,d,r=.03){
  const radius=Math.min(r,w/2,h/2,d/2),geo=new THREE.BoxGeometry(w,h,d,10,10,10),p=geo.attributes.position,n=geo.attributes.normal,core=new THREE.Vector3(w/2-radius,h/2-radius,d/2-radius),v=new THREE.Vector3(),q=new THREE.Vector3(),normal=new THREE.Vector3();
@@ -59743,6 +59769,8 @@ function createFurnitureMaterials(){
  leaf:new THREE.MeshStandardMaterial({color:'#4c7a45',roughness:.55,side:THREE.DoubleSide}),
  paper:new THREE.MeshStandardMaterial({color:'#f2ead8',roughness:.9,side:THREE.DoubleSide}),
  glow:new THREE.MeshStandardMaterial({color:'#fff3d6',emissive:'#ffd9a0',emissiveIntensity:0,roughness:.6}),
+ // Opal white lamp shade; it glows when the lamps are on.
+ opal:new THREE.MeshStandardMaterial({color:'#f6f3ea',emissive:'#ffe6bf',emissiveIntensity:0,roughness:.5}),
  seam:new THREE.MeshStandardMaterial({color:'#898477',roughness:1}),
  // Jumbo corduroy: ribs 18 mm apart that run across the width of the piece.
  cord:local(new THREE.MeshStandardMaterial({color:'#bb6440',map:ribs(false),bumpMap:ribs(true),bumpScale:2.2,roughness:.92}),'y'),
@@ -59755,6 +59783,10 @@ function createFurnitureMaterials(){
 }
 // Dimensions of the two product pieces, in metres, as printed on their sheets.
 const EXTENDING_TABLE={length:1.2,extendedLength:2.4,width:.9,leafWidth:.82,height:.76,top:.029,rail:.04,legs:.66};
+// Small round pedestal table, and the medium table lamp that stands on it: 40 cm across,
+// adjustable from 50 to 62 cm on a telescopic stem and shown part-way.
+const SIDE_TABLE={diameter:.45,height:.50};
+const TABLE_LAMP={diameter:.40,height:.56,lowest:.50,highest:.62};
 // Armless single chair that folds out into a bed, in broad corduroy on four turned legs.
 const FOLDING_ARMCHAIR={width:.77,depth:.89,height:.80};
 // Dining chair: steel tube frame with arms, fabric seat and velvet backrest.
@@ -59817,6 +59849,24 @@ function furnitureBuilder(materials){
  soft(g,0,c.seatHeight-.042,.0175,c.seatWidth,.042,c.seatDepth,seat,'upholstery',.02);
  const back=soft(g,0,c.height-c.backHeight,-.225,c.backWidth,c.backHeight,.05,velvet,'backrest',.022);back.rotation.x=-.1;
  return g;
+ }
+ // Table lamp after the medium Pipistrello (Gae Aulenti, 1965): a white lacquered foot
+ // that narrows to a steel telescopic stem, under an opal white shade whose ribs run out
+ // into four broad scalloped wings. 40 cm across; origin on the table top.
+ function tableLamp(){const g=new THREE.Group(),l=TABLE_LAMP,white=materials.ceramic||materials.linen,steel=materials.chrome||materials.metal,opal=materials.opal||materials.glow||materials.linen;
+ mesh(g,new THREE.LatheGeometry([[0,0],[.098,0],[.1,.008],[.092,.02],[.06,.06],[.036,.13],[.028,.2],[.026,.235],[0,.235]].map(([x,y])=>new THREE.Vector2(x,y)),36),white,[0,0,0],null);
+ rod(g,[0,.235,0],[0,.36,0],.014,.014,steel,null);rod(g,[0,.36,0],[0,l.height-.04,0],.01,.01,steel,null);
+ // The shade is turned as a thin shell, then drawn out into wings that dip at their tips.
+ const reach=l.diameter/2/1.11,top=l.height-.014,rim=l.height-.135,shell=new THREE.LatheGeometry([[.018,top],[.05,top-.01],[.1,top-.045],[.15,rim+.04],[reach,rim],[reach-.006,rim+.006],[.146,rim+.044],[.097,top-.051],[.049,top-.017],[.018,top-.008]].map(([x,y])=>new THREE.Vector2(x,y)),64),p=shell.attributes.position;
+ for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),r=Math.hypot(x,z),k=Math.min(1,r/reach),wing=Math.cos(4*Math.atan2(z,x)),grow=1+.11*k*k*wing;p.setXYZ(i,x*grow,p.getY(i)-.022*k*k*k*(.5+.5*wing),z*grow);}
+ shell.computeVertexNormals();mesh(g,shell,opal,[0,0,0],null);mesh(g,new THREE.SphereGeometry(.014,14,10),steel,[0,l.height-.014,0],null);
+ const light=new THREE.PointLight('#ffe6c4',0,6,1.7);light.position.set(0,rim+.03,0);light.userData.power=2.2;g.add(light);g.userData.lamp=light;return g;
+ }
+ // Small round pedestal table in green lacquer, with the table lamp standing on it.
+ function sideTableWithLamp(){const g=new THREE.Group(),t=SIDE_TABLE,lacquer=materials.metal.clone();lacquer.color.set('#3f6b52');lacquer.metalness=.1;lacquer.roughness=.32;
+ mesh(g,new THREE.CylinderGeometry(.15,.16,.014,40),lacquer,[0,.007,0],'frame');rod(g,[0,.014,0],[0,t.height-.018,0],.019,.019,lacquer,'frame');
+ mesh(g,new THREE.CylinderGeometry(t.diameter/2,t.diameter/2-.006,.018,56),lacquer,[0,t.height-.009,0],'frame');
+ const lamp=tableLamp();lamp.position.y=t.height;g.add(lamp);g.userData.lamp=lamp.userData.lamp;return g;
  }
  // Armchair after the owners' photographs and its stated size, 77 x 89 x 80 cm: a mattress
  // folded double as the seat, rolled over at the front, a slim reclined back, a loose
@@ -59928,13 +59978,13 @@ function furnitureBuilder(materials){
  function books(){const g=new THREE.Group();[['#8a9a86',.24,.17,.028],['#c9b79a',.22,.16,.022],['#55646b',.19,.14,.03]].reduce((y,[colour,w,d,h],i)=>{const cover=materials.seam.clone();cover.color.set(colour);const book=soft(g,(i-1)*.012,y,0,w,h,d,cover,null,.004);book.rotation.y=(i-1)*.22;return y+h;},0);return g;}
  function bowl(){const g=new THREE.Group(),profile=[[0,0],[.07,0],[.15,.07],[.16,.085],[.145,.085],[.065,.02],[0,.02]].map(([x,y])=>new THREE.Vector2(x,y));mesh(g,new THREE.LatheGeometry(profile,28),materials.ceramic||materials.linen,[0,0,0],null);
  const fruit=materials.seam.clone();fruit.color.set('#d99a3f');fruit.roughness=.6;for(const [x,z] of [[-.05,.01],[.045,.03],[0,-.05]])mesh(g,new THREE.SphereGeometry(.04,14,10),fruit,[x,.06,z],null);return g;}
- return {sofa,loungeSofa,foldingArmchair,chair,armDiningChair,bed,table,extendingTable,glassCoffeeTable,wardrobe,stool,rug,plant,floorLamp,pendant,vase,books,bowl};
+ return {sofa,loungeSofa,foldingArmchair,tableLamp,sideTableWithLamp,chair,armDiningChair,bed,table,extendingTable,glassCoffeeTable,wardrobe,stool,rug,plant,floorLamp,pendant,vase,books,bowl};
 }
 // Each editable part gets private material instances; adjacent chairs never share tint.
 function isolateFurnitureMaterials(object){const clones=new Map(),parts={};object.traverse(mesh=>{const part=mesh.userData.furniturePart;if(!mesh.isMesh||!part)return;const key=part+':'+mesh.material.uuid;if(!clones.has(key)){const m=cloneProjected(mesh.material);clones.set(key,m);(parts[part]??=[]).push({material:m,original:m.color.clone()});}mesh.material=clones.get(key);});return parts;}
 function applyFurnitureColours(parts,colours={}){for(const [part,entries] of Object.entries(parts))for(const {material,original} of entries){material.color.copy(original);if(colours[part])material.color.set(colours[part]);}}
 
-return {softBoxGeometry,createFurnitureMaterials,EXTENDING_TABLE,FOLDING_ARMCHAIR,DINING_CHAIR,LOUNGE_SOFA,GLASS_COFFEE_TABLE,setTableExtended,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours};})();
+return {softBoxGeometry,createFurnitureMaterials,EXTENDING_TABLE,SIDE_TABLE,TABLE_LAMP,FOLDING_ARMCHAIR,DINING_CHAIR,LOUNGE_SOFA,GLASS_COFFEE_TABLE,setTableExtended,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours};})();
 const {CHARACTER_HEIGHT,CHARACTER_POSES,createCharacterMaterials,buildCharacter,setCharacterPose}=(()=>{
 // A young woman with long brown hair, 1.65 m tall, as a scale figure. Dimensions are
 // metres; she faces +z and stands on y = 0. Everything is built from lofted rings so the
@@ -60318,6 +60368,11 @@ function registerFurniture(object,id,label,make=null){
 object.userData.furniture={id,label,original:{x:object.position.x,z:object.position.z,angle:object.rotation.y}};if(make)furnitureFactories.set(id,{make,label});
 furnitureParts.set(id,isolateFurnitureMaterials(object));syncFurnitureWood();movableObjects.push(object);return object;
 }
+// Six chairs round the extending table, in the table's own frame: two a side within the
+// frame (seats 19 cm under the top, arms clear of the side rails), one at each end, which
+// sits further out when the table is open. Rotation turns the whole set with the table.
+function diningChairPlaces(x,z,angle,extended){const half=(extended?EXTENDING_TABLE.extendedLength:EXTENDING_TABLE.length)/2,c=Math.cos(angle),s=Math.sin(angle),at=(lx,lz,turn)=>({x:x+lx*c+lz*s,z:z-lx*s+lz*c,angle:angle+turn});
+return {'chair-west-0':at(-.51,-.29,Math.PI/2),'chair-west-1':at(-.51,.29,Math.PI/2),'chair-east-0':at(.51,-.29,-Math.PI/2),'chair-east-1':at(.51,.29,-Math.PI/2),'chair-east-2':at(0,-(half+.06),0),'chair-west-2':at(0,half+.06,Math.PI)};}
 function piece(make,x,z,rotation,id,label){return registerFurniture(placeFurniture(make(),furn,x,z,rotation),id,label,make);}
 function groupFurniture(start,id,label,x,z){
 const pieces=furn.children.slice(start),group=new THREE.Group();group.position.set(x,0,z);furn.add(group);
@@ -60487,29 +60542,35 @@ wardrobe(1,Z(740),2,'wardrobe-1','Bedroom 1 · wardrobe');wardrobe(3.8,Z(740),1.
 function bed(x,z,w,d,rot,id,label){piece(()=>detailedFurniture.bed(w,d),x,z,rot,id,label);}
 bed(1.14,Z(912),1.6,2,Math.PI/2,'bed-1','Bedroom 1 · bed');bed(5.08,Z(952),.9,2,0,'bed-2','Bedroom 2 · bed');
 // The living-room sofa is the owners' three-seat lounge sofa (198 x 99 cm), back to the office wall.
-piece(()=>detailedFurniture.loungeSofa(),9.05,Z(892),Math.PI/2,'sofa-living','Living room · sofa');piece(()=>detailedFurniture.sofa(1.65),8.1,Z(900),-Math.PI/2,'sofa-office','Office · sofa');
+piece(()=>detailedFurniture.loungeSofa(),10.9,6.6,-Math.PI/2,'sofa-living','Living room · sofa');piece(()=>detailedFurniture.sofa(1.65),8.1,Z(900),-Math.PI/2,'sofa-office','Office · sofa');
 function chair(x,z,rot,id,label){return piece(()=>detailedFurniture.chair(),x,z,rot,id,label);}
-// The dining table is the owners' extending table (120-240 x 90 cm), shown extended,
-// with their six armchairs: three a side, the outer ones clear of the table legs and
-// each seat a little way under the top.
-const diningTable=piece(()=>detailedFurniture.extendingTable(),12.63,Z(793),0,'dining-table','Dining table');
-for(const [i,dz]of[-.86,0,.86].entries()){piece(()=>detailedFurniture.armDiningChair(),12.63-.62,Z(793)+dz,Math.PI/2,'chair-west-'+i,'Dining chair · west '+(i+1));piece(()=>detailedFurniture.armDiningChair(),12.63+.62,Z(793)+dz,-Math.PI/2,'chair-east-'+i,'Dining chair · east '+(i+1));}
-// The two end chairs of earlier versions are gone; designs that still list them load without them.
+// The dining table is the owners' extending table (120-240 x 90 cm), shown closed, with
+// their six armchairs: two along each side and one at each end, seats pushed in under the
+// top as far as the frame allows. Table and chairs form one group that moves together.
+const diningTable=piece(()=>detailedFurniture.extendingTable(),12.55,5.75,0,'dining-table','Dining table');
+const chairPlaces=diningChairPlaces(12.55,5.75,0,false);
+for(const [id,label] of [['chair-west-0','Dining chair · west 1'],['chair-west-1','Dining chair · west 2'],['chair-east-0','Dining chair · east 1'],['chair-east-1','Dining chair · east 2'],['chair-east-2','Dining chair · kitchen end'],['chair-west-2','Dining chair · window end']]){const p=chairPlaces[id];piece(()=>detailedFurniture.armDiningChair(),p.x,p.z,p.angle,id,label);}
+// End chairs of an older version; designs that still list them load without them.
 const retiredFurnitureIds=['chair-north','chair-south'];
-// The owners' glass coffee table (110.5 x 55.5 cm), its long side along the sofa.
-piece(()=>detailedFurniture.glassCoffeeTable(),10.25,Z(875),0,'coffee-table','Coffee table');
-// Two armchairs turned towards the coffee table; the window-side one is the owners' corduroy chair.
-piece(()=>detailedFurniture.sofa(.82),10.85,Z(746),Math.atan2(10.25-10.85,Z(875)-Z(746)),'armchair-north','Armchair · kitchen side');piece(()=>detailedFurniture.foldingArmchair(),10.95,Z(875)+1.3,Math.atan2(10.25-10.95,-1.3),'armchair-south','Armchair · window side');
+// Living room as the owners arranged it: the sofa against the dining side facing west,
+// the glass coffee table in front of it, the corduroy armchair at the window end.
+piece(()=>detailedFurniture.glassCoffeeTable(),9.65,6.45,0,'coffee-table','Coffee table');
+piece(()=>detailedFurniture.sofa(.82),10.5,5.95,-.497,'armchair-north','Armchair · kitchen side');piece(()=>detailedFurniture.foldingArmchair(),9.4,7.65,2.4776,'armchair-south','Armchair · window side');
 piece(()=>detailedFurniture.table(1.15,.60,.73),6.45,Z(1023),0,'desk','Office · desk');chair(6.45,Z(982),0,'desk-chair','Office · desk chair');
 // Three counter stools on the living-room side of the kitchen peninsula.
 for(const [i,dx] of [-.58,0,.58].entries())piece(()=>detailedFurniture.stool(),12.9+dx,Z(460)+.70,Math.PI,'stool-'+i,'Kitchen · counter stool '+(i+1));
 // Soft furnishings, plants and a reading lamp. They are registered after the original
 // pieces, so older saved layouts keep their order and gain these at their default places.
-piece(()=>detailedFurniture.rug(2.6,3.3),10,Z(876),0,'rug-living','Living room · rug');
+piece(()=>detailedFurniture.rug(2.6,3.3),10,6.7,0,'rug-living','Living room · rug');
 piece(()=>detailedFurniture.rug(1.5,2.2),2.75,Z(912),0,'rug-bedroom','Bedroom 1 · rug');
 piece(()=>detailedFurniture.plant(1.55),13.4,Z(1017),0,'plant-living','Living room · plant');
 piece(()=>detailedFurniture.plant(1.2),8.15,Z(1012),0,'plant-office','Office · plant');
-piece(()=>detailedFurniture.floorLamp(),8.98,Z(760),0,'lamp-living','Living room · floor lamp');
+piece(()=>detailedFurniture.floorLamp(),10.95,8.1,0,'lamp-living','Living room · floor lamp');
+// A small green side table at the kitchen end of the sofa, with the white table lamp.
+piece(()=>detailedFurniture.sideTableWithLamp(),10.85,5.3,0,'side-table-lamp','Living room · side table & lamp');
+// Default arrangement: the second armchair is put away, and the dining set is one group.
+{const spare=movableObjects.find(o=>o.userData.furniture.id==='armchair-north');spare.userData.furniture.removed=spare.userData.furniture.defaultRemoved=true;spare.visible=false;}
+for(const object of movableObjects)if(object===diningTable||/^chair-(west|east)-/.test(object.userData.furniture.id))object.userData.furniture.group=object.userData.furniture.defaultGroup='dining';
 // Table-top accents travel with the furniture they sit on.
 const accent=(id,item,x,y,z)=>{item.position.set(x,y,z);movableObjects.find(o=>o.userData.furniture.id===id).add(item);};
 accent('dining-table',detailedFurniture.vase(),0,EXTENDING_TABLE.height,-.45);accent('coffee-table',detailedFurniture.books(),-.04,GLASS_COFFEE_TABLE.height,.2);
@@ -60579,13 +60640,13 @@ const pinnedTime=/^(\d{1,2}):(\d{2})$/.exec(query.get('time')||''),pinnedHour=Nu
 if(isDate(query.get('date'))){view.live=false;view.date=query.get('date');}
 if(pinnedTime){view.live=false;view.minutes=Math.min(1439,Number(pinnedTime[1])*60+Number(pinnedTime[2]));}else if(query.get('hour')&&Number.isFinite(pinnedHour)){view.live=false;view.minutes=Math.max(0,Math.min(1439,Math.round(pinnedHour*60)));}
 function saveView(){try{localStorage.setItem('ivry-view-v2',JSON.stringify(view));}catch{}}
-let joystick=null,daylight=null;
+let joystick=null,daylight=null,dragMoves=false;
 // The sun stands where it really is over the building at that moment.
 function applyDaylight(){
 if(view.live)Object.assign(view,localTime(Date.now()));
 const sun=sunPosition(toInstant(view.date,view.minutes),SITE.latitude,SITE.longitude),light=daylight=daylightFor(sun,view.bearing);pipeline.setDaylight(light);
 const lit=light.lamps>.02;for(const lamp of [...lampLights,...movableObjects.map(o=>o.userData.lamp).filter(Boolean)]){lamp.visible=lit;lamp.intensity=(lamp.userData.power||2.6)*light.lamps;}
-furnitureMaterials.glow.emissiveIntensity=light.lamps*3.4;
+furnitureMaterials.glow.emissiveIntensity=light.lamps*3.4;furnitureMaterials.opal.emissiveIntensity=light.lamps*1.5;
 const times=sunTimes(view.date,SITE.latitude,SITE.longitude),clock=formatTime(view.minutes),polar=times.sunrise===null||times.sunset===null;
 const moments={morning:polar?540:times.sunrise+90,midday:times.noon,golden:polar?1140:times.sunset-70,evening:polar?1290:Math.min(1439,times.sunset+50)};
 $('day-hour').value=view.minutes/60;$('day-hour-value').value=clock;$('day-date').value=view.date;$('light-label').textContent=view.live?'Now · '+clock:clock;$('day-now').classList.toggle('active',view.live);
@@ -60614,6 +60675,7 @@ const orbitBounds=new THREE.Box3(new THREE.Vector3(-1,0,-1),new THREE.Vector3(15
 function keepTargetInside(){const shift=controls.target.clone().clamp(orbitBounds.min,orbitBounds.max).sub(controls.target);if(shift.lengthSq()){controls.target.add(shift);camera.position.add(shift);}}
 
 // Picking. Hidden, ghosted, see-through and cut-away geometry never counts as a hit.
+let grouping=false,groupPose=null,groupCounter=0;
 let selectedFurniture=null,furnitureDrag=null,rotationGesture=false,hoveredFurniture=null;
 const layoutHistory=[],pickRay=new THREE.Raycaster(),pointerNDC=new THREE.Vector2(),floorPlane=new THREE.Plane(new THREE.Vector3(0,1,0),0);
 function rayFromPointer(event){const rect=renderer.domElement.getBoundingClientRect();pointerNDC.set((event.clientX-rect.left)/rect.width*2-1,-(event.clientY-rect.top)/rect.height*2+1);pickRay.setFromCamera(pointerNDC,camera);}
@@ -60747,7 +60809,7 @@ const normalizedAngle=r=>((THREE.MathUtils.radToDeg(r)%360)+360)%360;
 // A layout lists every piece: where it stands, whether it has been removed, and for a
 // copy the standard piece it was made from.
 let objectListReady=false;
-function layoutSnapshot(){return movableObjects.map(o=>{const f=o.userData.furniture;return {id:f.id,x:o.position.x,z:o.position.z,angle:o.rotation.y,...(f.removed?{removed:true}:{}),...(f.of?{of:f.of}:{})};});}
+function layoutSnapshot(){return movableObjects.map(o=>{const f=o.userData.furniture;return {id:f.id,x:o.position.x,z:o.position.z,angle:o.rotation.y,group:f.group??null,...(f.removed?{removed:true}:{}),...(f.of?{of:f.of}:{})};});}
 const copyCount=()=>movableObjects.filter(o=>o.userData.furniture.of).length;
 function spawnCopy(of,id,x,z,angle){const base=furnitureFactories.get(of);if(!base||copyCount()>=MAX_FURNITURE_COPIES)return null;const object=placeFurniture(base.make(),furn,x,z,angle);
 object.userData.furniture={id,label:base.label+' · copy '+id.slice(of.length+1),of,original:{x,z,angle}};furnitureParts.set(id,isolateFurnitureMaterials(object));syncFurnitureWood();movableObjects.push(object);tagSolids(object);if(section.active)pipeline.setClipping(true);return object;}
@@ -60758,14 +60820,14 @@ function restoreSnapshot(snapshot){const wanted=new Map(snapshot.filter(item=>it
 for(const object of [...movableObjects])if(object.userData.furniture.of&&!wanted.has(object.userData.furniture.id))dropCopy(object);
 for(const item of wanted.values()){if(![item.x,item.z,item.angle].every(Number.isFinite)||item.x<-2||item.x>16||item.z<-2||item.z>11)continue;
 let object=movableObjects.find(o=>o.userData.furniture.id===item.id);if(!object&&typeof item.of==='string'&&item.id.startsWith(item.of+'~'))object=spawnCopy(item.of,item.id,item.x,item.z,item.angle);if(!object)continue;
-object.position.set(item.x,0,item.z);object.rotation.y=item.angle;const f=object.userData.furniture;if(!f.of&&object!==person){f.removed=item.removed===true;object.visible=!f.removed;}}
-if(selectedFurniture?.userData.furniture.removed)selectFurniture(null);for(const [id,parts] of furnitureParts)applyFurnitureColours(parts,furnitureColours[id]);renderObjectList();invalidate();}
+object.position.set(item.x,0,item.z);object.rotation.y=item.angle;const f=object.userData.furniture;f.group='group' in item?item.group:(f.defaultGroup??null);if(!f.of&&object!==person){f.removed=item.removed===true;object.visible=!f.removed;}}
+if(selectedFurniture?.userData.furniture.removed)selectFurniture(null);for(const [id,parts] of furnitureParts)applyFurnitureColours(parts,furnitureColours[id]);rememberGroupPose();renderObjectList();syncSelectionBar();invalidate();}
 try{const saved=JSON.parse(localStorage.getItem('ivry-layout-v1'));if(Array.isArray(saved))restoreSnapshot(saved);}catch{}
 function saveLayout(){queueDesignSave();invalidate();try{localStorage.setItem('ivry-layout-v1',JSON.stringify(layoutSnapshot()));$('layout-save-status').textContent='Layout saved locally in this browser';}catch{$('layout-save-status').textContent='Browser storage unavailable · layout kept for this visit';}}
 function setUndo(available){$('undo-layout').disabled=$('undo-top').disabled=!available;}
-function rememberLayout(snapshot=layoutSnapshot()){layoutHistory.push(snapshot);if(layoutHistory.length>30)layoutHistory.shift();setUndo(true);}
-function syncObjectFields(){if(!selectedFurniture)return;const o=selectedFurniture;$('object-x').value=o.position.x.toFixed(2);$('object-z').value=o.position.z.toFixed(2);const deg=normalizedAngle(o.rotation.y);$('object-angle').value=Math.round(deg);$('object-angle-value').value=Math.round(deg)+'°';}
-const furniturePartLabels={timber:'Wood',glass:'Glass',wood:'Wood & frame',upholstery:'Upholstery / fabric',bedding:'Bedding / scatter cushions',frame:'Frame / pot',backrest:'Backrest',hair:'Hair',top:'Jumper',bottoms:'Jeans',shoes:'Shoes',skin:'Skin'};
+function rememberLayout(snapshot=layoutSnapshot()){snapshot.table??=diningTable.userData.extending.extended;layoutHistory.push(snapshot);if(layoutHistory.length>30)layoutHistory.shift();setUndo(true);}
+function syncObjectFields(){if(!selectedFurniture)return;followGroup();const o=selectedFurniture;$('object-x').value=o.position.x.toFixed(2);$('object-z').value=o.position.z.toFixed(2);const deg=normalizedAngle(o.rotation.y);$('object-angle').value=Math.round(deg);$('object-angle-value').value=Math.round(deg)+'°';}
+const furniturePartLabels={timber:'Wood',glass:'Glass',wood:'Wood & frame',upholstery:'Upholstery / fabric',bedding:'Bedding / scatter cushions',frame:'Frame, base or pot',backrest:'Backrest',hair:'Hair',top:'Jumper',bottoms:'Jeans',shoes:'Shoes',skin:'Skin'};
 function furnitureColourUI(rebuild=false){if(!selectedFurniture)return;const id=selectedFurniture.userData.furniture.id,parts=furnitureParts.get(id),menu=$('furniture-part'),names=Object.keys(parts);$('furniture-finishes').hidden=!names.length;if(!names.length)return;if(rebuild||!parts[menu.value]){menu.replaceChildren();for(const key of names){const option=document.createElement('option');option.value=key;option.textContent=furniturePartLabels[key]||key;menu.append(option);}menu.value=parts.upholstery?'upholstery':parts.top?'top':names[0];}
 const part=menu.value;$('furniture-colour').value=furnitureColours[id]?.[part]||'#'+parts[part][0].original.getHexString();$('furniture-colour-value').textContent=$('furniture-colour').value;$('furniture-colour-reset').disabled=!furnitureColours[id];}
 function setFurnitureColour(colour,remember=true){if(!selectedFurniture)return;const id=selectedFurniture.userData.furniture.id,part=$('furniture-part').value;if(!part)return;(furnitureColours[id]??={})[part]=colour;applyFurnitureColours(furnitureParts.get(id),furnitureColours[id]);if(remember)saveRecentColour(colour);furnitureColourUI();queueDesignSave();invalidate();}
@@ -60777,11 +60839,16 @@ for(const colour of ['#b6b1a4','#7b8d78','#bd8065','#587d8b','#bb956a','#424b48'
 function setPose(pose,save=true){setCharacterPose(person,pose);person.userData.bounds=null;$('person-pose').value=person.userData.pose;$('person-pose').syncSegmented?.();$('bar-pose-label').textContent=person.userData.pose==='sit'?'Stand':'Sit';if(save)queueDesignSave();invalidate();}
 $('person-pose').onchange=()=>setPose($('person-pose').value);$('bar-pose').onclick=()=>setPose(person.userData.pose==='sit'?'stand':'sit');
 // The dining table opens from 1.20 m to 2.40 m. The chairs are left where they stand.
-function setTableLength(extended,save=true){setTableExtended(diningTable,extended);$('table-length').value=extended?'extended':'closed';$('table-length').syncSegmented?.();$('bar-extend-label').textContent=extended?'Close to 120':'Extend to 240';if(save)queueDesignSave();invalidate();}
+// When the table opens or closes, chairs grouped with it that sit at an end move with
+// that end; chairs along the sides stay where they are.
+function moveEndChairs(extended){const t=diningTable,half=EXTENDING_TABLE.length/2,c=Math.cos(t.rotation.y),s=Math.sin(t.rotation.y);
+for(const m of groupMembers(t)){const dx=m.position.x-t.position.x,dz=m.position.z-t.position.z,lz=dx*s+dz*c,sign=Math.sign(lz),far=Math.abs(lz);
+if(extended?far>half-.25&&far<half+.4:far>half+.4){const step=(extended?1:-1)*sign*half;m.position.x+=step*s;m.position.z+=step*c;}}}
+function setTableLength(extended,save=true){if(save&&extended!==diningTable.userData.extending.extended){rememberLayout();moveEndChairs(extended);}setTableExtended(diningTable,extended);$('table-length').value=extended?'extended':'closed';$('table-length').syncSegmented?.();$('bar-extend-label').textContent=extended?'Close to 120':'Extend to 240';if(save)saveLayout();invalidate();}
 $('table-length').onchange=()=>setTableLength($('table-length').value==='extended');$('bar-extend').onclick=()=>setTableLength(!diningTable.userData.extending.extended);
-function selectFurniture(object){if(object===selectedFurniture)return;selectedFurniture=object;if(object)clearSurfaceSelection();$('object-controls').hidden=!object;
+function selectFurniture(object){if(object===selectedFurniture)return;if(grouping)setGrouping(false);selectedFurniture=object;rememberGroupPose();if(object)clearSurfaceSelection();$('object-controls').hidden=!object;
 document.querySelectorAll('#object-list button').forEach(row=>row.classList.toggle('active',row.dataset.id===object?.userData.furniture.id));
-if(object){$('object-name').textContent=object.userData.furniture.label;$('pose-row').hidden=$('bar-pose').hidden=object!==person;$('extend-row').hidden=$('bar-extend').hidden=object!==diningTable;$('bar-duplicate').hidden=$('duplicate-object').hidden=!furnitureFactories.has(object.userData.furniture.of||object.userData.furniture.id);syncObjectFields();furnitureColourUI(true);showPanel('layout',false);revealActiveRow();}
+if(object){$('object-name').textContent=object.userData.furniture.label;$('pose-row').hidden=$('bar-pose').hidden=object!==person;$('extend-row').hidden=$('bar-extend').hidden=object!==diningTable;$('bar-group').hidden=object===person;$('bar-duplicate').hidden=$('duplicate-object').hidden=!furnitureFactories.has(object.userData.furniture.of||object.userData.furniture.id);syncObjectFields();furnitureColourUI(true);showPanel('layout',false);revealActiveRow();}
 syncSelectionBar();syncSurfaceBar();updateHint();invalidate(false);}
 // Bring the selected row into view inside the list only. (scrollIntoView would also
 // scroll the page itself on phones and tablets, where the panel is a sheet below the fold.)
@@ -60801,7 +60868,21 @@ if(object===person){$('person-visible').checked=false;$('person-visible').onchan
 rememberLayout();selectFurniture(null);if(of)dropCopy(object);else{object.userData.furniture.removed=true;object.visible=false;}
 renderObjectList();saveLayout();toast(label+' deleted · '+(of?'Undo brings it back':'Undo or the Removed list brings it back'));}
 function putBack(object){rememberLayout();object.userData.furniture.removed=false;object.visible=true;renderObjectList();selectFurniture(object);saveLayout();}
-function syncSelectionBar(){$('selection-bar').hidden=!selectedFurniture;if(selectedFurniture)$('selection-bar-name').textContent=selectedFurniture.userData.furniture.label;}
+function syncSelectionBar(){$('selection-bar').hidden=!selectedFurniture;if(!selectedFurniture)return;const members=groupMembers(selectedFurniture);$('selection-bar-name').textContent=selectedFurniture.userData.furniture.label+(members.length?' · group of '+(members.length+1):'');$('bar-ungroup').hidden=!members.length;}
+// ---------- Groups: pieces that move and turn together. Moving or turning any member
+// carries the others with it, rigidly, about the piece being handled.
+function groupMembers(object){const g=object?.userData.furniture.group;return g?movableObjects.filter(o=>o!==object&&o.userData.furniture.group===g&&!o.userData.furniture.removed):[];}
+function rememberGroupPose(){const o=selectedFurniture;groupPose=o?{x:o.position.x,z:o.position.z,angle:o.rotation.y}:null;}
+function followGroup(){const o=selectedFurniture;if(!o||!groupPose)return;const da=o.rotation.y-groupPose.angle;if(o.position.x===groupPose.x&&o.position.z===groupPose.z&&!da)return;const c=Math.cos(da),s=Math.sin(da);
+for(const m of groupMembers(o)){const rx=m.position.x-groupPose.x,rz=m.position.z-groupPose.z;m.position.x=THREE.MathUtils.clamp(o.position.x+rx*c+rz*s,-2,16);m.position.z=THREE.MathUtils.clamp(o.position.z-rx*s+rz*c,-2,11);m.rotation.y+=da;}rememberGroupPose();invalidate();}
+// Group mode: with a piece selected, tap or click others to add them to its group, or to
+// take them out again. Shift-click does the same without the mode.
+function setGrouping(on){grouping=!!on&&!!selectedFurniture;$('bar-group').classList.toggle('active',grouping);$('bar-group-label').textContent=grouping?'Done':'Group';$('bar-group').title=grouping?'Finish grouping':'Group with other pieces: tap them to add or remove';updateHint();}
+function toggleInGroup(object){const anchor=selectedFurniture;if(!anchor||object===anchor||object===person||anchor===person)return;rememberLayout();const a=anchor.userData.furniture,f=object.userData.furniture;
+if(!a.group){do{groupCounter++;}while(movableObjects.some(o=>o.userData.furniture.group==='g'+groupCounter));a.group='g'+groupCounter;}
+const joining=f.group!==a.group;if(joining&&f.group)for(const m of movableObjects)if(m!==object&&m.userData.furniture.group===f.group&&groupMembers(m).length===0)m.userData.furniture.group=null;
+f.group=joining?a.group:null;if(!groupMembers(anchor).length)a.group=null;rememberGroupPose();syncSelectionBar();saveLayout();toast(f.label+(joining?' added to the group':' taken out of the group'));}
+function ungroupSelected(){const o=selectedFurniture;if(!o)return;const g=o.userData.furniture.group;if(!g)return;rememberLayout();for(const m of movableObjects)if(m.userData.furniture.group===g)m.userData.furniture.group=null;setGrouping(false);syncSelectionBar();saveLayout();toast('Group undone · each piece moves on its own');}
 // Browsable furniture list, grouped by room.
 const listGroups=new Map();
 const groupOf=id=>id==='person'?'People':/^(wardrobe-1|bed-1|rug-bedroom)/.test(id)?'Bedroom 1':/^(wardrobe-2|bed-2)/.test(id)?'Bedroom 2':/office|desk/.test(id)?'Office':/^stool/.test(id)?'Kitchen':/^(chair|dining)/.test(id)?'Dining area':'Living room';
@@ -60812,12 +60893,12 @@ for(const object of movableObjects){const {id,label,removed}=object.userData.fur
 if(removed){row.className='removed-row';const name=document.createElement('span'),action=document.createElement('em');name.textContent=label;action.textContent='Put back';row.append(name,action);row.onclick=()=>putBack(object);listGroups.get('Removed').append(row);continue;}
 row.textContent=label;row.classList.toggle('active',object===selectedFurniture);
 // On a phone the sheet closes, so the piece and its toolbar are in view.
-row.onclick=()=>{selectFurniture(object);if(compactLayout.matches)inspector.classList.remove('open');if(!walkthrough?.active)flyTo(object.position.clone(),.8,5);};listGroups.get(groupOf(id)).append(row);}
+row.onclick=()=>{if(grouping&&selectedFurniture&&object!==selectedFurniture){toggleInGroup(object);return;}selectFurniture(object);if(compactLayout.matches)inspector.classList.remove('open');if(!walkthrough?.active)flyTo(object.position.clone(),.8,5);};listGroups.get(groupOf(id)).append(row);}
 filterObjectList();}
 $('object-list').append(...listGroups.values());
 const filterObjectList=$('object-search').oninput=()=>{const text=$('object-search').value.trim().toLowerCase();for(const box of listGroups.values()){let any=false;for(const row of box.querySelectorAll('button')){row.hidden=!!text&&!row.dataset.search.includes(text);any=any||!row.hidden;}box.hidden=!any;}};
 objectListReady=true;renderObjectList();
-$('deselect-object').onclick=()=>selectFurniture(null);$('bar-duplicate').onclick=$('duplicate-object').onclick=()=>duplicateSelected();$('bar-delete').onclick=$('delete-object').onclick=()=>deleteSelected();
+$('deselect-object').onclick=()=>selectFurniture(null);$('bar-duplicate').onclick=$('duplicate-object').onclick=()=>duplicateSelected();$('bar-delete').onclick=$('delete-object').onclick=()=>deleteSelected();$('bar-group').onclick=()=>setGrouping(!grouping);$('bar-ungroup').onclick=()=>ungroupSelected();
 window.addEventListener('keydown',e=>{if(!selectedFurniture||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();deleteSelected();}else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='d'){e.preventDefault();duplicateSelected();}});
 $('bar-rotate-left').onclick=()=>rotateSelected(-15);$('bar-rotate-right').onclick=()=>rotateSelected(15);$('bar-close').onclick=()=>selectFurniture(null);$('bar-reset').onclick=()=>$('reset-object').click();
 $('bar-edit').onclick=()=>showPanel('layout',true);
@@ -60828,8 +60909,8 @@ $('object-angle').oninput=()=>{if(!selectedFurniture)return;if(!rotationGesture)
 $('rotate-left').onclick=()=>rotateSelected(-15);$('rotate-right').onclick=()=>rotateSelected(15);$('flip-object').onclick=()=>rotateSelected(180);
 document.querySelectorAll('[data-nudge]').forEach(button=>button.onclick=()=>{const [dx,dz]=button.dataset.nudge.split(',').map(Number);moveSelected(dx*.1,dz*.1);});
 $('reset-object').onclick=()=>{if(!selectedFurniture)return;rememberLayout();const {x,z,angle}=selectedFurniture.userData.furniture.original;selectedFurniture.position.set(x,0,z);selectedFurniture.rotation.y=angle;syncObjectFields();saveLayout();};
-$('reset-layout').onclick=()=>{rememberLayout();for(const object of movableObjects){const {x,z,angle}=object.userData.furniture.original;object.position.set(x,0,z);object.rotation.y=angle;}syncObjectFields();saveLayout();toast('Original furniture layout restored');};
-$('undo-layout').onclick=()=>{const previous=layoutHistory.pop();if(previous){restoreSnapshot(previous);syncObjectFields();saveLayout();}setUndo(layoutHistory.length>0);};$('undo-top').onclick=()=>$('undo-layout').click();
+$('reset-layout').onclick=()=>{rememberLayout();for(const object of movableObjects){const {x,z,angle}=object.userData.furniture.original;object.position.set(x,0,z);object.rotation.y=angle;}rememberGroupPose();syncObjectFields();saveLayout();toast('Original furniture layout restored');};
+$('undo-layout').onclick=()=>{const previous=layoutHistory.pop();if(previous){restoreSnapshot(previous);if(typeof previous.table==='boolean')setTableLength(previous.table,false);syncObjectFields();saveLayout();}setUndo(layoutHistory.length>0);};$('undo-top').onclick=()=>$('undo-layout').click();
 
 // Selection gizmo: an oriented frame around the piece, drawn over everything.
 function localBounds(object){
@@ -60854,8 +60935,9 @@ let cutEngaged=false;
 // Screen position of a world point, in viewport pixels; null when behind the camera.
 const projected=new THREE.Vector3();
 function toScreen(point){const rect=wrap.getBoundingClientRect();projected.copy(point).project(camera);if(projected.z>1||projected.z<-1)return null;return {x:(projected.x*.5+.5)*rect.width,y:(-projected.y*.5+.5)*rect.height,width:rect.width,height:rect.height};}
-function placeBar(bar,anchor,lift){if(bar.hidden)return;const compact=matchMedia('(max-width:850px)').matches,screen=!compact&&anchor&&toScreen(anchor);bar.classList.toggle('docked',!screen);if(!screen){bar.style.left=bar.style.top='';return;}
-const width=bar.offsetWidth,height=bar.offsetHeight;let x=screen.x-width/2,y=screen.y-lift-height;if(y<64)y=Math.min(screen.height-height-70,screen.y+28);bar.style.left=Math.max(12,Math.min(screen.width-width-150,x))+'px';bar.style.top=Math.max(64,Math.min(screen.height-height-16,y))+'px';}
+// The menu of the selected piece or surface is a fixed panel at the right of the view
+// (a strip above the sheet on phones). It does not float over the model.
+function placeBar(bar){if(bar.hidden)return;bar.classList.add('docked');bar.style.left=bar.style.top='';}
 function updateHandles(){
 const object=selectedFurniture&&furn.visible&&effectivelyVisible(selectedFurniture)?selectedFurniture:null,handle=$('rotate-handle');
 if(object){selectionFrame.fit(object);const b=localBounds(object),reach=b.max.z+.34,spot=toScreen(new THREE.Vector3(object.position.x+Math.sin(object.rotation.y)*reach,.02,object.position.z+Math.cos(object.rotation.y)*reach));handle.hidden=!spot||!!walkthrough?.active||(furnitureDrag&&!furnitureDrag.turning);if(spot){handle.style.left=spot.x+'px';handle.style.top=spot.y+'px';}
@@ -60877,7 +60959,9 @@ furnitureDrag={pointerId:event.pointerId,object:hit.object,startX:event.clientX,
 if(!late)editorCanvas.setPointerCapture(event.pointerId);editorCanvas.style.cursor='grabbing';invalidate(false);
 }
 function tapSelect(event,additive){
-const hit=additive?null:pickFurniture(event);if(hit){selectFurniture(hit.object);return;}
+const hit=additive&&!selectedFurniture?null:pickFurniture(event);
+if(hit&&selectedFurniture&&(grouping||additive)&&hit.object!==selectedFurniture){toggleInGroup(hit.object);return;}
+if(hit){selectFurniture(hit.object);return;}if(grouping){setGrouping(false);return;}
 const surface=surfaceAt(event);
 if(surface){selectFurniture(null);surfaceAnchor=surface.point;if(surfaceMeta[surface.key])selectSurface(surface.key,additive);else focusSurface(surface.key);showPanel('materials',false);return;}
 if(!additive){selectFurniture(null);clearSurfaceSelection();surfaceUI();}
@@ -60954,7 +61038,7 @@ const designSpec={surfaces:Object.keys(defaults),surfaceDefaults:Object.fromEntr
 const designStorage=new Promise((resolve,reject)=>{try{const request=indexedDB.open('ivry-designs',1);request.onupgradeneeded=()=>request.result.createObjectStore('designs');request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);request.onblocked=()=>reject(new Error('Close older editor tabs and try saving again.'));}catch(error){reject(error)}});
 designStorage.catch(()=>{});
 async function designStore(mode,key,value){const db=await designStorage;return new Promise((resolve,reject)=>{const tx=db.transaction('designs',mode),store=tx.objectStore('designs');let result;const req=mode==='readwrite'?store.put(value,key):store.get(key);req.onsuccess=()=>result=req.result;tx.oncomplete=()=>resolve(result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Save was interrupted'));});}
-function captureDesign(){const textures={},sources=new Map();for(const [key,texture]of Object.entries(customTextures)){if(!texture.userData.exportData)texture.userData.exportData=texture.image.toDataURL('image/webp',.86);const data=texture.userData.exportData;textures[key]=sources.has(data)?'@'+sources.get(data):data;if(!sources.has(data))sources.set(data,key);}return validateDesign({format:DESIGN_FORMAT,version:1,units:'metres',materials:structuredClone(state),recentColours:[...recentColours],furnitureColours:structuredClone(Object.fromEntries(Object.entries(furnitureColours).filter(([id])=>furnitureParts.has(id)))),textures,furniture:layoutSnapshot(),ceilings:{box:boxH,main:mainH},...(person.userData.pose==='stand'?{}:{figure:{pose:person.userData.pose}}),...(diningTable.userData.extending.extended?{}:{diningTable:{extended:false}})},designSpec);}
+function captureDesign(){const textures={},sources=new Map();for(const [key,texture]of Object.entries(customTextures)){if(!texture.userData.exportData)texture.userData.exportData=texture.image.toDataURL('image/webp',.86);const data=texture.userData.exportData;textures[key]=sources.has(data)?'@'+sources.get(data):data;if(!sources.has(data))sources.set(data,key);}return validateDesign({format:DESIGN_FORMAT,version:1,units:'metres',materials:structuredClone(state),recentColours:[...recentColours],furnitureColours:structuredClone(Object.fromEntries(Object.entries(furnitureColours).filter(([id])=>furnitureParts.has(id)))),textures,furniture:layoutSnapshot(),ceilings:{box:boxH,main:mainH},...(person.userData.pose==='stand'?{}:{figure:{pose:person.userData.pose}}),diningTable:{extended:diningTable.userData.extending.extended}},designSpec);}
 function queueDesignSave(){if(applyingDesign)return;designEpoch++;if(!designReady)return;window.ivrySharing?.changed();clearTimeout(designSaveTimer);$('design-status').textContent='Saving a recovery copy on this device…';designSaveTimer=setTimeout(()=>saveCompleteDesign(false),650);}
 async function saveCompleteDesign(notify=true){clearTimeout(designSaveTimer);try{await designStore('readwrite','current',{design:captureDesign(),savedAt:new Date().toISOString(),sharedBase:window.ivrySharing?.base()||null});$('design-status').textContent='Saved on this device at '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+'. Export a file for a portable backup.';if(notify)toast('Complete design saved on this device');return true;}catch(error){$('design-status').textContent='Local save failed: '+error.message+'. Export a design file to keep your changes.';if(notify)toast('Could not save locally. Please export the design.');return false;}}
 function decodeDesignTexture(data){return new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>{if(image.width>4096||image.height>4096){reject(new Error('An imported texture is larger than 4096 pixels.'));return}const canvas=document.createElement('canvas');canvas.width=image.width;canvas.height=image.height;canvas.getContext('2d').drawImage(image,0,0);const texture=new THREE.CanvasTexture(canvas);texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=8;texture.userData.exportData=data;resolve(texture)};image.onerror=()=>reject(new Error('An imported texture could not be decoded.'));image.src=data;});}
@@ -60962,7 +61046,7 @@ async function applyCompleteDesign(input,{markChanged=true}={}){
 const design=validateDesign(input,designSpec),startEpoch=designEpoch,decoded=new Map();const entries=await Promise.all(Object.keys(design.textures).map(async key=>{const data=resolveDesignTexture(design.textures,key);if(!decoded.has(data))decoded.set(data,decodeDesignTexture(data));const source=await decoded.get(data);return[key,source.clone()];}));for(const promise of decoded.values())(await promise).dispose();
 if(designEpoch!==startEpoch){entries.forEach(([,texture])=>texture.dispose());throw new Error('The design changed while loading. Try again.');}
 applyingDesign=true;
-try{furnitureColours=structuredClone(design.furnitureColours||{});for(const [id,parts] of furnitureParts)applyFurnitureColours(parts,furnitureColours[id]);state=structuredClone(design.materials);recentColours=design.recentColours||recentColours;for(const m of Object.values(state))if(m.tint!=='#ffffff'&&!recentColours.includes(m.tint))recentColours=[...recentColours,m.tint].slice(0,12);renderRecentColours();for(const key of Object.keys(customTextures))delete customTextures[key];for(const [key,texture]of entries){texture.needsUpdate=true;customTextures[key]=texture;}Object.keys(state).forEach(applyMaterial);restoreSnapshot(design.furniture);setPose(design.figure?.pose||'stand',false);setTableLength(design.diningTable?.extended??true,false);$('box-height').value=design.ceilings.box;$('main-height').value=design.ceilings.main;heights();surfaceUI();syncObjectFields();furnitureColourUI();layoutHistory.length=0;setUndo(false);try{localStorage.setItem('ivry-recent-colours-v1',JSON.stringify(recentColours));localStorage.setItem('ivry-finishes-v1',JSON.stringify(state));localStorage.setItem('ivry-layout-v1',JSON.stringify(layoutSnapshot()));}catch{}}
+try{furnitureColours=structuredClone(design.furnitureColours||{});for(const [id,parts] of furnitureParts)applyFurnitureColours(parts,furnitureColours[id]);state=structuredClone(design.materials);recentColours=design.recentColours||recentColours;for(const m of Object.values(state))if(m.tint!=='#ffffff'&&!recentColours.includes(m.tint))recentColours=[...recentColours,m.tint].slice(0,12);renderRecentColours();for(const key of Object.keys(customTextures))delete customTextures[key];for(const [key,texture]of entries){texture.needsUpdate=true;customTextures[key]=texture;}Object.keys(state).forEach(applyMaterial);restoreSnapshot(design.furniture);setPose(design.figure?.pose||'stand',false);setTableLength(design.diningTable?.extended??false,false);$('box-height').value=design.ceilings.box;$('main-height').value=design.ceilings.main;heights();surfaceUI();syncObjectFields();furnitureColourUI();layoutHistory.length=0;setUndo(false);try{localStorage.setItem('ivry-recent-colours-v1',JSON.stringify(recentColours));localStorage.setItem('ivry-finishes-v1',JSON.stringify(state));localStorage.setItem('ivry-layout-v1',JSON.stringify(layoutSnapshot()));}catch{}}
 finally{applyingDesign=false;}
 invalidate();if(markChanged)queueDesignSave();
 }
@@ -61006,12 +61090,20 @@ onExit:restore=>{controls.target.copy(camera.position).add(camera.getWorldDirect
 $('walk-start').onclick=()=>walkthrough.active?walkthrough.exit():walkthrough.start();
 
 // ---------- Camera scrollbars: the one along the bottom turns the view around the point
-// it is looking at; the one up the side raises or lowers the camera on the same arc.
-const MIN_POLAR=.02;
-function orbitCameraTo(heading,polar){if(walkthrough?.active||intro)return;transition=null;spin=null;const offset=camera.position.clone().sub(controls.target),next=orbitTo(offset,heading??headingOf(offset),polar??polarOf(offset));camera.position.copy(controls.target).add(next);camera.lookAt(controls.target);invalidate(false);}
-const turnBar=createSlider({mount:$('turn-bar'),label:'Turn around what you are looking at',onInput:f=>orbitCameraTo(headingFromFraction(f),null)});
-const heightBar=createSlider({mount:$('height-bar'),vertical:true,label:'Raise or lower the camera',onInput:f=>orbitCameraTo(null,polarFromFraction(f,MIN_POLAR,controls.maxPolarAngle))});
-function syncViewBars(){if(walkthrough?.active)return;const offset=camera.position.clone().sub(controls.target),heading=headingOf(offset);turnBar.set(fractionFromHeading(heading),Math.round((heading%360+360)%360)+'°');heightBar.set(fractionFromPolar(polarOf(offset),MIN_POLAR,controls.maxPolarAngle),camera.position.y.toFixed(1)+' m');}
+// it is looking at; the one up the side is a lift that only changes the camera's height.
+const CAMERA_HEIGHTS=[.3,30];
+function turnCameraTo(heading){if(walkthrough?.active||intro)return;transition=null;spin=null;const offset=camera.position.clone().sub(controls.target),next=orbitTo(offset,heading,polarOf(offset));camera.position.copy(controls.target).add(next);camera.lookAt(controls.target);invalidate(false);}
+function liftCameraTo(height){if(walkthrough?.active||intro)return;transition=null;spin=null;const next=pedestal(camera.position,controls.target,height,orbitBounds,controls.maxDistance-1);camera.position.copy(next.position);controls.target.copy(next.target);camera.lookAt(controls.target);invalidate(false);}
+const turnBar=createSlider({mount:$('turn-bar'),label:'Turn around what you are looking at',onInput:f=>turnCameraTo(headingFromFraction(f))});
+const heightBar=createSlider({mount:$('height-bar'),vertical:true,label:'Camera height',onInput:f=>liftCameraTo(heightFromFraction(f,...CAMERA_HEIGHTS))});
+function syncViewBars(){if(walkthrough?.active)return;const offset=camera.position.clone().sub(controls.target),heading=headingOf(offset);turnBar.set(fractionFromHeading(heading),Math.round((heading%360+360)%360)+'°');heightBar.set(fractionFromHeight(camera.position.y,...CAMERA_HEIGHTS),camera.position.y.toFixed(1)+' m');}
+// ---------- Drag tool, as in most 3D viewers: a one-finger (or left-button) drag either
+// turns the view or moves it across the floor. The other action stays on two fingers
+// (or the right button), so both are always to hand.
+function setDragTool(moves,announce=true){dragMoves=moves;controls.mouseButtons={LEFT:moves?THREE.MOUSE.PAN:THREE.MOUSE.ROTATE,MIDDLE:THREE.MOUSE.DOLLY,RIGHT:moves?THREE.MOUSE.ROTATE:THREE.MOUSE.PAN};controls.touches={ONE:moves?THREE.TOUCH.PAN:THREE.TOUCH.ROTATE,TWO:moves?THREE.TOUCH.DOLLY_ROTATE:THREE.TOUCH.DOLLY_PAN};
+const button=$('drag-tool');button.setAttribute('aria-pressed',String(moves));button.title=moves?'Dragging moves the view · tap to make it turn instead':'Dragging turns the view · tap to make it move instead';button.querySelector('use').setAttribute('href',moves?'#i-move':'#i-rotate-right');
+if(announce)toast(moves?(touchFirst?'Drag now moves the view · two fingers turn it':'Drag now moves the view · right-drag turns it'):(touchFirst?'Drag now turns the view · two fingers move it':'Drag now turns the view · right-drag moves it'));updateHint();}
+$('drag-tool').onclick=()=>setDragTool(!dragMoves);
 // ---------- Camera joystick: a ball to steer the view, with a compass on it.
 joystick=createViewJoystick({mount:$('joystick-mount'),
 onStart:()=>{transition=null;spin=null;},
@@ -61064,10 +61156,10 @@ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{const same=b.c
 $('sheet-handle').onclick=()=>inspector.classList.toggle('open');
 $('panel-toggle').onclick=()=>{const hidden=document.body.classList.toggle('panel-hidden');$('panel-toggle').setAttribute('aria-pressed',String(!hidden));};
 let hintsOff=false;try{hintsOff=localStorage.getItem('ivry-hints-off')==='1';}catch{}
-function updateHint(){const text=walkthrough?.active?'Drag to look around · Click a floor dot to move · The ball turns your head':selectedFurniture?(touchFirst?'Drag the piece to move it · Drag the round handle to turn it':'Drag the piece to move it · Round handle turns it · Arrow keys nudge · Esc deselects'):selectedSurfaces.size?'Pick a colour for the selection · Shift-click adds more surfaces':focusedSurface?'Pick a finish in the panel, or a quick colour beside your click':section.active?'Drag the orange handle or the slider to move the cut · [ and ] step 10 cm':touchFirst?'Drag to orbit · Pinch to zoom · Tap anything to select it · Hold a piece to grab it':'Drag to orbit · Scroll to zoom · Right-drag to pan · Click anything to select it';$('hint').textContent=text;$('hint-chip').hidden=hintsOff;}
+function updateHint(){const text=walkthrough?.active?'Drag to look around · Click a floor dot to move · The ball turns your head':grouping?'Tap other pieces to add them to the group, or to take them out · Done when finished':selectedFurniture?(touchFirst?'Drag the piece to move it · Drag the round handle to turn it':'Drag the piece to move it · Round handle turns it · Arrow keys nudge · Esc deselects'):selectedSurfaces.size?'Pick a colour for the selection · Shift-click adds more surfaces':focusedSurface?'Pick a finish in the panel, or a quick colour beside your click':grouping?'Tap other pieces to add them to the group, or to take them out · Done when finished':section.active?'Drag the orange handle or the slider to move the cut · [ and ] step 10 cm':touchFirst?(dragMoves?'Drag to move · Two fingers to turn':'Drag to turn · Two fingers to move')+' · Pinch to zoom · Double-tap to go closer · Tap to select':(dragMoves?'Drag to move · Right-drag to turn':'Drag to turn · Right-drag or arrow keys to move')+' · Scroll to zoom · Double-click to go closer · Click to select';$('hint').textContent=text;$('hint-chip').hidden=hintsOff;}
 $('hint-close').onclick=()=>{hintsOff=true;try{localStorage.setItem('ivry-hints-off','1');}catch{}updateHint();};
 
-surfaceUI();renderRecentColours();choose('wall-mode',$('wall-mode').value);setPose('stand',false);setTableLength(true,false);setQuality(view.quality);applyDaylight();refreshCut();updateHint();showPanel('materials',false);
+surfaceUI();renderRecentColours();choose('wall-mode',$('wall-mode').value);setPose('stand',false);setTableLength(false,false);setQuality(view.quality);applyDaylight();refreshCut();updateHint();showPanel('materials',false);
 // The introduction plays once per browser tab; ?intro=1 forces it and ?intro=0 skips it.
 let introSeen=false;try{introSeen=sessionStorage.getItem('ivry-intro')==='seen';}catch{}
 if(query.get('intro')==='1'||(query.get('intro')!=='0'&&!introSeen&&!matchMedia('(prefers-reduced-motion: reduce)').matches))startIntro();

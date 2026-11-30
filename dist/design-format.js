@@ -19,6 +19,8 @@ const ids=new Set(spec.furnitureIds);if(!Array.isArray(input.furniture))bad('The
 const bases=new Set(spec.copyBases||[]),retired=new Set(spec.retiredFurnitureIds||[]),copies=new Set(),furniture=[];
 for(const item of input.furniture){if(!record(item)||typeof item.id!=='string')bad('Unknown or duplicate furniture item');if(retired.has(item.id))continue;
 const place={id:item.id,x:number(item.x,-2,16,'furniture X'),z:number(item.z,-2,11,'furniture Y'),angle:number(item.angle,-100*Math.PI,100*Math.PI,'rotation')};
+// Pieces sharing a group name move together; null means the piece was taken out of its group.
+if(item.group!==undefined){if(item.group!==null&&(typeof item.group!=='string'||!/^[a-z][a-z0-9-]{0,23}$/.test(item.group)))bad('Invalid furniture group');place.group=item.group;}
 if(item.of!==undefined){if(!bases.has(item.of)||!item.id.startsWith(item.of+'~')||!/^[1-9][0-9]{0,2}$/.test(item.id.slice(item.of.length+1))||copies.has(item.id)||copies.size>=MAX_FURNITURE_COPIES)bad('Unknown or duplicate furniture item');copies.add(item.id);furniture.push({...place,of:item.of});continue;}
 if(!ids.delete(item.id))bad('Unknown or duplicate furniture item');
 if(item.removed!==undefined){if(item.removed!==true)bad('Invalid furniture state');place.removed=true;}

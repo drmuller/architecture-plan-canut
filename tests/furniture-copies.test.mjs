@@ -19,4 +19,7 @@ assert.throws(()=>validateDesign({...plain,furnitureColours:{'chair-a~1':{uphols
 // The number of copies is bounded.
 const many=n=>({...base,furniture:[at('table'),at('chair-a'),at('person'),...Array.from({length:n},(_,i)=>at('chair-a~'+(i+1),{of:'chair-a'}))]});
 assert.equal(validateDesign(many(MAX_FURNITURE_COPIES),spec).furniture.length,3+MAX_FURNITURE_COPIES);assert.throws(()=>validateDesign(many(MAX_FURNITURE_COPIES+1),spec));
+// Groups: a name shared by pieces, or null for a piece taken out of its default group.
+const grouped={...base,furniture:[at('table',{group:'dining'}),at('chair-a',{group:'dining'}),at('person',{group:null})]};assert.deepEqual(validateDesign(JSON.parse(JSON.stringify(grouped)),spec),grouped);
+for(const group of ['Dining','','x'.repeat(30),3,{}])assert.throws(()=>validateDesign({...base,furniture:[at('table',{group}),at('chair-a'),at('person')]},spec),/group/);
 console.log('PASS: saved designs keep copies and removals, drop retired pieces, and refuse anything unknown');

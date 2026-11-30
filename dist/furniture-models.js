@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import {boxProject,cloneProjected} from './surface-materials.js?v=0c9240bf522e';
+import {boxProject,cloneProjected} from './surface-materials.js?v=9e38a80e1285';
 
 // Dimensions are metres. Bevels stay within the specified furniture envelope.
 export function softBoxGeometry(w,h,d,r=.03){
@@ -33,6 +33,8 @@ export function createFurnitureMaterials(){
  leaf:new THREE.MeshStandardMaterial({color:'#4c7a45',roughness:.55,side:THREE.DoubleSide}),
  paper:new THREE.MeshStandardMaterial({color:'#f2ead8',roughness:.9,side:THREE.DoubleSide}),
  glow:new THREE.MeshStandardMaterial({color:'#fff3d6',emissive:'#ffd9a0',emissiveIntensity:0,roughness:.6}),
+ // Opal white lamp shade; it glows when the lamps are on.
+ opal:new THREE.MeshStandardMaterial({color:'#f6f3ea',emissive:'#ffe6bf',emissiveIntensity:0,roughness:.5}),
  seam:new THREE.MeshStandardMaterial({color:'#898477',roughness:1}),
  // Jumbo corduroy: ribs 18 mm apart that run across the width of the piece.
  cord:local(new THREE.MeshStandardMaterial({color:'#bb6440',map:ribs(false),bumpMap:ribs(true),bumpScale:2.2,roughness:.92}),'y'),
@@ -45,6 +47,10 @@ export function createFurnitureMaterials(){
 }
 // Dimensions of the two product pieces, in metres, as printed on their sheets.
 export const EXTENDING_TABLE={length:1.2,extendedLength:2.4,width:.9,leafWidth:.82,height:.76,top:.029,rail:.04,legs:.66};
+// Small round pedestal table, and the medium table lamp that stands on it: 40 cm across,
+// adjustable from 50 to 62 cm on a telescopic stem and shown part-way.
+export const SIDE_TABLE={diameter:.45,height:.50};
+export const TABLE_LAMP={diameter:.40,height:.56,lowest:.50,highest:.62};
 // Armless single chair that folds out into a bed, in broad corduroy on four turned legs.
 export const FOLDING_ARMCHAIR={width:.77,depth:.89,height:.80};
 // Dining chair: steel tube frame with arms, fabric seat and velvet backrest.
@@ -107,6 +113,24 @@ export function furnitureBuilder(materials){
  soft(g,0,c.seatHeight-.042,.0175,c.seatWidth,.042,c.seatDepth,seat,'upholstery',.02);
  const back=soft(g,0,c.height-c.backHeight,-.225,c.backWidth,c.backHeight,.05,velvet,'backrest',.022);back.rotation.x=-.1;
  return g;
+ }
+ // Table lamp after the medium Pipistrello (Gae Aulenti, 1965): a white lacquered foot
+ // that narrows to a steel telescopic stem, under an opal white shade whose ribs run out
+ // into four broad scalloped wings. 40 cm across; origin on the table top.
+ function tableLamp(){const g=new THREE.Group(),l=TABLE_LAMP,white=materials.ceramic||materials.linen,steel=materials.chrome||materials.metal,opal=materials.opal||materials.glow||materials.linen;
+ mesh(g,new THREE.LatheGeometry([[0,0],[.098,0],[.1,.008],[.092,.02],[.06,.06],[.036,.13],[.028,.2],[.026,.235],[0,.235]].map(([x,y])=>new THREE.Vector2(x,y)),36),white,[0,0,0],null);
+ rod(g,[0,.235,0],[0,.36,0],.014,.014,steel,null);rod(g,[0,.36,0],[0,l.height-.04,0],.01,.01,steel,null);
+ // The shade is turned as a thin shell, then drawn out into wings that dip at their tips.
+ const reach=l.diameter/2/1.11,top=l.height-.014,rim=l.height-.135,shell=new THREE.LatheGeometry([[.018,top],[.05,top-.01],[.1,top-.045],[.15,rim+.04],[reach,rim],[reach-.006,rim+.006],[.146,rim+.044],[.097,top-.051],[.049,top-.017],[.018,top-.008]].map(([x,y])=>new THREE.Vector2(x,y)),64),p=shell.attributes.position;
+ for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),r=Math.hypot(x,z),k=Math.min(1,r/reach),wing=Math.cos(4*Math.atan2(z,x)),grow=1+.11*k*k*wing;p.setXYZ(i,x*grow,p.getY(i)-.022*k*k*k*(.5+.5*wing),z*grow);}
+ shell.computeVertexNormals();mesh(g,shell,opal,[0,0,0],null);mesh(g,new THREE.SphereGeometry(.014,14,10),steel,[0,l.height-.014,0],null);
+ const light=new THREE.PointLight('#ffe6c4',0,6,1.7);light.position.set(0,rim+.03,0);light.userData.power=2.2;g.add(light);g.userData.lamp=light;return g;
+ }
+ // Small round pedestal table in green lacquer, with the table lamp standing on it.
+ function sideTableWithLamp(){const g=new THREE.Group(),t=SIDE_TABLE,lacquer=materials.metal.clone();lacquer.color.set('#3f6b52');lacquer.metalness=.1;lacquer.roughness=.32;
+ mesh(g,new THREE.CylinderGeometry(.15,.16,.014,40),lacquer,[0,.007,0],'frame');rod(g,[0,.014,0],[0,t.height-.018,0],.019,.019,lacquer,'frame');
+ mesh(g,new THREE.CylinderGeometry(t.diameter/2,t.diameter/2-.006,.018,56),lacquer,[0,t.height-.009,0],'frame');
+ const lamp=tableLamp();lamp.position.y=t.height;g.add(lamp);g.userData.lamp=lamp.userData.lamp;return g;
  }
  // Armchair after the owners' photographs and its stated size, 77 x 89 x 80 cm: a mattress
  // folded double as the seat, rolled over at the front, a slim reclined back, a loose
@@ -218,7 +242,7 @@ export function furnitureBuilder(materials){
  function books(){const g=new THREE.Group();[['#8a9a86',.24,.17,.028],['#c9b79a',.22,.16,.022],['#55646b',.19,.14,.03]].reduce((y,[colour,w,d,h],i)=>{const cover=materials.seam.clone();cover.color.set(colour);const book=soft(g,(i-1)*.012,y,0,w,h,d,cover,null,.004);book.rotation.y=(i-1)*.22;return y+h;},0);return g;}
  function bowl(){const g=new THREE.Group(),profile=[[0,0],[.07,0],[.15,.07],[.16,.085],[.145,.085],[.065,.02],[0,.02]].map(([x,y])=>new THREE.Vector2(x,y));mesh(g,new THREE.LatheGeometry(profile,28),materials.ceramic||materials.linen,[0,0,0],null);
  const fruit=materials.seam.clone();fruit.color.set('#d99a3f');fruit.roughness=.6;for(const [x,z] of [[-.05,.01],[.045,.03],[0,-.05]])mesh(g,new THREE.SphereGeometry(.04,14,10),fruit,[x,.06,z],null);return g;}
- return {sofa,loungeSofa,foldingArmchair,chair,armDiningChair,bed,table,extendingTable,glassCoffeeTable,wardrobe,stool,rug,plant,floorLamp,pendant,vase,books,bowl};
+ return {sofa,loungeSofa,foldingArmchair,tableLamp,sideTableWithLamp,chair,armDiningChair,bed,table,extendingTable,glassCoffeeTable,wardrobe,stool,rug,plant,floorLamp,pendant,vase,books,bowl};
 }
 // Each editable part gets private material instances; adjacent chairs never share tint.
 export function isolateFurnitureMaterials(object){const clones=new Map(),parts={};object.traverse(mesh=>{const part=mesh.userData.furniturePart;if(!mesh.isMesh||!part)return;const key=part+':'+mesh.material.uuid;if(!clones.has(key)){const m=cloneProjected(mesh.material);clones.set(key,m);(parts[part]??=[]).push({material:m,original:m.color.clone()});}mesh.material=clones.get(key);});return parts;}
