@@ -33,6 +33,12 @@ The model fills the window. A top bar holds the view tools (**Views**, **Walk**,
 
 The ball at the bottom right is a thumbstick: push it and the view keeps orbiting that way, release and it springs back. It also works as a compass. The N, E, S and W markers and the ▲ top marker follow the real camera, and tapping one brings that side to the front (▲ gives a top view). In walkthrough the ball turns your head instead. When it has keyboard focus, the arrow keys steer it.
 
+### Plan and kitchen (architect's PRO ind. 2)
+
+The model follows the architect's project plan (PRO ind. 2, 1:50), shown in the Plan tab. Room widths along the façade are 2.915, 2.695, 2.72 and 5.125 m with 10 cm partitions; the outer walls stand outside these dimension lines. The entry and bathroom box, its ceiling and the fitted joinery are 2.55 m high (designs saved with the former 2.90 m default load at 2.55 m).
+
+The kitchen follows the architect's views: oak base units 64 cm deep with a blue-grey linoleum worktop on a birch-ply edge, a 4 cm upstand and 5 × 5 cm white tiles up to sand-coloured wall cupboards, an undermount sink with a swan-neck tap, the induction hob with the oven under it, and an 86 × 184 cm peninsula against the window wall, 1 m in front of the run. The 64 cm deep tall cupboard facing the kitchen has three columns of handleless doors with full-height round oak pulls; the bookcase facing the living room has open shelves every 40 cm over four doors. The worktop and wall cupboard finishes can be changed under Finishes (Worktops, Kitchen · wall cupboards, Kitchen · splashback).
+
 ### Room names
 
 Room names and areas are hidden by default. Switch them on under **Display → Room names & areas**, or press **L**. The choice is remembered on the device.
@@ -67,7 +73,7 @@ A young woman, 1.65 m tall with long brown hair, stands by the kitchen island as
 
 Layout and material choices save in browser storage.
 
-Printed widths from the plan guide the model. The entry and bathroom box has a 2.90 m plasterboard ceiling; the kitchen/living area reaches 4.00 m with a main beam and timber joists. Beam section, joist spacing and furniture sizes are illustrative and should not be treated as survey dimensions.
+Printed widths from the plan guide the model. The entry and bathroom box has a 2.55 m plasterboard ceiling; the kitchen/living area reaches 4.00 m with a main beam and timber joists. Beam section, joist spacing and furniture sizes are illustrative and should not be treated as survey dimensions.
 
 The windows are drawn from a photograph of the rooms during the works, not from measurements. Their widths come from the plan; the glazing runs from about 0.90 m to 2.90 m above the floor. Each has two opening leaves with a grid of small panes at the top, a tall pane and a shorter one below; the wide windows (about 1.70 m) add a fixed side light at each end, the narrow ones (about 1.20 m) do not. The kitchen window has the same design but starts at 1.10 m, above the worktop. The pattern lives in `dist/window-pattern.js` and is reused on the façades in the introduction. The same goes for the person, the lamps, rugs and plants, the sun path and the plain ceilings over the bedrooms and hall.
 

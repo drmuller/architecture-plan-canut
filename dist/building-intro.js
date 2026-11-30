@@ -1,6 +1,6 @@
 import * as THREE from './vendor/three.module.js';
-import {boxProject,cloneProjected} from './surface-materials.js?v=4999fc5b7217';
-import {casementBars} from './window-pattern.js?v=4999fc5b7217';
+import {boxProject,cloneProjected} from './surface-materials.js?v=24ea52d680d3';
+import {casementBars} from './window-pattern.js?v=24ea52d680d3';
 
 // The apartment in its building: a corner block on the slopes of the Croix-Rousse,
 // second floor, long façade to the south and one window round the corner to the east.
@@ -80,7 +80,7 @@ const lit=(material,glow)=>{material.emissiveMap=glow;material.emissive=new THRE
 
 // ----- The building. Its plan follows the apartment: square to the street, the side
 // street running slightly off the perpendicular.
-const edge=z=>14.26-.3*z/8.673,S=8.888,N=S-SITE.depth,W=-.215,eastLength=Math.hypot(edge(N)-edge(S),SITE.depth),eastAngle=Math.atan2(SITE.depth,edge(N)-edge(S));
+const edge=z=>14.485-.3*z/8.673,S=9.103,N=S-SITE.depth,W=-.43,eastLength=Math.hypot(edge(N)-edge(S),SITE.depth),eastAngle=Math.atan2(SITE.depth,edge(N)-edge(S));
 const outline=points=>{const shape=new THREE.Shape();points.forEach(([x,z],i)=>i?shape.lineTo(x,-z):shape.moveTo(x,-z));shape.closePath();return shape;};
 const slab=(points,height,material)=>{const mesh=cast(new THREE.Mesh(new THREE.ExtrudeGeometry(outline(points),{depth:height,bevelEnabled:false}),material));mesh.rotation.x=-Math.PI/2;return mesh;};
 const render=heroMaterial({color:'#e9e6da'}),facadeOffset={polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2};
@@ -95,7 +95,7 @@ const storeys=[];
 for(let level=0;level<SITE.levels;level++){const module=new THREE.Group(),skin=level?typical:street;module.position.y=STREET+level*STOREY;module.userData.level=level;hero.add(module);storeys.push(module);
 if(level===SITE.level){
 // The apartment itself stands in for its part of this floor; only the rest is modelled.
-module.add(slab([[W,N],[edge(N),N],[edge(-.215),-.215],[7.29,-.215],[7.29,3.56],[2.5,3.56],[2.5,3.15],[W,3.15]],STOREY,render),sidePlane(skin.side,S+.3,eastLength));continue;}
+module.add(slab([[W,N],[edge(N),N],[edge(-.43),-.43],[7.29,-.43],[7.29,3.56],[2.5,3.56],[2.5,3.15],[W,3.15]],STOREY,render),sidePlane(skin.side,S+.3,eastLength));continue;}
 module.add(slab(footprint,STOREY,render),sidePlane(skin.side,0,eastLength));
 const front=new THREE.Mesh(new THREE.PlaneGeometry(frontWidth,STOREY),skin.front);front.position.set((W+edge(S))/2,STOREY/2,S+.05);front.receiveShadow=true;module.add(front);}
 // Blind bays near the corner continue the rhythm of the side façade across the apartment.
