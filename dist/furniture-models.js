@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import {boxProject,cloneProjected} from './surface-materials.js?v=57c7105876b8';
+import {boxProject,cloneProjected} from './surface-materials.js?v=a479390ee7f9';
 
 // Dimensions are metres. Bevels stay within the specified furniture envelope.
 export function softBoxGeometry(w,h,d,r=.03){
@@ -196,9 +196,9 @@ export function furnitureBuilder(materials){
  return g;}
  // Wardrobe in pale cream lacquer, as drawn for bedroom 1: four columns of flat doors in two
  // rows, on a recessed plinth.
- function lacquerWardrobe(w,d,h){const g=new THREE.Group(),lacquer=materials.metal.clone(),base=materials.metal.clone();lacquer.color.set('#e1ddcb');lacquer.metalness=0;lacquer.roughness=.45;base.color.set('#cfc9ae');base.metalness=0;base.roughness=.6;
+ function lacquerWardrobe(widths,d,h){const g=new THREE.Group(),w=widths.reduce((a,b)=>a+b,0),lacquer=materials.metal.clone(),base=materials.metal.clone();lacquer.color.set('#e1ddcb');lacquer.metalness=0;lacquer.roughness=.45;base.color.set('#cfc9ae');base.metalness=0;base.roughness=.6;
  soft(g,0,0,-.02,w-.04,.08,d-.08,base,'lacquer',.004);soft(g,0,.08,-.01,w,h-.08,d-.02,lacquer,'lacquer',.006);
- for(let i=0;i<4;i++)for(const [y0,y1] of [[.09,1.0],[1.004,h-.004]])soft(g,-w/2+(i+.5)*w/4,y0,d/2-.0095,w/4-.004,y1-y0,.019,lacquer,'lacquer',.003);return g;}
+ let x=-w/2;for(const width of widths){for(const [y0,y1] of [[.09,1.10],[1.104,h-.004]])soft(g,x+width/2,y0,d/2-.0095,width-.004,y1-y0,.019,lacquer,'lacquer',.003);x+=width;}return g;}
  function wardrobe(w,d){const g=new THREE.Group();soft(g,0,.08,0,w,2.6,d,materials.wood,'wood',.012);const count=Math.max(2,Math.round(w/.5));for(let i=0;i<count;i++){const x=-w/2+(i+.5)*w/count;soft(g,x,.10,d/2+.007,w/count-.007,2.56,.018,materials.wood,'wood',.006);rod(g,[x+w/count/2-.055,1.05,d/2+.035],[x+w/count/2-.055,1.23,d/2+.035],.006,.006,materials.metal,null);}soft(g,0,.01,0,w-.09,.075,d-.06,materials.metal,null,.01);return g;}
  // Counter stool after the supplied product sheet: 88 cm tall, 67 cm seat, 3 cm cushion,
  // 20 x 40 cm backrest, 48 x 51 cm leg footprint and footrest ring at 19.5 cm.

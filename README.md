@@ -39,11 +39,15 @@ The model follows the architect's project plan (PRO ind. 2, 1:50), shown in the 
 
 The kitchen follows the architect's views: oak base units 64 cm deep with a blue-grey linoleum worktop on a birch-ply edge, a 4 cm upstand and 5 × 5 cm white tiles up to sand-coloured wall cupboards, an undermount sink with a swan-neck tap, the induction hob with the oven under it, and an 86 × 184 cm peninsula against the window wall, 1 m in front of the run. The 64 cm deep tall cupboard facing the kitchen has three columns of handleless doors with full-height round oak pulls; the bookcase facing the living room has open shelves every 40 cm over four doors. The worktop and wall cupboard finishes can be changed under Finishes (Worktops, Kitchen · wall cupboards, Kitchen · splashback).
 
-### Bathrooms and WC (architect's views)
+### Bathrooms and WC (architect's plan and views)
 
-- **Bathroom (SDB):** sky-blue tiled floor, cream walls, the bath wall blue to 1.20 m and warm grey above with a blue corner strip; a 170 cm bath with a blue tiled panel, wall mixer and hand shower; an oak vanity with a pale-blue linoleum top, round vessel basin, wall spout and mixer, blue tiled upstand on three sides, tall mirror and globe light; a white towel ladder; the ML cupboard door has a full-height round oak pull.
-- **WC:** wall-hung pan and flush plate, white to 1.20 m with an oak cupboard above, terrazzo floor.
-- **Shower room (SDE, off bedroom 1):** bedroom 1 opens onto it: the separation is the cream lacquered wardrobe in front of a 2 m tiled wall, with an 82.5 cm opening beside it, and no wall above. Terracotta floor (running into the opening), cream tiles, a level white shower tray in the west recess with a wall mixer and overhead shower, a towel ladder on the pier, and an oak vanity in the middle recess with a dark linoleum top, vessel basin, wall spout, terracotta upstand, mirror and light bar.
+Positions come from the plan's written dimensions; colours and details from the architect's views.
+
+- **Box layout:** WC 118.5 cm | wall | ML cupboard 63.5 | 77.5 | bath 70 | 9 cm wall to the kitchen. A 19 cm lining stands in front of the north wall.
+- **Bathroom (SDB):** bath 70 × 160 along the kitchen wall with its mixer and hand shower at the north end; above the head of the bath the lining stops at 1.20 m, leaving a blue tiled niche. Cream tiles north and south, the bath wall blue to 1.20 m and warm grey above, sky-blue floor. Towel ladder (50 × 82 cm) on the north wall. The ML cupboard has a full-height oak door with a round pull. South of it, the 48 × 77 cm basin niche: oak cabinet, pale-blue top, vessel basin, wall spout and mixer, blue tiles 40 cm up on three sides, mirror and globe light, painted walls.
+- **WC:** 35 cm duct at the back, white to 1.20 m with an oak cupboard above, wall-hung pan, small hand basin on the east wall by the door, terrazzo floor.
+- **Shower room (SDE, off bedroom 1):** 0.98 m wide at the door, 1.20 m in front of the basin, 1.56 m in the shower. The 85.5 cm shower sits behind a 10 cm tiled wing wall with its entrance beside it, on a tray raised 10 cm; mixer and head on the wing wall. The vanity is 22 cm deep along the wall and runs back into a 58 cm recess under the basin (door, two drawers, door; dark linoleum top; terracotta tiles 30 cm up; mirror and light bar in the recess). A tall white cupboard fills the second recess. Towel ladder on the south wall. Cream tiles to 2.10 m, white above; terracotta floor.
+- **Bedroom 1:** open to the shower room above a 2.60 m wall. Against it stands the cream wardrobe (doors of 50, 50, 50 and 26 cm, 67 cm deep) between a 25 cm filler and a 7 cm end wall; the 82.5 cm gap beside it is the way in. An oak ledge runs along the wall behind the bed.
 
 Every tile colour can be changed under Finishes. Finishes still at an earlier default take these colours; ones you chose are kept.
 
