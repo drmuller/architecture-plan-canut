@@ -1,0 +1,45 @@
+import * as THREE from './vendor/three.module.js';
+// Contact for the walking figure. Every solid in the model is reduced to an upright box
+// (centre, half sizes, heading, bottom and top); the figure is a circle on the plan that
+// is pushed out of any box standing in its way, and steps onto anything low.
+const corner=new THREE.Vector3(),centre=new THREE.Vector3(),axis=new THREE.Vector3();
+// The upright box of one mesh, from its geometry bounds and world matrix.
+export function footprintOf(mesh){
+const geometry=mesh.geometry;if(!geometry.boundingBox)geometry.computeBoundingBox();const b=geometry.boundingBox,m=mesh.matrixWorld,e=m.elements;
+let y0=Infinity,y1=-Infinity,x0=Infinity,x1=-Infinity,z0=Infinity,z1=-Infinity;
+for(const x of [b.min.x,b.max.x])for(const y of [b.min.y,b.max.y])for(const z of [b.min.z,b.max.z]){corner.set(x,y,z).applyMatrix4(m);y0=Math.min(y0,corner.y);y1=Math.max(y1,corner.y);x0=Math.min(x0,corner.x);x1=Math.max(x1,corner.x);z0=Math.min(z0,corner.z);z1=Math.max(z1,corner.z);}
+// Upright meshes keep their own heading; tilted ones fall back to their world bounds.
+const sy=Math.hypot(e[4],e[5],e[6]);
+if(sy>0&&Math.abs(e[5]/sy)>.995){const sx=Math.hypot(e[0],e[2]),sz=Math.hypot(e[8],e[10]);b.getCenter(centre).applyMatrix4(m);
+return {x:centre.x,z:centre.z,hx:(b.max.x-b.min.x)/2*sx,hz:(b.max.z-b.min.z)/2*sz,cos:e[0]/(sx||1),sin:e[2]/(sx||1),y0,y1,r:Math.hypot((b.max.x-b.min.x)/2*sx,(b.max.z-b.min.z)/2*sz)};}
+return {x:(x0+x1)/2,z:(z0+z1)/2,hx:(x1-x0)/2,hz:(z1-z0)/2,cos:1,sin:0,y0,y1,r:Math.hypot((x1-x0)/2,(z1-z0)/2)};
+}
+// Sort boxes into what blocks a body (anything between shin and shoulder height) and what
+// is low enough to step on. Heights are measured from the floor the figure stands on.
+export function sortBoxes(boxes,{step=.26,shoulder=1.45}={}){
+const blocking=[],low=[];for(const box of boxes){if(box.hx<1e-4&&box.hz<1e-4)continue;if(box.y1<=step){if(box.y1>.03)low.push(box);}else if(box.y0<shoulder)blocking.push(box);}return {blocking,low};
+}
+// Push a circle out of every box it overlaps. Returns the corrected position and whether
+// anything was touched. A few passes settle corners where two boxes meet.
+export function resolveCircle(x,z,radius,boxes,passes=4){
+let touched=false;
+for(let pass=0;pass<passes;pass++){let moved=false;
+for(const b of boxes){const dx=x-b.x,dz=z-b.z;if(Math.abs(dx)>b.r+radius||Math.abs(dz)>b.r+radius)continue;
+// Into the box's own frame: u runs along its width, v along its depth.
+const u=dx*b.cos+dz*b.sin,v=-dx*b.sin+dz*b.cos,cu=Math.max(-b.hx,Math.min(b.hx,u)),cv=Math.max(-b.hz,Math.min(b.hz,v));let pu=u-cu,pv=v-cv;const distance=Math.hypot(pu,pv);
+if(distance>=radius)continue;let push;
+if(distance>1e-7){push=(radius-distance)/distance;pu*=push;pv*=push;}
+// The centre is inside the box: leave by the nearest face.
+else{const left=b.hx-Math.abs(u),front=b.hz-Math.abs(v);if(left<front){pu=(u<0?-1:1)*(left+radius);pv=0;}else{pu=0;pv=(v<0?-1:1)*(front+radius);}}
+x+=pu*b.cos-pv*b.sin;z+=pu*b.sin+pv*b.cos;moved=touched=true;}
+if(!moved)break;}
+return {x,z,touched};
+}
+// Height of the floor under a point: the top of the highest low box that contains it.
+export function floorHeight(x,z,low,margin=.05){
+let height=0;for(const b of low){const dx=x-b.x,dz=z-b.z,u=dx*b.cos+dz*b.sin,v=-dx*b.sin+dz*b.cos;if(Math.abs(u)<=b.hx+margin&&Math.abs(v)<=b.hz+margin)height=Math.max(height,b.y1);}return height;
+}
+// Shortest way to turn from one heading to another, in radians.
+export function turnToward(from,to,maxStep){const d=Math.atan2(Math.sin(to-from),Math.cos(to-from));return from+Math.max(-maxStep,Math.min(maxStep,d));}
+// Where the third-person camera sits: behind and above the figure, at a distance.
+export function chaseCamera(target,yaw,pitch,distance){axis.set(-Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch));return {x:target.x+axis.x*distance,y:target.y+axis.y*distance,z:target.z+axis.z*distance};}

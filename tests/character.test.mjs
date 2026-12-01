@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import * as THREE from '../dist/vendor/three.module.js';
-import {buildCharacter,setCharacterPose,CHARACTER_HEIGHT,CHARACTER_POSES} from '../dist/character-model.js';
+import {buildCharacter,setCharacterPose,animateCharacter,gaitPose,CHARACTER_HEIGHT,CHARACTER_POSES} from '../dist/character-model.js';
 import {isolateFurnitureMaterials,applyFurnitureColours} from '../dist/furniture-models.js';
 import {validateDesign,designFingerprint} from '../dist/design-format.js';
 const material=colour=>new THREE.MeshStandardMaterial({color:colour});
@@ -19,7 +19,7 @@ const hairColour=new THREE.Color('#4a2c1b').getHSL({});assert.ok(hairColour.h<.1
 assert.ok(shown('shoes').max.z>.12);assert.ok(shown('shoes').max.y<.13);assert.ok(shown('skin').max.y>1.6);
 const parts=isolateFurnitureMaterials(person);assert.deepEqual(Object.keys(parts).sort(),['bottoms','hair','shoes','skin','top']);
 person.traverse(mesh=>{if(mesh.isMesh){assert.ok(mesh.castShadow&&mesh.receiveShadow);for(const value of mesh.geometry.attributes.position.array)assert.ok(Number.isFinite(value));}});
-let triangles=0;person.children[0].traverse(mesh=>{if(mesh.isMesh)triangles+=(mesh.geometry.index?mesh.geometry.index.count:mesh.geometry.attributes.position.count)/3;});assert.ok(triangles<40000,'light enough for phones: '+triangles);
+let triangles=0;person.children[0].traverse(mesh=>{if(mesh.isMesh)triangles+=(mesh.geometry.index?mesh.geometry.index.count:mesh.geometry.attributes.position.count)/3;});assert.ok(triangles<45000,'light enough for phones: '+triangles);
 // Clothes and hair recolour independently and restore.
 applyFurnitureColours(parts,{top:'#7b8d78',hair:'#2a1a12'});assert.equal(parts.top[0].material.color.getHexString(),'7b8d78');assert.equal(parts.hair[0].material.color.getHexString(),'2a1a12');assert.equal(parts.bottoms[0].material.color.getHexString(),'5d7896');
 applyFurnitureColours(parts);assert.equal(parts.top[0].material.color.getHexString(),'efe6d6');
@@ -35,4 +35,14 @@ assert.deepEqual(validateDesign(JSON.parse(JSON.stringify(styled)),spec),styled)
 assert.equal(designFingerprint(design),designFingerprint({...design,figure:undefined}),'designs without a pose keep their fingerprint');
 for(const figure of [{pose:'fly'},{},'sit',null])assert.throws(()=>validateDesign({...design,figure},spec));
 assert.throws(()=>validateDesign({...design,furnitureColours:{person:{eyes:'#000000'}}},spec));
+// The figure is one rig: walking keeps a foot on the floor, swings opposite arm and leg,
+// and a run takes longer strides than a walk.
+setCharacterPose(person,'stand');const rig=person.userData.rig;assert.ok(rig&&rig.legs.length===2&&rig.arms.length===2);
+for(const pace of [0,1])for(let i=0;i<16;i++){const phase=i/16*Math.PI*2;animateCharacter(person,{time:i*.1,moving:1,pace,phase});const b=shown();assert.ok(b.min.y>-.03&&b.min.y<(pace?.12:.03),'feet at the floor at phase '+i+' pace '+pace+': '+b.min.y);assert.ok(b.max.y>1.35&&b.max.y<1.72,'height while moving '+b.max.y);
+ person.traverse(o=>{if(o.isObject3D)for(const v of [o.quaternion.x,o.quaternion.y,o.quaternion.z,o.quaternion.w,o.position.y])assert.ok(Number.isFinite(v));});}
+const stride=gaitPose(Math.PI/2,0);assert.ok(stride.legs[0].thigh[0]<0&&stride.legs[1].thigh[0]>stride.legs[0].thigh[0],'legs alternate');assert.ok(stride.arms[0].upper[0]>0&&stride.arms[1].upper[0]<0,'arm swings against its leg');
+assert.ok(Math.abs(gaitPose(Math.PI/2,1).legs[0].thigh[0])>Math.abs(stride.legs[0].thigh[0]),'running strides are longer');
+// Sitting adapts to the seat height; standing still breathes without leaving the floor.
+animateCharacter(person,{sitting:1,seat:.67});const high=shown().max.y;animateCharacter(person,{sitting:1,seat:.40});assert.ok(high-shown().max.y>.2,'seat height is followed');assert.equal(person.userData.pose,'sit');
+animateCharacter(person,{time:3});assert.equal(person.userData.pose,'stand');assert.ok(Math.abs(shown().min.y)<.01);
 console.log('PASS: 1.65 m figure with long brown hair, shown pose only, independent recolouring, sitting pose, saved colours and pose');

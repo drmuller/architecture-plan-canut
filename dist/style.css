@@ -217,6 +217,18 @@ details .range-label{margin:14px 0 2px;font-size:13px}
 .wide.danger{background:#fbf1ee;border-color:#eccfc6;color:#a2452c}
 #bar-delete{color:#a2452c}
 #bar-group.active{background:var(--green);color:#fff}
+/* Play mode: third-person walk. */
+body.playing .view-slider,body.playing .hint-chip,body.playing .float-bar,body.playing .cut-bar,body.playing #labels,body.playing #handles,body.playing .panel-toggle{display:none}
+#play-hud{position:absolute;inset:0;z-index:6;pointer-events:none}
+#play-hud>*{pointer-events:auto}
+#move-stick{position:absolute;left:22px;bottom:22px;width:128px;height:128px;border-radius:50%;background:rgba(255,255,255,.5);box-shadow:inset 0 0 0 1px rgba(40,60,40,.2),0 4px 18px rgba(31,46,27,.14);touch-action:none;display:none}
+#move-stick b{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(31,46,27,.3)}
+@media(pointer:coarse){#move-stick{display:block}#play-action kbd{display:none}}
+#play-action{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border:0;border-radius:23px;background:#2c3a30;color:#fff;font-size:15px;font-weight:500;box-shadow:var(--shadow);white-space:nowrap}
+#play-action[hidden]{display:none}
+#play-action kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:6px;background:#fff;color:#2c3a30;font:600 13px/1 inherit}
+#play-exit{position:absolute;left:14px;top:14px;height:40px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:#fff;font-weight:500;box-shadow:var(--shadow)}
+#play-start[aria-pressed="true"]{background:var(--green);color:#fff}
 /* Camera scrollbars: turn along the bottom, height up the right side. */
 .view-slider{position:absolute;z-index:5;touch-action:none;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .view-slider i{position:absolute;border-radius:6px;background:rgba(255,255,255,.66);box-shadow:inset 0 0 0 1px rgba(40,60,40,.16)}
@@ -294,6 +306,7 @@ dialog>button:first-child{float:right;margin-bottom:10px;padding:8px 14px;border
 @media(max-width:1180px){.tool>span{display:none}.tool{padding:0 9px}.tool .chevron{margin-left:-2px}.cut-track input{width:150px}.cut-actions span{display:none}}
 /* Phones and narrow windows: the model fills the screen and the panel becomes a bottom sheet. */
 @media(max-width:850px){
+#move-stick{bottom:calc(var(--sheet) + 30px);left:12px}#play-action{bottom:calc(var(--sheet) + 172px)}
 :root{--bar:52px}
 .appbar{gap:6px;padding:0 8px 0 10px}
 .brand-name{display:none}

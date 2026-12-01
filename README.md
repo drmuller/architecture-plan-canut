@@ -51,6 +51,20 @@ Positions come from the plan's written dimensions; colours and details from the 
 
 Every tile colour can be changed under Finishes. Finishes still at an earlier default take these colours; ones you chose are kept.
 
+### Play: walk her through the apartment
+
+**Play** in the top bar puts you behind the figure, in third person. **W A S D** (Z Q S D on a French keyboard) or the arrow keys walk, **Shift** runs, dragging looks around, the wheel moves the camera closer or further, **E** acts on what is in reach and **Esc** leaves. On touch screens a stick at the bottom left walks (push it fully to run), dragging looks, and the action button shows what can be done.
+
+- **Contact:** she is stopped by walls, doors and furniture and slides along them; she steps up onto low things such as the shower tray. The camera comes closer rather than pass through a wall. Contact is rebuilt from the model, so moved or copied furniture counts.
+- **Actions:** open and close the room doors, the front door, the fridge (the tall kitchen column next to the worktop, with a freezer above), the two pantry columns, the oven and the washing-machine cupboard; extend or close the dining table; sit on chairs, stools, sofas, armchairs, beds and the toilet, and stand up again by walking away.
+- **The figure** is one jointed rig (`dist/character-model.js`): it walks, runs, idles and sits on seats of different heights. Contact maths is in `dist/play-physics.js`.
+
+Door states are not saved. Where she stands when you leave is.
+
+### Corridor and entry colours
+
+As on the architect's view from above: the corridor walls and its doors are deep red, the entry is yellow, and the entry has a three-door oak cupboard (151 cm) against the back of the bookcase. Each wall face can be recoloured under Finishes; faces you had already coloured are kept.
+
 ### Room names
 
 Room names and areas are hidden by default. Switch them on under **Display → Room names & areas**, or press **L**. The choice is remembered on the device.

@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import {softBoxGeometry} from './furniture-models.js?v=a479390ee7f9';
+import {softBoxGeometry} from './furniture-models.js?v=28a31cf9234b';
 
 // A young woman with long brown hair, 1.65 m tall, as a scale figure. Dimensions are
 // metres; she faces +z and stands on y = 0. Everything is built from lofted rings so the
@@ -80,71 +80,131 @@ top:new THREE.MeshStandardMaterial({color:'#efe6d6',bumpMap:knit,bumpScale:.6,ro
 bottoms:new THREE.MeshStandardMaterial({color:'#5d7896',map:denim,roughness:.86}),
 shoes:new THREE.MeshStandardMaterial({color:'#f3f1ea',roughness:.55}),
 sole:new THREE.MeshStandardMaterial({color:'#d8c7a4',roughness:.8}),
-eye:new THREE.MeshStandardMaterial({color:'#2c1a11',roughness:.18}),
+eye:new THREE.MeshStandardMaterial({color:'#1b120d',roughness:.18}),
+iris:new THREE.MeshStandardMaterial({color:'#6b4a2c',roughness:.25}),
+blush:new THREE.MeshStandardMaterial({color:'#e59f8e',roughness:.7,transparent:true,opacity:.5}),
 white:new THREE.MeshStandardMaterial({color:'#f6f3ee',roughness:.3}),
 lips:new THREE.MeshStandardMaterial({color:'#b9676a',roughness:.45})
 };
 }
 
+// Joint angles in radians. Legs and arms: negative x-rotation swings the limb forward.
 const POSE={
-stand:{hip:HIP,lean:0,legs:[{thigh:[0,.035],shin:0},{thigh:[-.12,.035],shin:.2}],arms:[{upper:[.03,.1],fore:-.2},{upper:[-.07,.11],fore:-.34}],head:[.02,.16]},
-sit:{hip:.56,lean:-.03,legs:[{thigh:[-1.27,.05],shin:1.27},{thigh:[-1.27,.05],shin:1.27}],arms:[{upper:[-.42,.1],fore:-.95},{upper:[-.42,.1],fore:-.95}],head:[.04,-.1]}
+stand:{hip:HIP,lean:0,twist:0,legs:[{thigh:[0,.035],shin:0},{thigh:[-.12,.035],shin:.2}],arms:[{upper:[.03,.1],fore:-.2},{upper:[-.07,.11],fore:-.34}],head:[.02,.16]},
+sit:{hip:.56,lean:-.03,twist:0,legs:[{thigh:[-1.27,.05],shin:1.27},{thigh:[-1.27,.05],shin:1.27}],arms:[{upper:[-.42,.1],fore:-.95},{upper:[-.42,.1],fore:-.95}],head:[.04,-.1]}
 };
-function figure(materials,pose){
-const P=POSE[pose],root=new THREE.Group();root.name=pose;
+const UP=new THREE.Vector3(0,1,0),RIGHT=new THREE.Vector3(1,0,0),qa=new THREE.Quaternion(),qb=new THREE.Quaternion(),probe=new THREE.Vector3();
+// One jointed figure. Every limb hangs from a group, so a pose is only a set of angles.
+function figure(materials){
+const root=new THREE.Group(),rig={root,legs:[],arms:[]};
 const add=(parent,geometry,material,part)=>{const mesh=new THREE.Mesh(geometry,material);mesh.castShadow=mesh.receiveShadow=true;mesh.userData.solid=true;if(part)mesh.userData.furniturePart=part;parent.add(mesh);return mesh;};
 const ball=(parent,r,material,part,x=0,y=0,z=0,scale=[1,1,1])=>{const mesh=add(parent,new THREE.SphereGeometry(r,18,14),material,part);mesh.position.set(x,y,z);mesh.scale.set(...scale);return mesh;};
-const hips=new THREE.Group();hips.position.y=P.hip;root.add(hips);
+const ring=(parent,radius,tube,material,part,y,scale=[1,1,1],z=0)=>{const mesh=add(parent,new THREE.TorusGeometry(radius,tube,8,28),material,part);mesh.rotation.x=Math.PI/2;mesh.position.set(0,y,z);mesh.scale.set(scale[0],scale[1],1);mesh.userData.solid=false;return mesh;};
+const hips=rig.hips=new THREE.Group();hips.position.y=HIP;root.add(hips);
 // Everything above is authored at standing height, then hung from the hips.
-const body=new THREE.Group();body.position.y=-HIP;body.rotation.x=P.lean;hips.add(body);
-add(body,loft([[.775,.058,.052,-.002],[.8,.148,.098,-.006],[.86,.176,.113,-.011],[.93,.164,.105,-.008],[1,.136,.093,-.002],[1.04,.124,.087]]),materials.bottoms,'bottoms');
-add(body,loft([[.945,.166,.12,-.007],[.955,.171,.123,-.007],[.99,.16,.114,-.005],[1.05,.136,.101],[1.12,.137,.105,.002],[1.2,.147,.116,.009],[1.26,.151,.113,.006],[1.32,.146,.099],[1.365,.134,.087,-.002],[1.395,.09,.068,-.002],[1.418,.056,.054,.002]],26),materials.top,'top');
-add(body,loft([[1.4,.043,.043,.004],[1.44,.039,.04,.008],[1.48,.04,.042,.012]],16),materials.skin,'skin');
+const body=rig.body=new THREE.Group();body.position.y=-HIP;hips.add(body);
+// Jeans: hips and seat, a waistband, back pockets and a fly seam.
+add(body,loft([[.775,.058,.052,-.002],[.8,.146,.098,-.006],[.86,.172,.114,-.012],[.93,.16,.104,-.008],[1,.132,.091,-.002],[1.04,.121,.086]]),materials.bottoms,'bottoms');
+ring(body,.118,.011,materials.bottoms,'bottoms',1.035,[1,.72]);
+for(const side of [-1,1]){const pocket=add(body,softBoxGeometry(.078,.085,.008,.004),materials.bottoms,'bottoms');pocket.position.set(side*.072,.9,-.116);pocket.rotation.set(.1,side*-.32,0);pocket.userData.solid=false;}
+// Jumper: a soft knit with shoulders that run into the sleeves, ribbed hem and collar.
+add(body,loft([[.945,.158,.116,-.007],[.955,.163,.119,-.007],[.99,.152,.11,-.005],[1.05,.127,.097],[1.12,.129,.102,.002],[1.2,.142,.115,.01],[1.26,.149,.112,.007],[1.31,.158,.1],[1.35,.168,.09,-.002],[1.378,.15,.08,-.003],[1.4,.092,.066,-.002],[1.42,.056,.054,.002]],28),materials.top,'top');
+ring(body,.158,.012,materials.top,'top',.952,[1,.73],-.007);ring(body,.05,.011,materials.top,'top',1.418,[1,.98],.003);
+add(body,loft([[1.4,.04,.041,.004],[1.44,.036,.038,.008],[1.485,.037,.04,.012]],16),materials.skin,'skin');
 // Head: skull, features and hair turn together.
-const head=new THREE.Group();head.position.set(0,1.44,.008);head.rotation.set(P.head[0],P.head[1],0,'YXZ');body.add(head);const skull=new THREE.Group();skull.position.set(0,-1.44,-.008);head.add(skull);
-add(skull,loft(HEAD,26),materials.skin,'skin');
+const head=rig.head=new THREE.Group();head.position.set(0,1.44,.008);head.rotation.order='YXZ';body.add(head);const skull=new THREE.Group();skull.position.set(0,-1.44,-.008);head.add(skull);
+add(skull,loft(HEAD,30),materials.skin,'skin');
+const iris=materials.iris||materials.eye;
 for(const side of [-1,1]){
-const x=side*.0305,y=1.549,z=faceZ(x,y);
-ball(skull,.0108,materials.white,null,x,y,z-.0046,[1.22,.86,.55]);ball(skull,.0068,materials.eye,null,x,y-.0004,z-.0009,[1,1,.5]);ball(skull,.0018,materials.white,null,x+.002,y+.0026,z+.0025);
-// Upper lash line and brow.
-const lash=add(skull,new THREE.CapsuleGeometry(.0014,.019,4,8),materials.eye);lash.position.set(x+side*.001,y+.0092,z-.0012);lash.rotation.set(0,side*.28,Math.PI/2);
-const brow=add(skull,new THREE.CapsuleGeometry(.0022,.025,4,8),materials.hair,'hair');brow.position.set(side*.0325,1.5815,faceZ(side*.0325,1.5815)+.0003);brow.rotation.set(0,side*.3,Math.PI/2+side*.05);
-ball(skull,.014,materials.skin,'skin',side*.0735,1.535,-.004,[.45,1,.7]);
+const x=side*.0308,y=1.549,z=faceZ(x,y);
+// Eye: white, brown iris, pupil and a highlight, under a fine lash line and a soft brow.
+ball(skull,.0112,materials.white,null,x,y,z-.0048,[1.24,.88,.55]);ball(skull,.0066,iris,null,x,y-.0002,z-.0006,[1,1,.45]);ball(skull,.0033,materials.eye,null,x,y-.0002,z+.0014,[1,1,.4]);ball(skull,.0017,materials.white,null,x+.0022,y+.0027,z+.0029);
+const lash=add(skull,new THREE.CapsuleGeometry(.0013,.02,4,8),materials.eye);lash.position.set(x+side*.001,y+.0094,z-.0012);lash.rotation.set(0,side*.28,Math.PI/2+side*-.06);
+const brow=add(skull,new THREE.CapsuleGeometry(.0019,.026,4,8),materials.hair,'hair');brow.position.set(side*.0325,1.5825,faceZ(side*.0325,1.5825)+.0003);brow.rotation.set(0,side*.3,Math.PI/2+side*.09);
+ball(skull,.0145,materials.skin,'skin',side*.0735,1.535,-.005,[.44,1,.68]);
 }
-ball(skull,.009,materials.skin,'skin',0,1.514,faceZ(0,1.514)-.0005,[.75,1.15,.85]);
-ball(skull,.011,materials.lips,null,0,1.4775,faceZ(0,1.4775)-.0038,[1,.32,.5]);
-const smile=add(skull,new THREE.TorusGeometry(.019,.0026,6,14,Math.PI*.42),materials.lips);smile.position.set(0,1.5,faceZ(.012,1.481)+.0006);smile.rotation.z=-Math.PI/2-Math.PI*.21;smile.userData.solid=false;
+// A small nose and soft lips with a hint of a smile.
+ball(skull,.0085,materials.skin,'skin',0,1.515,faceZ(0,1.515)-.001,[.72,1.1,.85]);ball(skull,.0045,materials.skin,'skin',0,1.535,faceZ(0,1.535)-.0025,[.8,2.2,.7]);
+ball(skull,.0102,materials.lips,null,0,1.4795,faceZ(0,1.4795)-.0046,[1.12,.3,.5]);ball(skull,.0105,materials.lips,null,0,1.4745,faceZ(0,1.4745)-.0052,[.98,.36,.5]);
+const smile=add(skull,new THREE.TorusGeometry(.019,.0022,6,14,Math.PI*.42),materials.lips);smile.position.set(0,1.4995,faceZ(.012,1.481)+.0004);smile.rotation.z=-Math.PI/2-Math.PI*.21;smile.userData.solid=false;
 add(skull,hairGeometry(),materials.hair,'hair').userData.solid=false;
-for(const [index,side] of [-1,1].entries()){
-const arm=P.arms[index],shoulder=new THREE.Group();shoulder.position.set(side*.156,1.34,-.006);shoulder.rotation.set(arm.upper[0],0,side*arm.upper[1]);body.add(shoulder);
-add(shoulder,loft([[-.275,.036,.037],[-.14,.04,.042],[-.05,.044,.046],[0,.045,.047],[.028,.037,.039],[.044,.02,.021]],16),materials.top,'top');
-const elbow=new THREE.Group();elbow.position.y=-.275;elbow.rotation.x=arm.fore;shoulder.add(elbow);
-ball(elbow,.0365,materials.top,'top');add(elbow,loft([[-.245,.0275,.0285],[-.2,.029,.03],[-.08,.034,.035],[0,.036,.037]],16),materials.top,'top');
+for(const side of [-1,1]){
+const shoulder=new THREE.Group();shoulder.position.set(side*.158,1.335,-.006);body.add(shoulder);
+// The sleeve cap sits inside the jumper, so the shoulder reads as one soft line.
+ball(shoulder,.05,materials.top,'top',side*-.006,-.004,0,[.92,1.08,1]);
+add(shoulder,loft([[-.275,.035,.036],[-.14,.039,.041],[-.05,.043,.045],[0,.044,.046]],16),materials.top,'top');
+const elbow=new THREE.Group();elbow.position.y=-.275;shoulder.add(elbow);
+ball(elbow,.0355,materials.top,'top');add(elbow,loft([[-.235,.029,.03],[-.2,.03,.031],[-.08,.033,.034],[0,.035,.036]],16),materials.top,'top');
+ring(elbow,.029,.0075,materials.top,'top',-.235,[1,1.03]);
 const hand=new THREE.Group();hand.position.y=-.245;hand.rotation.set(-.12,0,side*-.06);elbow.add(hand);
-add(hand,loft([[-.166,.006,.012,.004],[-.15,.0085,.021,.004],[-.112,.0115,.031,.003],[-.07,.013,.037],[-.03,.0135,.035],[0,.0155,.022]],14),materials.skin,'skin');
-const thumb=add(hand,new THREE.CapsuleGeometry(.0085,.04,4,8),materials.skin,'skin');thumb.position.set(side*-.004,-.062,.036);thumb.rotation.x=.5;
+// Palm, four slightly curled fingers and a thumb.
+add(hand,loft([[-.085,.0105,.034,.002],[-.05,.0125,.037],[-.02,.0125,.031],[0,.015,.022]],14),materials.skin,'skin');
+for(let f=0;f<4;f++){const z=-.026+f*.0172,length=[.058,.068,.064,.05][f],knuckle=new THREE.Group();knuckle.position.set(0,-.084,z);knuckle.rotation.z=side*(.22+f*.05);hand.add(knuckle);
+const first=add(knuckle,new THREE.CapsuleGeometry(.0072,length*.5,4,8),materials.skin,'skin');first.position.y=-length*.28;const tipJoint=new THREE.Group();tipJoint.position.y=-length*.56;tipJoint.rotation.z=side*.42;knuckle.add(tipJoint);const tip=add(tipJoint,new THREE.CapsuleGeometry(.0064,length*.34,4,8),materials.skin,'skin');tip.position.y=-length*.2;}
+const thumb=add(hand,new THREE.CapsuleGeometry(.0082,.038,4,8),materials.skin,'skin');thumb.position.set(side*-.008,-.05,.04);thumb.rotation.set(.62,0,side*-.25);
+rig.arms.push({shoulder,elbow,side});
 }
-for(const [index,side] of [-1,1].entries()){
-const leg=P.legs[index],hip=new THREE.Group();hip.position.set(side*.088,0,-.004);hip.rotation.set(leg.thigh[0],0,side*leg.thigh[1]);hips.add(hip);
-add(hip,loft([[-.405,.052,.054],[-.2,.068,.073],[-.06,.083,.087],[.01,.084,.088]],18),materials.bottoms,'bottoms');
-const knee=new THREE.Group();knee.position.y=-.405;knee.rotation.x=leg.shin;hip.add(knee);
-ball(knee,.0535,materials.bottoms,'bottoms');add(knee,loft([[-.372,.0365,.0385],[-.25,.04,.043,-.003],[-.1,.05,.054,-.006],[0,.052,.054]],18),materials.bottoms,'bottoms');
-add(knee,loft([[-.4,.027,.03],[-.36,.029,.032]],12),materials.skin,'skin');
-// Shoes stay flat on the floor whatever the knee does.
-const foot=new THREE.Group();foot.position.y=-.44;foot.quaternion.copy(hip.quaternion).multiply(knee.quaternion).invert().multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),side*.14));knee.add(foot);
-const upper=add(foot,softBoxGeometry(.092,.064,.25,.03),materials.shoes,'shoes');upper.position.set(0,.05,.048);
-const toe=add(foot,softBoxGeometry(.09,.05,.1,.024),materials.shoes,'shoes');toe.position.set(0,.04,.128);
+for(const side of [-1,1]){
+const hip=new THREE.Group();hip.position.set(side*.088,0,-.004);hips.add(hip);
+add(hip,loft([[-.405,.05,.053],[-.2,.066,.072],[-.06,.081,.086],[.01,.083,.088]],18),materials.bottoms,'bottoms');
+const knee=new THREE.Group();knee.position.y=-.405;hip.add(knee);
+ball(knee,.052,materials.bottoms,'bottoms');add(knee,loft([[-.365,.037,.039],[-.25,.039,.043,-.003],[-.1,.048,.053,-.006],[0,.051,.053]],18),materials.bottoms,'bottoms');
+// Turned-up hem, a bare ankle, then a trainer.
+ring(knee,.0375,.0075,materials.bottoms,'bottoms',-.362,[1,1.05]);
+add(knee,loft([[-.4,.026,.029],[-.355,.028,.031]],12),materials.skin,'skin');
+const foot=new THREE.Group();foot.position.y=-.44;knee.add(foot);
+const upper=add(foot,softBoxGeometry(.09,.06,.245,.03),materials.shoes,'shoes');upper.position.set(0,.05,.046);
+const toe=add(foot,softBoxGeometry(.09,.046,.1,.023),materials.shoes,'shoes');toe.position.set(0,.04,.128);
 const sole=add(foot,softBoxGeometry(.098,.026,.262,.011),materials.sole);sole.position.set(0,.013,.05);
-const collar=add(foot,new THREE.CylinderGeometry(.036,.04,.03,16),materials.shoes,'shoes');collar.position.set(0,.085,-.012);
+const collar=add(foot,new THREE.CylinderGeometry(.035,.04,.03,16),materials.shoes,'shoes');collar.position.set(0,.085,-.012);
+for(let i=0;i<4;i++){const lace=add(foot,new THREE.CapsuleGeometry(.003,.04,3,6),materials.sole);lace.position.set(0,.083-i*.004,.03+i*.022);lace.rotation.z=Math.PI/2;lace.userData.solid=false;}
+rig.legs.push({hip,knee,foot,side});
 }
-return root;
+return rig;
 }
-// Both poses share materials; only one is shown at a time.
+// Set every joint from a pose, keep the shoes level, and (when standing) rest the lower
+// foot on the floor so that a walking figure neither floats nor sinks.
+function applyPose(rig,P,ground=true){
+rig.hips.position.y=P.hip;rig.hips.rotation.set(0,P.twist||0,P.sway||0);rig.body.rotation.set(P.lean,-(P.twist||0)*1.6,-(P.sway||0)*.7);rig.head.rotation.set(P.head[0],P.head[1],0);
+rig.arms.forEach((arm,i)=>{const a=P.arms[i];arm.shoulder.rotation.set(a.upper[0],0,arm.side*a.upper[1]);arm.elbow.rotation.x=a.fore;});
+rig.legs.forEach((leg,i)=>{const l=P.legs[i];leg.hip.rotation.set(l.thigh[0],0,leg.side*l.thigh[1]);leg.knee.rotation.x=l.shin;
+qa.copy(leg.hip.quaternion).multiply(leg.knee.quaternion).invert();qb.setFromAxisAngle(UP,leg.side*.14);leg.foot.quaternion.copy(qa).multiply(qb);if(l.foot){qb.setFromAxisAngle(RIGHT,l.foot);leg.foot.quaternion.multiply(qb);}});
+if(!ground)return;
+rig.root.updateMatrixWorld(true);const base=rig.root.getWorldPosition(new THREE.Vector3()).y;let lowest=Infinity;for(const leg of rig.legs)for(const z of [-.08,.18])lowest=Math.min(lowest,leg.foot.localToWorld(probe.set(0,0,z)).y-base);
+// A stride lowers the hips a few centimetres at most; beyond that both feet are in the air.
+rig.hips.position.y-=Math.min(lowest,P.drop??.06);
+}
+const mix=(a,b,t)=>a+(b-a)*t;
+function blend(A,B,t){const pair=(p,q)=>[mix(p[0],q[0],t),mix(p[1],q[1],t)];return {drop:mix(A.drop??.06,B.drop??.06,t),hip:mix(A.hip,B.hip,t),lean:mix(A.lean,B.lean,t),twist:mix(A.twist||0,B.twist||0,t),sway:mix(A.sway||0,B.sway||0,t),head:pair(A.head,B.head),
+legs:A.legs.map((l,i)=>({thigh:pair(l.thigh,B.legs[i].thigh),shin:mix(l.shin,B.legs[i].shin,t),foot:mix(l.foot||0,B.legs[i].foot||0,t)})),arms:A.arms.map((a,i)=>({upper:pair(a.upper,B.arms[i].upper),fore:mix(a.fore,B.arms[i].fore,t)}))};}
+// Relaxed standing: weight even, with slow breathing and a small drift of the head.
+function idlePose(time){const breath=Math.sin(time*1.7),drift=Math.sin(time*.45);
+return {hip:HIP,lean:.012*breath,twist:.012*drift,sway:.01*drift,head:[.02+.012*breath,.1*Math.sin(time*.31)],legs:[{thigh:[.01,.04],shin:.02},{thigh:[-.03,.04],shin:.05}],arms:[{upper:[.03+.012*breath,.09],fore:-.16},{upper:[-.02-.012*breath,.09],fore:-.2}]};}
+// Walking or running. phase advances by 2π per stride; pace runs from 0 (stroll) to 1 (run).
+export function gaitPose(phase,pace=0){
+const swing=mix(.46,.74,pace),bend=mix(.95,1.6,pace),armSwing=mix(.42,.95,pace),elbowBase=mix(-.28,-1.35,pace);
+const leg=p=>{const s=Math.sin(p),lift=Math.max(0,Math.cos(p+.35));return {thigh:[-swing*s-mix(.04,.2,pace),.03],shin:.1+bend*Math.pow(lift,1.4)+mix(0,.25,pace)*Math.max(0,-s),foot:.22*Math.max(0,s)-.32*Math.max(0,Math.cos(p+1.9))};};
+const arm=p=>{const s=Math.sin(p);return {upper:[armSwing*s+mix(0,.1,pace),mix(.09,.16,pace)],fore:elbowBase-mix(.25,.3,pace)*Math.max(0,-s)};};
+return {drop:mix(.06,.17,pace),hip:HIP,lean:mix(.035,.2,pace),twist:mix(.07,.13,pace)*Math.sin(phase),sway:mix(.022,.03,pace)*Math.cos(phase),head:[mix(.0,-.1,pace),0],legs:[leg(phase),leg(phase+Math.PI)],arms:[arm(phase),arm(phase+Math.PI)]};}
+// Seated on a seat of the given height (the top of the cushion).
+function sitPose(seat=.47){const P=POSE.sit,drop=THREE.MathUtils.clamp((seat-.47)*1.9,-.5,.9);
+return {...P,hip:seat+.09,legs:P.legs.map(l=>({thigh:[l.thigh[0]+drop*.42,l.thigh[1]],shin:l.shin-drop*.42}))};}
+
+// One rigged figure; setCharacterPose gives the two still poses, animateCharacter the motion.
 export function buildCharacter(materials,pose='stand'){
-const character=new THREE.Group();character.name='Person';
-for(const name of CHARACTER_POSES)character.add(figure(materials,name));
+const character=new THREE.Group();character.name='Person';const rig=figure(materials);character.add(rig.root);character.userData.rig=rig;
 return setCharacterPose(character,pose);
 }
-export function setCharacterPose(character,pose){
-const next=CHARACTER_POSES.includes(pose)?pose:'stand';character.userData.pose=next;for(const child of character.children)child.visible=child.name===next;return character;
+export function setCharacterPose(character,pose,seat){
+const next=CHARACTER_POSES.includes(pose)?pose:'stand',rig=character.userData.rig;character.userData.pose=next;rig.root.name=next;
+applyPose(rig,next==='sit'?sitPose(seat):POSE.stand,next!=='sit');return character;
+}
+// Drive the figure for one frame. moving is 0-1 (how much of the gait shows), pace 0-1
+// (walk to run), phase the stride angle, look a head turn in radians.
+export function animateCharacter(character,{time=0,moving=0,pace=0,phase=0,look=0,sitting=0,seat=.47}={}){
+const rig=character.userData.rig;let P=idlePose(time);
+if(moving>.001)P=blend(P,gaitPose(phase,pace),Math.min(1,moving));
+if(sitting>.001)P=blend(P,sitPose(seat),Math.min(1,sitting));
+P.head=[P.head[0],P.head[1]*(1-Math.min(1,moving))+look];
+applyPose(rig,P,sitting<.999);character.userData.pose=sitting>.5?'sit':'stand';rig.root.name=character.userData.pose;return character;
 }
