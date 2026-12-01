@@ -8,7 +8,7 @@ import {SharedDesignSession} from '../dist/shared-session.js';
 
 const app=fs.readFileSync(new URL('../dist/app.js',import.meta.url),'utf8');
 const walls=[],architecture=new THREE.Group(),materials={},surfaceAliases={};
-const context=vm.createContext({THREE,architecture,walls,mainH:4,mats:{walls:new THREE.MeshStandardMaterial()},white:new THREE.MeshStandardMaterial(),glass:new THREE.MeshStandardMaterial(),surfaceAliases,architectWalls:new Set(),
+const context=vm.createContext({THREE,architecture,walls,mainH:4,mats:{walls:new THREE.MeshStandardMaterial()},white:new THREE.MeshStandardMaterial(),glass:new THREE.MeshStandardMaterial(),surfaceAliases,architectWalls:new Set(),wallGroups:{},
 addSurface(key){const material=new THREE.MeshStandardMaterial();material.userData.surfaceKey=key;materials[key]=material;return material;}});
 vm.runInContext(app.slice(app.indexOf('function box('),app.indexOf('function cyl(')),context);
 vm.runInContext(app.slice(app.indexOf('const anchors='),app.indexOf('const footprint=')),context);

@@ -61,6 +61,12 @@ Every tile colour can be changed under Finishes. Finishes still at an earlier de
 
 Door states are not saved. Where she stands when you leave is.
 
+### Selecting walls
+
+Clicking a wall selects a logical wall, not one small face: the whole corridor (all its walls and doors) at once, and elsewhere one wall of a room (for example the north wall of bedroom 2, with all its pieces). Shift-click adds or removes another wall. The older dot-to-dot Walk mode is no longer offered; Play replaces it.
+
+Other details: in the corridor the skirting, door reveals and wall ends are painted like the walls. The joinery round the entry box runs up past its white ceiling, so no white edge shows. The plaster ceilings (bedrooms, corridor, shower room) are 20 cm lower than the boards over the living room. In bedroom 1 the oak ledge behind the bed caps a 20 cm lining of the wall. The fridge is lined in white inside.
+
 ### Corridor and entry colours
 
 As on the architect's view from above: the corridor walls and its doors are deep red, the entry is yellow, and the entry has a three-door oak cupboard (151 cm) against the back of the bookcase. Each wall face can be recoloured under Finishes; faces you had already coloured are kept.
