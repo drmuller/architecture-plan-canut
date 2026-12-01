@@ -1,18 +1,18 @@
-import {createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=19895680427c';
-import {buildCharacter,createCharacterMaterials,setCharacterPose} from './character-model.js?v=19895680427c';
-import {nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=19895680427c';
-import {configureTiles,boxProject} from './surface-materials.js?v=19895680427c';
-import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=19895680427c';
-import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=19895680427c';
-import {createPipeline,tagSolids} from './render-pipeline.js?v=19895680427c';
-import {daylightFor,formatTime,compassPoint} from './daylight.js?v=19895680427c';
-import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=19895680427c';
-import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=19895680427c';
-import {createSectionCut,dragToTravel} from './section-cut.js?v=19895680427c';
-import {createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=19895680427c';
-import {createSlider,headingOf,polarOf,orbitTo,headingFromFraction,fractionFromHeading,heightFromFraction,fractionFromHeight,pedestal} from './view-sliders.js?v=19895680427c';
-import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=19895680427c';
-import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=19895680427c';
+import {createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=57c7105876b8';
+import {buildCharacter,createCharacterMaterials,setCharacterPose} from './character-model.js?v=57c7105876b8';
+import {nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=57c7105876b8';
+import {configureTiles,boxProject} from './surface-materials.js?v=57c7105876b8';
+import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=57c7105876b8';
+import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=57c7105876b8';
+import {createPipeline,tagSolids} from './render-pipeline.js?v=57c7105876b8';
+import {daylightFor,formatTime,compassPoint} from './daylight.js?v=57c7105876b8';
+import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=57c7105876b8';
+import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=57c7105876b8';
+import {createSectionCut,dragToTravel} from './section-cut.js?v=57c7105876b8';
+import {createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=57c7105876b8';
+import {createSlider,headingOf,polarOf,orbitTo,headingFromFraction,fractionFromHeading,heightFromFraction,fractionFromHeight,pedestal} from './view-sliders.js?v=57c7105876b8';
+import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=57c7105876b8';
+import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=57c7105876b8';
 import * as THREE from 'three';
 import {OrbitControls} from './vendor/OrbitControls.js';
 const $=id=>document.getElementById(id), wrap=$('canvas-wrap'),query=new URLSearchParams(location.search);
@@ -27,14 +27,14 @@ const touchFirst=matchMedia('(pointer:coarse)').matches;
 // Rendering is on demand: anything that changes the picture calls invalidate().
 let renderFrames=3,shadowsDirty=true;
 function invalidate(shadows=true){renderFrames=Math.max(renderFrames,2);if(shadows)shadowsDirty=true;}
-const catalog=[{id:'paint',name:'Custom colour',desc:'Your chosen colour',color:'#ffffff',kind:'plain'},{id:'inox',name:'Brushed stainless steel',desc:'Inox · brushed metal with a 5 mm worktop edge',color:'#bec5c8',kind:'metal'},{id:'oak',name:'Natural oak',desc:'Warm, lightly grained timber',color:'#c7a776',kind:'wood'},{id:'walnut',name:'Smoked walnut',desc:'Deep brown, open timber grain',color:'#796047',kind:'wood'},{id:'honey',name:'Honey oak',desc:'Golden timber with a warm character',color:'#b68a50',kind:'wood'},{id:'chalk',name:'Chalk white',desc:'Soft, matt mineral white',color:'#f1efe5',kind:'plain'},{id:'sage',name:'Muted sage',desc:'Quiet, earthy green',color:'#929e83',kind:'plain'},{id:'clay',name:'Clay',desc:'Warm terracotta plaster',color:'#b77d63',kind:'plain'},{id:'stone',name:'Limestone',desc:'Fine, softly mottled mineral texture',color:'#ccc8b5',kind:'stone'},{id:'charcoal',name:'Charcoal',desc:'Dark, understated stone',color:'#485654',kind:'stone'},{id:'tile-blue',name:'Bathroom blue',desc:'Mid blue glazed tile, as drawn around the bath and basin',color:'#7d9cc4',kind:'plain'},{id:'tile-sky',name:'Sky blue',desc:'Light blue glazed tile, as drawn for the bathroom floor',color:'#93b1d6',kind:'plain'},{id:'tile-cream',name:'Cream',desc:'Warm off-white glazed tile',color:'#eeebdd',kind:'plain'},{id:'tile-grey',name:'Warm grey',desc:'Pale grey-beige glazed tile, as drawn above the bath',color:'#d5d1c1',kind:'plain'},{id:'lino',name:'Blue-grey linoleum',desc:'Matt furniture linoleum, as drawn for the worktops',color:'#56636a',kind:'plain'},{id:'sand',name:'Sand lacquer',desc:'Soft beige lacquer, as drawn for the wall cupboards',color:'#cfc4a3',kind:'plain'},{id:'blue',name:'Beam blue',desc:'Blue-grey, inspired by the 3D reference',color:'#7d9da5',kind:'plain'}];
+const catalog=[{id:'paint',name:'Custom colour',desc:'Your chosen colour',color:'#ffffff',kind:'plain'},{id:'inox',name:'Brushed stainless steel',desc:'Inox · brushed metal with a 5 mm worktop edge',color:'#bec5c8',kind:'metal'},{id:'oak',name:'Natural oak',desc:'Warm, lightly grained timber',color:'#c7a776',kind:'wood'},{id:'walnut',name:'Smoked walnut',desc:'Deep brown, open timber grain',color:'#796047',kind:'wood'},{id:'honey',name:'Honey oak',desc:'Golden timber with a warm character',color:'#b68a50',kind:'wood'},{id:'chalk',name:'Chalk white',desc:'Soft, matt mineral white',color:'#f1efe5',kind:'plain'},{id:'sage',name:'Muted sage',desc:'Quiet, earthy green',color:'#929e83',kind:'plain'},{id:'clay',name:'Clay',desc:'Warm terracotta plaster',color:'#b77d63',kind:'plain'},{id:'stone',name:'Limestone',desc:'Fine, softly mottled mineral texture',color:'#ccc8b5',kind:'stone'},{id:'charcoal',name:'Charcoal',desc:'Dark, understated stone',color:'#485654',kind:'stone'},{id:'tile-blue',name:'Bathroom blue',desc:'Mid blue glazed tile, as drawn around the bath and basin',color:'#7d9cc4',kind:'plain'},{id:'tile-sky',name:'Sky blue',desc:'Light blue glazed tile, as drawn for the bathroom floor',color:'#93b1d6',kind:'plain'},{id:'tile-cream',name:'Cream',desc:'Warm off-white glazed tile',color:'#eeebdd',kind:'plain'},{id:'tile-grey',name:'Warm grey',desc:'Pale grey-beige glazed tile, as drawn above the bath',color:'#d5d1c1',kind:'plain'},{id:'tile-terracotta',name:'Terracotta',desc:'Red-brown glazed tile, as drawn for the shower-room floor and basin',color:'#8e4535',kind:'plain'},{id:'lino',name:'Blue-grey linoleum',desc:'Matt furniture linoleum, as drawn for the worktops',color:'#56636a',kind:'plain'},{id:'sand',name:'Sand lacquer',desc:'Soft beige lacquer, as drawn for the wall cupboards',color:'#cfc4a3',kind:'plain'},{id:'blue',name:'Beam blue',desc:'Blue-grey, inspired by the 3D reference',color:'#7d9da5',kind:'plain'}];
 const defaults={mainbeam:{finish:'walnut',tint:'#ffffff',roughness:.9,scale:1},countertop:{finish:'lino',tint:'#ffffff',roughness:.7,scale:1},floor:{finish:'oak',tint:'#ffffff',roughness:.75,scale:1},walls:{finish:'chalk',tint:'#ffffff',roughness:.9,scale:1},joinery:{finish:'oak',tint:'#ffffff',roughness:.75,scale:1},beams:{finish:'walnut',tint:'#ffffff',roughness:.9,scale:1},stone:{finish:'stone',tint:'#ffffff',roughness:.8,scale:1},ceiling:{finish:'chalk',tint:'#ffffff',roughness:1,scale:1}};
 const surfaceMeta={},surfaceParents={},surfaceAliases={};let savedFinishes={};
 const furnitureParts=new Map();let furnitureColours={};
 // A saved finish that is exactly a former default was never chosen by anyone; the current
 // default (from the architect's drawings) replaces it.
 const formerDefaults={countertop:{finish:'inox',tint:'#ffffff',roughness:.25,scale:1},tile:{finish:'chalk',tint:'#ffffff',roughness:.65,scale:1}};
-const architectTiles=new Set(['sdb-north','sdb-east','sdb-south','sdb-west','sdb-floor','sdb-laundry-return']);
+const architectTiles=new Set(['sdb-north','sdb-east','sdb-south','sdb-west','sdb-floor','sdb-laundry-return','sde-north','sde-east','sde-south','sde-west','sde-floor','sde-recess-228','sde-recess-286','sde-recess-383']);
 function unchosen(key,value){const former=formerDefaults[key]||(architectTiles.has(key)?formerDefaults.tile:null);return !!former&&!!value&&['finish','tint','roughness','scale'].every(k=>String(value[k])===String(former[k]));}
 let state=structuredClone(defaults);try{const saved=savedFinishes=JSON.parse(localStorage.getItem('ivry-finishes-v1'));if(saved)for(const k in defaults)if(saved[k]&&catalog.some(f=>f.id===saved[k].finish)&&!unchosen(k,saved[k]))state[k]={...defaults[k],...saved[k]};}catch{}
 let recentColours=[];try{const saved=JSON.parse(localStorage.getItem('ivry-recent-colours-v1'));if(Array.isArray(saved))recentColours=saved.filter(c=>/^#[0-9a-f]{6}$/i.test(c)).slice(0,12);}catch{}
@@ -71,7 +71,7 @@ applyMaterial(key);mats[key].userData.surfaceKey=key;return mats[key];
 // Bathroom (SDB) colours after the architect's views: sky-blue floor, cream walls, the bath
 // wall blue to 1.20 m and warm grey above, blue round the bath and the basin.
 const sdbTile=finish=>({finish,tint:'#ffffff',roughness:.45,scale:1}),sdbColours={north:'tile-cream',east:'tile-grey',south:'tile-cream',west:'tile-cream',floor:'tile-sky'};
-for(const room of ['sdb','sde'])for(const face of ['north','east','south','west','floor'])addSurface(`${room}-${face}`,`${room==='sdb'?'Bathroom · SDB':'Shower room · SDE'} · ${face==='floor'?'floor':face+' wall'}${room==='sdb'&&face==='east'?' · above 1.20 m':''}`,{tile:true,axis:face==='floor'?'floor':['east','west'].includes(face)?'z':'x',group:room==='sdb'?'Bathroom · 5 × 5 cm tiles':'Shower room · 5 × 5 cm tiles',initial:room==='sdb'?sdbTile(sdbColours[face]):null});
+for(const room of ['sdb','sde'])for(const face of ['north','east','south','west','floor'])addSurface(`${room}-${face}`,`${room==='sdb'?'Bathroom · SDB':'Shower room · SDE'} · ${face==='floor'?'floor':face+' wall'}${room==='sdb'&&face==='east'?' · above 1.20 m':''}`,{tile:true,axis:face==='floor'?'floor':['east','west'].includes(face)?'z':'x',group:room==='sdb'?'Bathroom · 5 × 5 cm tiles':'Shower room · 5 × 5 cm tiles',initial:sdbTile(room==='sdb'?sdbColours[face]:face==='floor'?'tile-terracotta':'tile-cream')});
 addSurface('sdb-blue','Bathroom · SDB · blue band, bath panel and basin splashback',{tile:true,axis:'z',group:'Bathroom · 5 × 5 cm tiles',initial:sdbTile('tile-blue')});
 Object.keys(state).forEach(applyMaterial);
 // Fixed fittings: lacquer and sanitaryware, brushed metal, water and window glass.
@@ -114,6 +114,8 @@ function slab(parent,points,top,thickness,mat){const shape=new THREE.Shape();poi
 polygon(architecture,footprint,0,mats.floor);slab(architecture,footprint,-.004,.25,basic('#b5b3a8',.95));
 polygon(architecture,[[X(1134),0],[X(1413),0],[eastFace(Z(571)),Z(571)],[X(1134),Z(571)]],.014,mats.stone);
 polygon(architecture,[[0,Z(563)],[X(228),Z(563)],[X(228),Z(600)],[X(286),Z(600)],[X(286),Z(563)],[X(383),Z(563)],[X(383),Z(600)],[X(566),Z(600)],[X(566),Z(710)],[0,Z(710)]],.018,mats['sde-floor']);
+// The shower-room tiles run on into the passage beside the bedroom-1 wardrobe.
+polygon(architecture,[[X(338.2)+.035,Z(710)],[X(420.5)-.05,Z(710)],[X(420.5)-.05,Z(774.6)],[X(338.2)+.035,Z(774.6)]],.018,mats['sde-floor']);
 polygon(architecture,[[X(936),0],[X(1130),0],[X(1130),Z(435)],[X(936),Z(435)]],.018,mats['sdb-floor']);
 polygon(architecture,[[X(828),0],[X(930),0],[X(930),Z(435)],[X(828),Z(435)]],.018,mats.stone);
 // Trim each wall solid from its original bottom; never scale the wall group.
@@ -180,7 +182,10 @@ w(1413,271,1386,1049,.43,4,[kitchenWindow],[1,0],mats.walls,false,[0,0]);
 const facadeWindows=[[172,327],[466,575],[676,786],[930,1080],[1178,1332]].map(([a,b])=>({at:X(a),width:X(b)-X(a),sill:WINDOW_SILL,height:WINDOW_HEAD-WINDOW_SILL,window:true}));w(151,1049,1386,1049,.43,4,facadeWindows,[0,1],mats.walls,false,[.43,.43]);
 // Bedroom partitions, corridor doors and the red entry / bathroom box.
 w(420.5,710,420.5,1049,.10);w(669.5,710,669.5,1049,.10);w(927.5,710,927.5,1049,.10);
-w(151,710,927.5,710,.10,4,[{at:X(335),width:X(416)-X(335),height:2.2},{at:X(572),width:X(661)-X(572),height:2.2},{at:X(682),width:X(751)-X(682),height:2.2}]);
+// Bedroom 1 is open to its shower room above a 2 m wall that backs the wardrobe; the 82.5 cm
+// gap beside the wardrobe is the way in. Further east the partition stays full height.
+w(151,710,335,710,.10,2.0);
+w(151,710,927.5,710,.10,4,[{at:0,width:X(416),height:4},{at:X(335),width:X(416)-X(335),height:2.2},{at:X(572),width:X(661)-X(572),height:2.2},{at:X(682),width:X(751)-X(682),height:2.2}]);
 w(566,600,566,710,.07,4,[{at:Z(628)-Z(600),width:.84,height:2.2}]);
 w(930,271,930,576,.07,boxH,[{at:Z(458),width:1.04,height:2.5}],null,mats.walls,true);
 w(827,435,930,435,.07,boxH,[{at:.035,width:X(913)-X(830),height:2.1}],null,mats.walls,true);
@@ -208,11 +213,13 @@ tileWall('sdb','laundry-return',[X(936),Z(358)+.025+skin],[X(997),Z(358)+.025+sk
 // The shower room follows the stepped outline of the old masonry.
 for(const [ax,az,bx,bz] of [[151,563,228,563],[228,563,228,600],[228,600,286,600],[286,600,286,563],[286,563,383,563],[383,563,383,600],[383,600,566,600]]){
 const a=[X(ax),Z(az)],b=[X(bx),Z(bz)],dx=b[0]-a[0],dz=b[1]-a[1],length=Math.hypot(dx,dz),offset=.10+skin;
-let face='north';if(az!==bz){face='recess-'+ax;addSurface('sde-'+face,'Shower room · SDE · recess return '+({228:'1',286:'2',383:'3'}[ax]),{tile:true,axis:'z',group:'Shower room · 5 × 5 cm tiles'});}
+let face='north';if(az!==bz){face='recess-'+ax;addSurface('sde-'+face,'Shower room · SDE · recess return '+({228:'1',286:'2',383:'3'}[ax]),{tile:true,axis:'z',group:'Shower room · 5 × 5 cm tiles',initial:sdbTile('tile-cream')});}
 tileWall('sde',face,[a[0]-dz/length*offset,a[1]+dx/length*offset],[b[0]-dz/length*offset,b[1]+dx/length*offset],4,[],false,[0,-1]);
 }
 tileWall('sde','west',[skin,Z(563)],[skin,Z(710)],4,[],false,[-1,0]);
-tileWall('sde','south',[0,Z(710)-.05-skin],[X(566),Z(710)-.05-skin],4,[{at:X(335),width:X(416)-X(335),height:2.2}]);
+tileWall('sde','south',[0,Z(710)-.05-skin],[X(335),Z(710)-.05-skin],2.0);tileWall('sde','south',[X(416),Z(710)-.05-skin],[X(566),Z(710)-.05-skin],4);
+// The wardrobe's 7 cm side wall, tiled on the passage side.
+w(338.2,710,338.2,774.6,.07,2.0);
 tileWall('sde','east',[X(566)-.035-skin,Z(600)],[X(566)-.035-skin,Z(710)],4,[{at:Z(628)-Z(600),width:.84,height:2.2}]);
 function makeCeilings(){for(const g of [roof,boxRoof,joists,beam,zones,dims,lamps,lampGlow]){while(g.children.length){const m=g.children.pop();m.traverse(o=>o.geometry?.dispose());m.parent=null;}}for(const l of dimensionLabels)l.el.remove();dimensionLabels.length=0;lampLights.length=0;
 const mainShape=[[X(931),0],[X(1413),0],[X(1386),Z(1049)],[X(931),Z(1049)]];
@@ -308,7 +315,7 @@ for(const column of [0,1])for(const half of [0,1]){const w=shelfW/4;box(bookcase
 for(let i=0;i<9;i++)box(bookcase.g,shelfLeft+.08+i*.065,.965,shelfFront-.09,.045,.23+rand()*.08,.15,basic(['#a59c83','#8b9c88','#bba88d'][i%3]));
 finishFurnitureSection(bookcase);
 function wardrobe(x,z,w,id,label,d=.6){piece(()=>detailedFurniture.wardrobe(w,d),x,z,0,id,label);}
-wardrobe(1,Z(740),2,'wardrobe-1','Bedroom 1 · wardrobe');wardrobe(3.8,Z(740),1.57,'wardrobe-2','Bedroom 2 · wardrobe');wardrobe(7.55,Z(740),1.85,'wardrobe-office','Office · wardrobe');
+piece(()=>detailedFurniture.lacquerWardrobe(X(335),.67,2.40),X(335)/2,Z(710)+.05+.335,0,'wardrobe-1','Bedroom 1 · wardrobe');wardrobe(3.8,Z(740),1.57,'wardrobe-2','Bedroom 2 · wardrobe');wardrobe(7.55,Z(740),1.85,'wardrobe-office','Office · wardrobe');
 function bed(x,z,w,d,rot,id,label){piece(()=>detailedFurniture.bed(w,d),x,z,rot,id,label);}
 bed(1.14,Z(912),1.6,2,Math.PI/2,'bed-1','Bedroom 1 · bed');bed(5.08,Z(952),.9,2,0,'bed-2','Bedroom 2 · bed');
 // The living-room sofa is the owners' three-seat lounge sofa (198 x 99 cm), back to the office wall.
@@ -420,7 +427,33 @@ const seat=cyl(wc,X(873),.40,front+.27,.19,.018,enamel);seat.scale.z=1.44;const 
 box(wc,X(919),.72,Z(417),.22,.10,.34,white);
 cyl(wc,X(919),.82,Z(417),.08,.005,water);
 cyl(wc,X(925),.82,Z(417),.012,.12,metal);
-box(furn,.50,.02,Z(642),.95,.08,.98,white);box(furn,.99,.10,Z(642),.015,2,.98,glass);box(furn,1.8,0,Z(625),1.1,.8,.50,mats.joinery);box(furn,1.8,.8,Z(625),1.1,.05,.52,white);cyl(furn,1.8,.85,Z(625),.22,.06,white);
+// Shower room (SDE) after the architect's views: terracotta floor, cream tiles, a level
+// white shower tray in the west recess, an oak vanity in the middle recess with a dark
+// linoleum top, vessel basin, wall spout, terracotta upstand, mirror and light bar, and a
+// towel ladder on the pier between them.
+{const sde=new THREE.Group();sde.name='SDE · fixed fittings';furn.add(sde);
+const terracottaTop=new THREE.MeshStandardMaterial({color:'#4b2e28',roughness:.7}),lightBar=new THREE.MeshStandardMaterial({color:'#f7f4ec',emissive:'#fff1d6',emissiveIntensity:.35,roughness:.5});
+addSurface('sde-upstand','Shower room · SDE · basin upstand',{tile:true,axis:'x',group:'Shower room · 5 × 5 cm tiles',initial:sdbTile('tile-terracotta')});
+addSurface('sde-upstand-sides','Shower room · SDE · basin upstand sides',{tile:true,axis:'z',group:'Shower room · 5 × 5 cm tiles',initial:sdbTile('tile-terracotta')});
+const back=Z(563)+.10+skin,front=Z(710)-.05-skin;
+// Shower: tray, mixer and head on the west wall.
+box(sde,X(228)/2,0,(back+front)/2,X(228)-.02,.035,front-back-.01,enamel);
+box(sde,skin+.03,1.05,(back+front)/2,.05,.06,.18,anthracite);cyl(sde,skin+.03,1.08,(back+front)/2,.011,1.0,anthracite);
+const shower=cyl(sde,.12,2.08,(back+front)/2,.11,.012,anthracite);shower.position.y=2.08;cyl(sde,.06,2.09,(back+front)/2,.008,.12,anthracite).rotation.z=Math.PI/2;
+// Towel ladder on the pier face.
+{const xc=(X(228)+X(286))/2,z=Z(600)+.10+skin+.06;for(const dx of[-.2,.2])box(sde,xc+dx,.70,z,.025,1.35,.025,white);for(let i=0;i<11;i++){const bar=cyl(sde,xc,.76+i*.12,z,.011,.38,white);bar.rotation.z=Math.PI/2;bar.position.set(xc,.76+i*.12,z);}}
+// Vanity filling the middle recess, standing proud of it.
+const x0=X(286)+.10+skin+.002,x1=X(383)-.10-skin-.002,depth=.52,zc=back+depth/2,xm=(x0+x1)/2;
+box(sde,xm,0,zc-.02,x1-x0-.02,.10,depth-.06,dark);box(sde,xm,.10,zc-.01,x1-x0,.72,depth-.02,mats.joinery);
+fronts(sde,x0,[(x1-x0)/2,(x1-x0)/2],.10,.82,back+depth-.0095,mats.joinery);box(sde,x0+(x1-x0)/4,.62,back+depth+.002,.30,.012,.006,dark);
+worktop(sde,x0,x1,back,back+depth,.85);sde.children.at(-1).material=terracottaTop;
+tileWall('sde','upstand',[x0,back+.003],[x1,back+.003],1.25,[],false);
+tileWall('sde','upstand-sides',[x0+.003,back],[x0+.003,back+depth],1.25,[],false);tileWall('sde','upstand-sides',[x1-.003,back],[x1-.003,back+depth],1.25,[],false);
+const basinProfile=[[0,.006],[.17,.006],[.18,.02],[.19,.14],[.2,.15],[.205,.14],[.196,.006],[.19,0],[0,0]].map(([r,y])=>new THREE.Vector2(r,y));
+const vessel=new THREE.Mesh(new THREE.LatheGeometry(basinProfile,40),new THREE.MeshStandardMaterial({color:'#eef0ef',roughness:.55,side:THREE.DoubleSide}));vessel.position.set(xm+.12,.85,back+.27);vessel.castShadow=vessel.receiveShadow=true;sde.add(vessel);
+const spout=cyl(sde,xm+.12,1.13,back+.09,.011,.17,anthracite);spout.rotation.x=Math.PI/2;spout.position.set(xm+.12,1.13,back+.09);cyl(sde,xm+.12,1.07,back+.168,.011,.06,anthracite);
+const rose=cyl(sde,xm+.12+.16,1.13,back+.008,.03,.012,anthracite);rose.rotation.x=Math.PI/2;rose.position.set(xm+.28,1.13,back+.008);
+box(sde,xm,1.30,back+.006,x1-x0-.10,.85,.008,mirror);box(sde,xm,2.18,back+.07,x1-x0-.18,.07,.13,lightBar);}
 // Radiators follow the long exterior walls.
 for(const [x,z,len,rot]of[[.95,Z(1043),1.5,0],[8,Z(1043),1.15,0],[9.4,Z(1043),1.35,0],[13.75,Z(960),.8,Math.PI/2]]){const g=new THREE.Group();furn.add(g);g.position.set(x,0,z);g.rotation.y=rot;for(let i=0;i<len/.075;i++)box(g,-len/2+i*.075,.14,0,.05,.55,.13,white)}
 label('Chambre 1','11.16 m²',new THREE.Vector3(1.47,.2,7.8));label('Chambre 2','9.48 m²',new THREE.Vector3(4.25,.2,7.8));label('Bureau','10.36 m²',new THREE.Vector3(7.15,.2,7.7));label('Séjour','26.48 m² · H 4.00 m',new THREE.Vector3(11.05,.2,6.3));label('Cuisine','12.43 m² · H 4.00 m',new THREE.Vector3(12.15,.2,2.8));label('Entrée + SDB','H 2.55 m',new THREE.Vector3(9.6,2.64,1.6));label('Salle d’eau','6.43 m²',new THREE.Vector3(3.1,.2,4.35));
@@ -614,6 +647,7 @@ const normalizedAngle=r=>((THREE.MathUtils.radToDeg(r)%360)+360)%360;
 // A layout lists every piece: where it stands, whether it has been removed, and for a
 // copy the standard piece it was made from.
 let objectListReady=false;
+const formerPlaces={'wardrobe-1':{x:1,z:(740-271)/89.7},'stool-0':{x:12.32,z:(460-271)/89.7+.70},'stool-1':{x:12.9,z:(460-271)/89.7+.70},'stool-2':{x:13.48,z:(460-271)/89.7+.70}};
 function layoutSnapshot(){return movableObjects.map(o=>{const f=o.userData.furniture;return {id:f.id,x:o.position.x,z:o.position.z,angle:o.rotation.y,group:f.group??null,...(f.removed?{removed:true}:{}),...(f.of?{of:f.of}:{})};});}
 const copyCount=()=>movableObjects.filter(o=>o.userData.furniture.of).length;
 function spawnCopy(of,id,x,z,angle){const base=furnitureFactories.get(of);if(!base||copyCount()>=MAX_FURNITURE_COPIES)return null;const object=placeFurniture(base.make(),furn,x,z,angle);
@@ -624,6 +658,8 @@ function dropCopy(object){if(selectedFurniture===object)selectFurniture(null);fu
 function restoreSnapshot(snapshot){const wanted=new Map(snapshot.filter(item=>item&&typeof item.id==='string').map(item=>[item.id,item]));
 for(const object of [...movableObjects])if(object.userData.furniture.of&&!wanted.has(object.userData.furniture.id))dropCopy(object);
 for(const item of wanted.values()){if(![item.x,item.z,item.angle].every(Number.isFinite)||item.x<-2||item.x>16||item.z<-2||item.z>11)continue;
+// A piece still at a place it had by default in an earlier version was never moved: it takes its new place.
+const former=formerPlaces[item.id];if(former&&Math.abs(former.x-item.x)<1e-6&&Math.abs(former.z-item.z)<1e-6)continue;
 let object=movableObjects.find(o=>o.userData.furniture.id===item.id);if(!object&&typeof item.of==='string'&&item.id.startsWith(item.of+'~'))object=spawnCopy(item.of,item.id,item.x,item.z,item.angle);if(!object)continue;
 object.position.set(item.x,0,item.z);object.rotation.y=item.angle;const f=object.userData.furniture;f.group='group' in item?item.group:(f.defaultGroup??null);if(!f.of&&object!==person){f.removed=item.removed===true;object.visible=!f.removed;}}
 if(selectedFurniture?.userData.furniture.removed)selectFurniture(null);for(const [id,parts] of furnitureParts)applyFurnitureColours(parts,furnitureColours[id]);rememberGroupPose();renderObjectList();syncSelectionBar();invalidate();}
@@ -632,7 +668,7 @@ function saveLayout(){queueDesignSave();invalidate();try{localStorage.setItem('i
 function setUndo(available){$('undo-layout').disabled=$('undo-top').disabled=!available;}
 function rememberLayout(snapshot=layoutSnapshot()){snapshot.table??=diningTable.userData.extending.extended;layoutHistory.push(snapshot);if(layoutHistory.length>30)layoutHistory.shift();setUndo(true);}
 function syncObjectFields(){if(!selectedFurniture)return;followGroup();const o=selectedFurniture;$('object-x').value=o.position.x.toFixed(2);$('object-z').value=o.position.z.toFixed(2);const deg=normalizedAngle(o.rotation.y);$('object-angle').value=Math.round(deg);$('object-angle-value').value=Math.round(deg)+'°';}
-const furniturePartLabels={timber:'Wood',glass:'Glass',wood:'Wood & frame',upholstery:'Upholstery / fabric',bedding:'Bedding / scatter cushions',frame:'Frame, base or pot',backrest:'Backrest',hair:'Hair',top:'Jumper',bottoms:'Jeans',shoes:'Shoes',skin:'Skin'};
+const furniturePartLabels={lacquer:'Lacquer',timber:'Wood',glass:'Glass',wood:'Wood & frame',upholstery:'Upholstery / fabric',bedding:'Bedding / scatter cushions',frame:'Frame, base or pot',backrest:'Backrest',hair:'Hair',top:'Jumper',bottoms:'Jeans',shoes:'Shoes',skin:'Skin'};
 function furnitureColourUI(rebuild=false){if(!selectedFurniture)return;const id=selectedFurniture.userData.furniture.id,parts=furnitureParts.get(id),menu=$('furniture-part'),names=Object.keys(parts);$('furniture-finishes').hidden=!names.length;if(!names.length)return;if(rebuild||!parts[menu.value]){menu.replaceChildren();for(const key of names){const option=document.createElement('option');option.value=key;option.textContent=furniturePartLabels[key]||key;menu.append(option);}menu.value=parts.upholstery?'upholstery':parts.top?'top':names[0];}
 const part=menu.value;$('furniture-colour').value=furnitureColours[id]?.[part]||'#'+parts[part][0].original.getHexString();$('furniture-colour-value').textContent=$('furniture-colour').value;$('furniture-colour-reset').disabled=!furnitureColours[id];}
 function setFurnitureColour(colour,remember=true){if(!selectedFurniture)return;const id=selectedFurniture.userData.furniture.id,part=$('furniture-part').value;if(!part)return;(furnitureColours[id]??={})[part]=colour;applyFurnitureColours(furnitureParts.get(id),furnitureColours[id]);if(remember)saveRecentColour(colour);furnitureColourUI();queueDesignSave();invalidate();}

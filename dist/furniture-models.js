@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import {boxProject,cloneProjected} from './surface-materials.js?v=19895680427c';
+import {boxProject,cloneProjected} from './surface-materials.js?v=57c7105876b8';
 
 // Dimensions are metres. Bevels stay within the specified furniture envelope.
 export function softBoxGeometry(w,h,d,r=.03){
@@ -194,6 +194,11 @@ export function furnitureBuilder(materials){
  rod(g,[sx*.16,y+shelf.thickness/2,sz*(L/2+.004)],[sx*.16,y+shelf.thickness/2,sz*(shelf.length/2-.004)],.008,.008,chrome,null);mesh(g,new THREE.BoxGeometry(.02,.024,.016),chrome,[sx*.16,y+shelf.thickness/2,sz*(shelf.length/2+.004)],null);
  mesh(g,new THREE.BoxGeometry(.034,.016,T+.006),chrome,[sx*(D/2-.017),.008,sz*(L-T)/2],null);}}
  return g;}
+ // Wardrobe in pale cream lacquer, as drawn for bedroom 1: four columns of flat doors in two
+ // rows, on a recessed plinth.
+ function lacquerWardrobe(w,d,h){const g=new THREE.Group(),lacquer=materials.metal.clone(),base=materials.metal.clone();lacquer.color.set('#e1ddcb');lacquer.metalness=0;lacquer.roughness=.45;base.color.set('#cfc9ae');base.metalness=0;base.roughness=.6;
+ soft(g,0,0,-.02,w-.04,.08,d-.08,base,'lacquer',.004);soft(g,0,.08,-.01,w,h-.08,d-.02,lacquer,'lacquer',.006);
+ for(let i=0;i<4;i++)for(const [y0,y1] of [[.09,1.0],[1.004,h-.004]])soft(g,-w/2+(i+.5)*w/4,y0,d/2-.0095,w/4-.004,y1-y0,.019,lacquer,'lacquer',.003);return g;}
  function wardrobe(w,d){const g=new THREE.Group();soft(g,0,.08,0,w,2.6,d,materials.wood,'wood',.012);const count=Math.max(2,Math.round(w/.5));for(let i=0;i<count;i++){const x=-w/2+(i+.5)*w/count;soft(g,x,.10,d/2+.007,w/count-.007,2.56,.018,materials.wood,'wood',.006);rod(g,[x+w/count/2-.055,1.05,d/2+.035],[x+w/count/2-.055,1.23,d/2+.035],.006,.006,materials.metal,null);}soft(g,0,.01,0,w-.09,.075,d-.06,materials.metal,null,.01);return g;}
  // Counter stool after the supplied product sheet: 88 cm tall, 67 cm seat, 3 cm cushion,
  // 20 x 40 cm backrest, 48 x 51 cm leg footprint and footrest ring at 19.5 cm.
@@ -242,7 +247,7 @@ export function furnitureBuilder(materials){
  function books(){const g=new THREE.Group();[['#8a9a86',.24,.17,.028],['#c9b79a',.22,.16,.022],['#55646b',.19,.14,.03]].reduce((y,[colour,w,d,h],i)=>{const cover=materials.seam.clone();cover.color.set(colour);const book=soft(g,(i-1)*.012,y,0,w,h,d,cover,null,.004);book.rotation.y=(i-1)*.22;return y+h;},0);return g;}
  function bowl(){const g=new THREE.Group(),profile=[[0,0],[.07,0],[.15,.07],[.16,.085],[.145,.085],[.065,.02],[0,.02]].map(([x,y])=>new THREE.Vector2(x,y));mesh(g,new THREE.LatheGeometry(profile,28),materials.ceramic||materials.linen,[0,0,0],null);
  const fruit=materials.seam.clone();fruit.color.set('#d99a3f');fruit.roughness=.6;for(const [x,z] of [[-.05,.01],[.045,.03],[0,-.05]])mesh(g,new THREE.SphereGeometry(.04,14,10),fruit,[x,.06,z],null);return g;}
- return {sofa,loungeSofa,foldingArmchair,tableLamp,sideTableWithLamp,chair,armDiningChair,bed,table,extendingTable,glassCoffeeTable,wardrobe,stool,rug,plant,floorLamp,pendant,vase,books,bowl};
+ return {lacquerWardrobe,sofa,loungeSofa,foldingArmchair,tableLamp,sideTableWithLamp,chair,armDiningChair,bed,table,extendingTable,glassCoffeeTable,wardrobe,stool,rug,plant,floorLamp,pendant,vase,books,bowl};
 }
 // Each editable part gets private material instances; adjacent chairs never share tint.
 export function isolateFurnitureMaterials(object){const clones=new Map(),parts={};object.traverse(mesh=>{const part=mesh.userData.furniturePart;if(!mesh.isMesh||!part)return;const key=part+':'+mesh.material.uuid;if(!clones.has(key)){const m=cloneProjected(mesh.material);clones.set(key,m);(parts[part]??=[]).push({material:m,original:m.color.clone()});}mesh.material=clones.get(key);});return parts;}
