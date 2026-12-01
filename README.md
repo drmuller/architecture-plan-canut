@@ -67,6 +67,10 @@ Clicking a wall selects a logical wall, not one small face: the whole corridor (
 
 Other details: in the corridor the skirting, door reveals and wall ends are painted like the walls. The joinery round the entry box runs up past its white ceiling, so no white edge shows. The plaster ceilings (bedrooms, corridor, shower room) are 20 cm lower than the boards over the living room. In bedroom 1 the oak ledge behind the bed caps a 20 cm lining of the wall. The fridge is lined in white inside.
 
+### Front door and the cut corner
+
+After a site photograph: the front door is the old panelled door in dark red-brown stained wood (two tall panels under a transom panel, hinges on the north side, handle to the south), with its frame. Beside it, the corner of the wall towards the corridor is cut off at 45° (22 cm) from the floor to the height of the door, and the cut ends in a rounded top.
+
 ### Corridor and entry colours
 
 As on the architect's view from above: the corridor walls and its doors are deep red, the entry is yellow, and the entry has a three-door oak cupboard (151 cm) against the back of the bookcase. Each wall face can be recoloured under Finishes; faces you had already coloured are kept.
