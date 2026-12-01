@@ -229,6 +229,9 @@ body.playing .view-slider,body.playing .hint-chip,body.playing .float-bar,body.p
 #play-action kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:6px;background:#fff;color:#2c3a30;font:600 13px/1 inherit}
 #play-exit{position:absolute;left:14px;top:14px;height:40px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:#fff;font-weight:500;box-shadow:var(--shadow)}
 #play-start[aria-pressed="true"]{background:var(--green);color:#fff}
+#play-switch{position:absolute;left:96px;top:14px;height:40px;display:flex;align-items:center;gap:7px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:#fff;font-weight:500;box-shadow:var(--shadow)}
+#play-switch[hidden]{display:none}
+#play-switch svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7}
 /* Camera scrollbars: turn along the bottom, height up the right side. */
 .view-slider{position:absolute;z-index:5;touch-action:none;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .view-slider i{position:absolute;border-radius:6px;background:rgba(255,255,255,.66);box-shadow:inset 0 0 0 1px rgba(40,60,40,.16)}

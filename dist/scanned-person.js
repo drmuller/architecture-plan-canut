@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import {gaitPose} from './character-model.js?v=eb8add1e04c4';
+import {gaitPose} from './character-model.js?v=e4565ecd5174';
 // A scanned person (a rigged glTF with an idle clip) driven like the drawn figure: the idle
 // plays when she stands, and walking, running and sitting are posed on her own skeleton.
 // The scan's rest pose is its idle pose (crossed legs, a hand on the hip), so a neutral
@@ -23,12 +23,17 @@ bone.quaternion.copy(parent.multiply(turn.multiply(world)));bone.updateWorldMatr
 function square(bone,a,b){bone.updateWorldMatrix(true,true);const d=b.getWorldPosition(va).sub(a.getWorldPosition(vb));d.y=0;if(d.lengthSq()<1e-8)return;
 const turn=qa.setFromUnitVectors(d.normalize(),X),world=bone.getWorldQuaternion(qb),parent=bone.parent.getWorldQuaternion(qc).invert();bone.quaternion.copy(parent.multiply(turn.multiply(world)));bone.updateWorldMatrix(false,true);}
 
-export function createScannedPerson(gltf,{idleAt=4}={}){
+// Options: idleAt, where in the idle clip a still figure rests; walkMetres, the distance
+// covered by one play of a 'walk' clip, which sets its speed to match the ground covered.
+export function createScannedPerson(gltf,{idleAt=4,walkMetres=2.9}={}){
 const model=gltf.scene;let mesh=null;model.traverse(o=>{if(o.isSkinnedMesh&&!mesh)mesh=o;if(o.isMesh){o.castShadow=o.receiveShadow=true;o.userData.noCap=true;o.frustumCulled=false;}});
 if(!mesh)throw new Error('No skinned mesh in the model');
 const bones=mesh.skeleton.bones,B=part=>findBone(bones,part),need=['hip','spine_01','spine_02','spine_03','neck','head','upperarm_l','lowerarm_l','hand_l','upperarm_r','lowerarm_r','hand_r','upperleg_l','lowerleg_l','foot_l','ball_l','upperleg_r','lowerleg_r','foot_r','ball_r'];
 const bone=Object.fromEntries(need.map(part=>[part,B(part)]));const missing=need.filter(part=>!bone[part]);if(missing.length)throw new Error('Missing bones: '+missing.join(', '));
-const mixer=new THREE.AnimationMixer(model),clip=gltf.animations[0],idle=clip?mixer.clipAction(clip).play():null;
+const mixer=new THREE.AnimationMixer(model),clips=gltf.animations||[],walkClip=clips.find(c=>/walk/i.test(c.name))||null,idleClip=clips.find(c=>c!==walkClip)||null;
+const idle=idleClip?mixer.clipAction(idleClip).play():null,walk=walkClip?mixer.clipAction(walkClip).play():null,actions=[idle,walk].filter(Boolean);
+// Play one clip alone at a time, so that each can be read and then blended by hand.
+const sample=(action,t)=>{for(const a of actions)a.enabled=a===action;mixer.setTime(t);};
 
 // Rest (scanned) pose, then the neutral standing pose built from it.
 mesh.skeleton.pose();model.updateMatrixWorld(true);
@@ -61,14 +66,25 @@ return pose;}
 function sitAngles(seat){const drop=THREE.MathUtils.clamp((seat-.47)*1.9,-.5,.9);return {lean:-.04,twist:0,head:[.05,0],legs:[0,1].map(()=>({thigh:[-1.42+drop*.42,0],shin:1.42-drop*.42,foot:0})),arms:[0,1].map(()=>({upper:[-.12,0],fore:-.72}))};}
 
 const object=new THREE.Group();object.name='Scanned person';object.add(model);
-let lastTime=-1;
-// Drive her for one frame. Same inputs as the drawn figure's animateCharacter.
-function animate({time=0,moving=0,pace=0,phase=0,look=0,sitting=0,seat=.47}={}){
-if(idle){const t=(idleAt+time)%clip.duration;if(t!==lastTime){mixer.setTime(t);lastTime=t;}}
+// Drive the figure for one frame. Same inputs as the drawn figure's animateCharacter, plus
+// walked, the ground covered in metres, which times a recorded walk.
+function animate({time=0,moving=0,pace=0,phase=0,look=0,sitting=0,seat=.47,walked=0}={}){
+let w=Math.min(1,moving),sw=Math.min(1,sitting);
+// Standing: the idle clip or, without one, the neutral pose breathing gently, with hands
+// and face taken from the start of the walk.
+if(idle)sample(idle,(idleAt+time)%idleClip.duration);
+else{if(walk)sample(walk,1e-4);for(const b of driven)b.quaternion.copy(neutral.get(b));bone.hip.position.copy(hipRest);turn(bone.spine_02,X,.012*Math.sin(time*1.7),bone.spine_02.quaternion);turn(bone.neck,Y,.08*Math.sin(time*.31),bone.neck.quaternion);}
 for(const b of driven)idleQ.set(b,b.quaternion.clone());
-const hipIdle=bone.hip.position.clone();let w=Math.min(1,moving),sw=Math.min(1,sitting);
-// Her own proportions: a smaller arm swing than the drawn figure's, and a shorter running stride.
-if(w>.001){const gait=build({...gaitPose(phase,pace),swing:THREE.MathUtils.lerp(.55,.7,pace),bend:THREE.MathUtils.lerp(.8,.85,pace),stride:THREE.MathUtils.lerp(1,.8,pace)});for(const b of driven)b.quaternion.slerp(gait.get(b),w);bone.hip.position.lerpVectors(hipIdle,hipRest,w);}
+const hipIdle=bone.hip.position.clone();
+if(w>.001){
+// The drawn figure's gait on this skeleton: a smaller arm swing, and a shorter running stride.
+const procedural=build({...gaitPose(phase,pace),swing:THREE.MathUtils.lerp(.55,.7,pace),bend:THREE.MathUtils.lerp(.8,.85,pace),stride:THREE.MathUtils.lerp(1,.8,pace)});
+if(walk&&pace<.999){
+// A recorded walk, timed by the ground covered; running blends towards the drawn gait.
+sample(walk,((walked/walkMetres)*walkClip.duration)%walkClip.duration+1e-4);const hipWalk=bone.hip.position.clone();
+for(const b of driven){const recorded=b.quaternion.clone().slerp(procedural.get(b),pace);b.quaternion.copy(idleQ.get(b)).slerp(recorded,w);}
+bone.hip.position.lerpVectors(hipIdle,hipWalk.lerp(hipRest,pace),w);}
+else{for(const b of driven)b.quaternion.copy(idleQ.get(b)).slerp(procedural.get(b),w);bone.hip.position.lerpVectors(hipIdle,hipRest,w);}}
 if(sw>.001){const sit=build(sitAngles(seat));for(const b of driven)b.quaternion.slerp(sit.get(b),sw);bone.hip.position.lerp(hipRest,sw);}
 if(look)bone.head.quaternion.premultiply(qa.setFromAxisAngle(Y,look*.6));
 // Keep her on the floor while walking; lower her onto the seat when sitting.

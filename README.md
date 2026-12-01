@@ -55,7 +55,9 @@ Every tile colour can be changed under Finishes. Finishes still at an earlier de
 
 The person is a scanned, rigged 3D model (Renderpeople "Sophia", animated idle), converted from the supplied FBX to `dist/models/person.glb` (1.8 MB: 9,400 vertices, 2048 px colour texture, 20 s idle at 15 frames a second). `dist/scanned-person.js` plays her idle when she stands and poses walking, running and sitting on her own skeleton: the scan's rest pose has crossed legs and a hand on the hip, so a straight standing pose is derived from it once, and the gait of the drawn figure is applied to her bones. Her clothes and hair are those of the scan, so the colour controls for the person no longer apply.
 
-The model loads beside the page (`models/person.glb`). If it cannot be loaded, for example when `index.html` is opened directly from disk, the earlier drawn figure is shown instead.
+A second person, Nathan (Renderpeople, animated walk), sits on the living-room sofa by default (`dist/models/person-nathan.glb`, 1.7 MB). His rest pose is a T-pose, so his standing pose is derived from it; he walks with his own recorded walk, timed to the ground he covers, and runs with the drawn gait. In Play, **C** (or Tab, or the button at the top left) switches between Sophia and Nathan; the person left behind stays as they were, seated or standing, and is solid to walk around. Selecting a person before pressing Play starts with that person. Each person's place and pose (standing, or seated at a seat height) are saved with the layout.
+
+The model loads beside the page (`models/`). If it cannot be loaded, for example when `index.html` is opened directly from disk, the earlier drawn figure is shown instead.
 
 Licence: the model is Renderpeople content. Check their licence terms before publishing it, as the model file can be downloaded from a public site.
 
