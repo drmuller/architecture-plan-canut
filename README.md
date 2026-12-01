@@ -51,6 +51,14 @@ Positions come from the plan's written dimensions; colours and details from the 
 
 Every tile colour can be changed under Finishes. Finishes still at an earlier default take these colours; ones you chose are kept.
 
+### The person
+
+The person is a scanned, rigged 3D model (Renderpeople "Sophia", animated idle), converted from the supplied FBX to `dist/models/person.glb` (1.8 MB: 9,400 vertices, 2048 px colour texture, 20 s idle at 15 frames a second). `dist/scanned-person.js` plays her idle when she stands and poses walking, running and sitting on her own skeleton: the scan's rest pose has crossed legs and a hand on the hip, so a straight standing pose is derived from it once, and the gait of the drawn figure is applied to her bones. Her clothes and hair are those of the scan, so the colour controls for the person no longer apply.
+
+The model loads beside the page (`models/person.glb`). If it cannot be loaded, for example when `index.html` is opened directly from disk, the earlier drawn figure is shown instead.
+
+Licence: the model is Renderpeople content. Check their licence terms before publishing it, as the model file can be downloaded from a public site.
+
 ### Play: walk her through the apartment
 
 **Play** in the top bar puts you behind the figure, in third person. **W A S D** (Z Q S D on a French keyboard) or the arrow keys walk, **Shift** runs, dragging looks around, the wheel moves the camera closer or further, **E** acts on what is in reach and **Esc** leaves. On touch screens a stick at the bottom left walks (push it fully to run), dragging looks, and the action button shows what can be done.

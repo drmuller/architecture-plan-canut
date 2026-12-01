@@ -1,19 +1,21 @@
-import {createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=c52b557bf6d6';
-import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=c52b557bf6d6';
-import {footprintOf,sortBoxes,resolveCircle,floorHeight,turnToward,chaseCamera} from './play-physics.js?v=c52b557bf6d6';
-import {nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=c52b557bf6d6';
-import {configureTiles,boxProject} from './surface-materials.js?v=c52b557bf6d6';
-import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=c52b557bf6d6';
-import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=c52b557bf6d6';
-import {createPipeline,tagSolids} from './render-pipeline.js?v=c52b557bf6d6';
-import {daylightFor,formatTime,compassPoint} from './daylight.js?v=c52b557bf6d6';
-import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=c52b557bf6d6';
-import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=c52b557bf6d6';
-import {createSectionCut,dragToTravel} from './section-cut.js?v=c52b557bf6d6';
-import {createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=c52b557bf6d6';
-import {createSlider,headingOf,polarOf,orbitTo,headingFromFraction,fractionFromHeading,heightFromFraction,fractionFromHeight,pedestal} from './view-sliders.js?v=c52b557bf6d6';
-import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=c52b557bf6d6';
-import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=c52b557bf6d6';
+import {createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=eb8add1e04c4';
+import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=eb8add1e04c4';
+import {footprintOf,sortBoxes,resolveCircle,floorHeight,turnToward,chaseCamera} from './play-physics.js?v=eb8add1e04c4';
+import {createScannedPerson} from './scanned-person.js?v=eb8add1e04c4';
+import {GLTFLoader} from './vendor/addons/GLTFLoader.js';
+import {nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=eb8add1e04c4';
+import {configureTiles,boxProject} from './surface-materials.js?v=eb8add1e04c4';
+import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=eb8add1e04c4';
+import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=eb8add1e04c4';
+import {createPipeline,tagSolids} from './render-pipeline.js?v=eb8add1e04c4';
+import {daylightFor,formatTime,compassPoint} from './daylight.js?v=eb8add1e04c4';
+import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=eb8add1e04c4';
+import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=eb8add1e04c4';
+import {createSectionCut,dragToTravel} from './section-cut.js?v=eb8add1e04c4';
+import {createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=eb8add1e04c4';
+import {createSlider,headingOf,polarOf,orbitTo,headingFromFraction,fractionFromHeading,heightFromFraction,fractionFromHeight,pedestal} from './view-sliders.js?v=eb8add1e04c4';
+import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=eb8add1e04c4';
+import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=eb8add1e04c4';
 import * as THREE from 'three';
 import {OrbitControls} from './vendor/OrbitControls.js';
 const $=id=>document.getElementById(id), wrap=$('canvas-wrap'),query=new URLSearchParams(location.search);
@@ -400,6 +402,11 @@ accent('dining-table',detailedFurniture.vase(),0,EXTENDING_TABLE.height,-.45);ac
 const fruitBowl=detailedFurniture.bowl();fruitBowl.position.set(kitchen.peninsula.east-.45,kitchen.top,kitchen.peninsula.z-.12);furn.add(fruitBowl);
 // A person gives the rooms their scale: a young woman, 1.65 m, with long brown hair.
 const person=registerFurniture(placeFurniture(buildCharacter(createCharacterMaterials()),furn,12.4,3.62,.62),'person','Person · 1.65 m');
+// The scanned person replaces the drawn figure once her model has loaded; if it cannot be
+// loaded (for example when the page is opened as a single file), the drawn figure stays.
+new GLTFLoader().load('models/person.glb',gltf=>{try{const scanned=createScannedPerson(gltf);person.userData.rig.root.visible=false;person.add(scanned.object);person.userData.scanned=scanned;
+scanned.setPose(person.userData.pose,person.userData.seat);furnitureParts.set('person',{});person.userData.furniture.label='Person · '+scanned.height.toFixed(2)+' m';person.userData.bounds=null;
+pipeline.setClipping(section.active);renderObjectList();if(selectedFurniture===person)furnitureColourUI(true);shadowsDirty=true;invalidate();}catch(error){console.warn('Scanned person not used:',error.message);}},undefined,()=>{});
 // Bathroom fittings traced from the plan: ML cupboard NW, basin SW, bath east.
 // Fixed plumbing keeps existing saved movable-furniture layouts compatible.
 const bathroom=new THREE.Group();bathroom.name='SDB · fixed fittings';furn.add(bathroom);

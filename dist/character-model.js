@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import {softBoxGeometry} from './furniture-models.js?v=c52b557bf6d6';
+import {softBoxGeometry} from './furniture-models.js?v=eb8add1e04c4';
 
 // A young woman with long brown hair, 1.65 m tall, as a scale figure. Dimensions are
 // metres; she faces +z and stands on y = 0. Everything is built from lofted rings so the
@@ -217,11 +217,14 @@ return setCharacterPose(character,pose);
 }
 export function setCharacterPose(character,pose,seat){
 const next=CHARACTER_POSES.includes(pose)?pose:'stand',rig=character.userData.rig;character.userData.pose=next;rig.root.name=next;
+// A scanned person, when one has been loaded, takes over from the drawn figure.
+if(character.userData.scanned){character.userData.scanned.setPose(next,seat);return character;}
 applyPose(rig,next==='sit'?sitPose(seat):POSE.stand,next!=='sit');return character;
 }
 // Drive the figure for one frame. moving is 0-1 (how much of the gait shows), pace 0-1
 // (walk to run), phase the stride angle, look a head turn in radians.
 export function animateCharacter(character,{time=0,moving=0,pace=0,phase=0,look=0,sitting=0,seat=.47}={}){
+if(character.userData.scanned){character.userData.scanned.animate({time,moving,pace,phase,look,sitting,seat});character.userData.pose=sitting>.5?'sit':'stand';return character;}
 const rig=character.userData.rig;let P=idlePose(time);
 if(moving>.001)P=blend(P,gaitPose(phase,pace),Math.min(1,moving));
 if(sitting>.001)P=blend(P,sitPose(seat),Math.min(1,sitting));

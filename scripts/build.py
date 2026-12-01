@@ -4,9 +4,9 @@ import base64,hashlib,pathlib,re
 repo=pathlib.Path(__file__).resolve().parents[1]
 root=repo/'dist'
 # Local modules in dependency order. Each keeps its own scope in the standalone page.
-MODULES=['design-format.js','surface-materials.js','window-pattern.js','textures.js','solar.js','daylight.js','building-intro.js','section-cut.js','view-joystick.js','view-sliders.js','play-physics.js','surface-editor.js','furniture-models.js','character-model.js','render-pipeline.js','walkthrough.js','app.js']
+MODULES=['design-format.js','surface-materials.js','window-pattern.js','textures.js','solar.js','daylight.js','building-intro.js','section-cut.js','view-joystick.js','view-sliders.js','play-physics.js','surface-editor.js','furniture-models.js','character-model.js','scanned-person.js','render-pipeline.js','walkthrough.js','app.js']
 # Three.js add-ons, also in dependency order. Each keeps its own scope.
-ADDONS=['CopyShader.js','OutputShader.js','SimplexNoise.js','PoissonDenoiseShader.js','GTAOShader.js','Pass.js','ShaderPass.js','MaskPass.js','EffectComposer.js','RoomEnvironment.js','GTAOPass.js','OutputPass.js']
+ADDONS=['CopyShader.js','OutputShader.js','SimplexNoise.js','PoissonDenoiseShader.js','GTAOShader.js','Pass.js','ShaderPass.js','MaskPass.js','EffectComposer.js','RoomEnvironment.js','GTAOPass.js','OutputPass.js','BufferGeometryUtils.js','GLTFLoader.js']
 # Version local modules too: WebViews may otherwise keep stale module responses.
 local_sources=sorted(root.glob('*.js'))+[root/'style.css',root/'index.html']
 normalize=lambda text:re.sub(r'\?v=[0-9a-f]{12}', '', text)
@@ -68,4 +68,8 @@ html=html.replace('<script type="module" src="shared-sync.js"></script>','<scrip
 for name in ['shared-config.js']:
     if (root/name).exists():html=html.replace('<script src="'+name+'"></script>','<script>'+(root/name).read_text().replace('</script','<\\/script')+'</script>')
 (repo/'index.html').write_text(html)
+# Models load beside the page, from the repository root on GitHub Pages as from dist/.
+import shutil
+(repo/'models').mkdir(exist_ok=True)
+for model in (root/'models').glob('*.glb'):shutil.copyfile(model,repo/'models'/model.name)
 print('Built index.html from dist sources.')
