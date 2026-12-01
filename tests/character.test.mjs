@@ -19,7 +19,7 @@ const hairColour=new THREE.Color('#4a2c1b').getHSL({});assert.ok(hairColour.h<.1
 assert.ok(shown('shoes').max.z>.12);assert.ok(shown('shoes').max.y<.13);assert.ok(shown('skin').max.y>1.6);
 const parts=isolateFurnitureMaterials(person);assert.deepEqual(Object.keys(parts).sort(),['bottoms','hair','shoes','skin','top']);
 person.traverse(mesh=>{if(mesh.isMesh){assert.ok(mesh.castShadow&&mesh.receiveShadow);for(const value of mesh.geometry.attributes.position.array)assert.ok(Number.isFinite(value));}});
-let triangles=0;person.children[0].traverse(mesh=>{if(mesh.isMesh)triangles+=(mesh.geometry.index?mesh.geometry.index.count:mesh.geometry.attributes.position.count)/3;});assert.ok(triangles<45000,'light enough for phones: '+triangles);
+let triangles=0;person.children[0].traverse(mesh=>{if(mesh.isMesh)triangles+=(mesh.geometry.index?mesh.geometry.index.count:mesh.geometry.attributes.position.count)/3;});assert.ok(triangles<50000,'light enough for phones: '+triangles);
 // Clothes and hair recolour independently and restore.
 applyFurnitureColours(parts,{top:'#7b8d78',hair:'#2a1a12'});assert.equal(parts.top[0].material.color.getHexString(),'7b8d78');assert.equal(parts.hair[0].material.color.getHexString(),'2a1a12');assert.equal(parts.bottoms[0].material.color.getHexString(),'5d7896');
 applyFurnitureColours(parts);assert.equal(parts.top[0].material.color.getHexString(),'efe6d6');

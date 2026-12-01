@@ -1,19 +1,19 @@
-import {createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=d2c9520fac56';
-import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=d2c9520fac56';
-import {footprintOf,sortBoxes,resolveCircle,floorHeight,turnToward,chaseCamera} from './play-physics.js?v=d2c9520fac56';
-import {nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=d2c9520fac56';
-import {configureTiles,boxProject} from './surface-materials.js?v=d2c9520fac56';
-import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=d2c9520fac56';
-import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=d2c9520fac56';
-import {createPipeline,tagSolids} from './render-pipeline.js?v=d2c9520fac56';
-import {daylightFor,formatTime,compassPoint} from './daylight.js?v=d2c9520fac56';
-import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=d2c9520fac56';
-import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=d2c9520fac56';
-import {createSectionCut,dragToTravel} from './section-cut.js?v=d2c9520fac56';
-import {createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=d2c9520fac56';
-import {createSlider,headingOf,polarOf,orbitTo,headingFromFraction,fractionFromHeading,heightFromFraction,fractionFromHeight,pedestal} from './view-sliders.js?v=d2c9520fac56';
-import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=d2c9520fac56';
-import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=d2c9520fac56';
+import {createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=c52b557bf6d6';
+import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=c52b557bf6d6';
+import {footprintOf,sortBoxes,resolveCircle,floorHeight,turnToward,chaseCamera} from './play-physics.js?v=c52b557bf6d6';
+import {nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=c52b557bf6d6';
+import {configureTiles,boxProject} from './surface-materials.js?v=c52b557bf6d6';
+import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=c52b557bf6d6';
+import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=c52b557bf6d6';
+import {createPipeline,tagSolids} from './render-pipeline.js?v=c52b557bf6d6';
+import {daylightFor,formatTime,compassPoint} from './daylight.js?v=c52b557bf6d6';
+import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=c52b557bf6d6';
+import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=c52b557bf6d6';
+import {createSectionCut,dragToTravel} from './section-cut.js?v=c52b557bf6d6';
+import {createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=c52b557bf6d6';
+import {createSlider,headingOf,polarOf,orbitTo,headingFromFraction,fractionFromHeading,heightFromFraction,fractionFromHeight,pedestal} from './view-sliders.js?v=c52b557bf6d6';
+import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=c52b557bf6d6';
+import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=c52b557bf6d6';
 import * as THREE from 'three';
 import {OrbitControls} from './vendor/OrbitControls.js';
 const $=id=>document.getElementById(id), wrap=$('canvas-wrap'),query=new URLSearchParams(location.search);
@@ -972,12 +972,20 @@ function mover(apply,open=false){const m={t:open?1:0,target:open?1:0,apply,get o
 function stepAnimations(dt){let busy=false;for(const m of movers){if(m.t===m.target)continue;const step=Math.sign(m.target-m.t)*dt*2.2;m.t=Math.abs(m.target-m.t)<=Math.abs(step)?m.target:m.t+step;m.apply(easeInOut(m.t));busy=true;if(m.t===m.target)play.dirty=true;}if(busy)invalidate();}
 // A hinged door leaf. direction is the way the closed leaf runs from its hinge and swing the
 // quarter turn it opens by (both in radians about the vertical; 0 points east, π/2 north).
+const satin=new THREE.MeshStandardMaterial({color:'#b9bfc3',roughness:.38,metalness:.85});
 function hingedDoor({x,z,width,height=2.08,direction,swing,label,open=true,material=white,panelled=false}){
 const pivot=new THREE.Group();pivot.position.set(x,0,z);furn.add(pivot);box(pivot,width/2,.01,0,width-.012,height,.04,material);
 // Old panelled door: stiles and rails stand proud of two tall panels and a transom panel.
 if(panelled)for(const side of[-1,1]){const zf=side*.024,w=width-.012,strip=(cx,y0,sx,sy)=>box(pivot,cx,y0,zf,sx,sy,.012,material);
 strip(.006+.055,.01,.11,height);strip(.006+w-.055,.01,.11,height);strip(width/2,.01,w,.22);strip(width/2,height-.11,w,.12);strip(width/2,height*.66,w,.07);strip(width/2,height*.71,w,.07);strip(width/2,.23,.07,height*.66-.23);}
-for(const side of[-1,1]){box(pivot,width-.07,1.0,side*.045,.022,.022,.05,metal);box(pivot,width-.12,1.03,side*.068,.12,.018,.018,metal);}
+// Interior doors carry the chosen lever handle: a 54 mm round rose 7 mm thick, a neck standing
+// 62.5 mm off the door, and a flat lever 151 mm long tapering from 22.5 to 9 mm. The old front
+// door keeps a plain pull.
+for(const side of[-1,1]){if(panelled){box(pivot,width-.07,1.0,side*.045,.022,.022,.05,metal);box(pivot,width-.12,1.03,side*.068,.12,.018,.018,metal);continue;}
+const hx=width-.065,hy=1.02,face=side*.02,rose=cyl(pivot,hx,hy,face+side*.0035,.027,.007,satin);rose.rotation.x=Math.PI/2;rose.position.y=hy;
+const neck=cyl(pivot,hx,hy,face+side*.035,.011,.056,satin);neck.rotation.x=Math.PI/2;neck.position.y=hy;
+const blade=new THREE.Shape();blade.moveTo(.011,.01125);blade.lineTo(-.124,.0045);blade.lineTo(-.124,-.0045);blade.lineTo(.011,-.01125);blade.closePath();
+const lever=new THREE.Mesh(new THREE.ExtrudeGeometry(blade,{depth:.012,bevelEnabled:true,bevelSize:.0015,bevelThickness:.0015,bevelSegments:2}),satin);lever.position.set(hx,hy,face+side*.0625-(side>0?.012:0));lever.castShadow=true;pivot.add(lever);}
 const door=mover(v=>{pivot.rotation.y=direction+swing*v;},open);
 interactables.push({label:()=>(door.open?'Close ':'Open ')+label,at:()=>new THREE.Vector3(x+Math.cos(direction)*width/2,1,z-Math.sin(direction)*width/2),reach:1.25,act:()=>door.toggle()});return door;}
 const QUARTER=Math.PI/2*.96;

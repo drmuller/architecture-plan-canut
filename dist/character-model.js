@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import {softBoxGeometry} from './furniture-models.js?v=d2c9520fac56';
+import {softBoxGeometry} from './furniture-models.js?v=c52b557bf6d6';
 
 // A young woman with long brown hair, 1.65 m tall, as a scale figure. Dimensions are
 // metres; she faces +z and stands on y = 0. Everything is built from lofted rings so the
@@ -45,7 +45,17 @@ const merged=new THREE.BufferGeometry();merged.setAttribute('position',new THREE
 
 // Head profile: [y, halfWidth, halfDepth, zOffset]. The chin leads, the crown trails.
 const HEAD=[[1.437,.016,.02,.044],[1.452,.036,.044,.03],[1.476,.054,.066,.018],[1.508,.0655,.081,.012],[1.548,.0715,.0895,.008],[1.59,.0735,.0925,.004],[1.624,.066,.084,0],[1.646,.044,.058,0],[1.657,.014,.018,0]];
-function faceZ(x,y){let i=1;while(i<HEAD.length-1&&HEAD[i][0]<y)i++;const a=HEAD[i-1],b=HEAD[i],t=Math.max(0,Math.min(1,(y-a[0])/(b[0]-a[0]))),rx=a[1]+(b[1]-a[1])*t,rz=a[2]+(b[2]-a[2])*t,z=a[3]+(b[3]-a[3])*t;return z+rz*Math.sqrt(Math.max(0,1-(x/rx)**2));}
+// The skull section at a height, interpolated smoothly between the profile rows.
+function headRow(y){let i=1;while(i<HEAD.length-1&&HEAD[i][0]<y)i++;const a=HEAD[i-1],b=HEAD[i],u=Math.max(0,Math.min(1,(y-a[0])/(b[0]-a[0]))),t=u*u*(3-2*u);return [a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t,a[3]+(b[3]-a[3])*t];}
+// Relief of the face in metres, forward of the plain skull: sunken eye sockets under a brow
+// ridge, cheekbones, the root of the nose, the mound of the mouth and a chin.
+function relief(x,y){const g=(cx,cy,sx,sy)=>Math.exp(-(((x-cx)/sx)**2+((y-cy)/sy)**2));
+return -.006*(g(.031,1.55,.019,.014)+g(-.031,1.55,.019,.014))+.003*g(0,1.581,.055,.011)+.0032*(g(.047,1.518,.024,.022)+g(-.047,1.518,.024,.022))+.0075*g(0,1.519,.0085,.017)+.005*g(0,1.546,.0055,.024)+.003*g(0,1.479,.026,.013)+.0045*g(0,1.45,.022,.012)-.002*(g(.068,1.47,.024,.034)+g(-.068,1.47,.024,.034));}
+function faceZ(x,y){const [rx,rz,z]=headRow(y);return z+rz*Math.sqrt(Math.max(0,1-(x/rx)**2))+relief(x,y);}
+// The head as one closed skin: fine rows, with the relief applied to its front half.
+function headGeometry(segments=44){const rings=[],y0=HEAD[0][0],y1=HEAD[HEAD.length-1][0],rows=52;
+for(let r=0;r<=rows;r++){const y=y0+(y1-y0)*r/rows,[rx,rz,z]=headRow(y);rings.push(Array.from({length:segments},(_,j)=>{const a=-Math.PI/2+j/segments*Math.PI*2,x=Math.cos(a)*rx,forward=Math.sin(a),front=forward>0?Math.min(1,forward*2.2):0;return new THREE.Vector3(x,y,z+forward*rz+relief(x,y)*front*front*(3-2*front));}));}
+return skin(rings);}
 
 function hairGeometry(){
 const parts=[];
@@ -84,7 +94,7 @@ eye:new THREE.MeshStandardMaterial({color:'#1b120d',roughness:.18}),
 iris:new THREE.MeshStandardMaterial({color:'#6b4a2c',roughness:.25}),
 blush:new THREE.MeshStandardMaterial({color:'#e59f8e',roughness:.7,transparent:true,opacity:.5}),
 white:new THREE.MeshStandardMaterial({color:'#f6f3ee',roughness:.3}),
-lips:new THREE.MeshStandardMaterial({color:'#b9676a',roughness:.45})
+lips:new THREE.MeshStandardMaterial({color:'#bd7470',roughness:.42})
 };
 }
 
@@ -113,25 +123,35 @@ ring(body,.158,.012,materials.top,'top',.952,[1,.73],-.007);ring(body,.05,.011,m
 add(body,loft([[1.4,.04,.041,.004],[1.44,.036,.038,.008],[1.485,.037,.04,.012]],16),materials.skin,'skin');
 // Head: skull, features and hair turn together.
 const head=rig.head=new THREE.Group();head.position.set(0,1.44,.008);head.rotation.order='YXZ';body.add(head);const skull=new THREE.Group();skull.position.set(0,-1.44,-.008);head.add(skull);
-add(skull,loft(HEAD,30),materials.skin,'skin');
-const iris=materials.iris||materials.eye;
+add(skull,headGeometry(),materials.skin,'skin');
+const iris=materials.iris||materials.eye,forward=new THREE.Vector3();
 for(const side of [-1,1]){
-const x=side*.0308,y=1.549,z=faceZ(x,y);
-// Eye: white, brown iris, pupil and a highlight, under a fine lash line and a soft brow.
-ball(skull,.0112,materials.white,null,x,y,z-.0048,[1.24,.88,.55]);ball(skull,.0066,iris,null,x,y-.0002,z-.0006,[1,1,.45]);ball(skull,.0033,materials.eye,null,x,y-.0002,z+.0014,[1,1,.4]);ball(skull,.0017,materials.white,null,x+.0022,y+.0027,z+.0029);
-const lash=add(skull,new THREE.CapsuleGeometry(.0013,.02,4,8),materials.eye);lash.position.set(x+side*.001,y+.0094,z-.0012);lash.rotation.set(0,side*.28,Math.PI/2+side*-.06);
-const brow=add(skull,new THREE.CapsuleGeometry(.0019,.026,4,8),materials.hair,'hair');brow.position.set(side*.0325,1.5825,faceZ(side*.0325,1.5825)+.0003);brow.rotation.set(0,side*.3,Math.PI/2+side*.09);
+const x=side*.031,y=1.55,z=faceZ(x,y),eye=new THREE.Group();eye.position.set(x,y,z-.0068);skull.add(eye);
+// Eyeball set into its socket, the iris on its front: white, brown iris, pupil, highlight.
+ball(eye,.0112,materials.white,null,0,0,0,[1.15,.95,.8]);ball(eye,.0062,iris,null,0,-.0006,.0064,[1,1,.5]);ball(eye,.003,materials.eye,null,0,-.0006,.0086,[1,1,.4]);ball(eye,.0015,materials.white,null,.0022,.0022,.0098);
+// The upper lid is a narrow hood over the top of the eye, edged by the lash line.
+const lid=add(eye,new THREE.SphereGeometry(.0124,20,8,0,Math.PI*2,0,.62),materials.skin,'skin');lid.rotation.x=-.12;lid.scale.set(1.15,.95,.86);lid.userData.solid=false;
+const lashPoints=[-.0125,-.006,.001,.008,.013].map((dx,i)=>new THREE.Vector3(side*dx,[.0012,.0056,.0066,.0052,.0012][i],[.0056,.0086,.0092,.008,.0046][i]));
+const lash=add(eye,new THREE.TubeGeometry(new THREE.CatmullRomCurve3(lashPoints),12,.0011,5),materials.eye);lash.userData.solid=false;
+// A fine arched brow following the ridge.
+const browPoints=[-.019,-.006,.008,.021].map((dx,i)=>{const bx=x+side*dx,by=1.5795+[-.0015,.0022,.0028,-.0012][i];return new THREE.Vector3(bx,by,faceZ(bx,by)+.0006);});
+const brow=add(skull,new THREE.TubeGeometry(new THREE.CatmullRomCurve3(browPoints),10,.0017,5),materials.hair,'hair');brow.userData.solid=false;
 ball(skull,.0145,materials.skin,'skin',side*.0735,1.535,-.005,[.44,1,.68]);
+// Wing of the nose.
+ball(skull,.004,materials.skin,'skin',side*.0078,1.5095,faceZ(side*.0078,1.5095)-.0016,[1,.8,1]);
 }
-// A small nose and soft lips with a hint of a smile.
-ball(skull,.0085,materials.skin,'skin',0,1.515,faceZ(0,1.515)-.001,[.72,1.1,.85]);ball(skull,.0045,materials.skin,'skin',0,1.535,faceZ(0,1.535)-.0025,[.8,2.2,.7]);
-ball(skull,.0102,materials.lips,null,0,1.4795,faceZ(0,1.4795)-.0046,[1.12,.3,.5]);ball(skull,.0105,materials.lips,null,0,1.4745,faceZ(0,1.4745)-.0052,[.98,.36,.5]);
-const smile=add(skull,new THREE.TorusGeometry(.019,.0022,6,14,Math.PI*.42),materials.lips);smile.position.set(0,1.4995,faceZ(.012,1.481)+.0004);smile.rotation.z=-Math.PI/2-Math.PI*.21;smile.userData.solid=false;
+// Tip of the nose, and lips: a thinner upper lip over a fuller lower one.
+ball(skull,.0058,materials.skin,'skin',0,1.5125,faceZ(0,1.5125)-.0008,[.9,.85,.9]);
+const lipTone=materials.lips;
+const lip=(y,rise,thick,width)=>{const points=[-1,-.5,0,.5,1].map(t=>{const x=t*width,ly=y+rise*(1-t*t);return new THREE.Vector3(x,ly,faceZ(x,ly)-thick*.35);}),tube=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),16,thick,8),p=tube.attributes.position;
+// Taper to the corners of the mouth.
+for(let i=0;i<p.count;i++){const t=Math.min(1,Math.abs(p.getX(i))/width),k=1-.75*t*t,c=points[2];p.setY(i,y+rise*(1-t*t)+(p.getY(i)-(y+rise*(1-t*t)))*k);}tube.computeVertexNormals();const mesh=add(skull,tube,lipTone);mesh.userData.solid=false;return mesh;};
+lip(1.4822,.0012,.0034,.0185);lip(1.4752,-.0016,.0046,.0165);
 add(skull,hairGeometry(),materials.hair,'hair').userData.solid=false;
 for(const side of [-1,1]){
 const shoulder=new THREE.Group();shoulder.position.set(side*.158,1.335,-.006);body.add(shoulder);
 // The sleeve cap sits inside the jumper, so the shoulder reads as one soft line.
-ball(shoulder,.05,materials.top,'top',side*-.006,-.004,0,[.92,1.08,1]);
+ball(shoulder,.046,materials.top,'top',side*-.012,-.008,0,[.9,1.1,1]);
 add(shoulder,loft([[-.275,.035,.036],[-.14,.039,.041],[-.05,.043,.045],[0,.044,.046]],16),materials.top,'top');
 const elbow=new THREE.Group();elbow.position.y=-.275;shoulder.add(elbow);
 ball(elbow,.0355,materials.top,'top');add(elbow,loft([[-.235,.029,.03],[-.2,.03,.031],[-.08,.033,.034],[0,.035,.036]],16),materials.top,'top');
