@@ -64579,7 +64579,7 @@ return {set(fraction,text){if(grab===null||text!==undefined)show(grab===null?fra
 }
 
 return {headingOf,polarOf,orbitTo,headingFromFraction,fractionFromHeading,heightFromFraction,fractionFromHeight,pedestal,createSlider};})();
-const {footprintOf,sortBoxes,resolveCircle,floorHeight,turnToward,chaseCamera}=(()=>{// Contact for the walking figure. Every solid in the model is reduced to an upright box
+const {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera}=(()=>{// Contact for the walking figure. Every solid in the model is reduced to an upright box
 // (centre, half sizes, heading, bottom and top); the figure is a circle on the plan that
 // is pushed out of any box standing in its way, and steps onto anything low.
 const corner=new THREE.Vector3(),centre=new THREE.Vector3(),axis=new THREE.Vector3();
@@ -64597,24 +64597,37 @@ return {x:(x0+x1)/2,z:(z0+z1)/2,hx:(x1-x0)/2,hz:(z1-z0)/2,cos:1,sin:0,y0,y1,r:Ma
 // Sort boxes into what blocks a body (anything between shin and shoulder height) and what
 // is low enough to step on. Heights are measured from the floor the figure stands on.
 function sortBoxes(boxes,{step=.26,shoulder=1.45}={}){
-const blocking=[],low=[];for(const box of boxes){if(box.hx<1e-4&&box.hz<1e-4)continue;if(box.y1<=step){if(box.y1>.03)low.push(box);}else if(box.y0<shoulder)blocking.push(box);}return {blocking,low};
+const blocking=[],low=[];for(const box of boxes){if(box.hx<1e-4&&box.hz<1e-4)continue;if(box.y1<=step){if(box.y1>.03)low.push(box);}else if(box.y0<shoulder){
+// Below hip height a body can turn sideways and squeeze past: such pieces hold it 7 cm closer.
+if(box.y1<1.0&&box.pad===undefined)box.pad=-.07;blocking.push(box);}}return {blocking,low};
 }
 // Push a circle out of every box it overlaps. Returns the corrected position and whether
 // anything was touched. A few passes settle corners where two boxes meet.
 function resolveCircle(x,z,radius,boxes,passes=4){
 let touched=false;
 for(let pass=0;pass<passes;pass++){let moved=false;
-for(const b of boxes){const dx=x-b.x,dz=z-b.z;if(Math.abs(dx)>b.r+radius||Math.abs(dz)>b.r+radius)continue;
+for(const b of boxes){const reach=radius+(b.pad||0),dx=x-b.x,dz=z-b.z;if(Math.abs(dx)>b.r+reach||Math.abs(dz)>b.r+reach)continue;
 // Into the box's own frame: u runs along its width, v along its depth.
 const u=dx*b.cos+dz*b.sin,v=-dx*b.sin+dz*b.cos,cu=Math.max(-b.hx,Math.min(b.hx,u)),cv=Math.max(-b.hz,Math.min(b.hz,v));let pu=u-cu,pv=v-cv;const distance=Math.hypot(pu,pv);
-if(distance>=radius)continue;let push;
-if(distance>1e-7){push=(radius-distance)/distance;pu*=push;pv*=push;}
+if(distance>=reach)continue;let push;
+if(distance>1e-7){push=(reach-distance)/distance;pu*=push;pv*=push;}
 // The centre is inside the box: leave by the nearest face.
-else{const left=b.hx-Math.abs(u),front=b.hz-Math.abs(v);if(left<front){pu=(u<0?-1:1)*(left+radius);pv=0;}else{pu=0;pv=(v<0?-1:1)*(front+radius);}}
+else{const left=b.hx-Math.abs(u),front=b.hz-Math.abs(v);if(left<front){pu=(u<0?-1:1)*(left+reach);pv=0;}else{pu=0;pv=(v<0?-1:1)*(front+reach);}}
 x+=pu*b.cos-pv*b.sin;z+=pu*b.sin+pv*b.cos;moved=touched=true;}
 if(!moved)break;}
 return {x,z,touched};
 }
+// How far a circle reaches into the boxes it overlaps (0 when it is free).
+function overlap(x,z,radius,boxes){let worst=0;
+for(const b of boxes){const reach=radius+(b.pad||0),dx=x-b.x,dz=z-b.z;if(Math.abs(dx)>b.r+reach||Math.abs(dz)>b.r+reach)continue;const u=dx*b.cos+dz*b.sin,v=-dx*b.sin+dz*b.cos,pu=u-Math.max(-b.hx,Math.min(b.hx,u)),pv=v-Math.max(-b.hz,Math.min(b.hz,v)),d=Math.hypot(pu,pv);
+const depth=d>1e-9?reach-d:reach+Math.min(b.hx-Math.abs(u),b.hz-Math.abs(v));if(depth>worst)worst=depth;}return worst;}
+// The nearest place where a circle stands free, searching outwards in rings; preferred
+// directions (radians, 0 along +z) are tried first in each ring. Null if none within reach.
+function freeSpot(x,z,radius,boxes,{reach=1.6,step=.05,prefer=null}={}){
+if(overlap(x,z,radius,boxes)<1e-4)return {x,z};
+for(let d=step;d<=reach+1e-9;d+=step){const count=Math.max(8,Math.round(2*Math.PI*d/step)),start=prefer??0;
+for(let k=0;k<count;k++){const i=k%2?Math.ceil(k/2):-Math.ceil(k/2),a=start+i*2*Math.PI/count,px=x+Math.sin(a)*d,pz=z+Math.cos(a)*d;if(overlap(px,pz,radius,boxes)<1e-4)return {x:px,z:pz};}}
+return null;}
 // Height of the floor under a point: the top of the highest low box that contains it.
 function floorHeight(x,z,low,margin=.05){
 let height=0;for(const b of low){const dx=x-b.x,dz=z-b.z,u=dx*b.cos+dz*b.sin,v=-dx*b.sin+dz*b.cos;if(Math.abs(u)<=b.hx+margin&&Math.abs(v)<=b.hz+margin)height=Math.max(height,b.y1);}return height;
@@ -64624,7 +64637,7 @@ function turnToward(from,to,maxStep){const d=Math.atan2(Math.sin(to-from),Math.c
 // Where the third-person camera sits: behind and above the figure, at a distance.
 function chaseCamera(target,yaw,pitch,distance){axis.set(-Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch));return {x:target.x+axis.x*distance,y:target.y+axis.y*distance,z:target.z+axis.z*distance};}
 
-return {footprintOf,sortBoxes,resolveCircle,floorHeight,turnToward,chaseCamera};})();
+return {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera};})();
 const {nextSurfaceSelection,rememberColour,selectionGeometry}=(()=>{// Pure selection and palette operations shared by the UI and regression tests.
 function nextSurfaceSelection(current,key,additive=false){const next=new Set(additive?current:[]);if(additive&&next.has(key))next.delete(key);else next.add(key);return next;}
 function rememberColour(colours,colour){const normalized=colour.toLowerCase();if(!/^#[0-9a-f]{6}$/.test(normalized))throw new Error('Invalid colour');return [normalized,...colours.filter(c=>c.toLowerCase()!==normalized)].slice(0,12);}
@@ -66444,8 +66457,11 @@ const sorted=sortBoxes(boxes);sorted.low=sorted.low.filter(b=>Math.min(b.hx,b.hz
 function playPrompt(){if(play.seat)return {label:'Stand up',act:standUp};const p=person.position;let best=null;
 for(const item of interactables){if(item.usable&&!item.usable())continue;const at=item.at(),distance=Math.hypot(at.x-p.x,at.z-p.z);if(distance<item.reach&&(!best||distance<best.distance))best={distance,label:item.label(),act:item.act};}
 const seat=seatsNear(p);if(seat&&(!best||seat.distance<best.distance))best={distance:seat.distance,label:'Sit on the '+seat.label,act:()=>sitDown(seat)};return best;}
+const BODY=.22;
 function sitDown(seat){play.seat={...seat,from:person.position.clone(),heading:person.rotation.y};play.speed=0;}
-function standUp(){if(!play.seat)return;const s=play.seat;play.seat=null;person.position.set(s.from.x,0,s.from.z);const free=resolveCircle(person.position.x,person.position.z,.24,play.boxes.blocking);person.position.x=free.x;person.position.z=free.z;}
+// Standing up steps out in front of the seat, onto the nearest spot where the body fits.
+function standUp(){if(!play.seat)return;const s=play.seat;play.seat=null;if(play.dirty)buildColliders();
+const spot=freeSpot(s.from.x,s.from.z,BODY,play.boxes.blocking,{prefer:s.angle})||{x:s.from.x,z:s.from.z};person.position.set(spot.x,0,spot.z);}
 function interact(){const prompt=playPrompt();if(prompt){prompt.act();invalidate();}}
 // Take control of a person: a seated one stays seated until you walk off.
 function takeControl(figure){person=figure;const seated=figure.userData.pose==='sit',a=figure.rotation.y;
@@ -66478,7 +66494,10 @@ person.rotation.y=turnToward(person.rotation.y,Math.atan2(dx,dz),dt*(running?11:
 play.speed+=(targetSpeed-play.speed)*Math.min(1,dt*(targetSpeed>play.speed?7:10));if(play.speed<.02)play.speed=0;
 if(play.seat){const s=play.seat;play.sit=Math.min(1,play.sit+dt*2.6);person.position.x+=(s.x-person.position.x)*Math.min(1,dt*9);person.position.z+=(s.z-person.position.z)*Math.min(1,dt*9);person.rotation.y=turnToward(person.rotation.y,s.angle,dt*9);person.position.y+=(0-person.position.y)*Math.min(1,dt*9);}
 else{play.sit=Math.max(0,play.sit-dt*3.2);
-if(play.speed>0){const step=play.speed*dt,moved=resolveCircle(person.position.x+Math.sin(person.rotation.y)*step,person.position.z+Math.cos(person.rotation.y)*step,.24,play.boxes.blocking);
+// Never wedged: if the body overlaps something it cannot be pushed out of (a gap narrower
+// than the body, a piece moved onto it), it moves to the nearest free spot.
+if(overlap(person.position.x,person.position.z,BODY,play.boxes.blocking)>.01){const spot=freeSpot(person.position.x,person.position.z,BODY,play.boxes.blocking,{prefer:person.rotation.y});if(spot){person.position.x=spot.x;person.position.z=spot.z;}}
+if(play.speed>0){const step=play.speed*dt,moved=resolveCircle(person.position.x+Math.sin(person.rotation.y)*step,person.position.z+Math.cos(person.rotation.y)*step,BODY,play.boxes.blocking);
 const travelled=Math.hypot(moved.x-person.position.x,moved.z-person.position.z);person.position.x=THREE.MathUtils.clamp(moved.x,-.5,15);person.position.z=THREE.MathUtils.clamp(moved.z,-.5,9.5);
 // The stride follows the ground actually covered, so she does not march against a wall.
 play.phase+=Math.max(travelled,step*.25)*(running?2.5:4.3);play.walked=(play.walked||0)+Math.max(travelled,step*.25);}

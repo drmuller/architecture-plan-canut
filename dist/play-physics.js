@@ -17,24 +17,37 @@ return {x:(x0+x1)/2,z:(z0+z1)/2,hx:(x1-x0)/2,hz:(z1-z0)/2,cos:1,sin:0,y0,y1,r:Ma
 // Sort boxes into what blocks a body (anything between shin and shoulder height) and what
 // is low enough to step on. Heights are measured from the floor the figure stands on.
 export function sortBoxes(boxes,{step=.26,shoulder=1.45}={}){
-const blocking=[],low=[];for(const box of boxes){if(box.hx<1e-4&&box.hz<1e-4)continue;if(box.y1<=step){if(box.y1>.03)low.push(box);}else if(box.y0<shoulder)blocking.push(box);}return {blocking,low};
+const blocking=[],low=[];for(const box of boxes){if(box.hx<1e-4&&box.hz<1e-4)continue;if(box.y1<=step){if(box.y1>.03)low.push(box);}else if(box.y0<shoulder){
+// Below hip height a body can turn sideways and squeeze past: such pieces hold it 7 cm closer.
+if(box.y1<1.0&&box.pad===undefined)box.pad=-.07;blocking.push(box);}}return {blocking,low};
 }
 // Push a circle out of every box it overlaps. Returns the corrected position and whether
 // anything was touched. A few passes settle corners where two boxes meet.
 export function resolveCircle(x,z,radius,boxes,passes=4){
 let touched=false;
 for(let pass=0;pass<passes;pass++){let moved=false;
-for(const b of boxes){const dx=x-b.x,dz=z-b.z;if(Math.abs(dx)>b.r+radius||Math.abs(dz)>b.r+radius)continue;
+for(const b of boxes){const reach=radius+(b.pad||0),dx=x-b.x,dz=z-b.z;if(Math.abs(dx)>b.r+reach||Math.abs(dz)>b.r+reach)continue;
 // Into the box's own frame: u runs along its width, v along its depth.
 const u=dx*b.cos+dz*b.sin,v=-dx*b.sin+dz*b.cos,cu=Math.max(-b.hx,Math.min(b.hx,u)),cv=Math.max(-b.hz,Math.min(b.hz,v));let pu=u-cu,pv=v-cv;const distance=Math.hypot(pu,pv);
-if(distance>=radius)continue;let push;
-if(distance>1e-7){push=(radius-distance)/distance;pu*=push;pv*=push;}
+if(distance>=reach)continue;let push;
+if(distance>1e-7){push=(reach-distance)/distance;pu*=push;pv*=push;}
 // The centre is inside the box: leave by the nearest face.
-else{const left=b.hx-Math.abs(u),front=b.hz-Math.abs(v);if(left<front){pu=(u<0?-1:1)*(left+radius);pv=0;}else{pu=0;pv=(v<0?-1:1)*(front+radius);}}
+else{const left=b.hx-Math.abs(u),front=b.hz-Math.abs(v);if(left<front){pu=(u<0?-1:1)*(left+reach);pv=0;}else{pu=0;pv=(v<0?-1:1)*(front+reach);}}
 x+=pu*b.cos-pv*b.sin;z+=pu*b.sin+pv*b.cos;moved=touched=true;}
 if(!moved)break;}
 return {x,z,touched};
 }
+// How far a circle reaches into the boxes it overlaps (0 when it is free).
+export function overlap(x,z,radius,boxes){let worst=0;
+for(const b of boxes){const reach=radius+(b.pad||0),dx=x-b.x,dz=z-b.z;if(Math.abs(dx)>b.r+reach||Math.abs(dz)>b.r+reach)continue;const u=dx*b.cos+dz*b.sin,v=-dx*b.sin+dz*b.cos,pu=u-Math.max(-b.hx,Math.min(b.hx,u)),pv=v-Math.max(-b.hz,Math.min(b.hz,v)),d=Math.hypot(pu,pv);
+const depth=d>1e-9?reach-d:reach+Math.min(b.hx-Math.abs(u),b.hz-Math.abs(v));if(depth>worst)worst=depth;}return worst;}
+// The nearest place where a circle stands free, searching outwards in rings; preferred
+// directions (radians, 0 along +z) are tried first in each ring. Null if none within reach.
+export function freeSpot(x,z,radius,boxes,{reach=1.6,step=.05,prefer=null}={}){
+if(overlap(x,z,radius,boxes)<1e-4)return {x,z};
+for(let d=step;d<=reach+1e-9;d+=step){const count=Math.max(8,Math.round(2*Math.PI*d/step)),start=prefer??0;
+for(let k=0;k<count;k++){const i=k%2?Math.ceil(k/2):-Math.ceil(k/2),a=start+i*2*Math.PI/count,px=x+Math.sin(a)*d,pz=z+Math.cos(a)*d;if(overlap(px,pz,radius,boxes)<1e-4)return {x:px,z:pz};}}
+return null;}
 // Height of the floor under a point: the top of the highest low box that contains it.
 export function floorHeight(x,z,low,margin=.05){
 let height=0;for(const b of low){const dx=x-b.x,dz=z-b.z,u=dx*b.cos+dz*b.sin,v=-dx*b.sin+dz*b.cos;if(Math.abs(u)<=b.hx+margin&&Math.abs(v)<=b.hz+margin)height=Math.max(height,b.y1);}return height;

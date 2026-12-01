@@ -1,21 +1,21 @@
-import {createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=e4565ecd5174';
-import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=e4565ecd5174';
-import {footprintOf,sortBoxes,resolveCircle,floorHeight,turnToward,chaseCamera} from './play-physics.js?v=e4565ecd5174';
-import {createScannedPerson} from './scanned-person.js?v=e4565ecd5174';
+import {createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=f821dfed03ab';
+import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=f821dfed03ab';
+import {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera} from './play-physics.js?v=f821dfed03ab';
+import {createScannedPerson} from './scanned-person.js?v=f821dfed03ab';
 import {GLTFLoader} from './vendor/addons/GLTFLoader.js';
-import {nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=e4565ecd5174';
-import {configureTiles,boxProject} from './surface-materials.js?v=e4565ecd5174';
-import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=e4565ecd5174';
-import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=e4565ecd5174';
-import {createPipeline,tagSolids} from './render-pipeline.js?v=e4565ecd5174';
-import {daylightFor,formatTime,compassPoint} from './daylight.js?v=e4565ecd5174';
-import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=e4565ecd5174';
-import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=e4565ecd5174';
-import {createSectionCut,dragToTravel} from './section-cut.js?v=e4565ecd5174';
-import {createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=e4565ecd5174';
-import {createSlider,headingOf,polarOf,orbitTo,headingFromFraction,fractionFromHeading,heightFromFraction,fractionFromHeight,pedestal} from './view-sliders.js?v=e4565ecd5174';
-import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=e4565ecd5174';
-import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=e4565ecd5174';
+import {nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=f821dfed03ab';
+import {configureTiles,boxProject} from './surface-materials.js?v=f821dfed03ab';
+import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=f821dfed03ab';
+import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=f821dfed03ab';
+import {createPipeline,tagSolids} from './render-pipeline.js?v=f821dfed03ab';
+import {daylightFor,formatTime,compassPoint} from './daylight.js?v=f821dfed03ab';
+import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=f821dfed03ab';
+import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=f821dfed03ab';
+import {createSectionCut,dragToTravel} from './section-cut.js?v=f821dfed03ab';
+import {createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=f821dfed03ab';
+import {createSlider,headingOf,polarOf,orbitTo,headingFromFraction,fractionFromHeading,heightFromFraction,fractionFromHeight,pedestal} from './view-sliders.js?v=f821dfed03ab';
+import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=f821dfed03ab';
+import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=f821dfed03ab';
 import * as THREE from 'three';
 import {OrbitControls} from './vendor/OrbitControls.js';
 const $=id=>document.getElementById(id), wrap=$('canvas-wrap'),query=new URLSearchParams(location.search);
@@ -1069,8 +1069,11 @@ const sorted=sortBoxes(boxes);sorted.low=sorted.low.filter(b=>Math.min(b.hx,b.hz
 function playPrompt(){if(play.seat)return {label:'Stand up',act:standUp};const p=person.position;let best=null;
 for(const item of interactables){if(item.usable&&!item.usable())continue;const at=item.at(),distance=Math.hypot(at.x-p.x,at.z-p.z);if(distance<item.reach&&(!best||distance<best.distance))best={distance,label:item.label(),act:item.act};}
 const seat=seatsNear(p);if(seat&&(!best||seat.distance<best.distance))best={distance:seat.distance,label:'Sit on the '+seat.label,act:()=>sitDown(seat)};return best;}
+const BODY=.22;
 function sitDown(seat){play.seat={...seat,from:person.position.clone(),heading:person.rotation.y};play.speed=0;}
-function standUp(){if(!play.seat)return;const s=play.seat;play.seat=null;person.position.set(s.from.x,0,s.from.z);const free=resolveCircle(person.position.x,person.position.z,.24,play.boxes.blocking);person.position.x=free.x;person.position.z=free.z;}
+// Standing up steps out in front of the seat, onto the nearest spot where the body fits.
+function standUp(){if(!play.seat)return;const s=play.seat;play.seat=null;if(play.dirty)buildColliders();
+const spot=freeSpot(s.from.x,s.from.z,BODY,play.boxes.blocking,{prefer:s.angle})||{x:s.from.x,z:s.from.z};person.position.set(spot.x,0,spot.z);}
 function interact(){const prompt=playPrompt();if(prompt){prompt.act();invalidate();}}
 // Take control of a person: a seated one stays seated until you walk off.
 function takeControl(figure){person=figure;const seated=figure.userData.pose==='sit',a=figure.rotation.y;
@@ -1103,7 +1106,10 @@ person.rotation.y=turnToward(person.rotation.y,Math.atan2(dx,dz),dt*(running?11:
 play.speed+=(targetSpeed-play.speed)*Math.min(1,dt*(targetSpeed>play.speed?7:10));if(play.speed<.02)play.speed=0;
 if(play.seat){const s=play.seat;play.sit=Math.min(1,play.sit+dt*2.6);person.position.x+=(s.x-person.position.x)*Math.min(1,dt*9);person.position.z+=(s.z-person.position.z)*Math.min(1,dt*9);person.rotation.y=turnToward(person.rotation.y,s.angle,dt*9);person.position.y+=(0-person.position.y)*Math.min(1,dt*9);}
 else{play.sit=Math.max(0,play.sit-dt*3.2);
-if(play.speed>0){const step=play.speed*dt,moved=resolveCircle(person.position.x+Math.sin(person.rotation.y)*step,person.position.z+Math.cos(person.rotation.y)*step,.24,play.boxes.blocking);
+// Never wedged: if the body overlaps something it cannot be pushed out of (a gap narrower
+// than the body, a piece moved onto it), it moves to the nearest free spot.
+if(overlap(person.position.x,person.position.z,BODY,play.boxes.blocking)>.01){const spot=freeSpot(person.position.x,person.position.z,BODY,play.boxes.blocking,{prefer:person.rotation.y});if(spot){person.position.x=spot.x;person.position.z=spot.z;}}
+if(play.speed>0){const step=play.speed*dt,moved=resolveCircle(person.position.x+Math.sin(person.rotation.y)*step,person.position.z+Math.cos(person.rotation.y)*step,BODY,play.boxes.blocking);
 const travelled=Math.hypot(moved.x-person.position.x,moved.z-person.position.z);person.position.x=THREE.MathUtils.clamp(moved.x,-.5,15);person.position.z=THREE.MathUtils.clamp(moved.z,-.5,9.5);
 // The stride follows the ground actually covered, so she does not march against a wall.
 play.phase+=Math.max(travelled,step*.25)*(running?2.5:4.3);play.walked=(play.walked||0)+Math.max(travelled,step*.25);}

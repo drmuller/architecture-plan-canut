@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import * as THREE from '../dist/vendor/three.module.js';
-import {footprintOf,sortBoxes,resolveCircle,floorHeight,turnToward,chaseCamera} from '../dist/play-physics.js';
+import {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera} from '../dist/play-physics.js';
 const near=(a,b,t=1e-6)=>Math.abs(a-b)<=t;
 const mesh=(w,h,d,x,y,z,turn=0,tilt=0)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d));m.position.set(x,y,z);m.rotation.set(tilt,turn,0,'YXZ');m.updateMatrixWorld(true);return m;};
 // A wall 4 m long, 20 cm thick and 2.5 m high, standing along x.
@@ -28,4 +28,15 @@ assert.ok(near(floorHeight(9,2,low),.125)&&floorHeight(12,2,low)===0);
 assert.ok(near(turnToward(3,-3,.1),3.1)&&near(turnToward(0,1,.25),.25)&&near(turnToward(0,.1,.25),.1));
 // The camera sits behind the figure: with yaw 0 the figure looks along +z and the camera is at -z.
 const cam=chaseCamera({x:1,y:1.4,z:1},0,.3,3);assert.ok(near(cam.x,1)&&cam.z<1&&cam.y>1.4&&near(Math.hypot(cam.x-1,cam.y-1.4,cam.z-1),3));
+// A gap narrower than the body traps it between two pieces; the nearest free spot frees it.
+const sofa=footprintOf(mesh(2,.8,.9,0,.4,0)),lowTable=footprintOf(mesh(1.1,.4,.55,0,.2,.85));
+let q={x:0,z:.6};for(let i=0;i<20;i++)q=resolveCircle(q.x,q.z,.22,[sofa,lowTable]);assert.ok(overlap(q.x,q.z,.22,[sofa,lowTable])>.01,'squeezed between sofa and table');
+const out=freeSpot(0,.6,.22,[sofa,lowTable]);assert.ok(out&&overlap(out.x,out.z,.22,[sofa,lowTable])<1e-4&&Math.hypot(out.x,out.z-.6)<1.2,'nearest free spot '+JSON.stringify(out));
+assert.deepEqual(freeSpot(3,3,.22,[sofa,lowTable]),{x:3,z:3},'a free spot is kept');assert.equal(overlap(3,3,.22,[sofa]),0);
+// Preferred direction: out to the side the seat faces when there is room both ways.
+const ahead=freeSpot(0,0,.22,[footprintOf(mesh(.5,.8,.5,0,.4,0))],{prefer:0});assert.ok(ahead.z>0&&Math.abs(ahead.x)<.05);
+// Low pieces let a body squeeze 7 cm closer; walls do not.
+const chair=footprintOf(mesh(.8,.8,.8,0,.4,0)),pillar=footprintOf(mesh(.8,2.5,.8,0,1.25,0));sortBoxes([chair,pillar]);
+assert.ok(near(resolveCircle(0,.5,.22,[chair]).z,.4+.15,1e-6)&&near(resolveCircle(0,.5,.22,[pillar]).z,.4+.22,1e-6));
+const gapA=footprintOf(mesh(1,.8,1,0,.4,0)),gapB=footprintOf(mesh(1,.8,1,0,.4,1.33));sortBoxes([gapA,gapB]);assert.equal(overlap(0,.665,.22,[gapA,gapB]),0,'a 33 cm gap between low pieces lets a body through');
 console.log('PASS: the figure is stopped by walls and furniture, slides along them, steps onto low things, and the camera follows behind');
