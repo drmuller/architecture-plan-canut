@@ -1,21 +1,21 @@
-import {createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=baf596e9259a';
-import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=baf596e9259a';
-import {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,reachInside,distanceToSegment,segmentsCross} from './play-physics.js?v=baf596e9259a';
-import {createScannedPerson} from './scanned-person.js?v=baf596e9259a';
+import {createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=f02cbd067803';
+import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=f02cbd067803';
+import {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,reachInside,distanceToSegment,segmentsCross} from './play-physics.js?v=f02cbd067803';
+import {createScannedPerson} from './scanned-person.js?v=f02cbd067803';
 import {GLTFLoader} from './vendor/addons/GLTFLoader.js';
-import {nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=baf596e9259a';
-import {configureTiles,boxProject} from './surface-materials.js?v=baf596e9259a';
-import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=baf596e9259a';
-import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=baf596e9259a';
-import {createPipeline,tagSolids} from './render-pipeline.js?v=baf596e9259a';
-import {daylightFor,formatTime,compassPoint} from './daylight.js?v=baf596e9259a';
-import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=baf596e9259a';
-import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=baf596e9259a';
-import {createSectionCut,dragToTravel} from './section-cut.js?v=baf596e9259a';
-import {createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=baf596e9259a';
-import {createSlider,headingOf,polarOf,orbitTo,headingFromFraction,fractionFromHeading,heightFromFraction,fractionFromHeight,pedestal} from './view-sliders.js?v=baf596e9259a';
-import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=baf596e9259a';
-import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=baf596e9259a';
+import {nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=f02cbd067803';
+import {configureTiles,boxProject} from './surface-materials.js?v=f02cbd067803';
+import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=f02cbd067803';
+import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=f02cbd067803';
+import {createPipeline,tagSolids} from './render-pipeline.js?v=f02cbd067803';
+import {daylightFor,formatTime,compassPoint} from './daylight.js?v=f02cbd067803';
+import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=f02cbd067803';
+import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=f02cbd067803';
+import {createSectionCut,dragToTravel} from './section-cut.js?v=f02cbd067803';
+import {createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=f02cbd067803';
+import {createSlider,headingOf,polarOf,orbitTo,headingFromFraction,fractionFromHeading,heightFromFraction,fractionFromHeight,pedestal} from './view-sliders.js?v=f02cbd067803';
+import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=f02cbd067803';
+import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=f02cbd067803';
 import * as THREE from 'three';
 import {OrbitControls} from './vendor/OrbitControls.js';
 const $=id=>document.getElementById(id), wrap=$('canvas-wrap'),query=new URLSearchParams(location.search);
@@ -583,7 +583,7 @@ function updateCutaway(){let changed=false,mode=roaming()?'full':$('wall-mode').
 const staged=intro?.stage,snap=staged&&staged.approach<.3;if(staged)mode=staged.clear<.6?'full':'auto';
 const elevated=camera.position.y>mainH+.2;const cam2=[camera.position.x,camera.position.z],tar2=[controls.target.x,controls.target.z];
 for(const w of walls){let scale=1;const h=wallHeight(w);if(play.active)scale=play.occluders?.has(w)?.035:1;else if(mode==='off')scale=w.isFurniture?1:.001;else if(mode==='low')scale=.035;else if(mode==='auto'){const mx=(w.a[0]+w.b[0])/2,mz=(w.a[1]+w.b[1])/2;const front=w.out&&((camera.position.x-mx)*w.out[0]+(camera.position.z-mz)*w.out[1]>.3);const obstruct=segmentCross(cam2,tar2,w.a,w.b)&&camera.position.y<h+2;if(elevated&&!w.out&&!w.lowBox)scale=.29;if((front&&elevated)||obstruct)scale=.035;if(activeView==='plan'&&elevated)scale=.035;}
-const target=scale*h;if(w.cutHeight!==target||w.shownHeight!==h){w.cutHeight+=(target-w.cutHeight)*.18;if(snap||Math.abs(target-w.cutHeight)<.003)w.cutHeight=target;w.shownHeight=h;applyWallCut(w,h,w.cutHeight);changed=true;}
+const target=scale*h;if(w.cutHeight!==target||w.shownHeight!==h){w.cutHeight+=(target-w.cutHeight)*(play.active?.32:.18);if(snap||Math.abs(target-w.cutHeight)<.003)w.cutHeight=target;w.shownHeight=h;applyWallCut(w,h,w.cutHeight);changed=true;}
 const visible=w.isFurniture||mode!=='off';if(w.g.visible!==visible){w.g.visible=visible;changed=true;}}
 const cm=staged?(staged.clear<.7?'full':'auto'):roaming()?'full':$('ceiling-mode').value,y=camera.position.y,underBox=camera.position.x>X(931)&&camera.position.x<X(1134)&&camera.position.z<Z(600);
 const showRoof=cm==='full'||(cm==='auto'&&y<mainH-.12),showJoists=cm==='full'||cm==='structure'||(cm==='auto'&&y<mainH),showBeam=cm!=='off'&&activeView!=='plan';
@@ -1077,6 +1077,9 @@ function playPrompt(){if(play.seat)return {label:'Stand up',act:standUp};const p
 for(const item of interactables){if(item.usable&&!item.usable())continue;const at=item.at(),distance=Math.hypot(at.x-p.x,at.z-p.z);if(distance<item.reach&&(!best||distance<best.distance))best={distance,label:item.label(),act:item.act};}
 const seat=seatsNear(p);if(seat&&(!best||seat.distance<best.distance))best={distance:seat.distance,label:'Sit on the '+seat.label,act:()=>sitDown(seat)};return best;}
 const BODY=.22;
+// Sight probes for the camera: height (share of eye height), side (-1, 0, 1), and how close to
+// her body a hit is ignored.
+const PROBES=[[1,0,.12],[.6,0,.12],[.15,0,.3],[.8,1,.25],[.8,-1,.25]];
 function sitDown(seat){play.seat={...seat,from:person.position.clone(),heading:person.rotation.y};play.speed=0;}
 // Standing up steps out in front of the seat, onto the nearest spot where the body fits.
 function standUp(){if(!play.seat)return;const s=play.seat;play.seat=null;if(play.dirty)buildColliders();
@@ -1142,14 +1145,23 @@ const fov=58+6*pace;if(Math.abs(camera.fov-fov)>.05){camera.fov+=(fov-camera.fov
 // lens stands right against; furniture and door leaves in the way are hidden.
 const cam2=[camera.position.x,camera.position.z],me2=[person.position.x,person.position.z],occluders=play.occluders||(play.occluders=new Set());occluders.clear();
 const sight=new THREE.Ray(),probe=new THREE.Vector3(),hitPoint=new THREE.Vector3(),near=new THREE.Box3();
-// In the way: the lens is in or right against it, or the line of sight to her head or waist passes through it.
-const blocks=box=>{near.copy(box).expandByScalar(.3);if(near.containsPoint(camera.position))return true;// A margin round each box, so hair and elbows are not clipped by an edge.
-
-// Probes: head, waist, and both sides of the body at chest height, so no part of her is hidden.
-const side=new THREE.Vector3(camera.position.z-person.position.z,0,person.position.x-camera.position.x).normalize().multiplyScalar(.34);
-for(const [y,k] of [[eye,0],[eye*.55,0],[eye*.75,1],[eye*.75,-1],[.25,0]]){probe.set(person.position.x+side.x*k,person.position.y+y,person.position.z+side.z*k);sight.set(camera.position,hitPoint.copy(probe).sub(camera.position).normalize());near.copy(box).expandByScalar(.06);if(sight.intersectBox(near,hitPoint)&&hitPoint.distanceTo(camera.position)<camera.position.distanceTo(probe)-.15)return true;}return false;};
-for(const {w,box} of play.wallBoxes||[])if(blocks(box)||segmentsCross(cam2,me2,w.a,w.b))occluders.add(w);
+// In the way means truly between the lens and her: the lens is inside it, or a line of sight
+// to her (head, waist, feet, and each side of her chest) passes through it before reaching
+// her. Walls beside her or behind the camera stay up; a wall she walks along is not "between"
+// because a sight line only grazes it right next to her body, which is ignored.
+// Sight lines go to points on her body itself: head, hips, shoulders, hands and feet, read
+// from her skeleton (or from her outline for the drawn figure). Hits within a hand's width
+// of a limb are ignored, so a wall she touches or walks along stays up.
+const lens=camera.position,targets=[],bones=person.userData.scanned?.bones;
+if(bones){for(const [part,margin] of [['head',.12],['hip',.12],['upperarm_l',.22],['upperarm_r',.22],['hand_l',.22],['hand_r',.22],['foot_l',.25],['foot_r',.25]])targets.push([bones[part].getWorldPosition(new THREE.Vector3()),margin]);}
+else{const flat=new THREE.Vector3(lens.z-person.position.z,0,person.position.x-lens.x).normalize().multiplyScalar(.22);for(const [y,k,margin] of PROBES)targets.push([new THREE.Vector3(person.position.x+flat.x*k,person.position.y+y*eye,person.position.z+flat.z*k),margin]);}
+const blocks=(box,points=targets)=>{near.copy(box).expandByScalar(.05);if(near.containsPoint(lens))return true;near.copy(box).expandByScalar(.03);
+for(const [point,margin] of points){const length=lens.distanceTo(point);sight.set(lens,hitPoint.copy(point).sub(lens).normalize());if(sight.intersectBox(near,hitPoint)&&hitPoint.distanceTo(lens)<length-margin)return true;}return false;};
+// Walls clear for a short moment before rising again, so they do not flicker at an edge.
+const lastBlocked=play.lastBlocked||(play.lastBlocked=new Map());
+for(const {w,box} of play.wallBoxes||[]){if(segmentsCross(cam2,me2,w.a,w.b)||blocks(box))lastBlocked.set(w,now);if(now-(lastBlocked.get(w)??-1e9)<350)occluders.add(w);}
 const hidden=play.hidden||(play.hidden=new Set()),stillHidden=new Set();
+// Furniture is hidden only when it hides her head or body, not just her feet or an elbow.
 for(const {object,box} of play.screens||[]){if(blocks(box)){stillHidden.add(object);if(object.visible){object.visible=false;object.userData.cameraHidden=true;}}}
 for(const object of hidden)if(!stillHidden.has(object)){object.visible=true;delete object.userData.cameraHidden;}play.hidden=stillHidden;
 // What can be done here.
@@ -1163,7 +1175,7 @@ if(/^(Key[WASD]|Arrow(Up|Down|Left|Right)|Shift(Left|Right))$/.test(event.code))
 window.addEventListener('keyup',event=>{play.keys.delete(event.code);});
 // For checking from the console: what can be acted on, and a way to do it by name.
 Object.defineProperty(window.ivryModel,'actions',{get:()=>interactables.map(item=>item.label())});// For checking from the console: put the person you play at a place and heading.
-Object.defineProperty(window.ivryModel,'playView',{get:()=>({camera:camera.position.toArray().map(v=>+v.toFixed(2)),hidden:[...(play.hidden||[])].map(o=>o.userData.furniture?.id||'door'),lowered:[...(play.occluders||[])].length,screens:(play.screens||[]).length})});
+Object.defineProperty(window.ivryModel,'playView',{get:()=>({camera:camera.position.toArray().map(v=>+v.toFixed(2)),person:[+person.position.x.toFixed(2),+person.position.z.toFixed(2)],hidden:[...(play.hidden||[])].map(o=>o.userData.furniture?.id||'door'),lowered:[...(play.occluders||[])].map(w=>[w.a,w.b].map(p=>p.map(v=>+v.toFixed(2)))),screens:(play.screens||[]).length})});
 window.ivryModel.placePerson=(x,z,angle)=>{if(play.seat)play.seat=null;play.sit=0;person.position.set(x,0,z);person.rotation.y=angle;play.yaw=angle;play.lastLook=0;play.started=false;play.aim=null;invalidate();};
 window.ivryModel.act=text=>{const item=interactables.find(entry=>entry.label().toLowerCase().includes(text.toLowerCase()));if(item){item.act();invalidate();}return !!item;};window.addEventListener('blur',()=>play.keys.clear());
 // Look around by dragging; a tap acts on what is in reach.
