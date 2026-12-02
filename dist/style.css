@@ -68,6 +68,9 @@ input[type=range]{width:100%;height:22px;margin:0;accent-color:var(--green);curs
 main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 352px;position:relative}
 body.panel-hidden main{grid-template-columns:minmax(0,1fr) 0}
 body.panel-hidden #inspector{display:none}
+/* Play uses the whole window: the panel steps aside. */
+body.playing main{grid-template-columns:minmax(0,1fr) 0}
+body.playing #inspector{display:none!important}
 #viewport{position:relative;overflow:hidden;background:#e9ebe4;min-width:0}
 #canvas-wrap{position:absolute;inset:0}
 canvas{display:block;width:100%;height:100%;touch-action:none}

@@ -40,3 +40,10 @@ const chair=footprintOf(mesh(.8,.8,.8,0,.4,0)),pillar=footprintOf(mesh(.8,2.5,.8
 assert.ok(near(resolveCircle(0,.5,.22,[chair]).z,.4+.15,1e-6)&&near(resolveCircle(0,.5,.22,[pillar]).z,.4+.22,1e-6));
 const gapA=footprintOf(mesh(1,.8,1,0,.4,0)),gapB=footprintOf(mesh(1,.8,1,0,.4,1.33));sortBoxes([gapA,gapB]);assert.equal(overlap(0,.665,.22,[gapA,gapB]),0,'a 33 cm gap between low pieces lets a body through');
 console.log('PASS: the figure is stopped by walls and furniture, slides along them, steps onto low things, and the camera follows behind');
+// Third-person camera: it stays inside the outline, and walls are found between lens and person.
+{const {insidePolygon,reachInside,distanceToSegment,segmentsCross}=await import('../dist/play-physics.js');
+const room=[[0,0],[4,0],[4,3],[0,3]];assert.ok(insidePolygon(1,1,room)&&!insidePolygon(5,1,room));
+assert.equal(reachInside({x:2,z:1.5},{x:2,z:2.5},room,.22),1,'room enough: full distance');
+const t=reachInside({x:2,z:1.5},{x:2,z:5},room,.22);assert.ok(t>0&&t<1&&Math.abs(1.5+3.5*t-(3-.22))<.1,'stops short of the outer wall: '+t);
+assert.ok(Math.abs(distanceToSegment(1,1,[0,0],[4,0])-1)<1e-9&&segmentsCross([1,-1],[1,1],[0,0],[4,0])&&!segmentsCross([1,1],[1,2],[0,0],[4,0]));
+console.log('PASS: the play camera keeps inside the outer walls and finds the walls in its way');}

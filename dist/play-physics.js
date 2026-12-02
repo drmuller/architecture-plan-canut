@@ -56,3 +56,14 @@ let height=0;for(const b of low){const dx=x-b.x,dz=z-b.z,u=dx*b.cos+dz*b.sin,v=-
 export function turnToward(from,to,maxStep){const d=Math.atan2(Math.sin(to-from),Math.cos(to-from));return from+Math.max(-maxStep,Math.min(maxStep,d));}
 // Where the third-person camera sits: behind and above the figure, at a distance.
 export function chaseCamera(target,yaw,pitch,distance){axis.set(-Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch));return {x:target.x+axis.x*distance,y:target.y+axis.y*distance,z:target.z+axis.z*distance};}
+
+// ---- Third-person camera helpers (plan coordinates x, z).
+export function insidePolygon(x,z,polygon){let inside=false;for(let i=0,j=polygon.length-1;i<polygon.length;j=i++){const [xi,zi]=polygon[i],[xj,zj]=polygon[j];if((zi>z)!==(zj>z)&&x<(xj-xi)*(z-zi)/(zj-zi)+xi)inside=!inside;}return inside;}
+// Inside, with a margin all round.
+export function wellInside(x,z,polygon,margin){return [[0,0],[margin,0],[-margin,0],[0,margin],[0,-margin]].every(([dx,dz])=>insidePolygon(x+dx,z+dz,polygon));}
+// How far along the line from a point inside to a wanted camera position the camera may go
+// and stay within the outline (0-1). The outer walls stop the camera; inner ones are hidden.
+export function reachInside(from,to,polygon,margin=.22,steps=40){if(!wellInside(from.x,from.z,polygon,margin))return 1;let best=0;
+for(let i=1;i<=steps;i++){const t=i/steps;if(!wellInside(from.x+(to.x-from.x)*t,from.z+(to.z-from.z)*t,polygon,margin))break;best=t;}return best;}
+export function distanceToSegment(px,pz,a,b){const dx=b[0]-a[0],dz=b[1]-a[1],l=dx*dx+dz*dz,t=l?Math.max(0,Math.min(1,((px-a[0])*dx+(pz-a[1])*dz)/l)):0;return Math.hypot(px-a[0]-t*dx,pz-a[1]-t*dz);}
+export function segmentsCross(a,b,c,d){const cross=(p,q,r)=>(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);return cross(a,b,c)*cross(a,b,d)<0&&cross(c,d,a)*cross(c,d,b)<0;}

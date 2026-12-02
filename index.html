@@ -67,6 +67,9 @@ input[type=range]{width:100%;height:22px;margin:0;accent-color:var(--green);curs
 main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 352px;position:relative}
 body.panel-hidden main{grid-template-columns:minmax(0,1fr) 0}
 body.panel-hidden #inspector{display:none}
+/* Play uses the whole window: the panel steps aside. */
+body.playing main{grid-template-columns:minmax(0,1fr) 0}
+body.playing #inspector{display:none!important}
 #viewport{position:relative;overflow:hidden;background:#e9ebe4;min-width:0}
 #canvas-wrap{position:absolute;inset:0}
 canvas{display:block;width:100%;height:100%;touch-action:none}
@@ -64579,7 +64582,7 @@ return {set(fraction,text){if(grab===null||text!==undefined)show(grab===null?fra
 }
 
 return {headingOf,polarOf,orbitTo,headingFromFraction,fractionFromHeading,heightFromFraction,fractionFromHeight,pedestal,createSlider};})();
-const {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera}=(()=>{// Contact for the walking figure. Every solid in the model is reduced to an upright box
+const {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,insidePolygon,wellInside,reachInside,distanceToSegment,segmentsCross}=(()=>{// Contact for the walking figure. Every solid in the model is reduced to an upright box
 // (centre, half sizes, heading, bottom and top); the figure is a circle on the plan that
 // is pushed out of any box standing in its way, and steps onto anything low.
 const corner=new THREE.Vector3(),centre=new THREE.Vector3(),axis=new THREE.Vector3();
@@ -64637,7 +64640,18 @@ function turnToward(from,to,maxStep){const d=Math.atan2(Math.sin(to-from),Math.c
 // Where the third-person camera sits: behind and above the figure, at a distance.
 function chaseCamera(target,yaw,pitch,distance){axis.set(-Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch));return {x:target.x+axis.x*distance,y:target.y+axis.y*distance,z:target.z+axis.z*distance};}
 
-return {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera};})();
+// ---- Third-person camera helpers (plan coordinates x, z).
+function insidePolygon(x,z,polygon){let inside=false;for(let i=0,j=polygon.length-1;i<polygon.length;j=i++){const [xi,zi]=polygon[i],[xj,zj]=polygon[j];if((zi>z)!==(zj>z)&&x<(xj-xi)*(z-zi)/(zj-zi)+xi)inside=!inside;}return inside;}
+// Inside, with a margin all round.
+function wellInside(x,z,polygon,margin){return [[0,0],[margin,0],[-margin,0],[0,margin],[0,-margin]].every(([dx,dz])=>insidePolygon(x+dx,z+dz,polygon));}
+// How far along the line from a point inside to a wanted camera position the camera may go
+// and stay within the outline (0-1). The outer walls stop the camera; inner ones are hidden.
+function reachInside(from,to,polygon,margin=.22,steps=40){if(!wellInside(from.x,from.z,polygon,margin))return 1;let best=0;
+for(let i=1;i<=steps;i++){const t=i/steps;if(!wellInside(from.x+(to.x-from.x)*t,from.z+(to.z-from.z)*t,polygon,margin))break;best=t;}return best;}
+function distanceToSegment(px,pz,a,b){const dx=b[0]-a[0],dz=b[1]-a[1],l=dx*dx+dz*dz,t=l?Math.max(0,Math.min(1,((px-a[0])*dx+(pz-a[1])*dz)/l)):0;return Math.hypot(px-a[0]-t*dx,pz-a[1]-t*dz);}
+function segmentsCross(a,b,c,d){const cross=(p,q,r)=>(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);return cross(a,b,c)*cross(a,b,d)<0&&cross(c,d,a)*cross(c,d,b)<0;}
+
+return {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,insidePolygon,wellInside,reachInside,distanceToSegment,segmentsCross};})();
 const {nextSurfaceSelection,rememberColour,selectionGeometry}=(()=>{// Pure selection and palette operations shared by the UI and regression tests.
 function nextSurfaceSelection(current,key,additive=false){const next=new Set(additive?current:[]);if(additive&&next.has(key))next.delete(key);else next.add(key);return next;}
 function rememberColour(colours,colour){const normalized=colour.toLowerCase();if(!/^#[0-9a-f]{6}$/.test(normalized))throw new Error('Invalid colour');return [normalized,...colours.filter(c=>c.toLowerCase()!==normalized)].slice(0,12);}
@@ -65970,7 +65984,7 @@ function updateCutaway(){let changed=false,mode=roaming()?'full':$('wall-mode').
 // During the introduction the apartment stays closed until the building has been lifted away.
 const staged=intro?.stage,snap=staged&&staged.approach<.3;if(staged)mode=staged.clear<.6?'full':'auto';
 const elevated=camera.position.y>mainH+.2;const cam2=[camera.position.x,camera.position.z],tar2=[controls.target.x,controls.target.z];
-for(const w of walls){let scale=1;const h=wallHeight(w);if(mode==='off')scale=w.isFurniture?1:.001;else if(mode==='low')scale=.035;else if(mode==='auto'){const mx=(w.a[0]+w.b[0])/2,mz=(w.a[1]+w.b[1])/2;const front=w.out&&((camera.position.x-mx)*w.out[0]+(camera.position.z-mz)*w.out[1]>.3);const obstruct=segmentCross(cam2,tar2,w.a,w.b)&&camera.position.y<h+2;if(elevated&&!w.out&&!w.lowBox)scale=.29;if((front&&elevated)||obstruct)scale=.035;if(activeView==='plan'&&elevated)scale=.035;}
+for(const w of walls){let scale=1;const h=wallHeight(w);if(play.active)scale=play.occluders?.has(w)?.035:1;else if(mode==='off')scale=w.isFurniture?1:.001;else if(mode==='low')scale=.035;else if(mode==='auto'){const mx=(w.a[0]+w.b[0])/2,mz=(w.a[1]+w.b[1])/2;const front=w.out&&((camera.position.x-mx)*w.out[0]+(camera.position.z-mz)*w.out[1]>.3);const obstruct=segmentCross(cam2,tar2,w.a,w.b)&&camera.position.y<h+2;if(elevated&&!w.out&&!w.lowBox)scale=.29;if((front&&elevated)||obstruct)scale=.035;if(activeView==='plan'&&elevated)scale=.035;}
 const target=scale*h;if(w.cutHeight!==target||w.shownHeight!==h){w.cutHeight+=(target-w.cutHeight)*.18;if(snap||Math.abs(target-w.cutHeight)<.003)w.cutHeight=target;w.shownHeight=h;applyWallCut(w,h,w.cutHeight);changed=true;}
 const visible=w.isFurniture||mode!=='off';if(w.g.visible!==visible){w.g.visible=visible;changed=true;}}
 const cm=staged?(staged.clear<.7?'full':'auto'):roaming()?'full':$('ceiling-mode').value,y=camera.position.y,underBox=camera.position.x>X(931)&&camera.position.x<X(1134)&&camera.position.z<Z(600);
@@ -66377,9 +66391,10 @@ function mover(apply,open=false){const m={t:open?1:0,target:open?1:0,apply,get o
 function stepAnimations(dt){let busy=false;for(const m of movers){if(m.t===m.target)continue;const step=Math.sign(m.target-m.t)*dt*2.2;m.t=Math.abs(m.target-m.t)<=Math.abs(step)?m.target:m.t+step;m.apply(easeInOut(m.t));busy=true;if(m.t===m.target)play.dirty=true;}if(busy)invalidate();}
 // A hinged door leaf. direction is the way the closed leaf runs from its hinge and swing the
 // quarter turn it opens by (both in radians about the vertical; 0 points east, π/2 north).
+const doorLeaves=[];
 const satin=new THREE.MeshStandardMaterial({color:'#b9bfc3',roughness:.38,metalness:.85});
 function hingedDoor({x,z,width,height=2.08,direction,swing,label,open=true,material=white,panelled=false}){
-const pivot=new THREE.Group();pivot.position.set(x,0,z);furn.add(pivot);box(pivot,width/2,.01,0,width-.012,height,.04,material);
+const pivot=new THREE.Group();pivot.position.set(x,0,z);furn.add(pivot);doorLeaves.push(pivot);box(pivot,width/2,.01,0,width-.012,height,.04,material);
 // Old panelled door: stiles and rails stand proud of two tall panels and a transom panel.
 if(panelled)for(const side of[-1,1]){const zf=side*.024,w=width-.012,strip=(cx,y0,sx,sy)=>box(pivot,cx,y0,zf,sx,sy,.012,material);
 strip(.006+.055,.01,.11,height);strip(.006+w-.055,.01,.11,height);strip(width/2,.01,w,.22);strip(width/2,height-.11,w,.12);strip(width/2,height*.66,w,.07);strip(width/2,height*.71,w,.07);strip(width/2,.23,.07,height*.66-.23);}
@@ -66450,7 +66465,13 @@ return found.sort((a,b)=>a.distance-b.distance)[0]||null;}
 // ---------- Play: walk her through the apartment in third person.
 Object.assign(play,{yaw:0,pitch:.28,distance:2.9,keys:new Set(),stick:{x:0,y:0},speed:0,phase:0,sit:0,seat:null,boxes:{blocking:[],low:[]},dirty:true,look:null,prompt:null,camera:new THREE.Vector3()});
 const SKIP_SHAPES=new Set(['ShapeGeometry','TubeGeometry','TorusGeometry','PlaneGeometry']),playRay=new THREE.Raycaster();
-function buildColliders(){scene.updateMatrixWorld(true);const boxes=[];for(const root of [architecture,furn])root.traverse(object=>{if(!object.isMesh||SKIP_SHAPES.has(object.geometry.type)||!effectivelyVisible(object))return;for(let p=object;p;p=p.parent)if(people.includes(p))return;boxes.push(footprintOf(object));});
+const shown=object=>{for(let p=object;p;p=p.parent)if(!p.visible&&!p.userData.cameraHidden)return false;return true;};
+function buildColliders(){scene.updateMatrixWorld(true);const boxes=[];
+// What the camera may hide when it stands between the lens and the person: furniture and door leaves.
+// Each wall and piece of built-in joinery as a box at full height, to test against the view.
+play.wallBoxes=walls.filter(w=>w.g&&w.a&&w.b).map(w=>{const box=new THREE.Box3().setFromObject(w.g);box.min.y=0;box.max.y=Math.max(box.max.y,wallHeight(w));return {w,box};});
+play.screens=[...movableObjects,...doorLeaves].filter(object=>object!==person&&shown(object)).map(object=>{const box=new THREE.Box3();const was=object.visible;object.visible=true;box.setFromObject(object);object.visible=was;return {object,box};}).filter(({box})=>box.max.y>.9);
+for(const root of [architecture,furn])root.traverse(object=>{if(!object.isMesh||SKIP_SHAPES.has(object.geometry.type)||!shown(object))return;for(let p=object;p;p=p.parent)if(people.includes(p))return;boxes.push(footprintOf(object));});
 // Other people are solid too: an upright box the size of a body, or of a seated one.
 for(const other of people)if(other!==person&&effectivelyVisible(other)){const seated=other.userData.pose==='sit',c=Math.cos(other.rotation.y),s=Math.sin(other.rotation.y);boxes.push({x:other.position.x+(seated?s*.18:0),z:other.position.z+(seated?c*.18:0),hx:.2,hz:seated?.34:.16,cos:c,sin:-s,y0:0,y1:seated?1.3:1.8,r:.4});}
 const sorted=sortBoxes(boxes);sorted.low=sorted.low.filter(b=>Math.min(b.hx,b.hz)>.2);play.boxes=sorted;play.dirty=false;}
@@ -66466,7 +66487,7 @@ function interact(){const prompt=playPrompt();if(prompt){prompt.act();invalidate
 // Take control of a person: a seated one stays seated until you walk off.
 function takeControl(figure){person=figure;const seated=figure.userData.pose==='sit',a=figure.rotation.y;
 play.seat=seated?{x:figure.position.x,z:figure.position.z,height:figure.userData.seat??.47,angle:a,label:'',from:new THREE.Vector3(figure.position.x+Math.sin(a)*.62,0,figure.position.z+Math.cos(a)*.62),heading:a}:null;
-Object.assign(play,{sit:seated?1:0,speed:0,yaw:a,started:false,dirty:true,prompt:null});const other=people.find(p=>p!==person&&p.visible);$('play-switch').hidden=!other;if(other)$('play-switch-label').textContent='Play as '+other.userData.personName;}
+Object.assign(play,{sit:seated?1:0,speed:0,yaw:a,started:false,aim:null,dirty:true,prompt:null});const other=people.find(p=>p!==person&&p.visible);$('play-switch').hidden=!other;if(other)$('play-switch-label').textContent='Play as '+other.userData.personName;}
 function switchPerson(){if(!play.active)return;const others=people.filter(p=>p!==person&&p.visible);if(!others.length)return;
 // The person left behind stays as they are: seated, or standing still.
 person.userData.seat=play.seat?.height??person.userData.seat;setCharacterPose(person,play.seat?'sit':'stand',person.userData.seat);person.position.y=0;person.userData.bounds=null;
@@ -66476,9 +66497,9 @@ if(!$('person-visible').checked){$('person-visible').checked=true;$('person-visi
 rememberLayout();transition=null;spin=null;camera=perspective;controls.object=camera;controls.enabled=false;camera.fov=58;camera.updateProjectionMatrix();
 // Walls stand at full height at once, so that contact is measured against what is seen.
 for(const entry of walls){const h=wallHeight(entry);entry.cutHeight=entry.shownHeight=h;applyWallCut(entry,h,h);}
-Object.assign(play,{active:true,pitch:.28,distance:2.9,walked:0});takeControl(person);play.keys.clear();play.stick.x=play.stick.y=0;
+Object.assign(play,{active:true,pitch:.32,distance:2.4,walked:0,aim:null,lastLook:0});takeControl(person);play.keys.clear();play.stick.x=play.stick.y=0;
 activeView='play';$('viewport').classList.add('interior');document.body.classList.add('playing');$('play-start').setAttribute('aria-pressed','true');$('play-hud').hidden=false;updateHint();invalidate();}
-function stopPlay(restore=true){if(!play.active)return;if(play.seat){person.userData.seat=play.seat.height;}else delete person.userData.seat;
+function stopPlay(restore=true){if(!play.active)return;for(const object of play.hidden||[]){object.visible=true;delete object.userData.cameraHidden;}play.hidden=new Set();play.occluders?.clear();if(play.seat){person.userData.seat=play.seat.height;}else delete person.userData.seat;
 play.active=false;play.keys.clear();controls.enabled=true;camera.fov=40;camera.updateProjectionMatrix();controls.target.set(person.position.x,1,person.position.z);
 document.body.classList.remove('playing');$('viewport').classList.remove('interior');$('play-start').setAttribute('aria-pressed','false');$('play-hud').hidden=true;$('play-action').hidden=true;
 setCharacterPose(person,play.seat?'sit':'stand',person.userData.seat);play.seat=null;person.position.y=0;person.userData.bounds=null;saveLayout();updateHint();if(restore)setView('overview');invalidate();}
@@ -66486,7 +66507,7 @@ function stepPlay(dt,time){
 if(play.dirty)buildColliders();
 // Input: keys and the on-screen stick, relative to where the camera looks.
 const k=play.keys;let ix=(k.has('KeyD')||k.has('ArrowRight')?1:0)-(k.has('KeyA')||k.has('ArrowLeft')?1:0)+play.stick.x,iy=(k.has('KeyW')||k.has('ArrowUp')?1:0)-(k.has('KeyS')||k.has('ArrowDown')?1:0)+play.stick.y;
-const amount=Math.min(1,Math.hypot(ix,iy)),running=amount>.05&&(k.has('ShiftLeft')||k.has('ShiftRight')||Math.hypot(play.stick.x,play.stick.y)>.92);
+play.forward=Math.hypot(ix,iy)>.05?iy/Math.hypot(ix,iy):1;const amount=Math.min(1,Math.hypot(ix,iy)),running=amount>.05&&(k.has('ShiftLeft')||k.has('ShiftRight')||Math.hypot(play.stick.x,play.stick.y)>.92);
 if(amount>.05&&play.seat)standUp();
 const fx=Math.sin(play.yaw),fz=Math.cos(play.yaw);let targetSpeed=0;
 if(!play.seat&&amount>.05){const dx=(fx*iy-fz*ix)/amount,dz=(fz*iy+fx*ix)/amount;targetSpeed=(running?3.5:1.45)*Math.max(.35,amount);
@@ -66503,11 +66524,36 @@ const travelled=Math.hypot(moved.x-person.position.x,moved.z-person.position.z);
 play.phase+=Math.max(travelled,step*.25)*(running?2.5:4.3);play.walked=(play.walked||0)+Math.max(travelled,step*.25);}
 person.position.y+=(floorHeight(person.position.x,person.position.z,play.boxes.low)-person.position.y)*Math.min(1,dt*12);}
 const pace=THREE.MathUtils.clamp((play.speed-1.6)/1.7,0,1);animateCharacter(person,{time,moving:Math.min(1,play.speed/1.1),pace,phase:play.phase,walked:play.walked||0,sitting:easeInOut(play.sit),seat:play.seat?.height??play.lastSeat??.47});if(play.seat)play.lastSeat=play.seat.height;
-// Camera: behind her shoulder; it comes closer rather than pass through a wall.
-const eye=(person.userData.scanned?.height??1.65)*.86,target=new THREE.Vector3(person.position.x,person.position.y+eye-play.sit*eye*.25,person.position.z),wanted=chaseCamera(target,play.yaw,play.pitch,play.distance),direction=new THREE.Vector3(wanted.x-target.x,wanted.y-target.y,wanted.z-target.z);let reach=direction.length();direction.normalize();
-playRay.set(target,direction);playRay.far=reach+.2;const hit=playRay.intersectObjects([architecture,boxFurn],true).find(h=>effectivelyVisible(h.object)&&!h.object.material.transparent);if(hit)reach=Math.max(.45,hit.distance-.18);
-const goal=target.clone().addScaledVector(direction,reach);if(!play.started){play.camera.copy(goal);play.started=true;}else play.camera.lerp(goal,Math.min(1,dt*10));
-camera.position.copy(play.camera);camera.lookAt(target);controls.target.copy(target);
+// Camera, as in third-person games: over the right shoulder, swinging back behind her as she
+// walks unless you have just looked around, easing in and out smoothly. The outer walls stop
+// it; anything inside the apartment that would hide her is lowered or hidden instead.
+const now=performance.now(),height=person.userData.scanned?.height??1.65,heading=person.rotation.y;
+if(!play.seat&&play.speed>.3&&now-(play.lastLook||0)>1100&&(play.forward??1)>.2)play.yaw=turnToward(play.yaw,heading,dt*1.5*Math.min(1,play.speed/1.4));
+const zoom=play.distance,ahead=Math.min(.35,play.speed*.12),eye=height*(.9-.2*easeInOut(play.sit)),shoulder=.24*Math.min(1,zoom/2.4),right=new THREE.Vector3(-Math.cos(play.yaw),0,Math.sin(play.yaw));
+const target=new THREE.Vector3(person.position.x+Math.sin(heading)*ahead,person.position.y+eye,person.position.z+Math.cos(heading)*ahead).addScaledVector(right,shoulder*.5);
+const wanted=chaseCamera(target,play.yaw,play.pitch,zoom),goal=new THREE.Vector3(wanted.x,wanted.y,wanted.z).addScaledVector(right,shoulder*.5);
+// Stay inside the apartment; when an outer wall brings her close, look down over her a little more.
+const t=reachInside(person.position,goal,footprint,.25);if(t<1){goal.lerpVectors(target,goal,Math.max(t,.3));goal.y+=(1-t)*.7;}
+// Stay under the ceiling of the room the camera is in.
+const inBox=goal.x>X(936)-.05&&goal.x<X(1134)&&goal.z<Z(600),ceiling=inBox?boxH:mainH-.2;goal.y=Math.min(goal.y,ceiling-.18);
+const ease=1-Math.exp(-dt*7);if(!play.started){play.camera.copy(goal);play.started=true;}else play.camera.lerp(goal,ease);
+if(!play.aim)play.aim=target.clone();else play.aim.lerp(target,1-Math.exp(-dt*10));
+camera.position.copy(play.camera);camera.lookAt(play.aim);controls.target.copy(play.aim);
+const fov=58+6*pace;if(Math.abs(camera.fov-fov)>.05){camera.fov+=(fov-camera.fov)*Math.min(1,dt*4);camera.updateProjectionMatrix();}
+// Clear the view: walls and tall joinery between the lens and her are lowered, as are any the
+// lens stands right against; furniture and door leaves in the way are hidden.
+const cam2=[camera.position.x,camera.position.z],me2=[person.position.x,person.position.z],occluders=play.occluders||(play.occluders=new Set());occluders.clear();
+const sight=new THREE.Ray(),probe=new THREE.Vector3(),hitPoint=new THREE.Vector3(),near=new THREE.Box3();
+// In the way: the lens is in or right against it, or the line of sight to her head or waist passes through it.
+const blocks=box=>{near.copy(box).expandByScalar(.3);if(near.containsPoint(camera.position))return true;// A margin round each box, so hair and elbows are not clipped by an edge.
+
+// Probes: head, waist, and both sides of the body at chest height, so no part of her is hidden.
+const side=new THREE.Vector3(camera.position.z-person.position.z,0,person.position.x-camera.position.x).normalize().multiplyScalar(.34);
+for(const [y,k] of [[eye,0],[eye*.55,0],[eye*.75,1],[eye*.75,-1],[.25,0]]){probe.set(person.position.x+side.x*k,person.position.y+y,person.position.z+side.z*k);sight.set(camera.position,hitPoint.copy(probe).sub(camera.position).normalize());near.copy(box).expandByScalar(.06);if(sight.intersectBox(near,hitPoint)&&hitPoint.distanceTo(camera.position)<camera.position.distanceTo(probe)-.15)return true;}return false;};
+for(const {w,box} of play.wallBoxes||[])if(blocks(box)||segmentsCross(cam2,me2,w.a,w.b))occluders.add(w);
+const hidden=play.hidden||(play.hidden=new Set()),stillHidden=new Set();
+for(const {object,box} of play.screens||[]){if(blocks(box)){stillHidden.add(object);if(object.visible){object.visible=false;object.userData.cameraHidden=true;}}}
+for(const object of hidden)if(!stillHidden.has(object)){object.visible=true;delete object.userData.cameraHidden;}play.hidden=stillHidden;
 // What can be done here.
 const prompt=playPrompt(),label=prompt?prompt.label:'';if(label!==play.prompt){play.prompt=label;$('play-action').hidden=!label;$('play-action-label').textContent=label;}
 if(play.speed>0||play.sit>0&&play.sit<1)shadowsDirty=true;else if(Math.floor(time*2)!==play.shadowTick){play.shadowTick=Math.floor(time*2);shadowsDirty=true;}
@@ -66518,10 +66564,13 @@ if(event.code==='Escape'){event.preventDefault();stopPlay();return;}if(event.cod
 if(/^(Key[WASD]|Arrow(Up|Down|Left|Right)|Shift(Left|Right))$/.test(event.code)){event.preventDefault();event.stopImmediatePropagation();play.keys.add(event.code);}},true);
 window.addEventListener('keyup',event=>{play.keys.delete(event.code);});
 // For checking from the console: what can be acted on, and a way to do it by name.
-Object.defineProperty(window.ivryModel,'actions',{get:()=>interactables.map(item=>item.label())});window.ivryModel.act=text=>{const item=interactables.find(entry=>entry.label().toLowerCase().includes(text.toLowerCase()));if(item){item.act();invalidate();}return !!item;};window.addEventListener('blur',()=>play.keys.clear());
+Object.defineProperty(window.ivryModel,'actions',{get:()=>interactables.map(item=>item.label())});// For checking from the console: put the person you play at a place and heading.
+Object.defineProperty(window.ivryModel,'playView',{get:()=>({camera:camera.position.toArray().map(v=>+v.toFixed(2)),hidden:[...(play.hidden||[])].map(o=>o.userData.furniture?.id||'door'),lowered:[...(play.occluders||[])].length,screens:(play.screens||[]).length})});
+window.ivryModel.placePerson=(x,z,angle)=>{if(play.seat)play.seat=null;play.sit=0;person.position.set(x,0,z);person.rotation.y=angle;play.yaw=angle;play.lastLook=0;play.started=false;play.aim=null;invalidate();};
+window.ivryModel.act=text=>{const item=interactables.find(entry=>entry.label().toLowerCase().includes(text.toLowerCase()));if(item){item.act();invalidate();}return !!item;};window.addEventListener('blur',()=>play.keys.clear());
 // Look around by dragging; a tap acts on what is in reach.
 editorCanvas.addEventListener('pointerdown',event=>{if(!play.active||event.button>0)return;play.look={id:event.pointerId,x:event.clientX,y:event.clientY,moved:0};editorCanvas.setPointerCapture?.(event.pointerId);});
-editorCanvas.addEventListener('pointermove',event=>{const look=play.look;if(!play.active||!look||event.pointerId!==look.id)return;const dx=event.clientX-look.x,dy=event.clientY-look.y;look.x=event.clientX;look.y=event.clientY;look.moved+=Math.abs(dx)+Math.abs(dy);play.yaw-=dx*.0055;play.pitch=THREE.MathUtils.clamp(play.pitch+dy*.004,-.15,1.2);});
+editorCanvas.addEventListener('pointermove',event=>{const look=play.look;if(!play.active||!look||event.pointerId!==look.id)return;const dx=event.clientX-look.x,dy=event.clientY-look.y;look.x=event.clientX;look.y=event.clientY;look.moved+=Math.abs(dx)+Math.abs(dy);play.yaw-=dx*.0055;play.pitch=THREE.MathUtils.clamp(play.pitch+dy*.004,-.15,1.2);play.lastLook=performance.now();});
 for(const type of ['pointerup','pointercancel'])editorCanvas.addEventListener(type,event=>{const look=play.look;if(!look||event.pointerId!==look.id)return;play.look=null;if(play.active&&type==='pointerup'&&look.moved<8&&event.pointerType!=='mouse')interact();});
 editorCanvas.addEventListener('wheel',event=>{if(!play.active)return;event.preventDefault();event.stopImmediatePropagation();play.distance=THREE.MathUtils.clamp(play.distance*(event.deltaY>0?1.1:.9),1.2,6);},{capture:true,passive:false});
 // On-screen stick for touch: push to walk, push fully to run.
@@ -66548,7 +66597,7 @@ $('drag-tool').onclick=()=>setDragTool(!dragMoves);
 // ---------- Camera joystick: a ball to steer the view, with a compass on it.
 joystick=createViewJoystick({mount:$('joystick-mount'),
 onStart:()=>{transition=null;spin=null;},
-onStick:(x,y,dt)=>{if(play.active){play.yaw-=x*1.9*dt;play.pitch=THREE.MathUtils.clamp(play.pitch-y*1.2*dt,-.15,1.2);}else if(walkthrough?.active){walkthrough.turn(-x*1.5*dt,y*1.1*dt);}else{const next=orbitOffset(camera.position.clone().sub(controls.target),-x*1.55*dt,-y*1.1*dt,.02,controls.maxPolarAngle);camera.position.copy(controls.target).add(next);camera.lookAt(controls.target);}invalidate(false);},
+onStick:(x,y,dt)=>{if(play.active){play.yaw-=x*1.9*dt;play.pitch=THREE.MathUtils.clamp(play.pitch-y*1.2*dt,-.15,1.2);play.lastLook=performance.now();}else if(walkthrough?.active){walkthrough.turn(-x*1.5*dt,y*1.1*dt);}else{const next=orbitOffset(camera.position.clone().sub(controls.target),-x*1.55*dt,-y*1.1*dt,.02,controls.maxPolarAngle);camera.position.copy(controls.target).add(next);camera.lookAt(controls.target);}invalidate(false);},
 onSnap:name=>{const direction=compassDirections(FACADES[view.facade])[name];
 if(play.active){if(name!=='top')play.yaw=Math.atan2(-direction[0],-direction[2]);return;}
 if(walkthrough?.active){if(name!=='top')walkthrough.look(Math.atan2(direction[0],-direction[2]),0);return;}
