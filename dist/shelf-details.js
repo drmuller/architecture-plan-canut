@@ -1,5 +1,6 @@
 import * as THREE from './vendor/three.module.js';
 
+// The living-room shelves carry books, upright and in stacks, and a single plant.
 // Bake the small fittings into one draw call per shelf, keeping the rows
 // independent so each can disappear with its supporting board in cutaway.
 const detailMaterial=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.79,side:THREE.DoubleSide});
@@ -83,10 +84,10 @@ export function dressBookcase(group,centre,front,width){
    }
   }
   const left=-width/2+.033,right=width/2-.033;
-  if(row===0){books(left,.51,1);stack(-.175,4);plant(.176,0,1.06,'#b06043');books(.345,right-.345,6);}
+  if(row===0){books(left,.51,1);stack(-.175,4);books(-.03,right+.03,6);}
   if(row===1){plant(left+.168,0,1.08,'#ded1b2');books(left+.33,-left-.37,5);books(.04,.31,0);stack(right-.2,5);}
-  if(row===2){stack(left+.185,4);books(-.405,.376,2);books(.035,.38,4);plant(right-.185,0,.98,'#417072');}
-  if(row===3){books(left,.29,8);plant(-.246,stack(-.246,2),.73,'#ce835a');stack(.195,3);books(.395,right-.395,3);}
+  if(row===2){stack(left+.185,4);books(-.405,.376,2);books(.035,right-.035,4);}
+  if(row===3){books(left,.29,8);stack(-.246,4);stack(.195,3);books(.395,right-.395,3);}
   const mesh=bake();
   mesh.geometry.computeBoundingBox();
   const bounds=mesh.geometry.boundingBox,mid=(bounds.min.y+bounds.max.y)/2;

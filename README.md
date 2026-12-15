@@ -105,7 +105,7 @@ After a site photograph: the front door is the old panelled door in dark red-bro
 
 ### Corridor and entry colours
 
-As on the architect's view from above: the corridor walls and its doors are deep red, the entry is yellow, and the entry has a three-door PAX wardrobe (150 cm) against the back of the bookcase. Four rows of books and potted plants follow the living-room shelves in cutaway views. Each wall face can be recoloured under Finishes; faces you had already coloured are kept.
+As on the architect's view from above: the corridor walls and its doors are deep red, the entry is yellow, and the entry has a three-door PAX wardrobe (150 cm) against the back of the bookcase. Four rows of books, with one potted plant on the second shelf, follow the living-room shelves in cutaway views. Each wall face can be recoloured under Finishes; faces you had already coloured are kept.
 
 ### Room names
 
