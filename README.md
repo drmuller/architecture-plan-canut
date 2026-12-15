@@ -14,18 +14,21 @@ Then open <http://localhost:4173>.
 
 ## Introduction: the apartment in its building
 
-The page opens on the neighbourhood: terraces of canut buildings on the slopes of the Croix-Rousse, the two white towers across the side street and the Rhône beyond. The camera flies down to the corner building and the apartment is picked out on its façades (second floor: five tall windows on the street and one round the corner). The building then comes apart like an exploded drawing. The roof and the floors above lift away, the floors below drop, the rest of the block folds into the ground, and only the apartment is left in the usual overview.
+The optional introduction opens on the neighbourhood: terraces of canut buildings on the slopes of the Croix-Rousse, the two white towers across the side street and the Rhône beyond. The camera flies down to the corner building and the apartment is picked out on its façades (second floor: five tall windows on the street and one round the corner). The building then comes apart like an exploded drawing. The roof and the floors above lift away, the floors below drop, the rest of the block folds into the ground, and only the apartment is left in the usual overview.
 
-- It plays once per browser tab. **Skip intro** or Esc ends it; **Views → Play the introduction** replays it. `?intro=0` in the address skips it and `?intro=1` forces it; it does not autoplay when the system asks for reduced motion.
+- Choose **Camera → Play the introduction** or use `?intro=1`. **Skip intro** or Esc ends it.
 - The apartment's storey in the building is the real model, so its own windows, and its lamps at night, show through the façade. The other floors repeat its window positions.
 - The surroundings are a schematic massing drawn from aerial views, not a survey: building heights, roofs, the side façade's blind bays, the towers and the river are approximate.
 
 
 
-The model fills the window. A top bar holds the view tools (**Views**, **Walk**, **Cut**, **Display**, **Light**), a side panel holds the editing tabs (**Finishes**, **Furniture**, **Space**, **Plan**), and a camera ball sits at the bottom right. On phones the panel becomes a bottom sheet: tap a tab to open it, tap it again to close it.
+### Explore and edit
 
-- **Click anything to select it.** Furniture and the person show a blue frame, a floating toolbar (turn, edit, put back, deselect) and a round handle. Walls, floors, joinery, worktops and ceilings open their finishes, with quick colours beside the click.
-- **Drag the selected piece** to move it across the floor. Drag the round handle around it to turn it (5° steps; hold Shift for free rotation). **Press and hold** any piece to grab it without selecting it first. Every other drag orbits the camera.
+The apartment opens in **Camera**. Drag to orbit and scroll or pinch to zoom. Select Camera again for room presets. **Play** puts you behind a person. **Plan** gives a top-down view that you can pan and zoom. Choose **Original plan** to see the architect’s drawing.
+
+Choose **Edit** to change the design. **Furniture** lets you select and move pieces. **Finishes** lets you pick surfaces and change their colours. **Space** includes Display, Light and ceiling settings. **Drawing** contains the architect’s plan. Save and export controls sit at the bottom of the editor. Choose **Done** to clear the selection and return to browsing.
+
+- **Drag the selected piece** to move it across the floor. Drag the round handle around it to turn it (5° steps; hold Shift for free rotation). **Press and hold** any piece to grab it without selecting it first. Other drags orbit in Camera or pan in Plan.
 - Arrow keys nudge 10 cm (Shift: 1 cm), R turns 15°, Ctrl/⌘+Z undoes, Esc deselects. Furniture movement is freeform; compare the floor plan when checking clearances.
 - **Double-click** a point to fly there. Room labels are buttons too.
 
@@ -35,7 +38,7 @@ The ball at the bottom right is a thumbstick: push it and the view keeps orbitin
 
 ### Plan and kitchen (architect's PRO ind. 2)
 
-The model follows the architect's project plan (PRO ind. 2, 1:50), shown in the Plan tab. Room widths along the façade are 2.915, 2.695, 2.72 and 5.125 m with 10 cm partitions; the outer walls stand outside these dimension lines. The entry and bathroom box, its ceiling and the fitted joinery are 2.55 m high (designs saved with the former 2.90 m default load at 2.55 m).
+The model follows the architect's project plan (PRO ind. 2, 1:50), shown in Edit → Drawing. Room widths along the façade are 2.915, 2.695, 2.72 and 5.125 m with 10 cm partitions; the outer walls stand outside these dimension lines. The entry and bathroom box, its ceiling and the fitted joinery are 2.55 m high (designs saved with the former 2.90 m default load at 2.55 m).
 
 The kitchen follows the architect's views: oak base units 64 cm deep with a blue-grey linoleum worktop on a birch-ply edge, a 4 cm upstand and 5 × 5 cm white tiles up to sand-coloured wall cupboards, an undermount sink with a swan-neck tap, the induction hob with the oven under it, and an 86 × 184 cm peninsula against the window wall, 1 m in front of the run. The 64 cm deep tall cupboard facing the kitchen has three columns of handleless doors with full-height round oak pulls; the bookcase facing the living room has open shelves every 40 cm over four doors. The worktop and wall cupboard finishes can be changed under Finishes (Worktops, Kitchen · wall cupboards, Kitchen · splashback).
 
@@ -55,7 +58,7 @@ Every tile colour can be changed under Finishes. Finishes still at an earlier de
 
 The person is a scanned, rigged 3D model (Renderpeople "Sophia", animated idle), converted from the supplied FBX to `dist/models/person.glb` (1.8 MB: 9,400 vertices, 2048 px colour texture, 20 s idle at 15 frames a second). `dist/scanned-person.js` plays her idle when she stands and poses walking, running and sitting on her own skeleton: the scan's rest pose has crossed legs and a hand on the hip, so a straight standing pose is derived from it once, and the gait of the drawn figure is applied to her bones. Her clothes and hair are those of the scan, so the colour controls for the person no longer apply.
 
-A second person, Nathan (Renderpeople, animated walk), sits on the living-room sofa by default (`dist/models/person-nathan.glb`, 1.7 MB). His rest pose is a T-pose, so his standing pose is derived from it; he walks with his own recorded walk, timed to the ground he covers, and runs with the drawn gait. In Play, **C** (or Tab, or the button at the top left) switches between Sophia and Nathan; the person left behind stays as they were, seated or standing, and is solid to walk around. Selecting a person before pressing Play starts with that person. Each person's place and pose (standing, or seated at a seat height) are saved with the layout.
+A second person, Nathan (Renderpeople, animated walk), sits on the living-room sofa by default (`dist/models/person-nathan.glb`, 1.7 MB). His rest pose is a T-pose, so his standing pose is derived from it; he walks with his own recorded walk, timed to the ground he covers, and runs with the drawn gait. In Play, **C** (or the button at the top left) switches between Sophia and Nathan; the person left behind stays as they were, seated or standing, and is solid to walk around. Selecting a person before pressing Play starts with that person. Each person's place and pose (standing, or seated at a seat height) are saved with the layout.
 
 The model loads beside the page (`models/`). If it cannot be loaded, for example when `index.html` is opened directly from disk, the earlier drawn figure is shown instead.
 
@@ -93,20 +96,6 @@ As on the architect's view from above: the corridor walls and its doors are deep
 ### Room names
 
 Room names and areas are hidden by default. Switch them on under **Display → Room names & areas**, or press **L**. The choice is remembered on the device.
-
-### Camera scrollbars
-
-Two scrollbars frame the 3D view. The one along the bottom turns the camera right round the point it is looking at, keeping its distance and height. The one up the right-hand side is a lift: it only changes the camera's height (30 cm to 30 m, on a scale where the middle is ceiling height), keeping its place and the direction it looks in. Both follow the camera when it is moved any other way.
-
-As in most 3D viewers, one finger (or the left button) has one job and two fingers (or the right button) the other. The tool button above the zoom buttons switches a drag between turning the view and moving it across the floor. Pinch or scroll zooms towards the pointer; double-tap or double-click goes closer to that spot. Drag the thumb, press the track to jump there, or use the arrow keys when a bar has focus. They are hidden in walkthrough.
-
-### Section cut
-
-**Cut** slices the model with a plane that faces the camera at the moment it is created. After that the plane keeps its orientation: it only moves **forward or backward**, with the slider, the − / + buttons (hold to keep moving), the orange handle in the model, the mouse wheel over the bar, or the `[` and `]` keys. Cut faces are filled dark, as in a drawn section, and what is cut away casts no shadow.
-
-- **Upright** (on by default) stands the cut vertically along the camera's heading, snapping square to the walls when within a few degrees; from a top view it becomes a plan cut 1.20 m above the floor. Turn it off to match the exact camera tilt.
-- **Flip** shows the other side, **Re-aim** cuts again from the current view, and **Remove** (or the Cut button) deletes it.
-- While a cut is active, automatic wall cutaways are suspended so the section is true. The cut is a local viewing aid; it is not saved or shared.
 
 ### Light and rendering
 
@@ -153,13 +142,6 @@ npm run build
 ```
 
 
-## Walkthrough
-
-Choose **Walk** in the top bar for an eye-level visit. Click the small floor dots, spaced about half a metre along the room and corridor routes, to jump, or use **Jump to** to enter another room. Drag (or swipe) to turn your head; the camera ball and the arrow keys also turn the view. Scroll or use +/− to change the field of view. **Exit walkthrough**, Esc, or another view returns to orbit controls.
-
-Walls and ceilings remain full in walkthrough mode. Points hidden by walls are not shown, and points occupied by moved furniture are disabled. Navigation is local to each visitor and does not change the shared design.
-
-
 ## Individual wall and bathroom colours
 
 Click a wall face in the model, or pick a named one under **Finishes → Surface**. Dragging still orbits the camera. Opposite sides of partitions and room sections of long walls have separate finishes. The kitchen wood cladding also has its own finish.
@@ -194,15 +176,15 @@ Six kinds of piece follow the product sheets of the furniture chosen for the apa
 
 ### The selected piece's menu and groups
 
-Selecting a piece opens its menu at the right of the view (a strip above the panel on phones): turn, edit, group, duplicate, delete, original place.
+Selecting a piece opens a compact toolbar for turning and grouping. Use the Furniture panel for colours, precise positioning, duplication, deletion and resetting.
 
 **Group** links pieces so they move and turn together: press Group, tap the other pieces (or their names in the list), then Done. Tapping a member again takes it out; Shift-click does the same without the button. **Ungroup** undoes the whole group. The dining table and its six chairs are one group by default. Groups are saved with the layout.
 
 ### Delete, duplicate and put back
 
-Select a piece, then use the copy and bin buttons on its toolbar, **Duplicate** / **Delete** in the Furniture tab, or the keyboard (Ctrl/Cmd+D, Delete or Backspace). A copy appears beside the original, already selected so it can be dragged into place; it has its own colours and can itself be copied or deleted. Up to 40 copies are kept. Deleting a standard piece moves it to a **Removed** group at the foot of the furniture list, where **Put back** restores it; deleting a copy removes it for good. **Undo** reverses either. The person is hidden rather than deleted (Display → Person). Copies and removals are part of the layout: they are saved on the device, exported, and shared like positions. Designs saved before this, including ones that still list the two former end chairs, load unchanged.
+Select a piece, then use **Duplicate** / **Delete** in the Furniture tab, or the keyboard (Ctrl/Cmd+D, Delete or Backspace). A copy appears beside the original, already selected so it can be dragged into place; it has its own colours and can itself be copied or deleted. Up to 40 copies are kept. Deleting a standard piece moves it to a **Removed** group at the foot of the furniture list, where **Put back** restores it; deleting a copy removes it for good. **Undo** reverses either. The person is hidden rather than deleted (Display → Person). Copies and removals are part of the layout: they are saved on the device, exported, and shared like positions. Designs saved before this, including ones that still list the two former end chairs, load unchanged.
 
-Click a piece in the model, or choose it in the **Furniture** list (which also flies the camera to it). Choose **Wood & frame**, **Upholstery / fabric**, or **Bedding / scatter cushions** where available, then use the colour picker, swatches or saved colours. Only the selected piece changes. **Restore colours** restores that piece’s original palette independently of its position. Colour overrides are included in automatic local saves, JSON exports and explicit shared saves. Older designs load with the new default furniture palette. No database migration is required. In walkthrough, arrow keys keep turning the head; Esc deselects furniture before exiting.
+Click a piece in the model, or choose it in the **Furniture** list (which also flies the camera to it). Choose **Wood & frame**, **Upholstery / fabric**, or **Bedding / scatter cushions** where available, then use the colour picker, swatches or saved colours. Only the selected piece changes. **Restore colours** restores that piece’s original palette independently of its position. Colour overrides are included in automatic local saves, JSON exports and explicit shared saves. Older designs load with the new default furniture palette. No database migration is required.
 
 
 ## Kitchen counter stools
@@ -213,7 +195,7 @@ Three counter stools stand on the living-room side of the kitchen peninsula, who
 ## Navigating the 3D model
 
 - **Zoom at the cursor:** the scroll wheel or trackpad pinch zooms toward the point under the pointer, not the screen centre.
-- **Views** in the top bar lists the camera presets and a close 3/4 view of each room; Home returns to the overview.
+- **Camera** in the top bar lists the camera presets and a close 3/4 view of each room; Home returns to the overview.
 - **Panning** (right-drag, two fingers, or WASD/arrow keys) slides across the floor. It stops at the apartment's edges, so the model can't be lost. Q/E turn the view.
 - **Display** holds the wall cutaway and ceiling modes and the toggles for furniture, the person, room labels, dimension guides and ceiling zones.
 - **Reset all finishes** is at the bottom of Finishes and asks for confirmation before resetting colours.
@@ -221,6 +203,6 @@ Three counter stools stand on the living-room side of the kitchen peninsula, who
 
 ## Source layout and tests
 
-`dist/app.js` builds the model and wires the interface. Focused modules sit beside it: `render-pipeline.js` (lighting, occlusion, section fill), `solar.js` (sun position and civil time), `daylight.js`, `building-intro.js` (the neighbourhood and the opening sequence), `textures.js`, `surface-materials.js`, `section-cut.js`, `view-joystick.js`, `view-sliders.js` (the camera scrollbars), `character-model.js`, `furniture-models.js`, `walkthrough.js` and the design format and sharing modules. `scripts/build.py` inlines everything, including the Three.js add-ons, into the root `index.html`; keep each `import` on one line and one `export` per declaration so it can do so.
+`dist/app.js` builds the model and wires the interface. Focused modules sit beside it: `render-pipeline.js` (lighting and occlusion), `solar.js` (sun position and civil time), `daylight.js`, `building-intro.js` (the neighbourhood and the opening sequence), `textures.js`, `surface-materials.js`, `section-cut.js`, `view-joystick.js`, `character-model.js`, `furniture-models.js`, `walkthrough.js` and the design format and sharing modules. `scripts/build.py` inlines everything, including the Three.js add-ons, into the root `index.html`; keep each `import` on one line and one `export` per declaration so it can do so.
 
 `npm test` covers the geometry, the design format and sharing, the walkthrough, and the pure logic of the section cut, the camera ball, the sun and daylight model, the introduction's timeline and the scale figure.

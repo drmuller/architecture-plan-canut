@@ -4,22 +4,17 @@ import {EffectComposer} from './vendor/addons/EffectComposer.js';
 import {Pass} from './vendor/addons/Pass.js';
 import {GTAOPass} from './vendor/addons/GTAOPass.js';
 import {OutputPass} from './vendor/addons/OutputPass.js';
-import {createSky} from './textures.js?v=f02cbd067803';
+import {createSky} from './textures.js?v=8da8b3fcf303';
 
-// Closed solids live on this layer too; their inner faces are painted as the section fill.
-export const CAP_LAYER=1;
-const SOLID_TYPES=new Set(['BoxGeometry','CylinderGeometry','SphereGeometry','LatheGeometry','CapsuleGeometry','ExtrudeGeometry']);
-export function tagSolids(root){root.traverse(object=>{if(!object.isMesh||object.userData.noCap)return;const material=Array.isArray(object.material)?object.material[0]:object.material;if((object.userData.solid||SOLID_TYPES.has(object.geometry.type))&&!material.transparent)object.layers.enable(CAP_LAYER);});}
 
 class ScenePass extends Pass{
 constructor(draw){super();this.draw=draw;this.needsSwap=false;}
 render(renderer,writeBuffer,readBuffer){this.draw(this.renderToScreen?null:readBuffer);}
 }
 
-export function createPipeline({renderer,scene,overlay,section}){
+export function createPipeline({renderer,scene,overlay}){
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
 // The cut is a per-material plane so that shadows are cut with it: what is hidden casts nothing.
-renderer.localClippingEnabled=true;
 renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.NeutralToneMapping;
 
 // Soft studio reflections for every material, in place of a flat ambient term.
@@ -32,23 +27,12 @@ sun.castShadow=true;Object.assign(sun.shadow.camera,{left:-12.5,right:12.5,top:1
 scene.add(sun,sun.target);sun.target.position.copy(centre);
 const ground=new THREE.Mesh(new THREE.CircleGeometry(120,48),new THREE.ShadowMaterial({opacity:.2}));ground.rotation.x=-Math.PI/2;ground.position.y=-.26;ground.receiveShadow=true;ground.userData.noAO=true;ground.raycast=()=>{};scene.add(ground);
 
-// The fill is nudged forward by a constant sliver only, so it wins where a cut face lies
-// exactly in a floor; a slope-scaled offset would push it through thin panels.
-const cutPlanes=[section.plane],capMaterial=new THREE.MeshBasicMaterial({color:0x2c312d,side:THREE.BackSide,clippingPlanes:cutPlanes,polygonOffset:true,polygonOffsetFactor:0,polygonOffsetUnits:-3});
 let camera=null;
-function setClipping(active){const planes=active?cutPlanes:null;scene.traverse(object=>{if(!object.material)return;for(const material of Array.isArray(object.material)?object.material:[object.material]){material.clippingPlanes=planes;material.clipShadows=true;}});if(gtao)gtao.normalMaterial.clippingPlanes=planes;renderer.shadowMap.needsUpdate=true;}
 function draw(target){
 renderer.setRenderTarget(target);renderer.autoClear=true;
 scene.background=camera.isOrthographicCamera?flatBackground:sky.texture;
 renderer.render(scene,camera);
 renderer.autoClear=false;
-if(section.active){
-// Second sweep: inner faces of cut solids, seen through the opening, become the poché.
-const mask=camera.layers.mask,background=scene.background;camera.layers.set(CAP_LAYER);scene.background=null;scene.overrideMaterial=capMaterial;
-renderer.render(scene,camera);
-scene.overrideMaterial=null;scene.background=background;camera.layers.mask=mask;
-}
-// Helpers and handles are drawn last and are never cut.
 renderer.render(overlay,camera);
 renderer.autoClear=true;
 }
@@ -62,7 +46,7 @@ gtao.blendIntensity=.85;
 // Glass and helpers must not darken what lies behind them.
 const hide=gtao.overrideVisibility.bind(gtao);
 gtao.overrideVisibility=()=>{hide();scene.traverse(object=>{if(!object.isMesh)return;const material=Array.isArray(object.material)?object.material[0]:object.material;if(object.userData.noAO||material.transparent)object.visible=false;});};
-gtao.normalMaterial.clippingPlanes=section.active?cutPlanes:null;composer.addPass(gtao);composer.addPass(new OutputPass());
+composer.addPass(gtao);composer.addPass(new OutputPass());
 applySize();
 }
 function applySize(){
@@ -99,5 +83,5 @@ sky.update(light.skyTop,light.skyHorizon,groundTone);flatBackground.setRGB(...gr
 ground.material.opacity=.08+.16*Math.min(1,light.sunPower/3);
 renderer.toneMappingExposure=light.exposure;renderer.shadowMap.needsUpdate=true;
 }
-return {render,setSize,setQuality,setDaylight,setClipping,setScope,sun,ground,get quality(){return quality;}};
+return {render,setSize,setQuality,setDaylight,setScope,sun,ground,get quality(){return quality;}};
 }
