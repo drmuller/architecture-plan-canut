@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import {boxProject,cloneProjected} from './surface-materials.js?v=1b4de73f212e';
+import {boxProject,cloneProjected} from './surface-materials.js?v=a6d5e245de08';
 
 // Dimensions are metres. Bevels stay within the specified furniture envelope.
 export function softBoxGeometry(w,h,d,r=.03){
@@ -127,7 +127,7 @@ export function furnitureBuilder(materials){
  const light=new THREE.PointLight('#ffe6c4',0,6,1.7);light.position.set(0,rim+.03,0);light.userData.power=2.2;g.add(light);g.userData.lamp=light;return g;
  }
  // Small round pedestal table in green lacquer, with the table lamp standing on it.
- function sideTableWithLamp(){const g=new THREE.Group(),t=SIDE_TABLE,lacquer=materials.metal.clone();lacquer.color.set('#3f6b52');lacquer.metalness=.1;lacquer.roughness=.32;
+ function sideTableWithLamp(){const g=new THREE.Group(),t=SIDE_TABLE,lacquer=materials.metal.clone();lacquer.color.set('#587d8b');lacquer.metalness=.1;lacquer.roughness=.32;
  mesh(g,new THREE.CylinderGeometry(.15,.16,.014,40),lacquer,[0,.007,0],'frame');rod(g,[0,.014,0],[0,t.height-.018,0],.019,.019,lacquer,'frame');
  mesh(g,new THREE.CylinderGeometry(t.diameter/2,t.diameter/2-.006,.018,56),lacquer,[0,t.height-.009,0],'frame');
  const lamp=tableLamp();lamp.position.y=t.height;g.add(lamp);g.userData.lamp=lamp.userData.lamp;return g;
@@ -485,6 +485,7 @@ export function furnitureBuilder(materials){
   shade.scale.y=height/2/radius;shade.castShadow=false;shade.userData.bulb=true;
   const band=mesh(g,new THREE.TorusGeometry(r+.002,.006,8,64),rib,[0,y,0],null);band.rotation.x=Math.PI/2;
   for(let i=0;i<3;i++){const hoop=mesh(g,new THREE.TorusGeometry(r+.002,.005,8,64),rib,[0,y,0],null);hoop.scale.y=height/2/radius;hoop.rotation.y=i*Math.PI/3;}
+  const light=new THREE.PointLight('#ffe0b8',0,7,1.7);light.position.set(0,y-height/2-.05,0);light.userData.power=2.4;g.add(light);g.userData.lamp=light;
   return g;
  }
  // Robin Rania wall lamp: a white fabric cylinder, 18 cm across and 25 cm high, standing
@@ -495,6 +496,7 @@ export function furnitureBuilder(materials){
   mesh(g,new THREE.BoxGeometry(.012,.10,.06),metal,[.006,-.02,0],null);
   mesh(g,new THREE.BoxGeometry(.08,.012,.012),metal,[.045,-.06,0],null);
   for(const y of [-.035,.04]){const hoop=mesh(g,new THREE.TorusGeometry(.0905,.0015,6,40),metal,[.09,y,0],null);hoop.rotation.x=Math.PI/2;}
+  const light=new THREE.PointLight('#ffe6c4',0,5,1.7);light.position.set(.2,.05,0);light.userData.power=1.2;g.add(light);g.userData.lamp=light;
   return g;
  }
  // One curtain panel drawn open: `width` is the gathered stack, hanging in folds from `top`
