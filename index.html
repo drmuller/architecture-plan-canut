@@ -65492,7 +65492,7 @@ function furnitureBuilder(materials){
  const light=new THREE.PointLight('#ffe6c4',0,6,1.7);light.position.set(0,rim+.03,0);light.userData.power=2.2;g.add(light);g.userData.lamp=light;return g;
  }
  // Small round pedestal table in green lacquer, with the table lamp standing on it.
- function sideTableWithLamp(){const g=new THREE.Group(),t=SIDE_TABLE,lacquer=materials.metal.clone();lacquer.color.set('#587d8b');lacquer.metalness=.1;lacquer.roughness=.32;
+ function sideTableWithLamp(){const g=new THREE.Group(),t=SIDE_TABLE,lacquer=materials.metal.clone();lacquer.color.set('#7b8d78');lacquer.metalness=.1;lacquer.roughness=.32;
  mesh(g,new THREE.CylinderGeometry(.15,.16,.014,40),lacquer,[0,.007,0],'frame');rod(g,[0,.014,0],[0,t.height-.018,0],.019,.019,lacquer,'frame');
  mesh(g,new THREE.CylinderGeometry(t.diameter/2,t.diameter/2-.006,.018,56),lacquer,[0,t.height-.009,0],'frame');
  const lamp=tableLamp();lamp.position.y=t.height;g.add(lamp);g.userData.lamp=lamp.userData.lamp;return g;
@@ -66590,10 +66590,12 @@ let renderFrames=3,shadowsDirty=true;
 // True in either eye-level mode: the dot-to-dot walkthrough or the third-person play mode.
 const play={active:false};const roaming=()=>!!(typeof walkthrough!=='undefined'&&walkthrough?.active||play.active);
 function invalidate(shadows=true){renderFrames=Math.max(renderFrames,2);if(shadows)shadowsDirty=true;}
-const catalog=[{id:'paint',name:'Custom colour',desc:'Your chosen colour',color:'#ffffff',kind:'plain'},{id:'inox',name:'Brushed stainless steel',desc:'Inox · brushed metal with a 5 mm worktop edge',color:'#bec5c8',kind:'metal'},{id:'oak',name:'Natural oak',desc:'Warm, lightly grained timber',color:'#c7a776',kind:'wood'},{id:'walnut',name:'Smoked walnut',desc:'Deep brown, open timber grain',color:'#796047',kind:'wood'},{id:'honey',name:'Honey oak',desc:'Golden timber with a warm character',color:'#b68a50',kind:'wood'},{id:'chalk',name:'Chalk white',desc:'Soft, matt mineral white',color:'#f1efe5',kind:'plain'},{id:'sage',name:'Muted sage',desc:'Quiet, earthy green',color:'#929e83',kind:'plain'},{id:'clay',name:'Clay',desc:'Warm terracotta plaster',color:'#b77d63',kind:'plain'},{id:'stone',name:'Limestone',desc:'Fine, softly mottled mineral texture',color:'#ccc8b5',kind:'stone'},{id:'charcoal',name:'Charcoal',desc:'Dark, understated stone',color:'#485654',kind:'stone'},{id:'tile-blue',name:'Bathroom blue',desc:'Mid blue glazed tile, as drawn around the bath and basin',color:'#7d9cc4',kind:'plain'},{id:'tile-sky',name:'Sky blue',desc:'Light blue glazed tile, as drawn for the bathroom floor',color:'#93b1d6',kind:'plain'},{id:'tile-cream',name:'Cream',desc:'Warm off-white glazed tile',color:'#eeebdd',kind:'plain'},{id:'tile-grey',name:'Warm grey',desc:'Pale grey-beige glazed tile, as drawn above the bath',color:'#d5d1c1',kind:'plain'},{id:'tile-terracotta',name:'Terracotta',desc:'Red-brown glazed tile, as drawn for the shower-room floor and basin',color:'#8e4535',kind:'plain'},{id:'corridor-red',name:'Corridor red',desc:'Deep red paint, as drawn for the corridor',color:'#8f3230',kind:'plain'},{id:'entry-yellow',name:'Entry yellow',desc:'Warm yellow paint, as drawn for the entry',color:'#f1d06a',kind:'plain'},{id:'lino',name:'Blue-grey linoleum',desc:'Matt furniture linoleum, as drawn for the worktops',color:'#56636a',kind:'plain'},{id:'sand',name:'Sand lacquer',desc:'Soft beige lacquer, as drawn for the wall cupboards',color:'#cfc4a3',kind:'plain'},{id:'blue',name:'Beam blue',desc:'Blue-grey, inspired by the 3D reference',color:'#7d9da5',kind:'plain'}];
+const catalog=[{id:'paint',name:'Custom colour',desc:'Your chosen colour',color:'#ffffff',kind:'plain'},{id:'inox',name:'Brushed stainless steel',desc:'Inox · brushed metal with a 5 mm worktop edge',color:'#bec5c8',kind:'metal'},{id:'oak',name:'Natural oak',desc:'Warm, lightly grained timber',color:'#c7a776',kind:'wood'},{id:'walnut',name:'Smoked walnut',desc:'Deep brown, open timber grain',color:'#796047',kind:'wood'},{id:'honey',name:'Honey oak',desc:'Golden timber with a warm character',color:'#b68a50',kind:'wood'},{id:'chalk',name:'Chalk white',desc:'Soft, matt mineral white',color:'#f1efe5',kind:'plain'},{id:'sage',name:'Muted sage',desc:'Quiet, earthy green',color:'#929e83',kind:'plain'},{id:'clay',name:'Clay',desc:'Warm terracotta plaster',color:'#b77d63',kind:'plain'},{id:'stone',name:'Limestone',desc:'Fine, softly mottled mineral texture',color:'#ccc8b5',kind:'stone'},{id:'charcoal',name:'Charcoal',desc:'Dark, understated stone',color:'#485654',kind:'stone'},{id:'tile-blue',name:'Bathroom blue',desc:'Mid blue glazed tile, as drawn around the bath and basin',color:'#7d9cc4',kind:'plain'},{id:'tile-sky',name:'Sky blue',desc:'Light blue glazed tile, as drawn for the bathroom floor',color:'#93b1d6',kind:'plain'},{id:'tile-cream',name:'Cream',desc:'Warm off-white glazed tile',color:'#eeebdd',kind:'plain'},{id:'tile-grey',name:'Warm grey',desc:'Pale grey-beige glazed tile, as drawn above the bath',color:'#d5d1c1',kind:'plain'},{id:'tile-terracotta',name:'Terracotta',desc:'Red-brown glazed tile, as drawn for the shower-room floor and basin',color:'#8e4535',kind:'plain'},{id:'corridor-red',name:'Corridor red',desc:'Deep red paint, as drawn for the corridor',color:'#993c24',kind:'plain'},{id:'entry-yellow',name:'Entry yellow',desc:'Warm yellow paint, as drawn for the entry',color:'#f1d06a',kind:'plain'},{id:'lino',name:'Blue-grey linoleum',desc:'Matt furniture linoleum, as drawn for the worktops',color:'#56636a',kind:'plain'},{id:'sand',name:'Sand lacquer',desc:'Soft beige lacquer, as drawn for the wall cupboards',color:'#cfc4a3',kind:'plain'},{id:'blue',name:'Beam blue',desc:'Blue-grey, inspired by the 3D reference',color:'#7d9da5',kind:'plain'}];
 const defaults={mainbeam:{finish:'walnut',tint:'#ffffff',roughness:.9,scale:1},countertop:{finish:'lino',tint:'#ffffff',roughness:.7,scale:1},floor:{finish:'oak',tint:'#ffffff',roughness:.75,scale:1},walls:{finish:'chalk',tint:'#ffffff',roughness:.9,scale:1},joinery:{finish:'oak',tint:'#ffffff',roughness:.75,scale:1},beams:{finish:'walnut',tint:'#ffffff',roughness:.9,scale:1},stone:{finish:'stone',tint:'#ffffff',roughness:.8,scale:1},ceiling:{finish:'chalk',tint:'#ffffff',roughness:1,scale:1}};
 const surfaceMeta={},surfaceParents={},surfaceAliases={},wallGroups={};let savedFinishes={};
-const furnitureParts=new Map();let furnitureColours={};
+// Colours the owners gave to pieces of the default arrangement.
+const homeColours={'sofa-togo~1':{upholstery:'#723a12'}};
+const furnitureParts=new Map();let furnitureColours=structuredClone(homeColours);
 // A saved finish that is exactly a former default was never chosen by anyone; the current
 // default (from the architect's drawings) replaces it.
 const formerDefaults={countertop:{finish:'inox',tint:'#ffffff',roughness:.25,scale:1},tile:{finish:'chalk',tint:'#ffffff',roughness:.65,scale:1},wall:{finish:'chalk',tint:'#ffffff',roughness:.9,scale:1}},architectWalls=new Set();
@@ -67290,7 +67292,8 @@ new ResizeObserver(resize).observe(wrap);pipeline.setQuality(view.quality);resiz
 const cameraState=new Float64Array(9);let lastFrame=performance.now(),lastDrawn=0,lastChange=0,settled=false,occlusionWhileMoving=true,slowFrames=0;
 function cameraMoved(){const c=camera,next=[c.position.x,c.position.y,c.position.z,c.quaternion.x,c.quaternion.y,c.quaternion.z,c.quaternion.w,c.zoom,c.fov||0];let moved=false;for(let i=0;i<9;i++){if(Math.abs(next[i]-cameraState[i])>1e-6)moved=true;cameraState[i]=next[i];}return moved;}
 function drawNow(full=true){windowView();contactShadows(movableObjects,people,localBounds);showLabels();updateHandles();drawTape();const distance=roaming()?4:camera.position.distanceTo(controls.target);pipeline.render(camera,{ao:full||occlusionWhileMoving,shadows:shadowsDirty,reach:THREE.MathUtils.clamp(distance*.035,.26,.75)});shadowsDirty=false;lastDrawn=performance.now();}
-function frame(t){requestAnimationFrame(frame);const dt=Math.min(.1,(t-lastFrame)/1000);lastFrame=t;
+let filming=false;
+function frame(t){requestAnimationFrame(frame);if(filming)return;const dt=Math.min(.1,(t-lastFrame)/1000);lastFrame=t;
 if(transition){let p=Math.min((t-transition.start)/850,1);p=1-Math.pow(1-p,3);camera.position.lerpVectors(transition.from,transition.to,p);controls.target.lerpVectors(transition.ft,transition.tt,p);if(p>=1)transition=null}
 if(spin){let p=Math.min((t-spin.start)/520,1);p=p*p*(3-2*p);const next=new THREE.Vector3().setFromSphericalCoords(spin.radius,spin.phi0+(spin.phi1-spin.phi0)*p,spin.theta0+(spin.theta1-spin.theta0)*p);camera.position.copy(controls.target).add(next);if(p>=1)spin=null;}
 if(intro)stepIntro(t);
@@ -67345,7 +67348,7 @@ $('clear-surfaces').onclick=()=>{clearSurfaceSelection();surfaceUI();};
 addSurface('corridor-doors','Corridor · doors',{parent:'walls',initial:{finish:'corridor-red',tint:'#ffffff',roughness:.7,scale:1}});
 addSurface('bath-door','Entry · bathroom door',{initial:{finish:'paint',tint:'#ffffff',roughness:.7,scale:1}});
 wallGroups['bath-door']='Bathroom door';
-addSurface('hall-front','Hall · front door',{initial:{finish:'paint',tint:'#4b1f16',roughness:.32,scale:1}});
+addSurface('hall-front','Hall · front door',{initial:{finish:'paint',tint:'#993c24',roughness:.32,scale:1}});
 wallGroups['corridor-doors']=wallGroups['hall-front']='Hall';
 const surfaceGroups={};
 for(const [key,meta] of Object.entries(surfaceMeta)){if(surfaceAliases[key])continue;let group=surfaceGroups[meta.group];if(!group){group=document.createElement('optgroup');group.label=meta.group;surfaceGroups[meta.group]=group;$('surface').append(group);}const option=document.createElement('option');option.value=key;option.textContent=meta.label;group.append(option);}
@@ -67362,7 +67365,7 @@ for(const key of surfaceTargets()){state[key][field]=Number($(id).value);applyMa
 $('tint').onchange=()=>{saveRecentColour($('tint').value);persist();};
 $('texture').onchange=async()=>{const file=$('texture').files[0];if(!file)return;if(!['image/jpeg','image/png','image/webp'].includes(file.type)){toast('Choose a JPG, PNG or WebP image.');return}const key=$('surface').value;try{const img=await createImageBitmap(file,{resizeWidth:1024,resizeQuality:'high'});const c=document.createElement('canvas');c.width=img.width;c.height=img.height;c.getContext('2d').drawImage(img,0,0);const tex=new THREE.CanvasTexture(c);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;customTextures[key]=tex;state[key].tint='#ffffff';applyMaterial(key);surfaceUI();queueDesignSave();toast('Texture applied · included in design saves and exports')}catch{toast('This image could not be loaded. Try another file.')}};
 $('remove-texture').onclick=()=>{const k=$('surface').value;delete customTextures[k];$('texture').value='';applyMaterial(k);surfaceUI();queueDesignSave()};
-$('reset').onclick=()=>{if(!confirm('Reset every wall, floor and furniture colour to the original palette? Furniture positions are kept.'))return;paintHistory.length=0;$('undo-paint').disabled=true;state=structuredClone(defaults);furnitureColours={};for(const parts of furnitureParts.values())applyFurnitureColours(parts);for(const key in state){delete customTextures[key];applyMaterial(key)}persist();surfaceUI();furnitureColourUI();toast('Original material palette restored')};
+$('reset').onclick=()=>{if(!confirm('Reset every wall, floor and furniture colour to the original palette? Furniture positions are kept.'))return;paintHistory.length=0;$('undo-paint').disabled=true;state=structuredClone(defaults);furnitureColours=structuredClone(homeColours);for(const parts of furnitureParts.values())applyFurnitureColours(parts);for(const key in state){delete customTextures[key];applyMaterial(key)}persist();surfaceUI();furnitureColourUI();toast('Original material palette restored')};
 // Quick colours float beside the selected surfaces.
 let brush=null;
 const paintHistory=[];
@@ -67442,7 +67445,14 @@ $('quality').value=view.quality;$('quality').onchange=()=>setQuality($('quality'
 function zoom(f){if(play.active){if(play.pov)return;play.distance=THREE.MathUtils.clamp(play.distance*f,1.2,6);return;}if(walkthrough?.active){walkthrough.zoom(f);return;}transition=null;spin=null;if(camera.isOrthographicCamera){camera.zoom=Math.max(.4,Math.min(8,camera.zoom/f));camera.updateProjectionMatrix();return}const d=camera.position.clone().sub(controls.target);d.multiplyScalar(f);d.clampLength(.35,60);camera.position.copy(controls.target).add(d);controls.update()}$('zoom-in').onclick=()=>zoom(.83);$('zoom-out').onclick=()=>zoom(1.2);$('export').onclick=()=>{drawNow(true);const a=document.createElement('a');a.href=renderer.domElement.toDataURL('image/png');a.download='ivry-apartment-view.png';a.click();toast('View saved as PNG')};$('drawing-shortcut').onclick=$('enlarge-plan').onclick=()=>$('plan-dialog').showModal();$('close-plan').onclick=()=>$('plan-dialog').close();
 window.addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(document.activeElement.tagName))return;if(e.key==='Home')setView('overview');if(e.key==='+')zoom(.9);if(e.key==='-')zoom(1.1)});
 // Read-only model metadata is useful when inspecting the saved reconstruction.
-window.ivryModel={units:'metres',bedroomWidths:[2.915,2.695,2.72],livingWidth:5.125,roomAreaSum:90.65,mainBeam:{width:.30,depth:.40,source:'inferred section; plan-aligned position'},get heights(){return{box:boxH,main:mainH}},get camera(){return camera.position.toArray()},get materials(){return structuredClone(state)},get furniture(){return movableObjects.map(o=>({id:o.userData.furniture.id,name:o.userData.furniture.label,x:o.position.x,z:o.position.z,angle:THREE.MathUtils.radToDeg(o.rotation.y)}))},get wallCount(){return walls.length},get moment(){return {live:view.live,date:view.date,minutes:view.minutes,bearing:view.bearing,sunHeight:daylight.sunHeight,lamps:daylight.lamps}},get intro(){return intro?(performance.now()-intro.start)/1000:null},introAt(seconds,hold=false){if(!intro)startIntro();intro.start=performance.now()-seconds*1000;intro.hold=hold?seconds:null;invalidate();},get quality(){return view.quality},lookFrom(position,target){if(walkthrough?.active)walkthrough.exit(false);transition=null;spin=null;camera.position.fromArray(position);controls.target.fromArray(target);controls.update();invalidate(false);}};
+window.ivryModel={units:'metres',bedroomWidths:[2.915,2.695,2.72],livingWidth:5.125,roomAreaSum:90.65,mainBeam:{width:.30,depth:.40,source:'inferred section; plan-aligned position'},get heights(){return{box:boxH,main:mainH}},get camera(){return camera.position.toArray()},get materials(){return structuredClone(state)},get furniture(){return movableObjects.map(o=>({id:o.userData.furniture.id,name:o.userData.furniture.label,x:o.position.x,z:o.position.z,angle:THREE.MathUtils.radToDeg(o.rotation.y)}))},get wallCount(){return walls.length},get moment(){return {live:view.live,date:view.date,minutes:view.minutes,bearing:view.bearing,sunHeight:daylight.sunHeight,lamps:daylight.lamps}},get intro(){return intro?(performance.now()-intro.start)/1000:null},introAt(seconds,hold=false){if(!intro)startIntro();intro.start=performance.now()-seconds*1000;intro.hold=hold?seconds:null;invalidate();},get quality(){return view.quality},lookFrom(position,target){if(walkthrough?.active)walkthrough.exit(false);transition=null;spin=null;camera.position.fromArray(position);controls.target.fromArray(target);controls.update();invalidate(false);},
+// Draws one still for the tour film (scripts/tour-video.cjs): the frame loop stops and the
+// camera, the hour, the walls and ceilings and the people are set outright, with no easing.
+film(shot){filming=true;transition=null;spin=null;if(shot.walls)$('wall-mode').value=shot.walls;if(shot.ceiling)$('ceiling-mode').value=shot.ceiling;
+if(Number.isFinite(shot.minutes)&&(view.live||view.minutes!==shot.minutes||(shot.date&&view.date!==shot.date))){view.live=false;view.minutes=shot.minutes;if(shot.date)view.date=shot.date;applyDaylight();}
+camera.fov=shot.fov||40;camera.updateProjectionMatrix();camera.position.fromArray(shot.camera);controls.target.fromArray(shot.target);camera.lookAt(controls.target);
+for(const p of shot.people||[]){const figure=people.find(o=>o.userData.furniture.id===p.id);if(!figure)continue;figure.visible=p.hidden!==true;figure.position.set(p.x,0,p.z);figure.rotation.y=p.angle;animateCharacter(figure,{time:shot.time||0,moving:p.moving||0,pace:0,phase:p.phase||0,walked:p.walked||0});figure.userData.bounds=null;}
+updateCutaway(10);updateCutaway(10);shadowsDirty=true;drawNow(true);return true;}};
 
 // ---------- Furniture: click to select, drag the selected piece, turn it with the handle.
 const normalizedAngle=r=>((THREE.MathUtils.radToDeg(r)%360)+360)%360;
@@ -67470,42 +67480,47 @@ if(selectedFurniture?.userData.furniture.removed)selectFurniture(null);for(const
 // The owners' arrangement of 15 December 2026 is the default: where each piece stands, which
 // standard pieces are put away, and the Carmo sofa, Togo and Beads rug brought in as copies.
 const homeLayout=[
- {"id":"wardrobe-1","x":1.13,"z":5.267,"angle":0.0,"group":null},
- {"id":"wardrobe-2","x":4.36,"z":5.229,"angle":0.0,"group":null},
- {"id":"wardrobe-office","x":7.8,"z":5.15,"angle":0.0,"group":null},
+ {"id":"wardrobe-1","x":1.13,"z":5.267,"angle":0,"group":null},
+ {"id":"wardrobe-2","x":4.36,"z":5.229,"angle":0,"group":null},
+ {"id":"wardrobe-office","x":7.8,"z":5.15,"angle":0,"group":null},
  {"id":"bed-1","x":1.34,"z":7.146,"angle":1.5708,"group":null},
  {"id":"sofa-living","x":11.25,"z":6.85,"angle":1.5708,"group":null,"removed":true},
  {"id":"sofa-office","x":8.1,"z":7.012,"angle":4.7124,"group":null},
  {"id":"dining-table","x":9.6,"z":6.9,"angle":4.7124,"group":null},
- {"id":"chair-west-0","x":9.9,"z":6.45,"angle":0.0,"group":null},
- {"id":"chair-west-1","x":9.3,"z":6.45,"angle":0.0,"group":null},
+ {"id":"chair-west-0","x":9.85,"z":6.45,"angle":0,"group":null},
+ {"id":"chair-west-1","x":9.3,"z":6.45,"angle":0,"group":null},
  {"id":"chair-east-0","x":9.9,"z":7.4,"angle":3.1416,"group":null},
  {"id":"chair-east-1","x":9.35,"z":7.4,"angle":3.1416,"group":null},
- {"id":"chair-east-2","x":9.5,"z":6.05,"angle":0.0,"group":null,"removed":true},
+ {"id":"chair-east-2","x":9.5,"z":6.05,"angle":0,"group":null,"removed":true},
  {"id":"chair-west-2","x":9.45,"z":7.5,"angle":3.1416,"group":null,"removed":true},
- {"id":"coffee-table","x":12.45,"z":6.45,"angle":0.0,"group":null},
+ {"id":"coffee-table","x":12.45,"z":6.45,"angle":0,"group":null},
  {"id":"armchair-north","x":10.5,"z":5.95,"angle":5.7862,"group":null,"removed":true},
  {"id":"armchair-south","x":6.55,"z":7.05,"angle":1.4835,"group":null,"removed":true},
- {"id":"desk","x":6.45,"z":8.384,"angle":0.0,"group":null},
- {"id":"desk-chair","x":6.45,"z":7.926,"angle":0.0,"group":null},
+ {"id":"desk","x":6.45,"z":8.384,"angle":0,"group":null},
+ {"id":"desk-chair","x":6.45,"z":7.926,"angle":0,"group":null},
  {"id":"stool-0","x":12.483,"z":2.58,"angle":3.1416,"group":null},
  {"id":"stool-1","x":13.063,"z":2.58,"angle":3.1416,"group":null},
  {"id":"stool-2","x":13.643,"z":2.58,"angle":3.1416,"group":null},
- {"id":"rug-living","x":12.25,"z":6.55,"angle":0.0,"group":null,"removed":true},
- {"id":"rug-bedroom","x":1.9,"z":7,"angle":0.0,"group":null},
- {"id":"rug-birds","x":4.29,"z":7.1,"angle":0.0,"group":null},
- {"id":"cot-mokee","x":5.38,"z":7.2,"angle":0.0,"group":null},
+ {"id":"rug-living","x":12.25,"z":6.55,"angle":0,"group":null,"removed":true},
+ {"id":"rug-bedroom","x":1.9,"z":7,"angle":0,"group":null},
+ {"id":"rug-birds","x":4.29,"z":7.1,"angle":0,"group":null},
+ {"id":"cot-mokee","x":5.38,"z":7.2,"angle":0,"group":null},
  {"id":"chest-storklinta","x":3.275,"z":7,"angle":1.5708,"group":null},
- {"id":"plant-living","x":11.3,"z":8.45,"angle":0.0,"group":null},
- {"id":"plant-office","x":8.15,"z":8.261,"angle":0.0,"group":null},
- {"id":"lamp-living","x":10.95,"z":8.1,"angle":0.0,"group":null},
- {"id":"side-table-lamp","x":11.85,"z":8.5,"angle":0.0,"group":null},
+ {"id":"light-patraix-0","x":9.65,"z":6.35,"angle":0,"group":null},
+ {"id":"light-patraix-1","x":9.5,"z":7.65,"angle":0,"group":null},
+ {"id":"light-rania-0","x":0,"z":6.596,"angle":0,"group":null},
+ {"id":"light-rania-1","x":0,"z":7.696,"angle":0,"group":null},
+ {"id":"plant-living","x":11.3,"z":8.45,"angle":0,"group":null},
+ {"id":"plant-office","x":8.15,"z":8.261,"angle":0,"group":null},
+ {"id":"lamp-living","x":10.95,"z":8.1,"angle":0,"group":null,"removed":true},
+ {"id":"side-table-lamp","x":11.6,"z":8.15,"angle":0,"group":null},
  {"id":"cupboard-entry","x":9.475,"z":3.08,"angle":3.1416,"group":null},
- {"id":"person","x":10.745,"z":6.71,"angle":0.464,"group":null,"pose":"stand"},
- {"id":"person-nathan","x":11.326,"z":5.211,"angle":1.1519,"group":null,"pose":"stand","seat":0.4},
+ {"id":"person","x":11.955,"z":6.449,"angle":5.2232,"group":null,"pose":"stand"},
+ {"id":"person-nathan","x":11.955,"z":5.616,"angle":5.8643,"group":null,"pose":"stand"},
  {"id":"sofa-carmo~1","x":11.35,"z":6.55,"angle":1.5708,"group":null,"of":"sofa-carmo"},
  {"id":"sofa-togo~1","x":13,"z":7.8,"angle":3.6652,"group":null,"of":"sofa-togo"},
- {"id":"rug-beads~1","x":12.65,"z":6.55,"angle":0.0,"group":null,"of":"rug-beads"}
+ {"id":"rug-beads~1","x":12.3,"z":7.2,"angle":4.7124,"group":null,"of":"rug-beads"},
+ {"id":"rug-beads~2","x":12.3,"z":5.7,"angle":4.7124,"group":null,"of":"rug-beads"}
 ];
 restoreSnapshot(homeLayout,false);
 // Each wardrobe was built in the shared style; give those with their own finish that finish.
@@ -67977,7 +67992,7 @@ $('save-local').onclick=()=>designAction(async()=>{
 });
 function defaultDesign(){
  return {format:DESIGN_FORMAT,version:1,units:'metres',materials:structuredClone(defaults),
-  textures:{},furniture:initialFurniture,pax:structuredClone(homePax),furnitureColours:{},recentColours:[],
+  textures:{},furniture:initialFurniture,pax:structuredClone(homePax),furnitureColours:structuredClone(homeColours),recentColours:[],
   diningTable:{extended:false},ceilings:{box:2.55,main:4}};
 }
 async function replaceDraft(input,message,undo=false){

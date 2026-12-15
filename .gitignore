@@ -2,3 +2,4 @@
 .openai/
 dist/local-preview.html
 *.tar.gz
+video/

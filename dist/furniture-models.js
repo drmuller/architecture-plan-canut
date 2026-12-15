@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import {boxProject,cloneProjected} from './surface-materials.js?v=ad61429de9cf';
+import {boxProject,cloneProjected} from './surface-materials.js?v=e3380b7b827e';
 
 // Dimensions are metres. Bevels stay within the specified furniture envelope.
 export function softBoxGeometry(w,h,d,r=.03){
@@ -127,7 +127,7 @@ export function furnitureBuilder(materials){
  const light=new THREE.PointLight('#ffe6c4',0,6,1.7);light.position.set(0,rim+.03,0);light.userData.power=2.2;g.add(light);g.userData.lamp=light;return g;
  }
  // Small round pedestal table in green lacquer, with the table lamp standing on it.
- function sideTableWithLamp(){const g=new THREE.Group(),t=SIDE_TABLE,lacquer=materials.metal.clone();lacquer.color.set('#587d8b');lacquer.metalness=.1;lacquer.roughness=.32;
+ function sideTableWithLamp(){const g=new THREE.Group(),t=SIDE_TABLE,lacquer=materials.metal.clone();lacquer.color.set('#7b8d78');lacquer.metalness=.1;lacquer.roughness=.32;
  mesh(g,new THREE.CylinderGeometry(.15,.16,.014,40),lacquer,[0,.007,0],'frame');rod(g,[0,.014,0],[0,t.height-.018,0],.019,.019,lacquer,'frame');
  mesh(g,new THREE.CylinderGeometry(t.diameter/2,t.diameter/2-.006,.018,56),lacquer,[0,t.height-.009,0],'frame');
  const lamp=tableLamp();lamp.position.y=t.height;g.add(lamp);g.userData.lamp=lamp.userData.lamp;return g;

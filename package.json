@@ -1,1 +1,1 @@
-{"name":"architecture-plan-canut","private":true,"type":"module","scripts":{"test":"node --test tests/*.test.mjs","build":"python3 scripts/build.py"}}
+{"name":"architecture-plan-canut","private":true,"type":"module","scripts":{"test":"node --test tests/*.test.mjs","build":"python3 scripts/build.py","tour":"node scripts/tour-video.cjs"}}

@@ -198,7 +198,7 @@ Six kinds of piece follow the product sheets of the furniture chosen for the apa
 - **Coffee table**: 110.5 × 55.5 × 35.5 cm, a single bent sheet of 13 mm clear glass with a 104 × 45 cm glass shelf 13.5 cm above the floor on chrome clips. Its **Glass** colour can be changed, for a smoked or amber tint.
 - **Counter stools**: 88 cm tall, seat at 67 cm.
 - **Dining chairs** (six): 49.5 × 54.5 × 79.5 cm in steel tube with arms, fabric seat at 48 cm and velvet backrest. Two stand along each side with their seats 19 cm under the top, and one at each end. Opening or closing the table moves the end chairs with it.
-- **Side table and lamp**: a small, low round blue-grey table (25 cm high) by the sofa carrying a white table lamp after the medium Pipistrello: 40 cm across, 50–62 cm tall (shown at 56 cm). It lights up in the evening.
+- **Side table and lamp**: a small, low round sage-green table (25 cm high) by the sofa carrying a white table lamp after the medium Pipistrello: 40 cm across, 50–62 cm tall (shown at 56 cm). It lights up in the evening.
 - **Living-room sofa**: three-seat lounge sofa, 198 × 99 cm, 83 cm high with its back cushions, seat at 40 cm, 6 cm armrests, on slim metal legs, in light beige.
 - **Window-side armchair**: armless folding chair in rust corduroy on wooden legs, 77 × 89 × 80 cm. Its shape follows the owners' photographs; only those three dimensions were given.
 
@@ -240,13 +240,19 @@ Three counter stools stand on the living-room side of the kitchen peninsula, who
 The curtains are fixed to their wall: they show with the furniture and step aside when the wall is cut away. The Patraix pendants and the Rania wall lamps are ordinary pieces under **In my home**, so they can be selected, dragged, turned, copied and removed like furniture; each carries its own light, lit in the evening. A pendant is moved by the spot on the floor below it and keeps hanging from the boards when the ceiling height changes.
 
 - **Living room curtains:** [Bonsoirs Médina, Naturel](https://www.bonsoirs.com/fr-fr/products/rideau-medina-occultant-a-oeillets-bijou-naturel?size=140x260), blackout pans of 140 × 260 on eyelets, one each side of both street windows on a dark rod 6 cm above the window head. With the head at 2.90 m, a 260 cm drop ends about 37 cm above the floor.
-- **Living room lights:** the [Sklum Patraix pair](https://www.sklum.com/fr/acheter-suspension/210491-lot-de-2-plafonniers-en-lin-patraix.html) of linen lanterns replaces the three dome pendants and hangs over the coffee table. The page gives no dimensions; the lanterns are drawn 70 cm across and 28 cm high, after the name of its data sheet, with their undersides 2.10 m up.
+- **Living room lights:** the [Sklum Patraix pair](https://www.sklum.com/fr/acheter-suspension/210491-lot-de-2-plafonniers-en-lin-patraix.html) of linen lanterns replaces the three dome pendants and hangs over the dining table in the default arrangement. The page gives no dimensions; the lanterns are drawn 70 cm across and 28 cm high, after the name of its data sheet, with their undersides 2.10 m up.
 - **Bedroom 1 curtain:** [Heytens Roma](https://www.heytens.com/fr/products/rideau-roma), a made-to-measure linen-look sheer in the Lin colour, floor length on a white track, one panel each side of the window. The track is at 2.98 m; Heytens lists a maximum height of 278 cm.
 - **Bedroom 1 wall lamps:** the [Robin Rania pair](https://www.nedgis.com/products/lot-de-2-appliques-murales-rania-blanc-o18cm-h25cm-robin) (Ø 18 × 25 cm, white fabric) on the wall behind the bed, one over each pillow, centred 1.50 m up. They light up in the evening.
 
+### Tour film
+
+`npm run tour` films a guided visit and writes `video/atelier-canut-tour.mp4` (about 1 min 30 s, 1280 × 720, 24 frames a second). It opens on the building, shows the whole floor, then goes room by room with a caption for each, the two figures walking or standing in the background, and ends in the evening with the lamps lit.
+
+It needs Playwright with Chromium (`npm i -D playwright`, then `npx playwright install chromium`) and `ffmpeg`. Useful options: `--stills` draws three stills per shot into `video/stills/` to check framing, `--only living,kitchen` limits the shots, and `--size 1920x1080`, `--fps 30`, `--workers 4` and `--out file.mp4` change the output. The shot list at the top of `scripts/tour-video.cjs` holds every camera move, caption, time of day and walking path, in metres. Each frame is drawn through `ivryModel.film()`, so the film is identical on every run. The `video/` folder is not committed.
+
 ### Default arrangement
 
-The apartment opens in the owners' arrangement of 15 December 2026, and **Default furniture** returns to it. The living room has the Carmo sofa facing the windows wall with the Togo in the corner, the Beads rug and the glass coffee table; the dining table is turned along the partition with four chairs. The lounge sofa, both armchairs, the large rug and the two end chairs are put away (they stay under **In my home → Removed**). The wardrobes open in their chosen finishes: taupe in bedroom 1, oak fronts in bedroom 2, the shower room and the recess, and an oak frame with oak fronts in the office. The side table by the lamp is blue-grey.
+The apartment opens in the owners' arrangement of 15 December 2026, and **Default furniture** returns to it. The living room has the Carmo sofa facing the windows wall with the Togo in the corner, the Beads rug and the glass coffee table; the dining table is turned along the partition with four chairs, under the two Patraix pendants. A second Beads rug lies beside the first, the Togo is in brown, and the floor lamp is put away with the other pieces. The hall, its doors and the front door are painted a warmer red (#993c24). The lounge sofa, both armchairs, the large rug and the two end chairs are put away (they stay under **In my home → Removed**). The wardrobes open in their chosen finishes: taupe in bedroom 1, oak fronts in bedroom 2, the shower room and the recess, and an oak frame with oak fronts in the office. The side table by the lamp is sage green.
 
 ### Additional furniture references
 
