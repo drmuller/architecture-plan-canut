@@ -5,7 +5,7 @@ import * as THREE from './vendor/three.module.js';
 const corner=new THREE.Vector3(),centre=new THREE.Vector3(),axis=new THREE.Vector3();
 // The upright box of one mesh, from its geometry bounds and world matrix.
 export function footprintOf(mesh){
-const geometry=mesh.geometry;if(!geometry.boundingBox)geometry.computeBoundingBox();const b=geometry.boundingBox,m=mesh.matrixWorld,e=m.elements;
+const geometry=mesh.isInstancedMesh?mesh:mesh.geometry;if(!geometry.boundingBox)geometry.computeBoundingBox();const b=geometry.boundingBox,m=mesh.matrixWorld,e=m.elements;
 let y0=Infinity,y1=-Infinity,x0=Infinity,x1=-Infinity,z0=Infinity,z1=-Infinity;
 for(const x of [b.min.x,b.max.x])for(const y of [b.min.y,b.max.y])for(const z of [b.min.z,b.max.z]){corner.set(x,y,z).applyMatrix4(m);y0=Math.min(y0,corner.y);y1=Math.max(y1,corner.y);x0=Math.min(x0,corner.x);x1=Math.max(x1,corner.x);z0=Math.min(z0,corner.z);z1=Math.max(z1,corner.z);}
 // Upright meshes keep their own heading; tilted ones fall back to their world bounds.
@@ -130,4 +130,11 @@ export function limitBoom(origin,lens,sections){
   if(distance>=1.15)allowed=Math.min(allowed,distance);
  }
  if(allowed<length)sightRay.at(allowed,lens);
+}
+
+// Both pointer and stick deltas use positive values for right and down.
+export function turnPlayCamera(play,right,down){
+ const direction=play.pov?-1:1;
+ play.yaw-=direction*right;
+ play.pitch=THREE.MathUtils.clamp(play.pitch+direction*down,play.pov?-1.35:-.15,1.35);
 }

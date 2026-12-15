@@ -51,7 +51,9 @@ ortho=raster('localjpg',170,1536)
 data=json.loads(fetch('lyon.json','https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=BDTOPO_V3:batiment&BBOX=538097,5744354,538814,5745071,EPSG:3857&SRSNAME=EPSG:3857&OUTPUTFORMAT=application/json').read_text())
 blocks=[]
 for f in data['features']:
-    if f['id']=='batiment.27386803':
+    # The model spans two IGN polygons. The western return of 27386804
+    # crosses bedroom 1 and its back wing reaches the shower room.
+    if f['id'] in {'batiment.27386803','batiment.27386804'}:
         continue
     p=f['properties']
     for polygon in f['geometry']['coordinates']:

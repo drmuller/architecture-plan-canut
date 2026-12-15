@@ -34,3 +34,21 @@ test('Distant terrain screens the low sun and leaves high sun clear',()=>{
  assert.equal(skylineLight([Math.sin(angle),.01,Math.cos(angle)]),0);
  assert.equal(skylineLight([Math.sin(angle),1,Math.cos(angle)]),1);
 });
+
+test('Exterior buildings stay clear of both bedrooms at apartment height',()=>{
+ // Sample the bedroom strip every 10 cm, including the western window reveal.
+ function contains(ring,x,z){
+  let inside=false;
+  for(let i=0;i<ring.length;i++){
+   const [a,b]=ring[i],[c,d]=ring[(i+1)%ring.length];
+   if((b>z)!==(d>z)&&x<a+(z-b)*(c-a)/(d-b))inside=!inside;
+  }
+  return inside;
+ }
+ for(const [base,roof,[outer,...holes]] of LYON.blocks){
+  if(base>=4||roof<=0)continue;
+  for(let x=0;x<5.7;x+=.1)for(let z=5;z<8.67;z+=.1){
+   if(contains(outer,x,z))assert.ok(holes.some(h=>contains(h,x,z)),`Exterior block inside bedroom at ${x},${z}`);
+  }
+ }
+});

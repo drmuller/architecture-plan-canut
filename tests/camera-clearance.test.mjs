@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from '../dist/vendor/three.module.js';
-import {wallSightBoxes,sightLevel,needsClearance,limitBoom} from '../dist/play-physics.js';
+import {wallSightBoxes,sightLevel,needsClearance,limitBoom,turnPlayCamera} from '../dist/play-physics.js';
 
 const point=(x,y,z)=>new THREE.Vector3(x,y,z);
 const lens=point(0,1.8,3),head=point(0,1.6,0),torso=point(0,1.2,0);
@@ -44,4 +44,15 @@ test('Partial obstructions must persist, full obstructions clear immediately, an
  assert.equal(needsClearance(state,0,400),true);
  assert.equal(needsClearance(state,0,500),false);
  assert.equal(needsClearance(state,2,510),true);
+});
+
+test('POV reverses both look axes without changing third-person controls',()=>{
+ const chase={pov:false,yaw:0,pitch:0},eyes={pov:true,yaw:0,pitch:0};
+ for(const camera of [chase,eyes])turnPlayCamera(camera,.3,.2);
+ assert.equal(chase.yaw,-.3);
+ assert.equal(chase.pitch,.2);
+ assert.equal(eyes.yaw,.3);
+ assert.equal(eyes.pitch,-.2);
+ turnPlayCamera(eyes,0,2);
+ assert.equal(eyes.pitch,-1.35);
 });

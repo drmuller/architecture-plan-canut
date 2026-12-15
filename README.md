@@ -69,7 +69,7 @@ Licence: the model is Renderpeople content. Check their licence terms before pub
 **Play** in the top bar puts you behind the figure, in third person. **W A S D** (Z Q S D on a French keyboard) or the arrow keys walk, **Shift** runs, dragging looks around, the wheel moves the camera closer or further, **E** acts on what is in reach and **Esc** leaves. On touch screens a stick at the bottom left walks (push it fully to run), dragging looks, and the action button shows what can be done.
 
 - **Contact:** she is stopped by walls, doors and furniture and slides along them; below hip height (sofas, tables, chairs) a body squeezes 7 cm closer, as one turns sideways to pass. Standing up steps onto the nearest spot where the body fits, and a body caught in a gap it cannot fit (for example after furniture is moved onto it) is moved to the nearest free spot; she steps up onto low things such as the shower tray. The camera comes closer rather than pass through a wall. Contact is rebuilt from the model, so moved or copied furniture counts.
-- **POV** or **V** switches to eye level. Drag to look up, down or around. Walking, sitting, switching people and interacting work in either view. Walls remain full height in POV. Press V again for the shoulder camera.
+- **POV** or **V** switches to eye level. In POV, drag left to look right and drag down to look up. The camera stick follows the same inversion. Walking, sitting, switching people and interacting work in either view. Walls remain full height in POV. Press V again for the shoulder camera.
 - **Third person** follows the person over one shoulder. The camera moves closer when a wall blocks the view. In tight spaces, a wall lowers when it obstructs both the head and torso or covers one of them for at least 110 ms. It stays down for 260 ms after the view clears. Open doorways and passing hands or feet do not trigger a cutaway.
 - Choose **Camera → Part-Dieu · living room** for a zoomed southeast view from the window. Move between windows in POV to see how nearby buildings occlude the towers.
 
@@ -102,7 +102,7 @@ Room names and areas are hidden by default. Switch them on under **Display → R
 
 ### Lyon through the windows
 
-Interior views use 184 nearby building footprints, a terrain grid and aerial imagery. A cylindrical panorama covers roughly 125 m to 4.95 km. Le Crayon, Incity, Oxygène, Silex² and To-Lyon have separate 3D models. Their angular sizes and positions follow the viewpoint. Some overlap or disappear behind the building across the street. The introductory animation retains its own schematic city.
+Interior views use 183 nearby building footprints, a terrain grid and aerial imagery. A cylindrical panorama covers roughly 125 m to 4.95 km. Le Crayon, Incity, Oxygène, Silex² and To-Lyon have separate 3D models. Their angular sizes and positions follow the viewpoint. Some overlap or disappear behind the building across the street. The introductory animation retains its own schematic city.
 
 The model assumes a floor altitude of 256.054 m based on local ground elevation and the existing second-floor height. The surveyed corner anchors the street façade. Roof shapes, window patterns and night lighting are illustrative. Nearby blocks cast shadows indoors and the distant horizon attenuates low sunlight. This is a reconstructed view, not a photograph or a certified sunlight study.
 

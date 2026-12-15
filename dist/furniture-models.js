@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import {boxProject,cloneProjected} from './surface-materials.js?v=9271a864ae25';
+import {boxProject,cloneProjected} from './surface-materials.js?v=085bf68739e7';
 
 // Dimensions are metres. Bevels stay within the specified furniture envelope.
 export function softBoxGeometry(w,h,d,r=.03){
@@ -256,8 +256,32 @@ export function furnitureBuilder(materials){
  const dome=mesh(g,new THREE.SphereGeometry(radius,28,14,0,Math.PI*2,0,Math.PI*.5),materials.metal,[0,-drop,0],null);dome.userData.noCap=true;dome.material=materials.shade||materials.metal;
  const bulb=mesh(g,new THREE.SphereGeometry(radius*.3,16,12),materials.glow||materials.linen,[0,-drop+radius*.2,0],null);bulb.castShadow=false;bulb.userData.bulb=true;return g;}
  // Small table-top accents.
- function vase(height=.26){const g=new THREE.Group(),profile=[[0,0],[.055,0],[.075,.06],[.06,.16],[.032,.21],[.04,height],[.03,height]].map(([x,y])=>new THREE.Vector2(x,y));mesh(g,new THREE.LatheGeometry(profile,24),materials.ceramic||materials.linen,[0,0,0],null);
- for(let i=0;i<5;i++){const a=i*1.3,tip=new THREE.Vector3(Math.cos(a)*.12,height+.3+i*.03,Math.sin(a)*.12);rod(g,[0,height-.02,0],tip.toArray(),.003,.002,materials.leaf||materials.metal,null);const bud=mesh(g,new THREE.SphereGeometry(.022,10,8),materials.leaf||materials.blanket,tip.toArray(),null);bud.scale.set(1,1.5,1);}return g;}
+ function vase(height=.26){
+  const g=new THREE.Group(),glaze=new THREE.MeshStandardMaterial({color:'#ddd5bf',roughness:.24});
+  const profile=[[0,0],[.049,0],[.054,.004],[.074,.073],[.072,.12],[.064,.16],[.036,.205],[.031,.22],[.033,height-.004],[.032,height],[.028,height],[.027,.22],[0,.18]];
+  mesh(g,new THREE.LatheGeometry(profile.map(p=>new THREE.Vector2(...p)),48),glaze,[0,0,0]);
+  const stem=new THREE.MeshStandardMaterial({color:'#63583a'});
+  const leaves=new THREE.InstancedMesh(new THREE.SphereGeometry(1,12,8),new THREE.MeshStandardMaterial({roughness:.64}),50);
+  const blade=new THREE.Object3D();
+  for(let i=0;i<5;i++){
+   const a=i*2.4,base=new THREE.Vector3(0,height-.03,0);
+   const tip=new THREE.Vector3(Math.cos(a)*(.09+i*.025),height+.41-i*.051,Math.sin(a)*(.09+i*.025));
+   rod(g,base.toArray(),tip.toArray(),.0025,.001,stem,null);
+   for(let j=0;j<10;j++){
+    const theta=a+j*2.9,r=.036-.0016*j;
+    blade.rotation.set(0,theta,.25+.45*Math.sin(j*4+i),'YXZ');
+    blade.position.copy(base).lerp(tip,.29+j*.078);
+    blade.translateX(r*.92);
+    blade.scale.set(r,.0017,.68*r);
+    blade.updateMatrix();
+    leaves.setMatrixAt(i*10+j,blade.matrix);
+    leaves.setColorAt(i*10+j,new THREE.Color('#496353').lerp(new THREE.Color('#a7b687'),j*.075));
+   }
+  }
+  leaves.castShadow=leaves.receiveShadow=true;
+  g.add(leaves);
+  return g;
+ }
  function books(){const g=new THREE.Group();[['#8a9a86',.24,.17,.028],['#c9b79a',.22,.16,.022],['#55646b',.19,.14,.03]].reduce((y,[colour,w,d,h],i)=>{const cover=materials.seam.clone();cover.color.set(colour);const book=soft(g,(i-1)*.012,y,0,w,h,d,cover,null,.004);book.rotation.y=(i-1)*.22;return y+h;},0);return g;}
  function bowl(){const g=new THREE.Group(),profile=[[0,0],[.07,0],[.15,.07],[.16,.085],[.145,.085],[.065,.02],[0,.02]].map(([x,y])=>new THREE.Vector2(x,y));mesh(g,new THREE.LatheGeometry(profile,28),materials.ceramic||materials.linen,[0,0,0],null);
  const fruit=materials.seam.clone();fruit.color.set('#d99a3f');fruit.roughness=.6;for(const [x,z] of [[-.05,.01],[.045,.03],[0,-.05]])mesh(g,new THREE.SphereGeometry(.04,14,10),fruit,[x,.06,z],null);return g;}
@@ -266,3 +290,34 @@ export function furnitureBuilder(materials){
 // Each editable part gets private material instances; adjacent chairs never share tint.
 export function isolateFurnitureMaterials(object){const clones=new Map(),parts={};object.traverse(mesh=>{const part=mesh.userData.furniturePart;if(!mesh.isMesh||!part)return;const key=part+':'+mesh.material.uuid;if(!clones.has(key)){const m=cloneProjected(mesh.material);clones.set(key,m);(parts[part]??=[]).push({material:m,original:m.color.clone()});}mesh.material=clones.get(key);});return parts;}
 export function applyFurnitureColours(parts,colours={}){for(const [part,entries] of Object.entries(parts))for(const {material,original} of entries){material.color.copy(original);if(colours[part])material.color.set(colours[part]);}}
+
+// Table-local clearances keep the arms outside the apron and clear of adjacent seats.
+export function diningChairPlaces(x,z,angle,extended,legacy=false){
+ const half=(extended?EXTENDING_TABLE.extendedLength:EXTENDING_TABLE.length)/2;
+ const side=legacy?.51:.65,offset=legacy?.29:half*.5,end=half+(legacy?.06:.23);
+ const c=Math.cos(angle),s=Math.sin(angle);
+ const at=(u,v,turn)=>({x:x+u*c+v*s,z:z-u*s+v*c,angle:angle+turn});
+ return {
+  'chair-west-0':at(-side,-offset,Math.PI/2),'chair-west-1':at(-side,offset,Math.PI/2),
+  'chair-east-0':at(side,-offset,-Math.PI/2),'chair-east-1':at(side,offset,-Math.PI/2),
+  'chair-east-2':at(0,-end,0),'chair-west-2':at(0,end,Math.PI)
+ };
+}
+
+export function tidyDiningLayout(items,extended=false){
+ const table=items.find(i=>i?.id==='dining-table');
+ if(!table||table.removed)return items;
+ const {x,z,angle}=table,c=Math.cos(angle),s=Math.sin(angle);
+ const old=diningChairPlaces(x,z,angle,extended,true),places=diningChairPlaces(x,z,angle,extended);
+ const half=(extended?EXTENDING_TABLE.extendedLength:EXTENDING_TABLE.length)/2;
+ return items.flatMap(item=>{
+  if(!item||item.removed)return [item];
+  const dx=item.x-x,dz=item.z-z;
+  const inside=Math.abs(dx*c-dz*s)<EXTENDING_TABLE.width/2&&Math.abs(dx*s+dz*c)<half;
+  if(inside&&/^armchair-/.test(item.of||item.id))return item.of?[]:[{...item,removed:true}];
+  if(inside&&/^chair-(east|west)-/.test(item.of))return [];
+  const prev=old[item.id];
+  if(prev&&(inside||Math.hypot(item.x-prev.x,item.z-prev.z)<.015))return [{...item,...places[item.id]}];
+  return [item];
+ });
+}
