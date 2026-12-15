@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from '../dist/vendor/three.module.js';
-import {wallSightBoxes,sightLevel,needsClearance,limitBoom,turnPlayCamera} from '../dist/play-physics.js';
+import {wallSightBoxes,sightLevel,needsClearance,limitBoom,turnPlayCamera,gameStick,walkVector,actionScore} from '../dist/play-physics.js';
 
 const point=(x,y,z)=>new THREE.Vector3(x,y,z);
 const lens=point(0,1.8,3),head=point(0,1.6,0),torso=point(0,1.2,0);
@@ -46,13 +46,34 @@ test('Partial obstructions must persist, full obstructions clear immediately, an
  assert.equal(needsClearance(state,2,510),true);
 });
 
-test('POV reverses both look axes without changing third-person controls',()=>{
+test('POV reverses vertical look only without changing third-person controls',()=>{
  const chase={pov:false,yaw:0,pitch:0},eyes={pov:true,yaw:0,pitch:0};
  for(const camera of [chase,eyes])turnPlayCamera(camera,.3,.2);
  assert.equal(chase.yaw,-.3);
  assert.equal(chase.pitch,.2);
- assert.equal(eyes.yaw,.3);
+ assert.equal(eyes.yaw,-.3);
  assert.equal(eyes.pitch,-.2);
  turnPlayCamera(eyes,0,2);
  assert.equal(eyes.pitch,-1.35);
+});
+
+test('Stick drift is ignored and diagonals preserve speed',()=>{
+ assert.deepEqual(gameStick(.08,-.09),{x:0,y:0});
+ const stick=gameStick(1,1);
+ assert.ok(Math.abs(Math.hypot(stick.x,stick.y)-1)<1e-6);
+ const diagonal=walkVector(0,1,1);
+ assert.equal(diagonal.amount,1);
+ assert.ok(Math.abs(Math.hypot(diagonal.x,diagonal.z)-1)<1e-6);
+ assert.equal(walkVector(0,1,0).x,-1);
+ assert.equal(walkVector(0,0,-1).z,-1);
+ assert.equal(walkVector(Math.PI/2,1,0).z,1);
+});
+
+test('Actions respect reach, aim and partition walls',()=>{
+ const eye=point(0,1.5,0);
+ const score=(x,z,boxes=[])=>actionScore(eye,point(x,1,z),0,.3,1.5,boxes);
+ assert.ok(score(0,1)<score(.5,.4));
+ assert.equal(score(0,-.4),Infinity);
+ assert.equal(score(0,2),Infinity);
+ assert.equal(score(0,1,[new THREE.Box3(point(-1,0,.4),point(1,3,.5))]),Infinity);
 });

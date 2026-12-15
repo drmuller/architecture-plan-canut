@@ -66,10 +66,14 @@ Licence: the model is Renderpeople content. Check their licence terms before pub
 
 ### Play: walk her through the apartment
 
-**Play** in the top bar puts you behind the figure, in third person. **W A S D** (Z Q S D on a French keyboard) or the arrow keys walk, **Shift** runs, dragging looks around, the wheel moves the camera closer or further, **E** acts on what is in reach and **Esc** leaves. On touch screens a stick at the bottom left walks (push it fully to run), dragging looks, and the action button shows what can be done.
+**Play** starts behind the character. Movement follows the camera, so you can strafe or back up while keeping a door in sight. A ring marks the action target. Turn toward a nearby object and aim down to pick a chair near a table.
+
+- **Keyboard and mouse** — Move with WASD (ZQSD on French keyboards) or arrows. Hold Shift to run. Click in the scene to capture the mouse for continuous look, then click or press E to interact. Esc releases the mouse and a second Esc exits Play. Dragging also works without capture. Scroll to adjust shoulder distance.
+- **Standard gamepad** — Move with the left stick, look with the right. Hold the right trigger or press and hold the left stick to run. A interacts, Y toggles POV and X switches people.
+- **Touch** — Push the left stick fully to run. Drag to look and tap the target ring or action button to interact.
 
 - **Contact:** she is stopped by walls, doors and furniture and slides along them; below hip height (sofas, tables, chairs) a body squeezes 7 cm closer, as one turns sideways to pass. Standing up steps onto the nearest spot where the body fits, and a body caught in a gap it cannot fit (for example after furniture is moved onto it) is moved to the nearest free spot; she steps up onto low things such as the shower tray. The camera comes closer rather than pass through a wall. Contact is rebuilt from the model, so moved or copied furniture counts.
-- **POV** or **V** switches to eye level. In POV, drag left to look right and drag down to look up. The camera stick follows the same inversion. Walking, sitting, switching people and interacting work in either view. Walls remain full height in POV. Press V again for the shoulder camera.
+- **POV** or **V** switches to eye level. Look left and right normally. In POV only, moving down looks up and moving up looks down on mouse, touch and stick. Walking, sitting, switching people and interacting work in either view. Walls remain full height in POV. Press V again for the shoulder camera.
 - **Third person** follows the person over one shoulder. The camera moves closer when a wall blocks the view. In tight spaces, a wall lowers when it obstructs both the head and torso or covers one of them for at least 110 ms. It stays down for 260 ms after the view clears. Open doorways and passing hands or feet do not trigger a cutaway.
 - Choose **Camera → Part-Dieu · living room** for a zoomed southeast view from the window. Move between windows in POV to see how nearby buildings occlude the towers.
 

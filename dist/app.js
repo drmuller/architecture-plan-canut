@@ -1,21 +1,21 @@
-import {createCity} from './city.js?v=085bf68739e7';
-import {cityMaterials} from './building-intro.js?v=085bf68739e7';
-import {diningChairPlaces,tidyDiningLayout,createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=085bf68739e7';
-import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=085bf68739e7';
-import {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,reachInside,distanceToSegment,wallSightBoxes,sightLevel,needsClearance,limitBoom,turnPlayCamera} from './play-physics.js?v=085bf68739e7';
-import {createScannedPerson} from './scanned-person.js?v=085bf68739e7';
+import {createCity} from './city.js?v=9d50d6e3048c';
+import {cityMaterials} from './building-intro.js?v=9d50d6e3048c';
+import {diningChairPlaces,tidyDiningLayout,createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=9d50d6e3048c';
+import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=9d50d6e3048c';
+import {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,reachInside,distanceToSegment,wallSightBoxes,sightLevel,needsClearance,limitBoom,turnPlayCamera,gameStick,walkVector,actionScore} from './play-physics.js?v=9d50d6e3048c';
+import {createScannedPerson} from './scanned-person.js?v=9d50d6e3048c';
 import {GLTFLoader} from './vendor/addons/GLTFLoader.js';
-import {nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=085bf68739e7';
-import {configureTiles,boxProject} from './surface-materials.js?v=085bf68739e7';
-import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=085bf68739e7';
-import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=085bf68739e7';
-import {createPipeline,createContactShadows} from './render-pipeline.js?v=085bf68739e7';
-import {daylightFor,formatTime,compassPoint} from './daylight.js?v=085bf68739e7';
-import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=085bf68739e7';
-import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=085bf68739e7';
-import {createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=085bf68739e7';
-import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=085bf68739e7';
-import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=085bf68739e7';
+import {nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=9d50d6e3048c';
+import {configureTiles,boxProject} from './surface-materials.js?v=9d50d6e3048c';
+import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=9d50d6e3048c';
+import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=9d50d6e3048c';
+import {createPipeline,createContactShadows} from './render-pipeline.js?v=9d50d6e3048c';
+import {daylightFor,formatTime,compassPoint} from './daylight.js?v=9d50d6e3048c';
+import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=9d50d6e3048c';
+import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=9d50d6e3048c';
+import {createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=9d50d6e3048c';
+import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=9d50d6e3048c';
+import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=9d50d6e3048c';
 import * as THREE from 'three';
 import {OrbitControls} from './vendor/OrbitControls.js';
 const $=id=>document.getElementById(id), wrap=$('canvas-wrap'),query=new URLSearchParams(location.search);
@@ -1067,7 +1067,7 @@ const neck=cyl(pivot,hx,hy,face+side*.035,.011,.056,satin);neck.rotation.x=Math.
 const blade=new THREE.Shape();blade.moveTo(.011,.01125);blade.lineTo(-.124,.0045);blade.lineTo(-.124,-.0045);blade.lineTo(.011,-.01125);blade.closePath();
 const lever=new THREE.Mesh(new THREE.ExtrudeGeometry(blade,{depth:.012,bevelEnabled:true,bevelSize:.0015,bevelThickness:.0015,bevelSegments:2}),satin);lever.position.set(hx,hy,face+side*.0625-(side>0?.012:0));lever.castShadow=true;pivot.add(lever);}
 const door=mover(v=>{pivot.rotation.y=direction+swing*v;},open);
-interactables.push({label:()=>(door.open?'Close ':'Open ')+label,at:()=>new THREE.Vector3(x+Math.cos(direction)*width/2,1,z-Math.sin(direction)*width/2),reach:1.25,act:()=>door.toggle()});return door;}
+interactables.push({label:()=>(door.open?'Close ':'Open ')+label,at:()=>pivot.localToWorld(new THREE.Vector3(width*.54,1,0)),leaf:pivot,reach:1.45,act:()=>door.toggle()});return door;}
 const QUARTER=Math.PI/2*.96;
 hingedDoor({x:X(1064),z:Z(435),width:X(1064)-X(987),direction:Math.PI,swing:QUARTER,label:'the bathroom door'});
 addSurface('corridor-doors','Corridor · doors',{parent:'walls',initial:{finish:'corridor-red',tint:'#ffffff',roughness:.7,scale:1}});
@@ -1120,7 +1120,7 @@ const SEATS=[[/^chair-(west|east)/,.48,.03,[0]],[/^desk-chair/,.49,.02,[0]],[/^s
 function seatsNear(position){const found=[];for(const object of movableObjects){const f=object.userData.furniture;if(f.removed||people.includes(object))continue;const spec=SEATS.find(([pattern])=>pattern.test(f.of||f.id));if(!spec)continue;const [,height,forward,places]=spec,c=Math.cos(object.rotation.y),s=Math.sin(object.rotation.y);
 for(const dx of places){const x=object.position.x+dx*c+forward*s,z=object.position.z-dx*s+forward*c,distance=Math.hypot(x-position.x,z-position.z),taken=people.some(other=>other!==person&&other.visible&&Math.hypot(other.position.x-x,other.position.z-z)<.35);if(distance<1.05&&!taken)found.push({distance,x,z,height,angle:object.rotation.y,label:f.label.replace(/^.*· /,'')});}}
 const wcSeat={x:X(827)+.595,z:.35+.3,height:.42,angle:0,label:'toilet'};wcSeat.distance=Math.hypot(wcSeat.x-position.x,wcSeat.z-position.z);if(wcSeat.distance<.95)found.push(wcSeat);
-return found.sort((a,b)=>a.distance-b.distance)[0]||null;}
+return found;}
 
 // ---------- Play: walk her through the apartment in third person.
 Object.assign(play,{yaw:0,pitch:.28,distance:2.9,keys:new Set(),stick:{x:0,y:0},speed:0,phase:0,sit:0,seat:null,boxes:{blocking:[],low:[]},dirty:true,look:null,prompt:null,camera:new THREE.Vector3()});
@@ -1130,14 +1130,37 @@ function buildColliders(){scene.updateMatrixWorld(true);const boxes=[];
 // What the camera may hide when it stands between the lens and the person: furniture and door leaves.
 // Each wall and piece of built-in joinery as a box at full height, to test against the view.
 play.wallBoxes=walls.map(w=>({w,boxes:wallSightBoxes(w,wallHeight(w))}));
+play.barriers=play.wallBoxes.filter(({w})=>!w.isFurniture).flatMap(({boxes})=>boxes);
 play.screens=[...movableObjects,...doorLeaves].filter(object=>object!==person&&shown(object)).map(object=>{const box=new THREE.Box3();const was=object.visible;object.visible=true;box.setFromObject(object);object.visible=was;return {object,box};}).filter(({box})=>box.max.y>.9);
 for(const root of [architecture,furn])root.traverse(object=>{if(!object.isMesh||SKIP_SHAPES.has(object.geometry.type)||!shown(object))return;for(let p=object;p;p=p.parent)if(people.includes(p))return;boxes.push(footprintOf(object));});
 // Other people are solid too: an upright box the size of a body, or of a seated one.
 for(const other of people)if(other!==person&&effectivelyVisible(other)){const seated=other.userData.pose==='sit',c=Math.cos(other.rotation.y),s=Math.sin(other.rotation.y);boxes.push({x:other.position.x+(seated?s*.18:0),z:other.position.z+(seated?c*.18:0),hx:.2,hz:seated?.34:.16,cos:c,sin:-s,y0:0,y1:seated?1.3:1.8,r:.4});}
 const sorted=sortBoxes(boxes);sorted.low=sorted.low.filter(b=>Math.min(b.hx,b.hz)>.2);play.boxes=sorted;play.dirty=false;}
-function playPrompt(){if(play.seat)return {label:'Stand up',act:standUp};const p=person.position;let best=null;
-for(const item of interactables){if(item.usable&&!item.usable())continue;const at=item.at(),distance=Math.hypot(at.x-p.x,at.z-p.z);if(distance<item.reach&&(!best||distance<best.distance))best={distance,label:item.label(),act:item.act};}
-const seat=seatsNear(p);if(seat&&(!best||seat.distance<best.distance))best={distance:seat.distance,label:'Sit on the '+seat.label,act:()=>sitDown(seat)};return best;}
+function playPrompt(){
+ if(play.seat)return {label:'Stand up',act:standUp};
+ const p=person.position,origin=p.clone();
+ origin.y+=1.48;
+ let best=null,score=Infinity;
+ function consider(at,reach,label,act,leaf){
+  const rank=actionScore(origin,at,play.yaw,play.pitch,reach,play.barriers||[]);
+  if(rank>=score)return;
+  // Test door panels in local space so a partly open door only blocks its actual width.
+  playRay.set(origin,at.clone().sub(origin).normalize());
+  playRay.far=origin.distanceTo(at)-.04;
+  for(const door of doorLeaves){
+   if(door!==leaf&&playRay.intersectObject(door.children[0],false).length)return;
+  }
+  score=rank;
+  best={at,label,act};
+ }
+ for(const item of interactables){
+  if(!item.usable||item.usable())consider(item.at(),item.reach,item.label(),item.act,item.leaf);
+ }
+ for(const seat of seatsNear(p)){
+  consider(new THREE.Vector3(seat.x,seat.height,seat.z),1.05,'Sit on the '+seat.label,()=>sitDown(seat));
+ }
+ return best;
+}
 const BODY=.22;
 function restoreScreens(){
  for(const object of play.hidden||[]){object.visible=true;delete object.userData.cameraHidden;}
@@ -1179,37 +1202,42 @@ if(!$('person-visible').checked){$('person-visible').checked=true;$('person-visi
 rememberLayout();transition=null;spin=null;camera=perspective;controls.object=camera;controls.enabled=false;camera.fov=58;camera.updateProjectionMatrix();
 // Walls stand at full height at once, so that contact is measured against what is seen.
 for(const entry of walls){const h=wallHeight(entry);entry.cutHeight=entry.shownHeight=h;applyWallCut(entry,h,h);}
-Object.assign(play,{active:true,pitch:.32,distance:2.4,walked:0,aim:null,lastLook:0});takeControl(person);play.keys.clear();play.stick.x=play.stick.y=0;
+Object.assign(play,{active:true,pitch:.32,distance:2.4,walked:0,aim:null});takeControl(person);play.keys.clear();play.stick.x=play.stick.y=0;
 activeView='play';markView('play');setEditing(false);$('viewport').classList.add('interior');document.body.classList.add('playing');$('play-start').setAttribute('aria-pressed','true');$('play-hud').hidden=false;
-toast(touchFirst?'Left stick to move · Drag to look':'WASD to move · Drag to look · E to interact');invalidate();}
+toast(touchFirst?'Left stick to move · Drag to look':'WASD move · Click to capture mouse · E interact · V POV');invalidate();}
 function stopPlay(restore=true){if(!play.active)return;setPov(false);if(play.seat){person.userData.seat=play.seat.height;}else delete person.userData.seat;
-play.active=false;play.keys.clear();controls.enabled=true;camera.fov=40;camera.updateProjectionMatrix();controls.target.set(person.position.x,1,person.position.z);
+if(document.pointerLockElement===editorCanvas)document.exitPointerLock();
+play.active=false;clearPlayInput();controls.enabled=true;camera.fov=40;camera.updateProjectionMatrix();controls.target.set(person.position.x,1,person.position.z);
 document.body.classList.remove('playing');$('viewport').classList.remove('interior');$('play-start').setAttribute('aria-pressed','false');$('play-hud').hidden=true;$('play-action').hidden=true;
 setCharacterPose(person,play.seat?'sit':'stand',person.userData.seat);play.seat=null;person.position.y=0;person.userData.bounds=null;saveLayout();if(restore)setView('overview');invalidate();}
 function stepPlay(dt,time){
 if(play.dirty)buildColliders();
-// Input: keys and the on-screen stick, relative to where the camera looks.
-const k=play.keys;let ix=(k.has('KeyD')||k.has('ArrowRight')?1:0)-(k.has('KeyA')||k.has('ArrowLeft')?1:0)+play.stick.x,iy=(k.has('KeyW')||k.has('ArrowUp')?1:0)-(k.has('KeyS')||k.has('ArrowDown')?1:0)+play.stick.y;
-play.forward=Math.hypot(ix,iy)>.05?iy/Math.hypot(ix,iy):1;const amount=Math.min(1,Math.hypot(ix,iy)),running=amount>.05&&(k.has('ShiftLeft')||k.has('ShiftRight')||Math.hypot(play.stick.x,play.stick.y)>.92);
-if(amount>.05&&play.seat)standUp();
-const fx=Math.sin(play.yaw),fz=Math.cos(play.yaw);let targetSpeed=0;
-if(!play.seat&&amount>.05){const dx=(fx*iy-fz*ix)/amount,dz=(fz*iy+fx*ix)/amount;targetSpeed=(running?3.5:1.45)*Math.max(.35,amount);
-person.rotation.y=turnToward(person.rotation.y,Math.atan2(dx,dz),dt*(running?11:8));}
+const pad=readController(dt);
+const k=play.keys;
+const ix=Number(k.has('KeyD')||k.has('ArrowRight'))-Number(k.has('KeyA')||k.has('ArrowLeft'))+play.stick.x+pad.x;
+const iy=Number(k.has('KeyW')||k.has('ArrowUp'))-Number(k.has('KeyS')||k.has('ArrowDown'))+play.stick.y-pad.y;
+const move=walkVector(play.yaw,ix,iy),amount=move.amount;
+const running=k.has('ShiftLeft')||k.has('ShiftRight')||Math.hypot(play.stick.x,play.stick.y)>.92||pad.run;
+let targetSpeed=0;
+if(amount>.05){
+ if(play.seat)standUp();
+ play.travel=move;
+ targetSpeed=(running?3.5:1.55)*amount;
+ person.rotation.y=turnToward(person.rotation.y,Math.atan2(move.x,move.z),dt*12);
+}
 play.speed+=(targetSpeed-play.speed)*Math.min(1,dt*(targetSpeed>play.speed?7:10));if(play.speed<.02)play.speed=0;
 if(play.seat){const s=play.seat;play.sit=Math.min(1,play.sit+dt*2.6);person.position.x+=(s.x-person.position.x)*Math.min(1,dt*9);person.position.z+=(s.z-person.position.z)*Math.min(1,dt*9);person.rotation.y=turnToward(person.rotation.y,s.angle,dt*9);person.position.y+=(0-person.position.y)*Math.min(1,dt*9);}
 else{play.sit=Math.max(0,play.sit-dt*3.2);
 // Never wedged: if the body overlaps something it cannot be pushed out of (a gap narrower
 // than the body, a piece moved onto it), it moves to the nearest free spot.
 if(overlap(person.position.x,person.position.z,BODY,play.boxes.blocking)>.01){const spot=freeSpot(person.position.x,person.position.z,BODY,play.boxes.blocking,{prefer:person.rotation.y});if(spot){person.position.x=spot.x;person.position.z=spot.z;}}
-if(play.speed>0){const step=play.speed*dt,moved=resolveCircle(person.position.x+Math.sin(person.rotation.y)*step,person.position.z+Math.cos(person.rotation.y)*step,BODY,play.boxes.blocking);
+if(play.speed>0){const step=play.speed*dt,moved=resolveCircle(person.position.x+play.travel.x*step,person.position.z+play.travel.z*step,BODY,play.boxes.blocking);
 const travelled=Math.hypot(moved.x-person.position.x,moved.z-person.position.z);person.position.x=THREE.MathUtils.clamp(moved.x,-.5,15);person.position.z=THREE.MathUtils.clamp(moved.z,-.5,9.5);
 // The stride follows the ground actually covered, so she does not march against a wall.
 play.phase+=Math.max(travelled,step*.25)*(running?2.5:4.3);play.walked=(play.walked||0)+Math.max(travelled,step*.25);}
 person.position.y+=(floorHeight(person.position.x,person.position.z,play.boxes.low)-person.position.y)*Math.min(1,dt*12);}
 const pace=THREE.MathUtils.clamp((play.speed-1.6)/1.7,0,1);animateCharacter(person,{time,moving:Math.min(1,play.speed/1.1),pace,phase:play.phase,walked:play.walked||0,sitting:easeInOut(play.sit),seat:play.seat?.height??play.lastSeat??.47});if(play.seat)play.lastSeat=play.seat.height;
-// Camera, as in third-person games: over the right shoulder, swinging back behind her as she
-// walks unless you have just looked around, easing in and out smoothly. The outer walls stop
-// it; anything inside the apartment that would hide her is lowered or hidden instead.
+// The player owns the camera heading even while strafing or reversing.
 const now=performance.now(),height=person.userData.scanned?.height??1.65,heading=person.rotation.y;
 if(play.pov){
  // Keep the horizon steady and interpolate the eye height when sitting.
@@ -1221,10 +1249,6 @@ if(play.pov){
  camera.lookAt(controls.target);
  if(camera.fov!==72){camera.fov=72;camera.updateProjectionMatrix();}
 }else{
-// Ease the follow back in only after deliberate forward travel.
-const follow=THREE.MathUtils.smoothstep(now-play.lastLook,1450,2250);
-if(!play.seat&&play.speed>.3&&play.forward>.5)
- play.yaw=turnToward(play.yaw,heading,dt*1.25*follow*Math.min(1,play.speed/1.4));
 const zoom=play.distance,ahead=Math.min(.35,play.speed*.12),eye=height*(.9-.2*easeInOut(play.sit)),shoulder=.24*Math.min(1,zoom/2.4),right=new THREE.Vector3(-Math.cos(play.yaw),0,Math.sin(play.yaw));
 const target=new THREE.Vector3(person.position.x+Math.sin(heading)*ahead,person.position.y+eye,person.position.z+Math.cos(heading)*ahead).addScaledVector(right,shoulder*.5);
 const wanted=chaseCamera(target,play.yaw,play.pitch,zoom),goal=new THREE.Vector3(wanted.x,wanted.y,wanted.z).addScaledVector(right,shoulder*.5);
@@ -1259,23 +1283,95 @@ for(const object of play.hidden)if(!stillHidden.has(object)){object.visible=true
 play.hidden=stillHidden;
 }
 // What can be done here.
-const prompt=playPrompt(),label=prompt?prompt.label:'';if(label!==play.prompt){play.prompt=label;$('play-action').hidden=!label;$('play-action-label').textContent=label;}
+const prompt=playPrompt(),label=prompt?prompt.label:'';
+const marker=$('play-target');
+marker.hidden=true;
+if(prompt?.at){
+ camera.updateMatrixWorld();
+ const screen=prompt.at.clone().project(camera);
+ if(Math.abs(screen.x)<1&&Math.abs(screen.y)<1&&Math.abs(screen.z)<1){
+  marker.style.left=(50+50*screen.x)+'%';
+  marker.style.top=(50-50*screen.y)+'%';
+  marker.hidden=false;
+ }
+}
+const keyHint=$('play-action').querySelector('kbd'),key=play.usingPad?'A':'E';
+if(keyHint.textContent!==key)keyHint.textContent=key;
+if(label!==play.prompt){play.prompt=label;$('play-action').hidden=!label;$('play-action-label').textContent=label;}
 if(play.speed>0||play.sit>0&&play.sit<1)shadowsDirty=true;else if(Math.floor(time*2)!==play.shadowTick){play.shadowTick=Math.floor(time*2);shadowsDirty=true;}
 }
 $('play-start').onclick=()=>play.active?stopPlay():startPlay();$('play-switch').onclick=()=>switchPerson();$('play-action').onclick=()=>interact();
 window.addEventListener('keydown',event=>{if(!play.active||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
-if(event.code==='Escape'){event.preventDefault();stopPlay();return;}if(event.code==='KeyV'){event.preventDefault();if(!event.repeat)setPov(!play.pov);return;}if(event.code==='KeyC'){event.preventDefault();if(!event.repeat)switchPerson();return;}if(event.code==='KeyE'||(!event.target.closest('button')&&(event.code==='Enter'||event.code==='Space'))){event.preventDefault();if(!event.repeat)interact();return;}
+play.usingPad=false;
+if(event.code==='Escape'){event.preventDefault();if(document.pointerLockElement===editorCanvas)document.exitPointerLock();else stopPlay();return;}if(event.code==='KeyV'){event.preventDefault();if(!event.repeat)setPov(!play.pov);return;}if(event.code==='KeyC'){event.preventDefault();if(!event.repeat)switchPerson();return;}if(event.code==='KeyE'||(!event.target.closest('button')&&(event.code==='Enter'||event.code==='Space'))){event.preventDefault();if(!event.repeat)interact();return;}
 if(/^(Key[WASD]|Arrow(Up|Down|Left|Right)|Shift(Left|Right))$/.test(event.code)){event.preventDefault();event.stopImmediatePropagation();play.keys.add(event.code);}},true);
 window.addEventListener('keyup',event=>{play.keys.delete(event.code);});
 // For checking from the console: what can be acted on, and a way to do it by name.
 Object.defineProperty(window.ivryModel,'actions',{get:()=>interactables.map(item=>item.label())});// For checking from the console: put the person you play at a place and heading.
-Object.defineProperty(window.ivryModel,'playView',{get:()=>({pov:!!play.pov,camera:camera.position.toArray().map(v=>+v.toFixed(2)),person:[+person.position.x.toFixed(2),+person.position.z.toFixed(2)],hidden:[...(play.hidden||[])].map(o=>o.userData.furniture?.id||'door'),lowered:[...(play.occluders||[])].map(w=>[w.a,w.b].map(p=>p.map(v=>+v.toFixed(2)))),screens:(play.screens||[]).length})});
-window.ivryModel.placePerson=(x,z,angle)=>{if(play.seat)play.seat=null;play.sit=0;person.position.set(x,0,z);person.rotation.y=angle;play.yaw=angle;play.lastLook=0;play.started=false;play.aim=null;invalidate();};
-window.ivryModel.act=text=>{const item=interactables.find(entry=>entry.label().toLowerCase().includes(text.toLowerCase()));if(item){item.act();invalidate();}return !!item;};window.addEventListener('blur',()=>play.keys.clear());
-// Look around by dragging; a tap acts on what is in reach.
-editorCanvas.addEventListener('pointerdown',event=>{if(!play.active||event.button>0)return;play.look={id:event.pointerId,x:event.clientX,y:event.clientY,moved:0};editorCanvas.setPointerCapture?.(event.pointerId);});
-editorCanvas.addEventListener('pointermove',event=>{const look=play.look;if(!play.active||!look||event.pointerId!==look.id)return;const dx=event.clientX-look.x,dy=event.clientY-look.y;look.x=event.clientX;look.y=event.clientY;look.moved+=Math.abs(dx)+Math.abs(dy);turnPlayCamera(play,dx*.0055,dy*.004);play.lastLook=performance.now();});
-for(const type of ['pointerup','pointercancel'])editorCanvas.addEventListener(type,event=>{const look=play.look;if(!look||event.pointerId!==look.id)return;play.look=null;if(play.active&&type==='pointerup'&&look.moved<8&&event.pointerType!=='mouse')interact();});
+Object.defineProperty(window.ivryModel,'playView',{get:()=>({pov:!!play.pov,yaw:play.yaw,pitch:play.pitch,prompt:play.prompt,camera:camera.position.toArray().map(v=>+v.toFixed(2)),person:[+person.position.x.toFixed(2),+person.position.z.toFixed(2)],hidden:[...(play.hidden||[])].map(o=>o.userData.furniture?.id||'door'),lowered:[...(play.occluders||[])].map(w=>[w.a,w.b].map(p=>p.map(v=>+v.toFixed(2)))),screens:(play.screens||[]).length})});
+window.ivryModel.placePerson=(x,z,angle)=>{if(play.seat)play.seat=null;play.sit=0;person.position.set(x,0,z);person.rotation.y=angle;play.yaw=angle;play.started=false;play.aim=null;invalidate();};
+window.ivryModel.act=text=>{const item=interactables.find(entry=>entry.label().toLowerCase().includes(text.toLowerCase()));if(item){item.act();invalidate();}return !!item;};window.addEventListener('blur',clearPlayInput);
+function clearPlayInput(){
+ play.keys.clear();
+ play.look=null;
+ play.stick.x=play.stick.y=0;
+ $('move-stick').querySelector('b').style.transform='';
+ play.speed=0;
+ play.buttons=[];
+ play.usingPad=false;
+}
+function readController(dt){
+ let pad;
+ if(!play.padBlocked){
+  try{pad=Array.from(navigator.getGamepads?.()||[]).find(p=>p?.mapping==='standard');}
+  catch{play.padBlocked=true;} // Embedded previews can disallow gamepads.
+ }
+ if(!pad||document.hidden||!document.hasFocus()){play.buttons=[];play.usingPad=false;return {x:0,y:0};}
+ const move=gameStick(pad.axes[0],pad.axes[1]),look=gameStick(pad.axes[2],pad.axes[3]);
+ const down=pad.buttons.map(b=>b.pressed);
+ const pressed=i=>down[i]&&!play.buttons?.[i];
+ if(move.x||move.y||look.x||look.y||down.some(Boolean))play.usingPad=true;
+ turnPlayCamera(play,look.x*dt*2.6,look.y*dt*1.85);
+ if(pressed(0))interact();
+ if(pressed(3))setPov(!play.pov);
+ if(pressed(2))switchPerson();
+ play.buttons=down;
+ return {...move,run:down[10]||down[7]};
+}
+document.addEventListener('pointerlockchange',()=>{play.look=null;play.keys.clear();});
+document.addEventListener('mousemove',event=>{
+ if(play.active&&document.pointerLockElement===editorCanvas)
+  turnPlayCamera(play,event.movementX*.0026,event.movementY*.0026);
+});
+editorCanvas.addEventListener('pointerdown',event=>{
+ if(!play.active||event.button!==0||play.look)return;
+ play.usingPad=false;
+ if(document.pointerLockElement===editorCanvas){interact();return;}
+ play.look={id:event.pointerId,x:event.clientX,y:event.clientY,moved:0};
+ editorCanvas.setPointerCapture?.(event.pointerId);
+});
+editorCanvas.addEventListener('pointermove',event=>{
+ const look=play.look;
+ if(!play.active||!look||event.pointerId!==look.id)return;
+ const dx=event.clientX-look.x,dy=event.clientY-look.y;
+ look.x=event.clientX;look.y=event.clientY;
+ look.moved+=Math.abs(dx)+Math.abs(dy);
+ turnPlayCamera(play,dx*.0055,dy*.004);
+});
+for(const type of ['pointerup','pointercancel','lostpointercapture'])editorCanvas.addEventListener(type,event=>{
+ const look=play.look;
+ if(!look||event.pointerId!==look.id)return;
+ play.look=null;
+ if(!play.active||type!=='pointerup'||look.moved>=8)return;
+ if(event.pointerType!=='mouse'){
+  const marker=$('play-target'),r=marker.getBoundingClientRect();
+  if(!marker.hidden&&Math.hypot(event.clientX-r.left-r.width/2,event.clientY-r.top-r.height/2)<48)interact();
+  return;
+ }
+ if(!editorCanvas.requestPointerLock){interact();return;}
+ try{editorCanvas.requestPointerLock()?.catch(()=>toast('Drag to look · E to interact'));}
+ catch{toast('Drag to look · E to interact');}
+});
 editorCanvas.addEventListener('wheel',event=>{if(!play.active)return;event.preventDefault();event.stopImmediatePropagation();if(play.pov)return;play.distance=THREE.MathUtils.clamp(play.distance*(event.deltaY>0?1.1:.9),1.2,6);},{capture:true,passive:false});
 // On-screen stick for touch: push to walk, push fully to run.
 {const pad=$('move-stick'),knob=pad.querySelector('b');let id=null;const set=event=>{const r=pad.getBoundingClientRect(),reach=r.width/2-18;let x=event.clientX-(r.left+r.width/2),y=event.clientY-(r.top+r.height/2);const d=Math.hypot(x,y);if(d>reach){x*=reach/d;y*=reach/d;}knob.style.transform=`translate(${x}px,${y}px)`;play.stick.x=x/reach;play.stick.y=-y/reach;};
@@ -1293,7 +1389,7 @@ $('drag-tool').onclick=()=>setDragTool(!dragMoves);
 // ---------- Camera joystick: a ball to steer the view, with a compass on it.
 joystick=createViewJoystick({mount:$('joystick-mount'),
 onStart:()=>{transition=null;spin=null;},
-onStick:(x,y,dt)=>{if(play.active){turnPlayCamera(play,x*1.9*dt,-y*1.2*dt);play.lastLook=performance.now();}else if(walkthrough?.active){walkthrough.turn(-x*1.5*dt,y*1.1*dt);}else{const next=orbitOffset(camera.position.clone().sub(controls.target),-x*1.55*dt,-y*1.1*dt,.02,controls.maxPolarAngle);camera.position.copy(controls.target).add(next);camera.lookAt(controls.target);}invalidate(false);},
+onStick:(x,y,dt)=>{if(play.active){turnPlayCamera(play,x*1.9*dt,-y*1.2*dt);}else if(walkthrough?.active){walkthrough.turn(-x*1.5*dt,y*1.1*dt);}else{const next=orbitOffset(camera.position.clone().sub(controls.target),-x*1.55*dt,-y*1.1*dt,.02,controls.maxPolarAngle);camera.position.copy(controls.target).add(next);camera.lookAt(controls.target);}invalidate(false);},
 onSnap:name=>{const direction=compassDirections(FACADES[view.facade])[name];
 if(play.active){if(name!=='top')play.yaw=Math.atan2(-direction[0],-direction[2]);return;}
 if(walkthrough?.active){if(name!=='top')walkthrough.look(Math.atan2(direction[0],-direction[2]),0);return;}

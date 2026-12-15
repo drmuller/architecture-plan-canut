@@ -365,3 +365,5 @@ body.playing #play-switch{left:16px}
 #play-pov{position:absolute;top:14px;right:14px;height:40px;display:flex;align-items:center;gap:7px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:white;box-shadow:var(--shadow);font-weight:600}
 #play-pov[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
 body.playing #toast{top:64px}
+#play-hud #play-target{position:absolute;pointer-events:none;width:12px;height:12px;border:2px solid white;border-radius:50%;box-shadow:0 0 0 1px #18291e80,0 2px 6px #0006;transform:translate(-50%,-50%);background:#28563db3}
+#play-hud::before{content:"";position:absolute;top:50%;left:50%;width:4px;height:4px;border-radius:50%;background:white;box-shadow:0 0 3px #000;transform:translate(-50%,-50%)}

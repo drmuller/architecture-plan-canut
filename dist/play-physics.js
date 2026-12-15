@@ -135,6 +135,33 @@ export function limitBoom(origin,lens,sections){
 // Both pointer and stick deltas use positive values for right and down.
 export function turnPlayCamera(play,right,down){
  const direction=play.pov?-1:1;
- play.yaw-=direction*right;
+ play.yaw-=right;
  play.pitch=THREE.MathUtils.clamp(play.pitch+direction*down,play.pov?-1.35:-.15,1.35);
+}
+
+// Radial dead zone preserves diagonal direction and removes stick drift.
+export function gameStick(x=0,y=0){
+ const r=Math.hypot(x,y);
+ if(r<=.16)return {x:0,y:0};
+ const scale=Math.min(1,(r-.16)/.84)/r;
+ return {x:x*scale,y:y*scale};
+}
+
+export function walkVector(yaw,right,forward){
+ const r=Math.hypot(right,forward),s=Math.sin(yaw),c=Math.cos(yaw);
+ return {amount:Math.min(1,r),x:(s*forward-c*right)/(r||1),z:(c*forward+s*right)/(r||1)};
+}
+
+// Prefer what is ahead, then use vertical aim to distinguish a chair from the table.
+export function actionScore(origin,target,yaw,pitch,reach,barriers){
+ const delta=target.clone().sub(origin),distance=Math.hypot(delta.x,delta.z);
+ if(distance>reach)return Infinity;
+ const facing=(delta.x*Math.sin(yaw)+delta.z*Math.cos(yaw))/(distance||1);
+ if(distance>.15&&facing<.28)return Infinity;
+ const length=delta.length();
+ const ray=new THREE.Ray(origin,delta.normalize()),hit=new THREE.Vector3();
+ for(const box of barriers){
+  if(ray.intersectBox(box,hit)&&hit.distanceTo(origin)<length-.04)return Infinity;
+ }
+ return 1-facing+.42*Math.abs(Math.atan2(origin.y-target.y,distance)-pitch)+.22*distance;
 }
