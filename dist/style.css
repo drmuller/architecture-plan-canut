@@ -453,3 +453,16 @@ body.playing #open-designs,body.intro-playing #open-designs{display:none}
  .appbar,.toolbar,.design-tools{gap:2px}
  #open-designs,.toolbar .tool,#panel-toggle{padding:0 5px;font-size:12px}
 }
+#pax-options{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 12px;font-size:13px}
+#pax-options summary{font-weight:600;cursor:pointer;color:var(--green)}
+#pax-options select{display:block;width:100%;margin:5px 0 10px;padding:7px;border-radius:8px;background:white;border:1px solid var(--edge)}
+#pax-options p{margin:8px 0 2px}
+.pax-layout{display:grid;grid-template-columns:58px 1fr;gap:14px;align-items:center;margin:10px 0}
+.pax-chips{display:flex;flex-wrap:wrap;gap:9px;margin:7px 0 10px}
+.pax-chips button{border:1px solid #0002;border-radius:50%;width:30px;height:30px}
+.pax-chips button[aria-pressed=true]{outline:2px solid var(--green);outline-offset:2px}
+#pax-sample{height:190px;width:50px;border:4px solid;border-bottom-width:8px;display:flex;flex-direction:column;gap:5px;padding:5px;position:relative;box-shadow:inset 0 0 0 1px #0003,0 2px 6px #0002}
+#pax-sample i{flex:1;box-shadow:inset 1px 2px 3px #0003,1px 1px #fff9}
+#pax-sample:after{content:'';position:absolute;top:51%;right:3px;height:12px;width:2px;background:#766c61}
+#pax-sample[data-type=mirror]{background-image:linear-gradient(125deg,#a1b3bb,#f4fbff 42%,#b1c2cc 45%,#83959e)}
+#pax-sample[data-type=gloss]{background-image:linear-gradient(125deg,transparent,#fff8,transparent)}

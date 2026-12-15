@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Ivry — Atelier Canut</title><meta name="description" content="Explore and personalise a measured 3D reconstruction of a Lyon canut apartment."><link rel="stylesheet" href="style.css?v=057deac24be5"><script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script></head><body class="panel-hidden">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Ivry — Atelier Canut</title><meta name="description" content="Explore and personalise a measured 3D reconstruction of a Lyon canut apartment."><link rel="stylesheet" href="style.css?v=4c8a1bea4ab4"><script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script></head><body class="panel-hidden">
 <svg hidden aria-hidden="true"><defs>
 <symbol id="i-views" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/></symbol>
 <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="1.8"/><path d="m9 21 2.2-6-2.4-2.6.9-4.9 3.6-.9 2.2 3.4 3 1.2"/><path d="m11.2 15 3 2.2.8 3.8"/><path d="M9.7 7.5 6.5 9.8l-.7 3"/></symbol>
@@ -54,6 +54,23 @@
 <details id="finish-options"><summary>Materials &amp; textures</summary>
 <div id="surface-chips" class="chip-row"></div><label class="field-label" for="surface">Surface</label><select id="surface"><option value="floor">Parquet flooring</option><option value="joinery">Wooden furniture &amp; joinery</option><option value="beams">Ceiling joists &amp; boards</option><option value="mainbeam">Main structural beam</option><option value="countertop">Kitchen worktops</option><option value="stone">Kitchen floor</option><option value="ceiling">Plaster ceilings</option></select><div id="surface-selection" hidden><b id="selection-count" role="status"></b><button id="clear-surfaces">Clear</button><p id="selection-list"></p></div><div class="selected-surface"><div id="material-preview"></div><div><b id="material-name">Natural oak</b><span id="material-description">Warm, lightly grained timber</span></div></div><label class="field-label">Finish</label><div id="swatches"></div><div class="color-row"><label for="tint">Custom colour <small>Applies to the selection · tiles keep their grid</small></label><input type="color" id="tint" value="#ffffff"></div><section class="recent-palette" aria-label="Saved colours"><div class="row"><b>Saved colours</b><button id="save-colour" class="small">＋ Save current</button></div><div id="recent-colours"></div><p id="recent-empty" class="hint">Choose a colour or save the current one to reuse it on any surface.</p></section><details class="advanced"><summary>Sheen &amp; your own texture</summary><label class="range-label" for="roughness">Matt finish <output id="roughness-value">75%</output></label><input id="roughness" type="range" min="0.1" max="1" step="0.05" value="0.75"><div class="upload-box"><label for="texture">↥ Use your own texture <small>JPG, PNG or WebP image</small></label><input id="texture" type="file" accept="image/jpeg,image/png,image/webp"><button id="remove-texture" hidden>Remove image</button></div><label class="range-label" for="texture-scale">Texture repeat <output id="scale-value">1×</output></label><input id="texture-scale" type="range" min="0.25" max="4" step="0.25" value="1"></details><div class="palette-footer"><span class="save-dot"></span> Finishes are saved in this browser</div><button id="reset" class="wide reset-finishes">Reset all finishes…</button></details></div>
 <div id="layout" class="tab-panel" hidden><div class="shelf-head"><h2>Furniture</h2><button id="placed-toggle" aria-pressed="false">In my home</button></div>
+<details id="pax-options">
+<summary>IKEA PAX · wardrobes</summary>
+<p class="hint">One style for bedrooms, office, hall and shower room. Library copies follow it too.</p>
+<div class="pax-layout">
+<div id="pax-sample" aria-hidden="true"></div>
+<div>
+<label for="pax-model">Hinged door</label>
+<select id="pax-model"></select>
+<div>Door · <b id="pax-finish-label"></b></div>
+<div id="pax-finishes" class="pax-chips"></div>
+<div>Frame · <b id="pax-frame-label"></b></div>
+<div id="pax-frames" class="pax-chips"></div>
+</div></div>
+<label for="pax-narrow">25 cm door · bedroom 1 and office</label>
+<select id="pax-narrow"><option value="auto">Auto</option></select>
+<p class="hint">58 cm deep frames, 236 cm high. The 44 cm recess and washing-machine enclosure use matching custom fronts.</p>
+</details>
 <section id="shop">
 <input id="shop-search" type="search" aria-label="Search library" placeholder="Find furniture…">
 <div id="categories"></div>
@@ -92,4 +109,4 @@
 <div class="save-buttons"><button id="save-shared" class="wide" disabled>Save shared design</button><button id="load-shared" class="wide" disabled>Load latest shared design</button></div>
 </details>
 </dialog>
-<script src="shared-config.js"></script><script type="module" src="app.js?v=057deac24be5"></script><script type="module" src="shared-sync.js?v=057deac24be5"></script></body></html>
+<script src="shared-config.js"></script><script type="module" src="app.js?v=4c8a1bea4ab4"></script><script type="module" src="shared-sync.js?v=4c8a1bea4ab4"></script></body></html>

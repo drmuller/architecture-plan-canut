@@ -1,0 +1,40 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {Box3} from '../dist/vendor/three.module.js';
+import {defaultPax,paxBuilder,paxDoors,quarterFront,validatePax} from '../dist/pax.js';
+import {validateDesign,designFingerprint} from '../dist/design-format.js';
+
+test('PAX frames and leaves fit the four standard runs',()=>{
+ const {make,populate}=paxBuilder();
+ for(const modules of [[.5],[1],[1,.5],[1,.75]]){
+  const root=make(modules,defaultPax),width=modules.reduce((a,b)=>a+b);
+  const {min,max}=new Box3().setFromObject(root);
+  assert.ok(Math.abs(max.x-min.x-width+.002)<1e-6);
+  assert.ok(Math.abs(max.y-2.364)<1e-6 && Math.abs(min.y)<1e-6);
+  const parts=root.children.map(o=>o.geometry.parameters);
+  assert.equal(parts.filter(p=>Math.abs(p.depth-.58)<1e-6).length,modules.length);
+  const doors=parts.filter(p=>p.depth===.014);
+  assert.deepEqual(doors.map(p=>p.width),modules.flatMap(m=>m===1?[.495,.495]:m===.75?[.495,.245]:[.495]));
+  assert.ok(doors.every(p=>Math.abs(p.height-2.294)<1e-6));
+  for(const [door,[colours]] of Object.entries(paxDoors))
+   for(const finish of colours)populate(root,validatePax({...defaultPax,door,finish}));
+ }
+});
+
+test('narrow fronts match when available and allow explicit overrides',()=>{
+ assert.equal(quarterFront(defaultPax),'FORSAND-white');
+ const style={...defaultPax,door:'BERGSBO'};
+ assert.equal(quarterFront(style),'ÅHEIM-silver');
+ assert.equal(quarterFront({...style,narrow:'FARDAL-white'}),'FARDAL-white');
+ for(const bad of [{door:'__proto__'},{finish:'silver'},{narrow:'BERGSBO-white'}])
+  assert.throws(()=>validatePax({...style,...bad}),/Unsupported PAX/);
+});
+
+test('design imports preserve PAX choices and accept legacy designs',()=>{
+ const spec={surfaces:[],furnitureIds:[],finishes:[]};
+ const base={format:'ivry-design',version:1,units:'metres',materials:{},textures:{},ceilings:{box:2.55,main:4},furniture:[]};
+ const pax={...defaultPax,frame:'graphite',door:'BERGSBO',finish:'taupe'};
+ const design=validateDesign({...base,pax},spec);
+ assert.deepEqual(design.pax,pax);
+ assert.notEqual(designFingerprint(design),designFingerprint(validateDesign(base,spec)));
+});

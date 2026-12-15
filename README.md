@@ -28,7 +28,8 @@ The apartment opens in **Camera**. Drag to orbit and scroll or pinch to zoom. Se
 
 Choose **Furnish** to open the editor. Choose **Done** to return to browsing.
 
-- **Furniture** has 27 models with width and depth in centimetres. Search or filter them, choose one and tap the floor or drag it into place. R turns the preview by 90°. The 5 cm snap setting applies to placement and dragging. Use **In my home** for existing pieces and **Library** to return.
+- **Furniture** has 28 models with width and depth in centimetres. Search or filter them, choose one and tap the floor or drag it into place. R turns the preview by 90°. The 5 cm snap setting applies to placement and dragging. Use **In my home** for existing pieces and **Library** to return.
+- **Furniture → IKEA PAX** links the bedrooms, office, hall, shower room and library copies. Choose a [frame finish](https://www.ikea.com/fr/fr/cat/pax-caissons-pour-portes-battantes-19106/) and a [hinged door and colour](https://www.ikea.com/fr/fr/cat/pax-portes-battantes-19112/). The 25 cm door matches when available and otherwise defaults to an ÅHEIM mirror. You can override it separately. The narrow recess and washing-machine enclosure use matching custom fronts. Finishes are visual approximations. Verify installation clearances and wet-room suitability separately.
 - **Ruler** measures between two points on the floor in Plan or Camera. Hold Shift to align the second point with an apartment axis. Tap again to start over or press Esc to clear.
 - **Paint** lets you choose a swatch or custom colour and tap walls. **Hall · walls & doors** paints the corridor, its trimmed corner, interior corridor doors and front door together. The yellow entry and its bathroom door remain separate. Use **Undo paint** to reverse the last brush stroke.
 - **Daylight** keeps the live Lyon sun, time slider, date, seasons and orientation. **More** includes display options, ceiling height and the original drawing.
@@ -53,10 +54,10 @@ The kitchen follows the architect's views: oak base units 64 cm deep with a blue
 Positions come from the plan's written dimensions; colours and details from the architect's views.
 
 - **Box layout:** WC 118.5 cm | wall | ML cupboard 63.5 | 77.5 | bath 70 | 9 cm wall to the kitchen. A 19 cm lining stands in front of the north wall.
-- **Bathroom (SDB):** bath 70 × 160 along the kitchen wall with its mixer and hand shower at the north end; above the head of the bath the lining stops at 1.20 m, leaving a blue tiled niche. Cream tiles north and south, the bath wall blue to 1.20 m and warm grey above, sky-blue floor. Towel ladder (50 × 82 cm) on the north wall. The ML cupboard has a full-height oak door with a round pull. South of it, the 48 × 77 cm basin niche: oak cabinet, pale-blue top, vessel basin, wall spout and mixer, blue tiles 40 cm up on three sides, mirror and globe light, painted walls.
+- **Bathroom (SDB):** bath 70 × 160 along the kitchen wall with its mixer and hand shower at the north end; above the head of the bath the lining stops at 1.20 m, leaving a blue tiled niche. Cream tiles north and south, the bath wall blue to 1.20 m and warm grey above, sky-blue floor. Towel ladder (50 × 82 cm) on the north wall. The ML cupboard has a custom front matching the selected wardrobe finish. South of it, the 48 × 77 cm basin niche: oak cabinet, pale-blue top, vessel basin, wall spout and mixer, blue tiles 40 cm up on three sides, mirror and globe light, painted walls.
 - **WC:** 35 cm duct at the back, white to 1.20 m with an oak cupboard above, wall-hung pan, small hand basin on the east wall by the door, terrazzo floor.
-- **Shower room (SDE, off bedroom 1):** 0.98 m wide at the door, 1.20 m in front of the basin, 1.56 m in the shower. The 85.5 cm shower sits behind a 10 cm tiled wing wall with its entrance beside it, on a tray raised 10 cm; mixer and head on the wing wall. The vanity is 22 cm deep along the wall and runs back into a 58 cm recess under the basin (door, two drawers, door; dark linoleum top; terracotta tiles 30 cm up; mirror and light bar in the recess). A tall white cupboard fills the second recess. Towel ladder on the south wall. Cream tiles to 2.10 m, white above; terracotta floor.
-- **Bedroom 1:** open to the shower room above a 2.60 m wall. Against it stands the cream wardrobe (doors of 50, 50, 50 and 26 cm, 67 cm deep) between a 25 cm filler and a 7 cm end wall; the 82.5 cm gap beside it is the way in. An oak ledge runs along the wall behind the bed.
+- **Shower room (SDE, off bedroom 1):** 0.98 m wide at the door, 1.20 m in front of the basin, 1.56 m in the shower. The 85.5 cm shower sits behind a 10 cm tiled wing wall with its entrance beside it, on a tray raised 10 cm; mixer and head on the wing wall. The vanity is 22 cm deep along the wall and runs back into a 58 cm recess under the basin (door, two drawers, door; dark linoleum top; terracotta tiles 30 cm up; mirror and light bar in the recess). A tall cupboard with a matching custom front fills the 44 cm recess. Towel ladder on the south wall. Cream tiles to 2.10 m, white above; terracotta floor.
+- **Bedroom 1:** open to the shower room above a 2.60 m wall. Against it stands the 175 cm PAX wardrobe (50, 50, 50 and 25 cm doors, 58 cm frame depth) between a 25 cm filler and a 7 cm end wall; the 82.5 cm gap beside it is the way in. An oak ledge runs along the wall behind the bed.
 
 Every tile colour can be changed under Paint → Materials & textures. Finishes still at an earlier default take these colours; ones you chose are kept.
 
@@ -104,7 +105,7 @@ After a site photograph: the front door is the old panelled door in dark red-bro
 
 ### Corridor and entry colours
 
-As on the architect's view from above: the corridor walls and its doors are deep red, the entry is yellow, and the entry has a three-door oak cupboard (151 cm) against the back of the bookcase. Each wall face can be recoloured under Finishes; faces you had already coloured are kept.
+As on the architect's view from above: the corridor walls and its doors are deep red, the entry is yellow, and the entry has a three-door PAX wardrobe (150 cm) against the back of the bookcase. Each wall face can be recoloured under Finishes; faces you had already coloured are kept.
 
 ### Room names
 

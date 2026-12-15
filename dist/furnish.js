@@ -1,4 +1,4 @@
-import {insidePolygon} from './play-physics.js?v=057deac24be5';
+import {insidePolygon} from './play-physics.js?v=4c8a1bea4ab4';
 
 // Stable factory keys are also used by saved layouts and the design importer.
 export const library=[
@@ -7,16 +7,17 @@ export const library=[
  ['rug-beads','Benuta Beads','Decor','160×230','11–20 mm thick'],
  ['sofa-living','Lounge sofa','Seats','198×99'],['armchair-south','Corduroy chair','Seats','77×89'],
  ['desk','Writing desk','Tables','115×60'],['plant-living','Tall plant','Decor','138×116'],
- ['bed-1','Double bed','Beds','164×204'],['cupboard-entry','Oak cupboard','Storage','151×57'],
+ ['bed-1','Double bed','Beds','164×204'],['cupboard-entry','PAX 150','Storage','150×61','236 cm high'],
  ['chair-west-0','Dining chair','Seats','50×55'],['oak-table','Dining table','Tables','160×85'],
  ['coffee-table','Glass coffee table','Tables','56×111'],['side-table-lamp','Bedside lamp','Decor','45×45'],
  ['sofa-office','Two-seat sofa','Seats','165×83'],['armchair-north','Lounge chair','Seats','82×83'],
  ['desk-chair','Desk chair','Seats','46×46'],['stool-0','Counter stool','Seats','48×51'],
- ['bed-2','Single bed','Beds','94×204'],['wardrobe-office','Wide wardrobe','Storage','185×64'],
- ['wardrobe-2','Slim cupboard','Storage','51×57'],['lamp-living','Floor lamp','Decor','38×38'],
+ ['bed-2','Single bed','Beds','94×204'],['wardrobe-office','PAX 175','Storage','175×61','236 cm high'],
+ ['wardrobe-2','PAX 50','Storage','50×61','236 cm high'],['lamp-living','Floor lamp','Decor','38×38'],
  ['rug-living','Large rug','Decor','260×330'],['rug-bedroom','Small rug','Decor','150×220'],
  ['plant-office','Potted plant','Decor','138×117'],['oak-side','Side table','Tables','52×52'],
- ['oak-console','Console','Tables','120×36'],['cupboard-low','Low cabinet','Storage','135×42']
+ ['oak-console','Console','Tables','120×36'],['cupboard-low','Low cabinet','Storage','135×42'],
+ ['pax100','PAX 100','Storage','100×61','236 cm high']
 ];
 export function registerLibrary(factories,builder){
  const extra={

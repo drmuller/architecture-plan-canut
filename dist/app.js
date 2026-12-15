@@ -1,22 +1,23 @@
-import {library,registerLibrary,fitsFloor,measureFloor} from './furnish.js?v=057deac24be5';
-import {createCity} from './city.js?v=057deac24be5';
-import {cityMaterials} from './building-intro.js?v=057deac24be5';
-import {diningChairPlaces,tidyDiningLayout,createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=057deac24be5';
-import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=057deac24be5';
-import {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,reachInside,distanceToSegment,wallSightBoxes,sightLevel,needsClearance,limitBoom,turnPlayCamera,gameStick,walkVector,actionScore} from './play-physics.js?v=057deac24be5';
-import {createScannedPerson} from './scanned-person.js?v=057deac24be5';
+import {paxBuilder,paxFrames,paxFinishes,paxDoors,narrowFronts,defaultPax,quarterFront} from './pax.js?v=4c8a1bea4ab4';
+import {library,registerLibrary,fitsFloor,measureFloor} from './furnish.js?v=4c8a1bea4ab4';
+import {createCity} from './city.js?v=4c8a1bea4ab4';
+import {cityMaterials} from './building-intro.js?v=4c8a1bea4ab4';
+import {diningChairPlaces,tidyDiningLayout,createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=4c8a1bea4ab4';
+import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=4c8a1bea4ab4';
+import {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,reachInside,distanceToSegment,wallSightBoxes,sightLevel,needsClearance,limitBoom,turnPlayCamera,gameStick,walkVector,actionScore} from './play-physics.js?v=4c8a1bea4ab4';
+import {createScannedPerson} from './scanned-person.js?v=4c8a1bea4ab4';
 import {GLTFLoader} from './vendor/addons/GLTFLoader.js';
-import {paintTargets,nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=057deac24be5';
-import {configureTiles,boxProject} from './surface-materials.js?v=057deac24be5';
-import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=057deac24be5';
-import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=057deac24be5';
-import {createPipeline,createContactShadows} from './render-pipeline.js?v=057deac24be5';
-import {daylightFor,formatTime,compassPoint} from './daylight.js?v=057deac24be5';
-import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=057deac24be5';
-import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=057deac24be5';
-import {createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=057deac24be5';
-import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=057deac24be5';
-import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=057deac24be5';
+import {paintTargets,nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=4c8a1bea4ab4';
+import {configureTiles,boxProject} from './surface-materials.js?v=4c8a1bea4ab4';
+import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=4c8a1bea4ab4';
+import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=4c8a1bea4ab4';
+import {createPipeline,createContactShadows} from './render-pipeline.js?v=4c8a1bea4ab4';
+import {daylightFor,formatTime,compassPoint} from './daylight.js?v=4c8a1bea4ab4';
+import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=4c8a1bea4ab4';
+import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=4c8a1bea4ab4';
+import {createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=4c8a1bea4ab4';
+import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=4c8a1bea4ab4';
+import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=4c8a1bea4ab4';
 import * as THREE from 'three';
 import {OrbitControls} from './vendor/OrbitControls.js';
 const $=id=>document.getElementById(id), wrap=$('canvas-wrap'),query=new URLSearchParams(location.search);
@@ -394,13 +395,17 @@ for(const y of [.0,.94,1.36,1.76,2.16,cabinetH-.025])box(bookcase.g,shelfX,y,(sh
 for(const column of [0,1])for(const half of [0,1]){const w=shelfW/4;box(bookcase.g,shelfLeft+(column*2+half+.5)*w,.02,shelfFront-.0125,w-.006,.92,.025,mats.joinery);}
 for(let i=0;i<9;i++)box(bookcase.g,shelfLeft+.08+i*.065,.965,shelfFront-.09,.045,.23+rand()*.08,.15,basic(['#a59c83','#8b9c88','#bba88d'][i%3]));
 finishFurnitureSection(bookcase);
-function wardrobe(x,z,w,id,label,d=.6){piece(()=>detailedFurniture.wardrobe(w,d),x,z,0,id,label);}
-// Bedroom 1: the cream wardrobe drawn against the shower-room wall (doors of 50, 50, 50 and 26 cm).
-piece(()=>detailedFurniture.lacquerWardrobe([.50,.50,.50,.26],.645,WARDROBE_H),.25+.88,sde.south+.10+.3225,0,'wardrobe-1','Bedroom 1 · wardrobe');
-// Fixed joinery facing into the shower room.
-placeFurniture(detailedFurniture.lacquerWardrobe([.50,.50],.60,WARDROBE_H),furn,sdeCupboardStart+.505,Z(710)+.25,Math.PI);
-piece(()=>detailedFurniture.lacquerWardrobe([.51],.57,WARDROBE_H),sdeCupboardEnd+.07+.255,Z(710)+.335,0,'wardrobe-2','Bedroom 2 · cupboard');
-wardrobe(7.55,Z(740),1.85,'wardrobe-office','Office · wardrobe');
+function wardrobe(modules,x,z,rotation,id,label){
+ return piece(()=>pax.make(modules,paxStyle),x,z,rotation,id,label);
+}
+const pax=paxBuilder(furnitureMaterials.wood);
+let paxStyle={...defaultPax};
+furnitureFactories.set('pax100',{label:'PAX 100',make:()=>pax.make([1],paxStyle)});
+// Standard 58 cm frames plus 2 cm fronts. Leave the existing room partitions in place.
+wardrobe([1,.75],1.13,sde.south+.40,0,'wardrobe-1','Bedroom 1 · PAX 175');
+placeFurniture(pax.make([1],paxStyle),furn,sdeCupboardStart+.505,Z(710)+.25,Math.PI);
+wardrobe([.5],sdeCupboardEnd+.07+.255,Z(710)+.35,0,'wardrobe-2','Bedroom 2 · PAX 50');
+wardrobe([1,.75],7.55,Z(710)+.35,0,'wardrobe-office','Office · PAX 175');
 function bed(x,z,w,d,rot,id,label){piece(()=>detailedFurniture.bed(w,d),x,z,rot,id,label);}
 bed(1.34,Z(912),1.6,2,Math.PI/2,'bed-1','Bedroom 1 · bed');bed(5.08,Z(952),.9,2,0,'bed-2','Bedroom 2 · bed');
 // The living-room sofa is the owners' three-seat lounge sofa (198 x 99 cm), back to the dining set.
@@ -433,8 +438,8 @@ piece(()=>detailedFurniture.plant(1.2),8.15,Z(1012),0,'plant-office','Office · 
 piece(()=>detailedFurniture.floorLamp(),10.95,8.1,0,'lamp-living','Living room · floor lamp');
 // A small green side table at the kitchen end of the sofa, with the white table lamp.
 piece(()=>detailedFurniture.sideTableWithLamp(),8.85,5.15,0,'side-table-lamp','Living room · side table & lamp');
-// Entry: a three-door oak cupboard, 151 cm wide, against the back of the bookcase.
-piece(()=>detailedFurniture.woodWardrobe([.502,.502,.502],.57,2.50),(X(936)+.035+X(1076)-.035)/2,Z(576)-.035-.285,Math.PI,'cupboard-entry','Entry · cupboard');
+// Hall wardrobe faces away from the back of the bookcase.
+wardrobe([1,.5],(X(936)+X(1076))/2,Z(576)-.035-.30,Math.PI,'cupboard-entry','Hall · PAX 150');
 // Default arrangement: the second armchair is put away, and the dining set is one group.
 {const spare=movableObjects.find(o=>o.userData.furniture.id==='armchair-north');spare.userData.furniture.removed=spare.userData.furniture.defaultRemoved=true;spare.visible=false;}
 for(const object of movableObjects)if(object===diningTable||/^chair-(west|east)-/.test(object.userData.furniture.id))object.userData.furniture.group=object.userData.furniture.defaultGroup='dining';
@@ -461,7 +466,7 @@ let person=sophia;
 const bathroom=new THREE.Group();bathroom.name='SDB · fixed fittings';furn.add(bathroom);
 const wc=new THREE.Group();wc.name='WC · fixed fittings';furn.add(wc);
 // Fittings after the architect's plan and views.
-const anthracite=new THREE.MeshStandardMaterial({color:'#6d7377',roughness:.32,metalness:.55}),enamel=new THREE.MeshStandardMaterial({color:'#f4f5f3',roughness:.18}),mirror=new THREE.MeshStandardMaterial({color:'#e3eaee',roughness:.18,metalness:.12,envMapIntensity:1.2}),paleLino=new THREE.MeshStandardMaterial({color:'#a9c5de',roughness:.7}),darkLino=new THREE.MeshStandardMaterial({color:'#4b2e28',roughness:.7}),vanityPly=new THREE.MeshStandardMaterial({color:'#dcc7a3',roughness:.6}),stone=new THREE.MeshStandardMaterial({color:'#eef0ef',roughness:.55,side:THREE.DoubleSide}),lacquerWhite=new THREE.MeshStandardMaterial({color:'#f3f1ea',roughness:.5});
+const anthracite=new THREE.MeshStandardMaterial({color:'#6d7377',roughness:.32,metalness:.55}),enamel=new THREE.MeshStandardMaterial({color:'#f4f5f3',roughness:.18}),mirror=new THREE.MeshStandardMaterial({color:'#e3eaee',roughness:.18,metalness:.12,envMapIntensity:1.2}),paleLino=new THREE.MeshStandardMaterial({color:'#a9c5de',roughness:.7}),darkLino=new THREE.MeshStandardMaterial({color:'#4b2e28',roughness:.7}),vanityPly=new THREE.MeshStandardMaterial({color:'#dcc7a3',roughness:.6}),stone=new THREE.MeshStandardMaterial({color:'#eef0ef',roughness:.55,side:THREE.DoubleSide});
 const lying=(mesh,axis)=>{mesh.rotation[axis]=Math.PI/2;return mesh;};
 // Round vessel basin, 40 cm across and 15 cm high, standing on a counter.
 function vessel(parent,x,y,z){const m=new THREE.Mesh(new THREE.LatheGeometry([[0,.006],[.17,.006],[.18,.02],[.19,.14],[.2,.15],[.205,.14],[.196,.006],[.19,0],[0,0]].map(([r,h])=>new THREE.Vector2(r,h)),40),stone);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;parent.add(m);return m;}
@@ -484,11 +489,23 @@ towelLadder(bathroom,r.west+1.05,z0-.004,.75,.82,.50);
 const washer=new THREE.Group();washer.name='ML · washing machine';bathroom.add(washer);const mz=(r.lining+r.partition-.025)/2;
 box(washer,r.west+.31,.02,mz,.60,.83,.60,white);box(washer,r.west+.612,.71,mz,.008,.10,.55,metal);
 const drum=lying(cyl(washer,r.west+.613,.44,mz,.21,.012,dark),'z');drum.position.y=.44;const drumGlass=lying(cyl(washer,r.west+.616,.44,mz,.16,.014,glass),'z');drumGlass.position.y=.44;}
-const laundryLength=sdbRoom.partition-.025-sdbRoom.lining,laundryDoor=wall([sdbRoom.ml,sdbRoom.lining],[sdbRoom.ml,sdbRoom.lining+laundryLength],.025,boxH,[],null,mats.joinery,true,false);
-laundryDoor.name='ML · full-height wooden door';
-const laundryDoorWall=walls[walls.length-1];
-const laundryHandle=new THREE.Mesh(new THREE.CylinderGeometry(.014,.014,2.30,16),mats.joinery);laundryHandle.position.set(laundryLength-.02,.10+1.15,-.03);laundryHandle.castShadow=laundryHandle.receiveShadow=true;laundryDoor.add(laundryHandle);
-laundryDoorWall.parts.push({mesh:laundryHandle,height:2.30,bottom:.10,top:2.40,followsCeiling:false});
+// The washer needs its existing clear opening. A custom leaf follows the PAX fronts.
+const laundryLength=sdbRoom.partition-.025-sdbRoom.lining;
+const laundryDoor=new THREE.Group();
+laundryDoor.position.set(sdbRoom.ml,0,sdbRoom.lining);
+laundryDoor.rotation.y=-Math.PI/2;
+architecture.add(laundryDoor);
+const laundryLeaf=placeFurniture(pax.make([laundryLength],paxStyle,{custom:true,frontOnly:true,depth:.02}),laundryDoor,laundryLength/2,0,0,Math.PI);
+const laundryDoorWall={g:laundryDoor,a:[sdbRoom.ml,sdbRoom.lining],b:[sdbRoom.ml,sdbRoom.lining+laundryLength],h:boxH,lowBox:true,cutHeight:boxH};
+function laundryParts(){
+ laundryDoorWall.sightHeight=null;
+ laundryDoorWall.parts=laundryLeaf.children.map(mesh=>{
+  const height=mesh.geometry.parameters.height,bottom=mesh.position.y-height/2;
+  return {mesh,height,bottom,top:bottom+height};
+ });
+ applyWallCut(laundryDoorWall,boxH,laundryDoorWall.cutHeight);
+}
+laundryParts();walls.push(laundryDoorWall);
 // Basin niche, 48 cm deep and 77 cm wide: oak cabinet on an oak plinth, pale-blue top, vessel
 // basin, spout and mixer on the wall, blue tiles 40 cm up on three sides, mirror and globe light.
 {const r=sdbRoom,x0=r.west+.002,x1=r.west+.48,z0=r.partition+.025+.002,z1=r.south-.002,zc=(z0+z1)/2,width=z1-z0,top=.85;
@@ -539,8 +556,8 @@ const bx=(rx0+rx1)/2,bz=wallFace-.02;vessel(g,bx,top,bz);
 const spout=lying(cyl(g,bx,top+.24,rback+.085,.011,.17,anthracite),'x');spout.position.y=top+.24;cyl(g,bx,top+.19,rback+.165,.011,.05,anthracite);
 const rose=lying(cyl(g,bx+.16,top+.24,rback+.008,.03,.012,anthracite),'x');rose.position.y=top+.24;
 box(g,bx,up,rback+.008,rx1-rx0-.03,.95,.008,mirror);box(g,bx,2.16,rback+.07,rx1-rx0-.02,.06,.13,new THREE.MeshStandardMaterial({color:'#f7f4ec',emissive:'#fff1d6',emissiveIntensity:.35,roughness:.5}));
-// Tall white cupboard filling the second recess.
-box(g,2.81,0,(sde.recess+sde.east)/2,.44-.004,WARDROBE_H,sde.east-sde.recess-.004,lacquerWhite);for(const [y0,y1] of [[.08,1.10],[1.104,WARDROBE_H-.004]])box(g,2.81,y0,sde.east,.43,y1-y0,.004,lacquerWhite);box(g,2.81,1.10,sde.east+.002,.43,.004,.002,dark);}
+// The 44 cm tiled recess cannot accept a 50 cm frame.
+placeFurniture(pax.make([.436],paxStyle,{depth:sde.east-sde.recess-.005,custom:true}),g,2.81,(sde.recess+sde.east)/2,0);}
 // Bedroom 1: an oak ledge at 95 cm along the wall behind the bed, up to the wardrobe.
 {const z0=sde.south+.77,z1=Z(1049);wall([.10,z0],[.10,z1],.20,.93,[],null,mats.walls,false,true);box(furn,.105,.93,(z0+z1)/2,.21,.03,z1-z0,mats.joinery);}
 // Radiators follow the long exterior walls.
@@ -808,7 +825,7 @@ $('furniture').onchange=()=>{furn.visible=$('furniture').checked;if(!furn.visibl
 // Room names and areas are off unless switched on (Display menu, or the L key); the choice is remembered.
 try{$('room-labels').checked=localStorage.getItem('ivry-room-labels')==='on';}catch{}
 $('room-labels').onchange=()=>{try{localStorage.setItem('ivry-room-labels',$('room-labels').checked?'on':'off');}catch{}invalidate(false);};
-window.addEventListener('keydown',e=>{if(e.key.toLowerCase()!=='l'||e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;$('room-labels').checked=!$('room-labels').checked;$('room-labels').onchange();toast($('room-labels').checked?'Room names shown · L hides them':'Room names hidden · L shows them');});$('zone-colors').onchange=()=>zones.visible=$('zone-colors').checked;$('laundry-open').onchange=()=>{const open=$('laundry-open').checked;laundryDoor.rotation.y=open?0:-Math.PI/2;const length=sdbRoom.partition-.025-sdbRoom.lining;laundryDoorWall.b=[sdbRoom.ml+(open?length:0),sdbRoom.lining+(open?0:length)];};$('inspect-bathroom').onclick=()=>{inspectRestore??=[$('wall-mode').value,$('ceiling-mode').value];choose('ceiling-mode','off');choose('wall-mode','low');setView('bathroom');};$('wall-mode').onchange=()=>{$('status').textContent={auto:'Near walls lower as you orbit.',full:'Every wall at full height.',low:'All walls lowered to the skirting.',off:'Walls hidden.'}[$('wall-mode').value]};
+window.addEventListener('keydown',e=>{if(e.key.toLowerCase()!=='l'||e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;$('room-labels').checked=!$('room-labels').checked;$('room-labels').onchange();toast($('room-labels').checked?'Room names shown · L hides them':'Room names hidden · L shows them');});$('zone-colors').onchange=()=>zones.visible=$('zone-colors').checked;$('laundry-open').onchange=()=>{const open=$('laundry-open').checked;laundryDoorWall.sightHeight=null;laundryDoor.rotation.y=open?0:-Math.PI/2;const length=sdbRoom.partition-.025-sdbRoom.lining;laundryDoorWall.b=[sdbRoom.ml+(open?length:0),sdbRoom.lining+(open?0:length)];};$('inspect-bathroom').onclick=()=>{inspectRestore??=[$('wall-mode').value,$('ceiling-mode').value];choose('ceiling-mode','off');choose('wall-mode','low');setView('bathroom');};$('wall-mode').onchange=()=>{$('status').textContent={auto:'Near walls lower as you orbit.',full:'Every wall at full height.',low:'All walls lowered to the skirting.',off:'Walls hidden.'}[$('wall-mode').value]};
 function heights(){queueDesignSave();boxH=Number($('box-height').value);mainH=Number($('main-height').value);document.querySelector('.height-card>div').innerHTML='<b>'+boxH.toFixed(2)+' m</b><i>→</i><b>'+mainH.toFixed(2)+' m</b>';$('box-height-value').value=boxH.toFixed(2)+' m';$('main-height-value').value=mainH.toFixed(2)+' m';makeCeilings();applyDaylight();for(const l of roomLabels){if(l.el.firstChild.textContent==='Entrée + SDB'){l.pos.y=boxH+.09;l.el.querySelector('span').textContent='H '+boxH.toFixed(2)+' m'}else if(['Séjour','Cuisine'].includes(l.el.firstChild.textContent))l.el.querySelector('span').textContent=l.el.firstChild.textContent==='Séjour'?'26.48 m² · H '+mainH.toFixed(2)+' m':'12.43 m² · H '+mainH.toFixed(2)+' m'}}$('box-height').oninput=heights;$('main-height').oninput=heights;$('restore-height').onclick=()=>{$('box-height').value=2.55;$('main-height').value=4;heights()};
 // Choosing a time or date leaves "now"; the Now chip goes back to following the clock.
 function showMoment(minutes,date=view.date){view.live=false;view.date=date;view.minutes=Math.max(0,Math.min(1439,Math.round(minutes)));applyDaylight();saveView();}
@@ -864,7 +881,7 @@ function storeLayout(){
 }
 function saveLayout(){queueDesignSave();invalidate();try{storeLayout();$('layout-save-status').textContent='Layout saved locally in this browser';}catch{$('layout-save-status').textContent='Browser storage unavailable · layout kept for this visit';}}
 function setUndo(available){$('undo-layout').disabled=$('undo-top').disabled=!available;}
-function rememberLayout(snapshot=layoutSnapshot()){snapshot.table??=diningTable.userData.extending.extended;layoutHistory.push(snapshot);if(layoutHistory.length>30)layoutHistory.shift();setUndo(true);}
+function rememberLayout(snapshot=layoutSnapshot()){snapshot.pax??={...paxStyle};snapshot.table??=diningTable.userData.extending.extended;layoutHistory.push(snapshot);if(layoutHistory.length>30)layoutHistory.shift();setUndo(true);}
 function syncObjectFields(){if(!selectedFurniture)return;followGroup();const o=selectedFurniture;$('object-x').value=o.position.x.toFixed(2);$('object-z').value=o.position.z.toFixed(2);const deg=normalizedAngle(o.rotation.y);$('object-angle').value=Math.round(deg);$('object-angle-value').value=Math.round(deg)+'°';}
 const furniturePartLabels={lacquer:'Lacquer',timber:'Wood',glass:'Glass',wood:'Wood & frame',upholstery:'Upholstery / fabric',bedding:'Bedding / scatter cushions',frame:'Frame, base or pot',backrest:'Backrest',hair:'Hair',top:'Jumper',bottoms:'Jeans',shoes:'Shoes',skin:'Skin'};
 function furnitureColourUI(rebuild=false){if(!selectedFurniture)return;const id=selectedFurniture.userData.furniture.id,parts=furnitureParts.get(id),menu=$('furniture-part'),names=Object.keys(parts);$('furniture-finishes').hidden=!names.length;if(!names.length)return;if(rebuild||!parts[menu.value]){menu.replaceChildren();for(const key of names){const option=document.createElement('option');option.value=key;option.textContent=furniturePartLabels[key]||key;menu.append(option);}menu.value=parts.upholstery?'upholstery':parts.top?'top':names[0];}
@@ -896,7 +913,7 @@ function setTableLength(extended,save=true){if(save&&extended!==diningTable.user
 $('table-length').onchange=()=>setTableLength($('table-length').value==='extended');$('bar-extend').onclick=()=>setTableLength(!diningTable.userData.extending.extended);
 function selectFurniture(object){if(object===selectedFurniture)return;if(grouping)setGrouping(false);selectedFurniture=object;rememberGroupPose();if(object)clearSurfaceSelection();$('object-controls').hidden=!object;
 document.querySelectorAll('#object-list button').forEach(row=>row.classList.toggle('active',row.dataset.id===object?.userData.furniture.id));
-if(object){$('object-name').textContent=object.userData.furniture.label;$('pose-row').hidden=$('bar-pose').hidden=!people.includes(object);if(people.includes(object)){$('person-pose').value=object.userData.pose;$('person-pose').syncSegmented?.();$('bar-pose-label').textContent=object.userData.pose==='sit'?'Stand':'Sit';}$('extend-row').hidden=$('bar-extend').hidden=object!==diningTable;$('bar-group').hidden=object===person;$('bar-duplicate').hidden=$('duplicate-object').hidden=!furnitureFactories.has(object.userData.furniture.of||object.userData.furniture.id);syncObjectFields();furnitureColourUI(true);showPanel('layout',false);revealActiveRow();}
+if(object){if(object.userData.pax){$('pax-options').open=true;inspector.querySelector('.panels').scrollTop=0;}$('object-name').textContent=object.userData.furniture.label;$('pose-row').hidden=$('bar-pose').hidden=!people.includes(object);if(people.includes(object)){$('person-pose').value=object.userData.pose;$('person-pose').syncSegmented?.();$('bar-pose-label').textContent=object.userData.pose==='sit'?'Stand':'Sit';}$('extend-row').hidden=$('bar-extend').hidden=object!==diningTable;$('bar-group').hidden=object===person;$('bar-duplicate').hidden=$('duplicate-object').hidden=!furnitureFactories.has(object.userData.furniture.of||object.userData.furniture.id);syncObjectFields();furnitureColourUI(true);showPanel('layout',false);revealActiveRow();}
 syncSelectionBar();syncSurfaceBar();invalidate(false);}
 // Bring the selected row into view inside the list only. (scrollIntoView would also
 // scroll the page itself on phones and tablets, where the panel is a sheet below the fold.)
@@ -950,7 +967,7 @@ objectListReady=true;renderObjectList();
 $('deselect-object').onclick=()=>selectFurniture(null);$('bar-duplicate').onclick=$('duplicate-object').onclick=()=>duplicateSelected();$('bar-delete').onclick=$('delete-object').onclick=()=>deleteSelected();$('bar-group').onclick=()=>setGrouping(!grouping);$('bar-ungroup').onclick=()=>ungroupSelected();
 window.addEventListener('keydown',e=>{if(!selectedFurniture||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();deleteSelected();}else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='d'){e.preventDefault();duplicateSelected();}});
 $('bar-rotate-left').onclick=()=>rotateSelected(-15);$('bar-rotate-right').onclick=()=>rotateSelected(15);$('bar-close').onclick=()=>selectFurniture(null);$('bar-reset').onclick=()=>$('reset-object').click();
-$('bar-edit').onclick=()=>{placedView(true);showPanel('layout',true);};
+$('bar-edit').onclick=()=>{placedView(!selectedFurniture?.userData.pax);showPanel('layout',true);$('pax-options').open=!!selectedFurniture?.userData.pax;};
 function moveSelected(dx,dz){if(!selectedFurniture)return;rememberLayout();selectedFurniture.position.x=THREE.MathUtils.clamp(selectedFurniture.position.x+dx,-2,16);selectedFurniture.position.z=THREE.MathUtils.clamp(selectedFurniture.position.z+dz,-2,11);syncObjectFields();saveLayout();}
 function rotateSelected(degrees){if(!selectedFurniture)return;rememberLayout();selectedFurniture.rotation.y=THREE.MathUtils.degToRad((normalizedAngle(selectedFurniture.rotation.y)+degrees+360)%360);syncObjectFields();saveLayout();}
 for(const [id,axis,min,max]of[['object-x','x',-2,16],['object-z','z',-2,11]])$(id).onchange=()=>{if(!selectedFurniture)return;const value=Number($(id).value);if($(id).value.trim()===''||!Number.isFinite(value)){syncObjectFields();return}rememberLayout();selectedFurniture.position[axis]=THREE.MathUtils.clamp(value,min,max);syncObjectFields();saveLayout();};
@@ -964,7 +981,7 @@ $('reset-layout').onclick=()=>{
  setTableLength(false,false);
  saveLayout();toast('Default furniture restored · Undo to go back');
 };
-$('undo-layout').onclick=()=>{const previous=layoutHistory.pop();if(previous){restoreSnapshot(previous);if(typeof previous.table==='boolean')setTableLength(previous.table,false);syncObjectFields();saveLayout();}setUndo(layoutHistory.length>0);};$('undo-top').onclick=()=>$('undo-layout').click();
+$('undo-layout').onclick=()=>{const previous=layoutHistory.pop();if(previous){if(previous.pax)setPax(previous.pax);restoreSnapshot(previous);if(typeof previous.table==='boolean')setTableLength(previous.table,false);syncObjectFields();saveLayout();}setUndo(layoutHistory.length>0);};$('undo-top').onclick=()=>$('undo-layout').click();
 
 // Selection gizmo: an oriented frame around the piece, drawn over everything.
 function localBounds(object){
@@ -1024,7 +1041,17 @@ if(!editingTab('layout'))return;
 const hit=pickFurniture(event);
 if(hit&&selectedFurniture&&(grouping||additive)&&hit.object!==selectedFurniture){toggleInGroup(hit.object);return;}
 if(hit){selectFurniture(hit.object);if(compactLayout.matches)inspector.classList.remove('open');return;}if(grouping){setGrouping(false);return;}
-if(!additive)selectFurniture(null);
+if(!additive){
+ selectFurniture(null);
+ scene.updateMatrixWorld(true);
+ rayFromPointer(event);
+ const fixed=pickRay.intersectObjects([architecture,furn,roof,boxRoof,joists,beam],true).find(solidHit);
+ if(fixed?.object.parent?.userData.pax){
+  placedView(false);
+  showPanel('layout',true);
+  $('pax-options').open=true;
+ }
+}
 }
 editorCanvas.addEventListener('pointerdown',event=>{
 if(intro||roaming()||event.button!==0||!event.isPrimary||furnitureDrag){press=null;return;}
@@ -1082,11 +1109,63 @@ window.addEventListener('keydown',e=>{if(e.key!=='Escape'||e.defaultPrevented)re
 
 // ---------- Complete local recovery and portable design export/import.
 let designReady=false,applyingDesign=false,designSaveTimer=null,designEpoch=0,previousDesign=null;
+function paxSwatches(container,keys,selected,change){
+ const chips=keys.map(key=>{
+  const [name,colour]=paxFinishes[key],button=document.createElement('button');
+  button.title=name;button.setAttribute('aria-label',name);
+  button.style.backgroundColor=colour;
+  button.setAttribute('aria-pressed',String(key===selected));
+  button.onclick=()=>change(key);
+  return button;
+ });
+ $(container).replaceChildren(...chips);
+}
+function paxLabel(value){
+ const [door,finish]=value.split('-');
+ return door+' · '+paxFinishes[finish][0];
+}
+function syncPax(){
+ const {frame,door,finish,narrow}=paxStyle;
+ const sample=$('pax-sample'),[,count,type]=paxDoors[door];
+ sample.style.backgroundColor=paxFinishes[finish][1];
+ sample.style.borderColor=paxFinishes[frame][1];
+ sample.dataset.type=type||'flat';
+ sample.replaceChildren(...Array.from({length:count},()=>document.createElement('i')));
+ $('pax-model').value=door;
+ $('pax-frame-label').textContent=paxFinishes[frame][0];
+ $('pax-finish-label').textContent=paxFinishes[finish][0];
+ paxSwatches('pax-frames',paxFrames,frame,key=>changePax({frame:key}));
+ paxSwatches('pax-finishes',paxDoors[door][0],finish,key=>changePax({finish:key}));
+ $('pax-narrow').options[0].textContent='Auto · '+paxLabel(quarterFront({...paxStyle,narrow:'auto'}));
+ $('pax-narrow').value=narrow;
+}
+function setPax(style){
+ if(Object.keys(defaultPax).every(k=>style[k]===paxStyle[k]))return;
+ paxStyle={...style};
+ const roots=[];
+ for(const parent of [furn,architecture])parent.traverse(o=>{if(o.userData.pax)roots.push(o);});
+ for(const root of roots)pax.populate(root,paxStyle);
+ laundryParts();syncPax();play.dirty=true;invalidate();
+}
+function changePax(change){
+ endTool();rememberLayout();
+ setPax({...paxStyle,...change});
+ queueDesignSave();
+}
+for(const door of Object.keys(paxDoors))$('pax-model').add(new Option(door,door));
+for(const option of narrowFronts)$('pax-narrow').add(new Option(paxLabel(option),option));
+$('pax-model').onchange=e=>{
+ const door=e.target.value,colours=paxDoors[door][0];
+ changePax({door,finish:colours.includes(paxStyle.finish)?paxStyle.finish:colours[0]});
+};
+$('pax-narrow').onchange=e=>changePax({narrow:e.target.value});
+syncPax();
+
 const designSpec={surfaces:Object.keys(defaults),surfaceDefaults:Object.fromEntries(Object.keys(surfaceMeta).map(key=>[key,defaults[key]])),surfaceParents,finishes:catalog.map(f=>f.id),furnitureIds:movableObjects.filter(o=>!o.userData.furniture.of).map(o=>o.userData.furniture.id),copyBases:[...furnitureFactories.keys()],retiredFurnitureIds,furnitureDefaults:Object.fromEntries(movableObjects.map(o=>[o.userData.furniture.id,{...o.userData.furniture.original}]))};
 const designStorage=new Promise((resolve,reject)=>{try{const request=indexedDB.open('ivry-designs',1);request.onupgradeneeded=()=>request.result.createObjectStore('designs');request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);request.onblocked=()=>reject(new Error('Close older editor tabs and try saving again.'));}catch(error){reject(error)}});
 designStorage.catch(()=>{});
 async function designStore(mode,key,value){const db=await designStorage;return new Promise((resolve,reject)=>{const tx=db.transaction('designs',mode),store=tx.objectStore('designs');let result;const req=mode==='readwrite'?store.put(value,key):store.get(key);req.onsuccess=()=>result=req.result;tx.oncomplete=()=>resolve(result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Save was interrupted'));});}
-function captureDesign(){const textures={},sources=new Map();for(const [key,texture]of Object.entries(customTextures)){if(!texture.userData.exportData)texture.userData.exportData=texture.image.toDataURL('image/webp',.86);const data=texture.userData.exportData;textures[key]=sources.has(data)?'@'+sources.get(data):data;if(!sources.has(data))sources.set(data,key);}return validateDesign({format:DESIGN_FORMAT,version:1,units:'metres',materials:structuredClone(state),recentColours:[...recentColours],furnitureColours:structuredClone(Object.fromEntries(Object.entries(furnitureColours).filter(([id])=>furnitureParts.has(id)))),textures,furniture:layoutSnapshot(),ceilings:{box:boxH,main:mainH},...(sophia.userData.pose==='stand'?{}:{figure:{pose:sophia.userData.pose}}),diningTable:{extended:diningTable.userData.extending.extended}},designSpec);}
+function captureDesign(){const textures={},sources=new Map();for(const [key,texture]of Object.entries(customTextures)){if(!texture.userData.exportData)texture.userData.exportData=texture.image.toDataURL('image/webp',.86);const data=texture.userData.exportData;textures[key]=sources.has(data)?'@'+sources.get(data):data;if(!sources.has(data))sources.set(data,key);}return validateDesign({pax:paxStyle,format:DESIGN_FORMAT,version:1,units:'metres',materials:structuredClone(state),recentColours:[...recentColours],furnitureColours:structuredClone(Object.fromEntries(Object.entries(furnitureColours).filter(([id])=>furnitureParts.has(id)))),textures,furniture:layoutSnapshot(),ceilings:{box:boxH,main:mainH},...(sophia.userData.pose==='stand'?{}:{figure:{pose:sophia.userData.pose}}),diningTable:{extended:diningTable.userData.extending.extended}},designSpec);}
 function queueDesignSave(){if(applyingDesign)return;designEpoch++;if(!designReady)return;window.ivrySharing?.changed();clearTimeout(designSaveTimer);$('design-status').textContent='Saving a recovery copy on this device…';designSaveTimer=setTimeout(()=>saveCompleteDesign(false),650);}
 async function saveCompleteDesign(notify=true){clearTimeout(designSaveTimer);try{await designStore('readwrite','current',{design:captureDesign(),savedAt:new Date().toISOString(),sharedBase:window.ivrySharing?.base()||null});$('design-status').textContent='Draft autosaved at '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+'. Export a file for a portable backup.';if(notify)toast('Complete design saved on this device');return true;}catch(error){$('design-status').textContent='Local save failed: '+error.message+'. Export a design file to keep your changes.';if(notify)toast('Could not save locally. Please export the design.');return false;}}
 function decodeDesignTexture(data){return new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>{if(image.width>4096||image.height>4096){reject(new Error('An imported texture is larger than 4096 pixels.'));return}const canvas=document.createElement('canvas');canvas.width=image.width;canvas.height=image.height;canvas.getContext('2d').drawImage(image,0,0);const texture=new THREE.CanvasTexture(canvas);texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=8;texture.userData.exportData=data;resolve(texture)};image.onerror=()=>reject(new Error('An imported texture could not be decoded.'));image.src=data;});}
@@ -1094,7 +1173,7 @@ async function applyCompleteDesign(input,{markChanged=true}={}){
 const design=validateDesign(input,designSpec),startEpoch=designEpoch,decoded=new Map();const entries=await Promise.all(Object.keys(design.textures).map(async key=>{const data=resolveDesignTexture(design.textures,key);if(!decoded.has(data))decoded.set(data,decodeDesignTexture(data));const source=await decoded.get(data);return[key,source.clone()];}));for(const promise of decoded.values())(await promise).dispose();
 if(designEpoch!==startEpoch){entries.forEach(([,texture])=>texture.dispose());throw new Error('The design changed while loading. Try again.');}
 applyingDesign=true;
-try{furnitureColours=structuredClone(design.furnitureColours||{});for(const [id,parts] of furnitureParts)applyFurnitureColours(parts,furnitureColours[id]);state=structuredClone(design.materials);for(const key of Object.keys(state))if(unchosen(key,state[key]))state[key]=structuredClone(defaults[key]);recentColours=design.recentColours||recentColours;for(const m of Object.values(state))if(m.tint!=='#ffffff'&&!recentColours.includes(m.tint))recentColours=[...recentColours,m.tint].slice(0,12);renderRecentColours();for(const key of Object.keys(customTextures))delete customTextures[key];for(const [key,texture]of entries){texture.needsUpdate=true;customTextures[key]=texture;}Object.keys(state).forEach(applyMaterial);restoreSnapshot(tidyDiningLayout(design.furniture,design.diningTable?.extended));if(!design.furniture.find(item=>item.id==='person'&&item.pose))setPose(design.figure?.pose||'stand',false,sophia);setTableLength(design.diningTable?.extended??false,false);$('box-height').value=design.ceilings.box===2.9?2.55:design.ceilings.box;$('main-height').value=design.ceilings.main;heights();surfaceUI();syncObjectFields();furnitureColourUI();layoutHistory.length=0;setUndo(false);paintHistory.length=0;$('undo-paint').disabled=true;try{localStorage.setItem('ivry-recent-colours-v1',JSON.stringify(recentColours));localStorage.setItem('ivry-finishes-v1',JSON.stringify(state));storeLayout();}catch{}}
+try{setPax(design.pax||defaultPax);furnitureColours=structuredClone(design.furnitureColours||{});for(const [id,parts] of furnitureParts)applyFurnitureColours(parts,furnitureColours[id]);state=structuredClone(design.materials);for(const key of Object.keys(state))if(unchosen(key,state[key]))state[key]=structuredClone(defaults[key]);recentColours=design.recentColours||recentColours;for(const m of Object.values(state))if(m.tint!=='#ffffff'&&!recentColours.includes(m.tint))recentColours=[...recentColours,m.tint].slice(0,12);renderRecentColours();for(const key of Object.keys(customTextures))delete customTextures[key];for(const [key,texture]of entries){texture.needsUpdate=true;customTextures[key]=texture;}Object.keys(state).forEach(applyMaterial);restoreSnapshot(tidyDiningLayout(design.furniture,design.diningTable?.extended));if(!design.furniture.find(item=>item.id==='person'&&item.pose))setPose(design.figure?.pose||'stand',false,sophia);setTableLength(design.diningTable?.extended??false,false);$('box-height').value=design.ceilings.box===2.9?2.55:design.ceilings.box;$('main-height').value=design.ceilings.main;heights();surfaceUI();syncObjectFields();furnitureColourUI();layoutHistory.length=0;setUndo(false);paintHistory.length=0;$('undo-paint').disabled=true;try{localStorage.setItem('ivry-recent-colours-v1',JSON.stringify(recentColours));localStorage.setItem('ivry-finishes-v1',JSON.stringify(state));storeLayout();}catch{}}
 finally{applyingDesign=false;}
 invalidate();if(markChanged)queueDesignSave();
 }
@@ -1628,6 +1707,7 @@ const inspector=$('inspector'),compactLayout=matchMedia('(max-width:850px)');
 let tool=null,category='All';
 
 function placedView(on){
+ $('pax-options').open=false;
  $('shop').hidden=on;
  $('placed').hidden=!on;
  $('placed-toggle').textContent=on?'Library':'In my home';
