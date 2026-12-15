@@ -38,3 +38,15 @@ test('design imports preserve PAX choices and accept legacy designs',()=>{
  assert.deepEqual(design.pax,pax);
  assert.notEqual(designFingerprint(design),designFingerprint(validateDesign(base,spec)));
 });
+
+test('independent wardrobe finishes survive export and are validated for copies',()=>{
+ const base={format:'ivry-design',version:1,units:'metres',materials:{},textures:{},ceilings:{box:2.55,main:4},furniture:[],pax:defaultPax};
+ const spec={surfaces:[],furnitureIds:[],finishes:[]};
+ const office={...defaultPax,frame:'graphite',door:'BERGSBO',finish:'taupe'};
+ const byId={'wardrobe-office':office,'wardrobe-office~1':defaultPax,shower:office};
+ const design=validateDesign({...base,pax:{...defaultPax,byId}},spec);
+ assert.deepEqual(design.pax.byId,byId);
+ assert.notEqual(designFingerprint(design),designFingerprint(validateDesign(base,spec)));
+ assert.throws(()=>validatePax({...defaultPax,byId:{shower:{...office,frame:'invalid'}}}),/Unsupported/);
+ assert.throws(()=>validatePax({...defaultPax,byId:{desk:office}}),/Unknown wardrobe/);
+});

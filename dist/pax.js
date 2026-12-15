@@ -33,11 +33,23 @@ export const paxDoors={
 };
 export const narrowFronts=['FORSAND-white','FORSAND-taupe','FARDAL-white','ÅHEIM-silver'];
 export const defaultPax={frame:'white',door:'FORSAND',finish:'white',narrow:'auto'};
-export function validatePax(p){
+function validateStyle(p){
  if(!p||typeof p.door!=='string'||!paxFrames.includes(p.frame)||!Object.hasOwn(paxDoors,p.door)||
     !paxDoors[p.door][0].includes(p.finish)||!(p.narrow==='auto'||narrowFronts.includes(p.narrow)))
   throw new Error('Unsupported PAX frame or door finish.');
  return {frame:p.frame,door:p.door,finish:p.finish,narrow:p.narrow};
+}
+export function validatePax(p){
+ const result=validateStyle(p);
+ if(p.byId===undefined)return result;
+ if(!p.byId||typeof p.byId!=='object'||Array.isArray(p.byId))throw new Error('Invalid wardrobe options.');
+ result.byId={};
+ for(const [id,style] of Object.entries(p.byId)){
+  if(!/^(?:(?:wardrobe-1|wardrobe-2|wardrobe-office|cupboard-entry|pax100)(?:~[1-9][0-9]{0,2})?|shower|recess|laundry)$/.test(id))
+   throw new Error('Unknown wardrobe.');
+  result.byId[id]=validateStyle(style);
+ }
+ return result;
 }
 export function quarterFront(p){
  const match=p.door+'-'+p.finish;

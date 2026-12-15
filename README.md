@@ -29,7 +29,7 @@ The apartment opens in **Camera**. Drag to orbit and scroll or pinch to zoom. Se
 Choose **Furnish** to open the editor. Choose **Done** to return to browsing.
 
 - **Furniture** has 28 models with width and depth in centimetres. Search or filter them, choose one and tap the floor or drag it into place. R turns the preview by 90°. The 5 cm snap setting applies to placement and dragging. Use **In my home** for existing pieces and **Library** to return.
-- **Furniture → IKEA PAX** links the bedrooms, office, hall, shower room and library copies. Choose a [frame finish](https://www.ikea.com/fr/fr/cat/pax-caissons-pour-portes-battantes-19106/) and a [hinged door and colour](https://www.ikea.com/fr/fr/cat/pax-portes-battantes-19112/). The 25 cm door matches when available and otherwise defaults to an ÅHEIM mirror. You can override it separately. The narrow recess and washing-machine enclosure use matching custom fronts. Finishes are visual approximations. Verify installation clearances and wet-room suitability separately.
+- **Furniture → IKEA PAX** lets you edit each wardrobe separately, including library copies. Select a wardrobe in the room or use the dropdown. The office has three 50 cm doors. Use **Apply this style to all wardrobes** to match them. Choose a [frame finish](https://www.ikea.com/fr/fr/cat/pax-caissons-pour-portes-battantes-19106/) and a [hinged door and colour](https://www.ikea.com/fr/fr/cat/pax-portes-battantes-19112/). The 25 cm door matches when available and otherwise defaults to an ÅHEIM mirror. You can override it separately. The narrow recess and washing-machine enclosure use matching custom fronts. Finishes are visual approximations. Verify installation clearances and wet-room suitability separately.
 - **Ruler** measures between two points on the floor in Plan or Camera. Hold Shift to align the second point with an apartment axis. Tap again to start over or press Esc to clear.
 - **Paint** lets you choose a swatch or custom colour and tap walls. **Hall · walls & doors** paints the corridor, its trimmed corner, interior corridor doors and front door together. The yellow entry and its bathroom door remain separate. Use **Undo paint** to reverse the last brush stroke.
 - **Daylight** keeps the live Lyon sun, time slider, date, seasons and orientation. **More** includes display options, ceiling height and the original drawing.
@@ -145,6 +145,8 @@ Three.js, OrbitControls and the add-ons in `dist/vendor/addons` (r170: EffectCom
 
 
 ## Save, export and shared editing
+
+**Designs → Furniture layouts** saves named arrangements in this browser. Load one to switch furniture, groups and dining table length while keeping your finishes, daylight and people in place. Undo returns to the previous arrangement. Update replaces a named layout. Delete removes only that saved copy. JSON and sharing include only the active arrangement.
 
 **Designs** provides a complete JSON export/import and automatic local drafts in IndexedDB, including furniture, finishes, uploaded textures and ceiling heights. JSON exports can be imported on another device. PNG exports are pictures only.
 

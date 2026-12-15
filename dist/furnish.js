@@ -1,4 +1,4 @@
-import {insidePolygon} from './play-physics.js?v=4c8a1bea4ab4';
+import {insidePolygon} from './play-physics.js?v=1a53514a6c90';
 
 // Stable factory keys are also used by saved layouts and the design importer.
 export const library=[
@@ -12,7 +12,7 @@ export const library=[
  ['coffee-table','Glass coffee table','Tables','56×111'],['side-table-lamp','Bedside lamp','Decor','45×45'],
  ['sofa-office','Two-seat sofa','Seats','165×83'],['armchair-north','Lounge chair','Seats','82×83'],
  ['desk-chair','Desk chair','Seats','46×46'],['stool-0','Counter stool','Seats','48×51'],
- ['bed-2','Single bed','Beds','94×204'],['wardrobe-office','PAX 175','Storage','175×61','236 cm high'],
+ ['bed-2','Single bed','Beds','94×204'],['wardrobe-1','PAX 175','Storage','175×61','236 cm high'],
  ['wardrobe-2','PAX 50','Storage','50×61','236 cm high'],['lamp-living','Floor lamp','Decor','38×38'],
  ['rug-living','Large rug','Decor','260×330'],['rug-bedroom','Small rug','Decor','150×220'],
  ['plant-office','Potted plant','Decor','138×117'],['oak-side','Side table','Tables','52×52'],

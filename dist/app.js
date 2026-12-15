@@ -1,23 +1,23 @@
-import {paxBuilder,paxFrames,paxFinishes,paxDoors,narrowFronts,defaultPax,quarterFront} from './pax.js?v=4c8a1bea4ab4';
-import {library,registerLibrary,fitsFloor,measureFloor} from './furnish.js?v=4c8a1bea4ab4';
-import {createCity} from './city.js?v=4c8a1bea4ab4';
-import {cityMaterials} from './building-intro.js?v=4c8a1bea4ab4';
-import {diningChairPlaces,tidyDiningLayout,createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=4c8a1bea4ab4';
-import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=4c8a1bea4ab4';
-import {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,reachInside,distanceToSegment,wallSightBoxes,sightLevel,needsClearance,limitBoom,turnPlayCamera,gameStick,walkVector,actionScore} from './play-physics.js?v=4c8a1bea4ab4';
-import {createScannedPerson} from './scanned-person.js?v=4c8a1bea4ab4';
+import {paxBuilder,paxFrames,paxFinishes,paxDoors,narrowFronts,defaultPax,quarterFront} from './pax.js?v=1a53514a6c90';
+import {library,registerLibrary,fitsFloor,measureFloor} from './furnish.js?v=1a53514a6c90';
+import {createCity} from './city.js?v=1a53514a6c90';
+import {cityMaterials} from './building-intro.js?v=1a53514a6c90';
+import {diningChairPlaces,tidyDiningLayout,createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=1a53514a6c90';
+import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=1a53514a6c90';
+import {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,reachInside,distanceToSegment,wallSightBoxes,sightLevel,needsClearance,limitBoom,turnPlayCamera,gameStick,walkVector,actionScore} from './play-physics.js?v=1a53514a6c90';
+import {createScannedPerson} from './scanned-person.js?v=1a53514a6c90';
 import {GLTFLoader} from './vendor/addons/GLTFLoader.js';
-import {paintTargets,nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=4c8a1bea4ab4';
-import {configureTiles,boxProject} from './surface-materials.js?v=4c8a1bea4ab4';
-import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=4c8a1bea4ab4';
-import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=4c8a1bea4ab4';
-import {createPipeline,createContactShadows} from './render-pipeline.js?v=4c8a1bea4ab4';
-import {daylightFor,formatTime,compassPoint} from './daylight.js?v=4c8a1bea4ab4';
-import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=4c8a1bea4ab4';
-import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=4c8a1bea4ab4';
-import {createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=4c8a1bea4ab4';
-import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=4c8a1bea4ab4';
-import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=4c8a1bea4ab4';
+import {paintTargets,nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=1a53514a6c90';
+import {configureTiles,boxProject} from './surface-materials.js?v=1a53514a6c90';
+import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=1a53514a6c90';
+import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=1a53514a6c90';
+import {createPipeline,createContactShadows} from './render-pipeline.js?v=1a53514a6c90';
+import {daylightFor,formatTime,compassPoint} from './daylight.js?v=1a53514a6c90';
+import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=1a53514a6c90';
+import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=1a53514a6c90';
+import {createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=1a53514a6c90';
+import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=1a53514a6c90';
+import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=1a53514a6c90';
 import * as THREE from 'three';
 import {OrbitControls} from './vendor/OrbitControls.js';
 const $=id=>document.getElementById(id), wrap=$('canvas-wrap'),query=new URLSearchParams(location.search);
@@ -399,13 +399,26 @@ function wardrobe(modules,x,z,rotation,id,label){
  return piece(()=>pax.make(modules,paxStyle),x,z,rotation,id,label);
 }
 const pax=paxBuilder(furnitureMaterials.wood);
-let paxStyle={...defaultPax};
+let paxStyle={...defaultPax},paxTarget='wardrobe-1';
+function wardrobeStyle(id){
+ const {byId,...base}=paxStyle;
+ return byId?.[id]||base;
+}
+function styleCopy(root,source){
+ if(!root.userData.pax)return;
+ const id=root.userData.furniture.id;
+ const byId={...paxStyle.byId};
+ if(source&&byId[source])byId[id]=byId[source];
+ else delete byId[id];
+ paxStyle={...paxStyle,byId};
+ pax.populate(root,wardrobeStyle(id));
+}
 furnitureFactories.set('pax100',{label:'PAX 100',make:()=>pax.make([1],paxStyle)});
 // Standard 58 cm frames plus 2 cm fronts. Leave the existing room partitions in place.
 wardrobe([1,.75],1.13,sde.south+.40,0,'wardrobe-1','Bedroom 1 · PAX 175');
-placeFurniture(pax.make([1],paxStyle),furn,sdeCupboardStart+.505,Z(710)+.25,Math.PI);
+placeFurniture(pax.make([1],paxStyle,{id:"shower",label:"Shower room · PAX 100"}),furn,sdeCupboardStart+.505,Z(710)+.25,Math.PI);
 wardrobe([.5],sdeCupboardEnd+.07+.255,Z(710)+.35,0,'wardrobe-2','Bedroom 2 · PAX 50');
-wardrobe([1,.75],7.55,Z(710)+.35,0,'wardrobe-office','Office · PAX 175');
+wardrobe([1,.5],7.55,Z(710)+.35,0,'wardrobe-office','Office · PAX 150');
 function bed(x,z,w,d,rot,id,label){piece(()=>detailedFurniture.bed(w,d),x,z,rot,id,label);}
 bed(1.34,Z(912),1.6,2,Math.PI/2,'bed-1','Bedroom 1 · bed');bed(5.08,Z(952),.9,2,0,'bed-2','Bedroom 2 · bed');
 // The living-room sofa is the owners' three-seat lounge sofa (198 x 99 cm), back to the dining set.
@@ -495,7 +508,7 @@ const laundryDoor=new THREE.Group();
 laundryDoor.position.set(sdbRoom.ml,0,sdbRoom.lining);
 laundryDoor.rotation.y=-Math.PI/2;
 architecture.add(laundryDoor);
-const laundryLeaf=placeFurniture(pax.make([laundryLength],paxStyle,{custom:true,frontOnly:true,depth:.02}),laundryDoor,laundryLength/2,0,0,Math.PI);
+const laundryLeaf=placeFurniture(pax.make([laundryLength],paxStyle,{id:"laundry",label:"Bathroom · washer front",custom:true,frontOnly:true,depth:.02}),laundryDoor,laundryLength/2,0,0,Math.PI);
 const laundryDoorWall={g:laundryDoor,a:[sdbRoom.ml,sdbRoom.lining],b:[sdbRoom.ml,sdbRoom.lining+laundryLength],h:boxH,lowBox:true,cutHeight:boxH};
 function laundryParts(){
  laundryDoorWall.sightHeight=null;
@@ -557,7 +570,7 @@ const spout=lying(cyl(g,bx,top+.24,rback+.085,.011,.17,anthracite),'x');spout.po
 const rose=lying(cyl(g,bx+.16,top+.24,rback+.008,.03,.012,anthracite),'x');rose.position.y=top+.24;
 box(g,bx,up,rback+.008,rx1-rx0-.03,.95,.008,mirror);box(g,bx,2.16,rback+.07,rx1-rx0-.02,.06,.13,new THREE.MeshStandardMaterial({color:'#f7f4ec',emissive:'#fff1d6',emissiveIntensity:.35,roughness:.5}));
 // The 44 cm tiled recess cannot accept a 50 cm frame.
-placeFurniture(pax.make([.436],paxStyle,{depth:sde.east-sde.recess-.005,custom:true}),g,2.81,(sde.recess+sde.east)/2,0);}
+placeFurniture(pax.make([.436],paxStyle,{id:"recess",label:"Shower room · narrow recess",depth:sde.east-sde.recess-.005,custom:true}),g,2.81,(sde.recess+sde.east)/2,0);}
 // Bedroom 1: an oak ledge at 95 cm along the wall behind the bed, up to the wardrobe.
 {const z0=sde.south+.77,z1=Z(1049);wall([.10,z0],[.10,z1],.20,.93,[],null,mats.walls,false,true);box(furn,.105,.93,(z0+z1)/2,.21,.03,z1-z0,mats.joinery);}
 // Radiators follow the long exterior walls.
@@ -851,15 +864,16 @@ const formerPlaces={'wardrobe-2':{x:3.8,z:Z(740)},'bed-1':{x:1.14,z:(912-271)/89
 function layoutSnapshot(){return movableObjects.map(o=>{const f=o.userData.furniture;return {id:f.id,x:o.position.x,z:o.position.z,angle:o.rotation.y,group:f.group??null,...(people.includes(o)?{pose:o.userData.pose,...(Number.isFinite(o.userData.seat)?{seat:o.userData.seat}:{})}:{}),...(f.removed?{removed:true}:{}),...(f.of?{of:f.of}:{})};});}
 const copyCount=()=>movableObjects.filter(o=>o.userData.furniture.of).length;
 function spawnCopy(of,id,x,z,angle){const base=furnitureFactories.get(of);if(!base||copyCount()>=MAX_FURNITURE_COPIES)return null;const object=placeFurniture(base.make(),furn,x,z,angle);
+if(object.userData.pax&&paxStyle.byId?.[id])pax.populate(object,wardrobeStyle(id));
 object.userData.furniture={id,label:base.label+' · copy '+id.slice(of.length+1),of,original:{x,z,angle}};furnitureParts.set(id,isolateFurnitureMaterials(object));syncFurnitureWood();movableObjects.push(object);return object;}
 function dropCopy(object){if(selectedFurniture===object)selectFurniture(null);furn.remove(object);object.traverse(mesh=>mesh.geometry?.dispose());movableObjects.splice(movableObjects.indexOf(object),1);furnitureParts.delete(object.userData.furniture.id);}
 // Bring the model to a saved layout: drop copies it does not list, build the ones it
 // does, and restore each piece's place and whether it is shown.
-function restoreSnapshot(snapshot){const wanted=new Map(snapshot.filter(item=>item&&typeof item.id==='string').map(item=>[item.id,item]));
+function restoreSnapshot(snapshot,migrate=true){const wanted=new Map(snapshot.filter(item=>item&&typeof item.id==='string').map(item=>[item.id,item]));
 for(const object of [...movableObjects])if(object.userData.furniture.of&&!wanted.has(object.userData.furniture.id))dropCopy(object);
 for(const item of wanted.values()){if(![item.x,item.z,item.angle].every(Number.isFinite)||item.x<-2||item.x>16||item.z<-2||item.z>11)continue;
 // A piece still at a place it had by default in an earlier version was never moved: it takes its new place.
-if([formerPlaces[item.id]||[]].flat().some(former=>Math.abs(former.x-item.x)<1e-6&&Math.abs(former.z-item.z)<1e-6))continue;
+if(migrate&&[formerPlaces[item.id]||[]].flat().some(former=>Math.abs(former.x-item.x)<1e-6&&Math.abs(former.z-item.z)<1e-6))continue;
 let object=movableObjects.find(o=>o.userData.furniture.id===item.id);if(!object&&typeof item.of==='string'&&item.id.startsWith(item.of+'~'))object=spawnCopy(item.of,item.id,item.x,item.z,item.angle);if(!object)continue;
 object.position.set(item.x,0,item.z);object.rotation.y=item.angle;const f=object.userData.furniture;f.group='group' in item?item.group:(f.defaultGroup??null);if(!f.of&&object!==sophia){f.removed=item.removed===true;object.visible=!f.removed;}
 if(people.includes(object)&&(item.pose==='sit'||item.pose==='stand')){if(Number.isFinite(item.seat))object.userData.seat=item.seat;setCharacterPose(object,item.pose,object.userData.seat);object.userData.bounds=null;}}
@@ -913,7 +927,7 @@ function setTableLength(extended,save=true){if(save&&extended!==diningTable.user
 $('table-length').onchange=()=>setTableLength($('table-length').value==='extended');$('bar-extend').onclick=()=>setTableLength(!diningTable.userData.extending.extended);
 function selectFurniture(object){if(object===selectedFurniture)return;if(grouping)setGrouping(false);selectedFurniture=object;rememberGroupPose();if(object)clearSurfaceSelection();$('object-controls').hidden=!object;
 document.querySelectorAll('#object-list button').forEach(row=>row.classList.toggle('active',row.dataset.id===object?.userData.furniture.id));
-if(object){if(object.userData.pax){$('pax-options').open=true;inspector.querySelector('.panels').scrollTop=0;}$('object-name').textContent=object.userData.furniture.label;$('pose-row').hidden=$('bar-pose').hidden=!people.includes(object);if(people.includes(object)){$('person-pose').value=object.userData.pose;$('person-pose').syncSegmented?.();$('bar-pose-label').textContent=object.userData.pose==='sit'?'Stand':'Sit';}$('extend-row').hidden=$('bar-extend').hidden=object!==diningTable;$('bar-group').hidden=object===person;$('bar-duplicate').hidden=$('duplicate-object').hidden=!furnitureFactories.has(object.userData.furniture.of||object.userData.furniture.id);syncObjectFields();furnitureColourUI(true);showPanel('layout',false);revealActiveRow();}
+if(object){if(object.userData.pax){paxTarget=object.userData.furniture.id;syncPax();$('pax-options').open=true;inspector.querySelector('.panels').scrollTop=0;}$('object-name').textContent=object.userData.furniture.label;$('pose-row').hidden=$('bar-pose').hidden=!people.includes(object);if(people.includes(object)){$('person-pose').value=object.userData.pose;$('person-pose').syncSegmented?.();$('bar-pose-label').textContent=object.userData.pose==='sit'?'Stand':'Sit';}$('extend-row').hidden=$('bar-extend').hidden=object!==diningTable;$('bar-group').hidden=object===person;$('bar-duplicate').hidden=$('duplicate-object').hidden=!furnitureFactories.has(object.userData.furniture.of||object.userData.furniture.id);syncObjectFields();furnitureColourUI(true);showPanel('layout',false);revealActiveRow();}
 syncSelectionBar();syncSurfaceBar();invalidate(false);}
 // Bring the selected row into view inside the list only. (scrollIntoView would also
 // scroll the page itself on phones and tablets, where the panel is a sheet below the fold.)
@@ -926,6 +940,7 @@ if(!furnitureFactories.has(of)){toast('This piece cannot be duplicated');return;
 rememberLayout();
 const bounds=localBounds(source),step=bounds.max.x-bounds.min.x+.08,angle=source.rotation.y;
 const copy=spawnCopy(of,nextCopyId(of),THREE.MathUtils.clamp(source.position.x+Math.cos(angle)*step,-2,16),THREE.MathUtils.clamp(source.position.z-Math.sin(angle)*step,-2,11),angle);if(!copy)return;
+styleCopy(copy,source.userData.furniture.id);
 const colours=furnitureColours[source.userData.furniture.id];if(colours){furnitureColours[copy.userData.furniture.id]=structuredClone(colours);applyFurnitureColours(furnitureParts.get(copy.userData.furniture.id),colours);}
 renderObjectList();selectFurniture(copy);saveLayout();toast('Copy added beside it · drag it into place');}
 // Delete: a copy goes for good; a standard piece is kept in the Removed list.
@@ -960,7 +975,7 @@ if(removed){row.className='removed-row';const name=document.createElement('span'
 row.textContent=label;row.classList.toggle('active',object===selectedFurniture);
 // On a phone the sheet closes, so the piece and its toolbar are in view.
 row.onclick=()=>{if(grouping&&selectedFurniture&&object!==selectedFurniture){toggleInGroup(object);return;}selectFurniture(object);if(compactLayout.matches)inspector.classList.remove('open');if(!roaming())flyTo(object.position.clone(),.8,5);};listGroups.get(groupOf(id)).append(row);}
-filterObjectList();}
+filterObjectList();if($('pax-target').options.length)syncPax();}
 $('object-list').append(...listGroups.values());
 const filterObjectList=$('object-search').oninput=()=>{const text=$('object-search').value.trim().toLowerCase();for(const box of listGroups.values()){let any=false;for(const row of box.querySelectorAll('button')){row.hidden=!!text&&!row.dataset.search.includes(text);any=any||!row.hidden;}box.hidden=!any;}};
 objectListReady=true;renderObjectList();
@@ -981,7 +996,7 @@ $('reset-layout').onclick=()=>{
  setTableLength(false,false);
  saveLayout();toast('Default furniture restored · Undo to go back');
 };
-$('undo-layout').onclick=()=>{const previous=layoutHistory.pop();if(previous){if(previous.pax)setPax(previous.pax);restoreSnapshot(previous);if(typeof previous.table==='boolean')setTableLength(previous.table,false);syncObjectFields();saveLayout();}setUndo(layoutHistory.length>0);};$('undo-top').onclick=()=>$('undo-layout').click();
+$('undo-layout').onclick=()=>{const previous=layoutHistory.pop();if(previous){if(previous.pax)setPax(previous.pax);restoreSnapshot(previous,false);if(typeof previous.table==='boolean')setTableLength(previous.table,false);syncObjectFields();saveLayout();}setUndo(layoutHistory.length>0);};$('undo-top').onclick=()=>$('undo-layout').click();
 
 // Selection gizmo: an oriented frame around the piece, drawn over everything.
 function localBounds(object){
@@ -1047,6 +1062,7 @@ if(!additive){
  rayFromPointer(event);
  const fixed=pickRay.intersectObjects([architecture,furn,roof,boxRoof,joists,beam],true).find(solidHit);
  if(fixed?.object.parent?.userData.pax){
+  paxTarget=fixed.object.parent.userData.pax.id;syncPax();
   placedView(false);
   showPanel('layout',true);
   $('pax-options').open=true;
@@ -1124,8 +1140,30 @@ function paxLabel(value){
  const [door,finish]=value.split('-');
  return door+' · '+paxFinishes[finish][0];
 }
+function paxRoots(){
+ const roots=new Map();
+ for(const parent of [furn,architecture])parent.traverse(o=>{
+  if(!o.userData.pax)return;
+  const id=o.userData.furniture?.id||o.userData.pax.id;
+  if(id)roots.set(id,o);
+ });
+ return roots;
+}
 function syncPax(){
- const {frame,door,finish,narrow}=paxStyle;
+ const roots=paxRoots(),options=[];
+ for(const [id,root] of roots){
+  const piece=root.userData.furniture;
+  if(!piece?.removed)options.push(new Option(piece?.label||root.userData.pax.label,id));
+ }
+ const picker=$('pax-target');
+ picker.replaceChildren(...options);
+ if(!options.some(o=>o.value===paxTarget))paxTarget=picker.value;
+ picker.value=paxTarget;
+ const spec=roots.get(paxTarget).userData.pax;
+ $('pax-narrow').hidden=document.querySelector('label[for="pax-narrow"]').hidden=!spec.modules.includes(.75);
+ $('pax-frames').hidden=$('pax-frame-label').parentElement.hidden=!!spec.frontOnly;
+ const style=wardrobeStyle(paxTarget);
+ const {frame,door,finish,narrow}=style;
  const sample=$('pax-sample'),[,count,type]=paxDoors[door];
  sample.style.backgroundColor=paxFinishes[finish][1];
  sample.style.borderColor=paxFinishes[frame][1];
@@ -1136,27 +1174,34 @@ function syncPax(){
  $('pax-finish-label').textContent=paxFinishes[finish][0];
  paxSwatches('pax-frames',paxFrames,frame,key=>changePax({frame:key}));
  paxSwatches('pax-finishes',paxDoors[door][0],finish,key=>changePax({finish:key}));
- $('pax-narrow').options[0].textContent='Auto · '+paxLabel(quarterFront({...paxStyle,narrow:'auto'}));
+ $('pax-narrow').options[0].textContent='Auto · '+paxLabel(quarterFront({...style,narrow:'auto'}));
  $('pax-narrow').value=narrow;
 }
 function setPax(style){
- if(Object.keys(defaultPax).every(k=>style[k]===paxStyle[k]))return;
+ const previous=paxStyle;
  paxStyle={...style};
- const roots=[];
- for(const parent of [furn,architecture])parent.traverse(o=>{if(o.userData.pax)roots.push(o);});
- for(const root of roots)pax.populate(root,paxStyle);
+ for(const [id,root] of paxRoots()){
+  const before=previous.byId?.[id]||previous,after=wardrobeStyle(id);
+  if(Object.keys(defaultPax).some(k=>before[k]!==after[k]))pax.populate(root,after);
+ }
  laundryParts();syncPax();play.dirty=true;invalidate();
 }
 function changePax(change){
  endTool();rememberLayout();
- setPax({...paxStyle,...change});
+ setPax({...paxStyle,byId:{...paxStyle.byId,[paxTarget]:{...wardrobeStyle(paxTarget),...change}}});
  queueDesignSave();
 }
+$('pax-target').onchange=e=>{paxTarget=e.target.value;syncPax();};
+$('pax-options').ontoggle=()=>{if($('pax-options').open)syncPax();};
+$('pax-all').onclick=()=>{
+ if(!confirm('Replace all wardrobe finishes with this style?'))return;
+ endTool();rememberLayout();setPax(wardrobeStyle(paxTarget));queueDesignSave();
+};
 for(const door of Object.keys(paxDoors))$('pax-model').add(new Option(door,door));
 for(const option of narrowFronts)$('pax-narrow').add(new Option(paxLabel(option),option));
 $('pax-model').onchange=e=>{
  const door=e.target.value,colours=paxDoors[door][0];
- changePax({door,finish:colours.includes(paxStyle.finish)?paxStyle.finish:colours[0]});
+ changePax({door,finish:colours.includes(wardrobeStyle(paxTarget).finish)?wardrobeStyle(paxTarget).finish:colours[0]});
 };
 $('pax-narrow').onchange=e=>changePax({narrow:e.target.value});
 syncPax();
@@ -1164,7 +1209,23 @@ syncPax();
 const designSpec={surfaces:Object.keys(defaults),surfaceDefaults:Object.fromEntries(Object.keys(surfaceMeta).map(key=>[key,defaults[key]])),surfaceParents,finishes:catalog.map(f=>f.id),furnitureIds:movableObjects.filter(o=>!o.userData.furniture.of).map(o=>o.userData.furniture.id),copyBases:[...furnitureFactories.keys()],retiredFurnitureIds,furnitureDefaults:Object.fromEntries(movableObjects.map(o=>[o.userData.furniture.id,{...o.userData.furniture.original}]))};
 const designStorage=new Promise((resolve,reject)=>{try{const request=indexedDB.open('ivry-designs',1);request.onupgradeneeded=()=>request.result.createObjectStore('designs');request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);request.onblocked=()=>reject(new Error('Close older editor tabs and try saving again.'));}catch(error){reject(error)}});
 designStorage.catch(()=>{});
-async function designStore(mode,key,value){const db=await designStorage;return new Promise((resolve,reject)=>{const tx=db.transaction('designs',mode),store=tx.objectStore('designs');let result;const req=mode==='readwrite'?store.put(value,key):store.get(key);req.onsuccess=()=>result=req.result;tx.oncomplete=()=>resolve(result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Save was interrupted'));});}
+async function designStore(action,key,value){
+ const db=await designStorage;
+ return new Promise((resolve,reject)=>{
+  const mode=action==='delete'||action==='readwrite'?'readwrite':'readonly';
+  const tx=db.transaction('designs',mode),store=tx.objectStore('designs');
+  let req;
+  switch(action){
+   case 'readwrite':req=store.put(value,key);break;
+   case 'delete':req=store.delete(key);break;
+   case 'list':req=store.getAll(key);break;
+   default:req=store.get(key);
+  }
+  tx.oncomplete=()=>resolve(req.result);
+  tx.onerror=()=>reject(tx.error);
+  tx.onabort=()=>reject(tx.error||new Error('Save was interrupted'));
+ });
+}
 function captureDesign(){const textures={},sources=new Map();for(const [key,texture]of Object.entries(customTextures)){if(!texture.userData.exportData)texture.userData.exportData=texture.image.toDataURL('image/webp',.86);const data=texture.userData.exportData;textures[key]=sources.has(data)?'@'+sources.get(data):data;if(!sources.has(data))sources.set(data,key);}return validateDesign({pax:paxStyle,format:DESIGN_FORMAT,version:1,units:'metres',materials:structuredClone(state),recentColours:[...recentColours],furnitureColours:structuredClone(Object.fromEntries(Object.entries(furnitureColours).filter(([id])=>furnitureParts.has(id)))),textures,furniture:layoutSnapshot(),ceilings:{box:boxH,main:mainH},...(sophia.userData.pose==='stand'?{}:{figure:{pose:sophia.userData.pose}}),diningTable:{extended:diningTable.userData.extending.extended}},designSpec);}
 function queueDesignSave(){if(applyingDesign)return;designEpoch++;if(!designReady)return;window.ivrySharing?.changed();clearTimeout(designSaveTimer);$('design-status').textContent='Saving a recovery copy on this device…';designSaveTimer=setTimeout(()=>saveCompleteDesign(false),650);}
 async function saveCompleteDesign(notify=true){clearTimeout(designSaveTimer);try{await designStore('readwrite','current',{design:captureDesign(),savedAt:new Date().toISOString(),sharedBase:window.ivrySharing?.base()||null});$('design-status').textContent='Draft autosaved at '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+'. Export a file for a portable backup.';if(notify)toast('Complete design saved on this device');return true;}catch(error){$('design-status').textContent='Local save failed: '+error.message+'. Export a design file to keep your changes.';if(notify)toast('Could not save locally. Please export the design.');return false;}}
@@ -1180,6 +1241,71 @@ invalidate();if(markChanged)queueDesignSave();
 function downloadDesign(){try{const file={...captureDesign(),exportedAt:new Date().toISOString()};const blob=new Blob([JSON.stringify(file,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ivry-design-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('design-status').textContent='Design file exported with furniture, finishes, textures and ceiling heights.';}catch(error){$('design-status').textContent='Export failed: '+error.message;}}
 // The manual save is independent of the draft that autosave and shared sync update.
 const designDialog=$('save-dialog');
+// One IndexedDB key per layout keeps saves independent across tabs.
+const layoutPrefix='layout:';
+const layoutName=$('layout-name'),layoutList=$('named-layouts');
+const layoutKey=name=>layoutPrefix+name.normalize('NFC').toLowerCase();
+function currentArrangement(){
+ return {furniture:layoutSnapshot(),diningTable:{extended:diningTable.userData.extending.extended}};
+}
+function loadArrangement(record){
+ const current=currentArrangement();
+ const peopleIds=new Set(people.map(o=>o.userData.furniture.id));
+ const furniture=record.furniture.filter(item=>!peopleIds.has(item.id))
+  .concat(current.furniture.filter(item=>peopleIds.has(item.id)));
+ const layout=validateDesign({...defaultDesign(),furniture,diningTable:record.diningTable},designSpec);
+ rememberLayout(current.furniture);
+ endTool();
+ selectFurniture(null);
+ restoreSnapshot(layout.furniture,false);
+ setTableLength(layout.diningTable.extended,false);
+ saveLayout();
+ designDialog.close();
+ toast('Loaded '+record.name+' · Undo to go back');
+}
+async function renderLayouts(){
+ const records=await designStore('list',IDBKeyRange.bound(layoutPrefix,layoutPrefix+'\uffff'));
+ layoutList.replaceChildren();
+ $('layout-count').textContent=records.length||'';
+ for(const record of records.sort((a,b)=>b.savedAt-a.savedAt)){
+  const row=document.createElement('div'),label=document.createElement('div');
+  const name=document.createElement('strong'),stamp=document.createElement('small');
+  name.textContent=record.name;
+  stamp.textContent=new Date(record.savedAt).toLocaleString(undefined,{dateStyle:'short',timeStyle:'short'});
+  label.append(name,stamp);
+  row.append(label);
+  function action(title,fn){
+   const button=document.createElement('button');
+   button.textContent=title;
+   button.setAttribute('aria-label',title+' '+record.name);
+   button.onclick=()=>designAction(fn);
+   row.append(button);
+  }
+  action('Load',()=>loadArrangement(record));
+  action('Update',()=>saveArrangement(record.name));
+  action('Delete',async()=>{
+   if(!confirm('Delete “'+record.name+'” from this browser?'))return;
+   await designStore('delete',layoutKey(record.name));
+   await renderLayouts();
+   $('layout-message').textContent='Deleted “'+record.name+'”.';
+  });
+  layoutList.append(row);
+ }
+}
+async function saveArrangement(name){
+ const key=layoutKey(name);
+ if(await designStore('readonly',key)&&!confirm('Replace “'+name+'” with the current furniture layout?'))return;
+ await designStore('readwrite',key,{name,savedAt:Date.now(),...currentArrangement()});
+ layoutName.value='';
+ await renderLayouts();
+ $('layout-message').textContent='Saved “'+name+'” in this browser.';
+}
+$('layout-entry').onsubmit=event=>{
+ event.preventDefault();
+ const name=layoutName.value.trim();
+ if(name)designAction(()=>saveArrangement(name));
+ else{layoutName.focus();$('layout-message').textContent='Enter a layout name first.';}
+};
 function showLocalSave(record){
  $('load-local').disabled=!record;
  $('local-stamp').textContent=record?'Saved in this browser · '+new Date(record.savedAt).toLocaleString():'No local save in this browser yet.';
@@ -1187,11 +1313,14 @@ function showLocalSave(record){
 async function openDesigns(){
  closeMenus();
  endTool();
+ $('layout-message').textContent='';
  designDialog.showModal();
+ designDialog.scrollTop=0;
  $('design-actions').disabled=true;
  try{
   await designRecovery;
   showLocalSave(await designStore('readonly','manual'));
+  await renderLayouts();
  }catch{
   $('load-local').disabled=$('save-local').disabled=true;
   $('local-stamp').textContent='Browser storage unavailable. Export a JSON file to keep your design.';
@@ -1855,6 +1984,7 @@ function useTool(event){
  const {id,preview}=tool;
  const before=layoutSnapshot();
  const copy=spawnCopy(id,nextCopyId(id),point.x,point.z,preview.rotation.y);
+ if(copy)styleCopy(copy);
  if(!copy){endTool();toast('Furniture limit reached');return;}
  rememberLayout(before);
  endTool();

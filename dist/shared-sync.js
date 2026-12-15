@@ -1,4 +1,4 @@
-import {SharedDesignSession} from './shared-session.js?v=4c8a1bea4ab4';
+import {SharedDesignSession} from './shared-session.js?v=1a53514a6c90';
 function startSharedDesign(){
 const api=window.ivryDesign,$=id=>document.getElementById(id),config=window.IVRY_SHARED_CONFIG||{};
 if(!api||!config.url||!config.publishableKey)return;
