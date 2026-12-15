@@ -8,3 +8,12 @@ const geometry=mesh.geometry.clone();
 if(Array.isArray(mesh.material)){const groups=geometry.groups.filter(group=>indices.has(group.materialIndex));geometry.clearGroups();for(const group of groups)geometry.addGroup(group.start,group.count,0);}else{geometry.clearGroups();geometry.addGroup(0,geometry.index?.count||geometry.attributes.position.count,0);}
 return geometry;
 }
+
+// Both the brush and advanced finishes treat the hall as one painted area.
+export function paintTargets(keys,groups){
+ const result=new Set(keys);
+ if(keys.some(key=>groups[key]==='Hall')){
+  for(const [key,group] of Object.entries(groups))if(group==='Hall')result.add(key);
+ }
+ return [...result];
+}

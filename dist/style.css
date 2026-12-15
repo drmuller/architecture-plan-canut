@@ -367,3 +367,67 @@ body.playing #play-switch{left:16px}
 body.playing #toast{top:64px}
 #play-hud #play-target{position:absolute;pointer-events:none;width:12px;height:12px;border:2px solid white;border-radius:50%;box-shadow:0 0 0 1px #18291e80,0 2px 6px #0006;transform:translate(-50%,-50%);background:#28563db3}
 #play-hud::before{content:"";position:absolute;top:50%;left:50%;width:4px;height:4px;border-radius:50%;background:white;box-shadow:0 0 3px #000;transform:translate(-50%,-50%)}
+
+/* Furnishing and painting workspace */
+.shelf-head,#build-tools,#categories,#paint-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.shelf-head{justify-content:space-between;margin-bottom:12px}
+.shelf-head h2{margin:0}
+#placed-toggle,#categories button,#build-tools button,#paint-controls button,#paint-hall{border:1px solid var(--line);border-radius:10px;font-size:13px;font-weight:600;background:white;padding:8px 10px}
+#shop-search{width:100%;padding:11px 14px;background:var(--field);border-radius:12px;border:1px solid var(--line)}
+#categories{margin:12px 0 16px}
+#categories button{padding:6px 10px;border-radius:20px}
+#categories [aria-pressed=true],#build-tools [aria-pressed=true],#placed-toggle{background:var(--green);color:white}
+#products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#products button{position:relative;text-align:left;background:#f4f3ef;border:1px solid transparent;border-radius:14px;overflow:hidden;padding:0 0 10px;display:grid;gap:2px}
+#products button[hidden]{display:none}
+#products button:hover,#products button[aria-pressed=true],#paint-hall:hover{border-color:var(--green);box-shadow:0 2px 6px #19322518}
+#products button:after{content:'+';position:absolute;top:7px;right:7px;line-height:21px;width:21px;border-radius:50%;text-align:center;background:#fffd;color:var(--green);font-size:18px}
+#products i{width:100%;aspect-ratio:1.5;background:url(furniture.webp) no-repeat;background-size:400% 600%}
+#products strong,#products small{padding:0 10px;font-size:13px}
+#products small{font-size:12px;color:#626c62}
+#sunlight .menu-form{width:auto;padding:14px 0}
+#light-label{font-size:12px}
+#plan{margin-top:22px}
+#build-tools{position:absolute;z-index:8;top:12px;left:12px;max-width:calc(100% - 24px);background:#fffffff5;padding:4px;box-shadow:var(--shadow);border-radius:14px}
+#build-tools button{display:flex;align-items:center;gap:5px;border:none}
+#tool-hint:not(:empty){padding:0 6px;font-size:13px;max-width:40vw}
+body.panel-hidden #build-tools,body:not(.panel-hidden) #drawing-shortcut{display:none}
+#tape,#length-label{position:absolute;pointer-events:none;z-index:7}
+#tape{inset:0;width:100%;height:100%;stroke:#173e30;stroke-width:3;filter:drop-shadow(0 0 2px white)}
+#tape circle{fill:white}
+#length-label{transform:translate(-50%,-125%);background:#163e30;color:white;padding:6px 12px;border-radius:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#selection-bar #bar-duplicate,#selection-bar #bar-delete{display:flex}
+#paint-palette{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:16px 0}
+#paint-palette button{border:1px solid #0001;border-radius:12px;aspect-ratio:1}
+#paint-palette button:hover,#paint-palette [aria-pressed=true]{outline:2px solid var(--green);outline-offset:2px}
+#paint-controls label{display:flex;align-items:center;gap:8px}
+#paint-controls input{width:36px;height:34px;padding:0;border:0}
+#paint-hall{width:100%;background:var(--green-soft);margin:14px 0;text-align:left;padding:14px}
+#materials>details{margin-top:14px}
+#materials>details>summary{cursor:pointer;font-weight:600;padding:12px 0}
+@media(max-width:850px){
+ #products{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}
+ #paint-palette{grid-template-columns:repeat(auto-fit,minmax(44px,1fr))}
+ #build-tools{top:6px;left:6px;gap:2px}
+ #build-tools button{padding:7px}
+ #tool-hint:not(:empty){font-size:12px;max-width:35vw}
+}
+#selection-bar #bar-edit{display:flex}
+#selection-bar .side-label{display:none}
+#selection-bar #bar-delete{color:#943827}
+#selection-bar button{padding:0 7px}
+#paint-hall:before{content:'●';color:var(--green);margin-right:8px}
+#paint-hall{margin:8px 0 0}
+#paint-palette{margin:12px 0}
+@media(max-width:850px){
+ #paint-palette{grid-template-columns:repeat(7,1fr)}
+ #paint-controls{justify-content:space-between}
+ #materials .shelf-head{margin-bottom:4px}
+}
+/* Frame the apartment in the visible area above the mobile sheet. */
+@media(max-width:850px){
+ body:not(.panel-hidden) main:has(#inspector.open) #viewport{bottom:min(64%,560px)}
+ main:has(#inspector.open) .camera-cluster{display:none}
+ main:has(#inspector.open) #toast{top:auto;bottom:8px;font-size:12px;padding:6px 10px}
+ main:has(#inspector.open) .float-bar{display:none}
+}

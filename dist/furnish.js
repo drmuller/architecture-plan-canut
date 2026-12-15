@@ -1,0 +1,38 @@
+import {insidePolygon} from './play-physics.js?v=83ace00a79d5';
+
+// Stable factory keys are also used by saved layouts and the design importer.
+export const library=[
+ ['sofa-living','Lounge sofa','Seats','198×99'],['armchair-south','Corduroy chair','Seats','77×89'],
+ ['desk','Writing desk','Tables','115×60'],['plant-living','Tall plant','Decor','138×116'],
+ ['bed-1','Double bed','Beds','164×204'],['cupboard-entry','Oak cupboard','Storage','151×57'],
+ ['chair-west-0','Dining chair','Seats','50×55'],['oak-table','Dining table','Tables','160×85'],
+ ['coffee-table','Glass coffee table','Tables','56×111'],['side-table-lamp','Bedside lamp','Decor','45×45'],
+ ['sofa-office','Two-seat sofa','Seats','165×83'],['armchair-north','Lounge chair','Seats','82×83'],
+ ['desk-chair','Desk chair','Seats','46×46'],['stool-0','Counter stool','Seats','48×51'],
+ ['bed-2','Single bed','Beds','94×204'],['wardrobe-office','Wide wardrobe','Storage','185×64'],
+ ['wardrobe-2','Slim cupboard','Storage','51×57'],['lamp-living','Floor lamp','Decor','38×38'],
+ ['rug-living','Large rug','Decor','260×330'],['rug-bedroom','Small rug','Decor','150×220'],
+ ['plant-office','Potted plant','Decor','138×117'],['oak-side','Side table','Tables','52×52'],
+ ['oak-console','Console','Tables','120×36'],['cupboard-low','Low cabinet','Storage','135×42']
+];
+export function registerLibrary(factories,builder){
+ const extra={
+  'oak-table':()=>builder.table(1.6,.85,.7),
+  'oak-side':()=>builder.table(.52,.52,.45),
+  'oak-console':()=>builder.table(1.2,.36,.78),
+  'cupboard-low':()=>builder.woodWardrobe([.45,.45,.45],.42,.84)
+ };
+ for(const [id,label] of library)if(extra[id])factories.set(id,{label,make:extra[id]});
+}
+
+export function fitsFloor(bounds,x,z,angle,outline){
+ const c=Math.cos(angle),s=Math.sin(angle);
+ for(const u of [bounds.min.x,bounds.max.x])for(const v of [bounds.min.z,bounds.max.z]){
+  if(!insidePolygon(x+u*c+v*s,z-u*s+v*c,outline))return false;
+ }
+ return insidePolygon(x,z,outline);
+}
+
+export function measureFloor(a,b){
+ return Math.hypot(a.x-b.x,a.z-b.z).toFixed(2)+' m';
+}

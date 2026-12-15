@@ -26,7 +26,13 @@ The optional introduction opens on the neighbourhood: terraces of canut building
 
 The apartment opens in **Camera**. Drag to orbit and scroll or pinch to zoom. Select Camera again for room presets. **Play** puts you behind a person. **Plan** gives a top-down view that you can pan and zoom. Choose **Original plan** to see the architect’s drawing.
 
-Choose **Edit** to change the design. **Furniture** lets you select and move pieces. **Finishes** lets you pick surfaces and change their colours. **Space** includes Display, Light and ceiling settings. **Drawing** contains the architect’s plan. Save and export controls sit at the bottom of the editor. Choose **Done** to clear the selection and return to browsing.
+Choose **Furnish** to open the editor. Choose **Done** to return to browsing.
+
+- **Furniture** has 24 models with width and depth in centimetres. Search or filter them, choose one and tap the floor or drag it into place. R turns the preview by 90°. The 5 cm snap setting applies to placement and dragging. Use **In my home** for existing pieces and **Library** to return.
+- **Ruler** measures between two points on the floor in Plan or Camera. Hold Shift to align the second point with an apartment axis. Tap again to start over or press Esc to clear.
+- **Paint** lets you choose a swatch or custom colour and tap walls. **Hall · walls & doors** paints the corridor, its trimmed corner, interior corridor doors and front door together. The yellow entry and its bathroom door remain separate. Use **Undo paint** to reverse the last brush stroke.
+- **Daylight** keeps the live Lyon sun, time slider, date, seasons and orientation. **More** includes display options, ceiling height and the original drawing.
+- **Restore all furniture** loads the December 15 layout, including both living room sofas. Saved layouts take priority on startup. Undo restores the previous arrangement.
 
 - **Drag the selected piece** to move it across the floor. Drag the round handle around it to turn it (5° steps; hold Shift for free rotation). **Press and hold** any piece to grab it without selecting it first. Other drags orbit in Camera or pan in Plan.
 - Arrow keys nudge 10 cm (Shift: 1 cm), R turns 15°, Ctrl/⌘+Z undoes, Esc deselects. Furniture movement is freeform; compare the floor plan when checking clearances.
@@ -38,7 +44,7 @@ The ball at the bottom right is a thumbstick: push it and the view keeps orbitin
 
 ### Plan and kitchen (architect's PRO ind. 2)
 
-The model follows the architect's project plan (PRO ind. 2, 1:50), shown in Edit → Drawing. Room widths along the façade are 2.915, 2.695, 2.72 and 5.125 m with 10 cm partitions; the outer walls stand outside these dimension lines. The entry and bathroom box, its ceiling and the fitted joinery are 2.55 m high (designs saved with the former 2.90 m default load at 2.55 m).
+The model follows the architect's project plan (PRO ind. 2, 1:50), shown in Furnish → More. Room widths along the façade are 2.915, 2.695, 2.72 and 5.125 m with 10 cm partitions; the outer walls stand outside these dimension lines. The entry and bathroom box, its ceiling and the fitted joinery are 2.55 m high (designs saved with the former 2.90 m default load at 2.55 m).
 
 The kitchen follows the architect's views: oak base units 64 cm deep with a blue-grey linoleum worktop on a birch-ply edge, a 4 cm upstand and 5 × 5 cm white tiles up to sand-coloured wall cupboards, an undermount sink with a swan-neck tap, the induction hob with the oven under it, and an 86 × 184 cm peninsula against the window wall, 1 m in front of the run. The 64 cm deep tall cupboard facing the kitchen has three columns of handleless doors with full-height round oak pulls; the bookcase facing the living room has open shelves every 40 cm over four doors. The worktop and wall cupboard finishes can be changed under Finishes (Worktops, Kitchen · wall cupboards, Kitchen · splashback).
 
@@ -52,13 +58,13 @@ Positions come from the plan's written dimensions; colours and details from the 
 - **Shower room (SDE, off bedroom 1):** 0.98 m wide at the door, 1.20 m in front of the basin, 1.56 m in the shower. The 85.5 cm shower sits behind a 10 cm tiled wing wall with its entrance beside it, on a tray raised 10 cm; mixer and head on the wing wall. The vanity is 22 cm deep along the wall and runs back into a 58 cm recess under the basin (door, two drawers, door; dark linoleum top; terracotta tiles 30 cm up; mirror and light bar in the recess). A tall white cupboard fills the second recess. Towel ladder on the south wall. Cream tiles to 2.10 m, white above; terracotta floor.
 - **Bedroom 1:** open to the shower room above a 2.60 m wall. Against it stands the cream wardrobe (doors of 50, 50, 50 and 26 cm, 67 cm deep) between a 25 cm filler and a 7 cm end wall; the 82.5 cm gap beside it is the way in. An oak ledge runs along the wall behind the bed.
 
-Every tile colour can be changed under Finishes. Finishes still at an earlier default take these colours; ones you chose are kept.
+Every tile colour can be changed under Paint → Materials & textures. Finishes still at an earlier default take these colours; ones you chose are kept.
 
 ### The person
 
 The person is a scanned, rigged 3D model (Renderpeople "Sophia", animated idle), converted from the supplied FBX to `dist/models/person.glb` (1.8 MB: 9,400 vertices, 2048 px colour texture, 20 s idle at 15 frames a second). `dist/scanned-person.js` plays her idle when she stands and poses walking, running and sitting on her own skeleton: the scan's rest pose has crossed legs and a hand on the hip, so a straight standing pose is derived from it once, and the gait of the drawn figure is applied to her bones. Her clothes and hair are those of the scan, so the colour controls for the person no longer apply.
 
-A second person, Nathan (Renderpeople, animated walk), sits on the living-room sofa by default (`dist/models/person-nathan.glb`, 1.7 MB). His rest pose is a T-pose, so his standing pose is derived from it; he walks with his own recorded walk, timed to the ground he covers, and runs with the drawn gait. In Play, **C** (or the button at the top left) switches between Sophia and Nathan; the person left behind stays as they were, seated or standing, and is solid to walk around. Selecting a person before pressing Play starts with that person. Each person's place and pose (standing, or seated at a seat height) are saved with the layout.
+A second person, Nathan (Renderpeople, animated walk), stands beside the second sofa by default (`dist/models/person-nathan.glb`, 1.7 MB). His rest pose is a T-pose, so his standing pose is derived from it; he walks with his own recorded walk, timed to the ground he covers, and runs with the drawn gait. In Play, **C** (or the button at the top left) switches between Sophia and Nathan; the person left behind stays as they were, seated or standing, and is solid to walk around. Selecting a person before pressing Play starts with that person. Each person's place and pose (standing, or seated at a seat height) are saved with the layout.
 
 The model loads beside the page (`models/`). If it cannot be loaded, for example when `index.html` is opened directly from disk, the earlier drawn figure is shown instead.
 
@@ -161,7 +167,7 @@ npm run build
 
 ## Individual wall and bathroom colours
 
-Click a wall face in the model, or pick a named one under **Finishes → Surface**. Dragging still orbits the camera. Opposite sides of partitions and room sections of long walls have separate finishes. The kitchen wood cladding also has its own finish.
+Click a wall face in the model, or pick a named one under **Paint → Materials & textures → Surface**. Dragging still orbits the camera. Opposite sides of partitions and room sections of long walls have separate finishes. The kitchen wood cladding also has its own finish.
 
 The SDB bathroom and SDE shower room have separate floor and wall palettes, including the shower recess returns and the ML cupboard return. Tiles are 50 × 50 mm with 2 mm grout; their world-space grid stays the same size during cutaways and ceiling-height changes. Custom colours leave the grout neutral.
 
@@ -215,7 +221,7 @@ Three counter stools stand on the living-room side of the kitchen peninsula, who
 - **Camera** in the top bar lists the camera presets and a close 3/4 view of each room; Home returns to the overview.
 - **Panning** (right-drag, two fingers, or WASD/arrow keys) slides across the floor. It stops at the apartment's edges, so the model can't be lost. Q/E turn the view.
 - **Display** holds the wall cutaway and ceiling modes and the toggles for furniture, the person, room labels, dimension guides and ceiling zones.
-- **Reset all finishes** is at the bottom of Finishes and asks for confirmation before resetting colours.
+- **Reset all finishes** is under Paint → Materials & textures and asks for confirmation before resetting colours.
 
 
 ## Source layout and tests
