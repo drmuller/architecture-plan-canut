@@ -3,7 +3,8 @@
 //
 //   node scripts/tour-video.cjs                     full film -> video/atelier-canut-tour.mp4
 //   node scripts/tour-video.cjs --stills            three stills per shot -> video/stills/ (quick check)
-//   node scripts/tour-video.cjs --only living,kitchen
+//   node scripts/tour-video.cjs --only living,kitchen     redraw those shots, then cut the film again
+//   node scripts/tour-video.cjs --clean                    delete the kept frames afterwards
 //   node scripts/tour-video.cjs --size 1920x1080 --fps 30 --workers 4 --out my-tour.mp4
 //
 // Needs Node 18+, Playwright with Chromium (npm i -D playwright && npx playwright install chromium)
@@ -19,6 +20,7 @@ const repo=path.resolve(__dirname,'..'),dist=path.join(repo,'dist');
 const [WIDTH,HEIGHT]=option('size','1280x720').split('x').map(Number),FPS=Number(option('fps',24));
 const WORKERS=Number(option('workers',Math.max(1,Math.min(4,os.cpus().length))));
 const OUT=path.resolve(repo,option('out','video/atelier-canut-tour.mp4')),ONLY=option('only','').split(',').filter(Boolean);
+const FRAMES=path.join(path.dirname(OUT),'frames');
 const DATE='2026-09-22',DAY=15*60,DUSK=20*60+5;
 
 // People stand still at a point [x,z,heading in degrees] or walk a path [[x,z],...] at 0.9 m/s.
@@ -49,7 +51,7 @@ const SHOTS=[
  {id:'kitchen',seconds:7,fov:62,walls:'full',ceiling:'full',minutes:DAY,
   camera:[[11.5,1.62,5.0],[11.9,1.58,4.4]],target:[[13.2,1.15,1.4],[13.3,1.1,1.0]],
   title:'Kitchen',text:'Oak units, a linoleum worktop and a peninsula with three stools, open to the living room',
-  people:[still(NATHAN,12.3,1.75,20),still(SOPHIA,13.55,3.4,200)]},
+  people:[still(NATHAN,12.3,1.75,20),still(SOPHIA,11.5,2.3,100)]},
  {id:'office',seconds:6,fov:64,walls:'full',ceiling:'full',minutes:DAY,
   camera:[[6.2,1.62,5.2],[6.5,1.58,5.7]],target:[[7.3,1.1,8.3],[7.5,1.05,8.4]],
   title:'Office',text:'A quiet third room: desk at the window, a sofa and a 1.70 m run of wardrobes',
@@ -67,7 +69,7 @@ const SHOTS=[
   title:'Shower room',text:'En suite: walk-in shower, a long vanity and terracotta tiles',
   people:[away(SOPHIA),away(NATHAN)]},
  {id:'bathroom',seconds:5,fov:70,walls:'full',ceiling:'full',minutes:DAY,
-  camera:[[8.95,1.62,1.5],[9.15,1.6,1.35]],target:[[10.8,1.15,1.0],[10.8,1.1,.95]],
+  camera:[[9.2,1.62,2.95],[9.3,1.6,2.6]],target:[[10.3,1.15,1.0],[10.4,1.1,.9]],
   title:'Bathroom',text:'A second bathroom with a tub, off the yellow entrance',
   people:[away(SOPHIA),away(NATHAN)]},
  {id:'evening',seconds:8,fov:62,walls:'full',ceiling:'full',minutes:DUSK,
@@ -142,15 +144,16 @@ async function draw(page,shot,index,count,file){
 }
 
 (async()=>{
- const shots=SHOTS.filter(shot=>!ONLY.length||ONLY.includes(shot.id)),server=await serve(),base='http://127.0.0.1:'+server.address().port+'/?quality=high';
+ const shots=SHOTS.filter(shot=>!ONLY.length||ONLY.includes(shot.id)),server=await serve(),base='http://127.0.0.1:'+server.address().port+'/?quality=high&date='+DATE+'&time=15:00';
  const launch=()=>chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
  const frames=[];
  if(flag('stills')){
   const folder=path.join(path.dirname(OUT),'stills');fs.mkdirSync(folder,{recursive:true});
   for(const shot of shots){const count=Math.round(shot.seconds*FPS);for(const [n,index] of [0,Math.floor(count/2),count-1].entries())frames.push({shot,index,count,file:path.join(folder,shot.id+'-'+(n+1)+'.jpg')});}
  }else{
-  const folder=path.join(path.dirname(OUT),'frames');fs.rmSync(folder,{recursive:true,force:true});fs.mkdirSync(folder,{recursive:true});
-  let n=0;for(const shot of shots){const count=Math.round(shot.seconds*FPS);for(let index=0;index<count;index++)frames.push({shot,index,count,file:path.join(folder,String(n++).padStart(5,'0')+'.jpg')});}
+  // Frames are kept per shot, so --only redraws just those shots and the film is cut again from all of them.
+  for(const shot of shots){const folder=path.join(FRAMES,shot.id),count=Math.round(shot.seconds*FPS);fs.rmSync(folder,{recursive:true,force:true});fs.mkdirSync(folder,{recursive:true});
+   for(let index=0;index<count;index++)frames.push({shot,index,count,file:path.join(folder,String(index).padStart(5,'0')+'.jpg')});}
  }
  // The opening runs the app's own introduction, which changes the scene for good, so it gets
  // a page of its own; the other frames are shared out in contiguous runs.
@@ -163,9 +166,17 @@ async function draw(page,shot,index,count,file){
   await browser.close();}));
  clearInterval(report);server.close();console.log('\r'+frames.length+' frames drawn in '+Math.round((Date.now()-started)/1000)+' s');
  if(flag('stills')){console.log('Stills in '+path.dirname(frames[0].file));return;}
- const encode=spawnSync('ffmpeg',['-y','-loglevel','error','-framerate',String(FPS),'-i',path.join(path.dirname(OUT),'frames','%05d.jpg'),
-  '-vf','fade=t=in:st=0:d=0.8,fade=t=out:st='+(frames.length/FPS-1).toFixed(2)+':d=1,format=yuv420p','-c:v','libx264','-crf','18','-preset','slow','-movflags','+faststart',OUT],{stdio:'inherit'});
- if(encode.status!==0){console.error('ffmpeg failed; the frames are kept in '+path.join(path.dirname(OUT),'frames'));process.exit(1);}
- if(!flag('keep-frames'))fs.rmSync(path.join(path.dirname(OUT),'frames'),{recursive:true,force:true});
- console.log('Film written to '+OUT+' ('+(frames.length/FPS).toFixed(1)+' s)');
+ // Line the shots up in film order; a shot that was never drawn stops the cut.
+ const reel=path.join(FRAMES,'_reel');fs.rmSync(reel,{recursive:true,force:true});fs.mkdirSync(reel,{recursive:true});
+ let total=0;
+ for(const shot of SHOTS){const folder=path.join(FRAMES,shot.id),count=Math.round(shot.seconds*FPS);
+  for(let index=0;index<count;index++){const file=path.join(folder,String(index).padStart(5,'0')+'.jpg');
+   if(!fs.existsSync(file)){console.error('No frames for "'+shot.id+'" yet: run once without --only.');process.exit(1);}
+   fs.copyFileSync(file,path.join(reel,String(total++).padStart(5,'0')+'.jpg'));}}
+ const encode=spawnSync('ffmpeg',['-y','-loglevel','error','-framerate',String(FPS),'-i',path.join(reel,'%05d.jpg'),
+  '-vf','fade=t=in:st=0:d=0.8,fade=t=out:st='+(total/FPS-1).toFixed(2)+':d=1,format=yuv420p','-c:v','libx264','-crf','18','-preset','slow','-movflags','+faststart',OUT],{stdio:'inherit'});
+ fs.rmSync(reel,{recursive:true,force:true});
+ if(encode.status!==0){console.error('ffmpeg failed; the frames are kept in '+FRAMES);process.exit(1);}
+ if(flag('clean'))fs.rmSync(FRAMES,{recursive:true,force:true});
+ console.log('Film written to '+OUT+' ('+(total/FPS).toFixed(1)+' s)');
 })().catch(error=>{console.error(error);process.exit(1);});

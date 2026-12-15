@@ -248,7 +248,7 @@ The curtains are fixed to their wall: they show with the furniture and step asid
 
 `npm run tour` films a guided visit and writes `video/atelier-canut-tour.mp4` (about 1 min 30 s, 1280 × 720, 24 frames a second). It opens on the building, shows the whole floor, then goes room by room with a caption for each, the two figures walking or standing in the background, and ends in the evening with the lamps lit.
 
-It needs Playwright with Chromium (`npm i -D playwright`, then `npx playwright install chromium`) and `ffmpeg`. Useful options: `--stills` draws three stills per shot into `video/stills/` to check framing, `--only living,kitchen` limits the shots, and `--size 1920x1080`, `--fps 30`, `--workers 4` and `--out file.mp4` change the output. The shot list at the top of `scripts/tour-video.cjs` holds every camera move, caption, time of day and walking path, in metres. Each frame is drawn through `ivryModel.film()`, so the film is identical on every run. The `video/` folder is not committed.
+It needs Playwright with Chromium (`npm i -D playwright`, then `npx playwright install chromium`) and `ffmpeg`. Useful options: `--stills` draws three stills per shot into `video/stills/` to check framing, `--only living,kitchen` redraws just those shots and cuts the film again from the kept frames (`--clean` deletes them), and `--size 1920x1080`, `--fps 30`, `--workers 4` and `--out file.mp4` change the output. The shot list at the top of `scripts/tour-video.cjs` holds every camera move, caption, time of day and walking path, in metres. Each frame is drawn through `ivryModel.film()`, so the film is identical on every run. The `video/` folder is not committed.
 
 ### Default arrangement
 
