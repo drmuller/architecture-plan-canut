@@ -382,7 +382,7 @@ body.playing #toast{top:64px}
 #products button[hidden]{display:none}
 #products button:hover,#products button[aria-pressed=true],#paint-hall:hover{border-color:var(--green);box-shadow:0 2px 6px #19322518}
 #products button:after{content:'+';position:absolute;top:7px;right:7px;line-height:21px;width:21px;border-radius:50%;text-align:center;background:#fffd;color:var(--green);font-size:18px}
-#products i{width:100%;aspect-ratio:1.5;background:url(furniture.webp) no-repeat;background-size:400% 600%}
+#products i{width:100%;aspect-ratio:1.5;background:url(furniture.webp) no-repeat;background-size:400% 700%}
 #products strong,#products small{padding:0 10px;font-size:13px}
 #products small{font-size:12px;color:#626c62}
 #sunlight .menu-form{width:auto;padding:14px 0}

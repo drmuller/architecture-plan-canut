@@ -28,7 +28,7 @@ The apartment opens in **Camera**. Drag to orbit and scroll or pinch to zoom. Se
 
 Choose **Furnish** to open the editor. Choose **Done** to return to browsing.
 
-- **Furniture** has 24 models with width and depth in centimetres. Search or filter them, choose one and tap the floor or drag it into place. R turns the preview by 90°. The 5 cm snap setting applies to placement and dragging. Use **In my home** for existing pieces and **Library** to return.
+- **Furniture** has 27 models with width and depth in centimetres. Search or filter them, choose one and tap the floor or drag it into place. R turns the preview by 90°. The 5 cm snap setting applies to placement and dragging. Use **In my home** for existing pieces and **Library** to return.
 - **Ruler** measures between two points on the floor in Plan or Camera. Hold Shift to align the second point with an apartment axis. Tap again to start over or press Esc to clear.
 - **Paint** lets you choose a swatch or custom colour and tap walls. **Hall · walls & doors** paints the corridor, its trimmed corner, interior corridor doors and front door together. The yellow entry and its bathroom door remain separate. Use **Undo paint** to reverse the last brush stroke.
 - **Daylight** keeps the live Lyon sun, time slider, date, seasons and orientation. **More** includes display options, ceiling height and the original drawing.
@@ -229,3 +229,11 @@ Three counter stools stand on the living-room side of the kitchen peninsula, who
 `dist/app.js` builds the model and wires the interface. Focused modules sit beside it: `render-pipeline.js` (lighting and occlusion), `solar.js` (sun position and civil time), `daylight.js`, `building-intro.js` (the neighbourhood and the opening sequence), `textures.js`, `surface-materials.js`, `section-cut.js`, `view-joystick.js`, `character-model.js`, `furniture-models.js`, `walkthrough.js` and the design format and sharing modules. `scripts/build.py` inlines everything, including the Three.js add-ons, into the root `index.html`; keep each `import` on one line and one `export` per declaration so it can do so.
 
 `npm test` covers the geometry, the design format and sharing, the walkthrough, and the pure logic of the section cut, the camera ball, the sun and daylight model, the introduction's timeline and the scale figure.
+
+### Additional furniture references
+
+The first three catalog pieces use the linked configurations. Dimensions are width × depth × height in centimetres. The models are approximations built for layout planning.
+
+- [BoConcept Carmo 412030023165](https://www.boconcept.com/fr-fr/p/carmo/4123002-10:416_sofaleg_1-14:3165/) measures 232 × 91 × 71. Seat height is 42, arm height 71 and feet 5. The single arm is on the left when viewed from the front. Upholstery approximates Skagen green 3165.
+- [Ligne Roset Togo petite banquette](https://www.ligne-roset.com/fr/p/canapes/petite-banquette-togo-1178) measures 131 × 102 × 70. Its two-seat cushion reaches 38 at the front. The upholstery starts in red.
+- [Benuta Beads beige](https://www.benuta.fr/tapis-de-laine-beads-beige-60005959-21101.html?selected_size=11026) uses size 11026, SKU 60005959-21101-11103, measuring 160 × 230. The published thickness range is 11–20 mm. The model uses 15 mm.

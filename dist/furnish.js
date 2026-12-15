@@ -1,7 +1,10 @@
-import {insidePolygon} from './play-physics.js?v=83ace00a79d5';
+import {insidePolygon} from './play-physics.js?v=f978b1392b10';
 
 // Stable factory keys are also used by saved layouts and the design importer.
 export const library=[
+ ['sofa-carmo','BoConcept Carmo','Seats','232×91','H 71 · Seat 42 cm'],
+ ['sofa-togo','Ligne Roset Togo','Seats','131×102','H 70 · Seat 38 cm'],
+ ['rug-beads','Benuta Beads','Decor','160×230','11–20 mm thick'],
  ['sofa-living','Lounge sofa','Seats','198×99'],['armchair-south','Corduroy chair','Seats','77×89'],
  ['desk','Writing desk','Tables','115×60'],['plant-living','Tall plant','Decor','138×116'],
  ['bed-1','Double bed','Beds','164×204'],['cupboard-entry','Oak cupboard','Storage','151×57'],
@@ -17,6 +20,7 @@ export const library=[
 ];
 export function registerLibrary(factories,builder){
  const extra={
+  'sofa-carmo':builder.carmo,'sofa-togo':builder.togo,'rug-beads':builder.beads,
   'oak-table':()=>builder.table(1.6,.85,.7),
   'oak-side':()=>builder.table(.52,.52,.45),
   'oak-console':()=>builder.table(1.2,.36,.78),

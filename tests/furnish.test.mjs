@@ -16,7 +16,7 @@ test('Placement respects rotated furniture and the apartment outline',()=>{
  assert.ok(fitsFloor(box,.6,1.5,Math.PI/2,room));
 });
 test('Library products have stable ids and new models match their footprint labels',()=>{
- assert.equal(new Set(library.map(([id])=>id)).size,24);
+ assert.equal(new Set(library.map(([id])=>id)).size,27);
  const factories=new Map();
  registerLibrary(factories,furnitureBuilder({wood:new THREE.MeshStandardMaterial()}));
  for(const [id,factory] of factories){
@@ -32,4 +32,28 @@ test('Painting from either side of the hall group includes doors and never spill
   assert.deepEqual(paintTargets([id],groups).sort(),['corner','door','wall']);
  }
  assert.deepEqual(paintTargets(['office'],groups),['office']);
+});
+
+test('Product envelopes, floor contact, Carmo arm and feet, and seat heights in metres',()=>{
+ const factories=new Map();
+ registerLibrary(factories,furnitureBuilder({wood:new THREE.MeshStandardMaterial()}));
+ const near=(a,b)=>assert.ok(Math.abs(a-b)<.0001,a+' vs '+b);
+ for(const [id,w,d,h] of [['sofa-carmo',2.32,.91,.71],['sofa-togo',1.31,1.02,.70],['rug-beads',1.60,2.30,.015]]){
+  const piece=factories.get(id).make(),box=new THREE.Box3().setFromObject(piece);
+  near(box.min.x,-w/2);near(box.max.x,w/2);
+  near(box.min.z,-d/2);near(box.max.z,d/2);
+  near(box.min.y,0);near(box.max.y,h);
+  const heightAt=(x,z)=>new THREE.Raycaster(new THREE.Vector3(x,1,z),new THREE.Vector3(0,-1,0)).intersectObject(piece)[0].point.y;
+  if(id==='sofa-carmo'){
+   near(heightAt(-1.05,.1),.71);
+   for(const x of [-.59,.11,.81])near(heightAt(x,.1),.42);
+   for(const foot of piece.children.filter(m=>m.geometry.type==='CylinderGeometry'))near(new THREE.Box3().setFromObject(foot).max.y,.05);
+  }
+  if(id==='sofa-togo'){
+   const pos=piece.children[0].geometry.attributes.position;
+   const crown=Math.max(...Array.from({length:pos.count},(_,i)=>pos.getZ(i)>.1?pos.getY(i):0));
+   near(crown,.38);
+   for(const x of [-.3,.3])assert.ok(heightAt(x,.3)>.32);
+  }
+ }
 });

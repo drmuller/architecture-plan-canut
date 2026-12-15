@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import {boxProject,cloneProjected} from './surface-materials.js?v=83ace00a79d5';
+import {boxProject,cloneProjected} from './surface-materials.js?v=f978b1392b10';
 
 // Dimensions are metres. Bevels stay within the specified furniture envelope.
 export function softBoxGeometry(w,h,d,r=.03){
@@ -285,7 +285,109 @@ export function furnitureBuilder(materials){
  function books(){const g=new THREE.Group();[['#8a9a86',.24,.17,.028],['#c9b79a',.22,.16,.022],['#55646b',.19,.14,.03]].reduce((y,[colour,w,d,h],i)=>{const cover=materials.seam.clone();cover.color.set(colour);const book=soft(g,(i-1)*.012,y,0,w,h,d,cover,null,.004);book.rotation.y=(i-1)*.22;return y+h;},0);return g;}
  function bowl(){const g=new THREE.Group(),profile=[[0,0],[.07,0],[.15,.07],[.16,.085],[.145,.085],[.065,.02],[0,.02]].map(([x,y])=>new THREE.Vector2(x,y));mesh(g,new THREE.LatheGeometry(profile,28),materials.ceramic||materials.linen,[0,0,0],null);
  const fruit=materials.seam.clone();fruit.color.set('#d99a3f');fruit.roughness=.6;for(const [x,z] of [[-.05,.01],[.045,.03],[0,-.05]])mesh(g,new THREE.SphereGeometry(.04,14,10),fruit,[x,.06,z],null);return g;}
- return {lacquerWardrobe,woodWardrobe,sofa,loungeSofa,foldingArmchair,tableLamp,sideTableWithLamp,chair,armDiningChair,bed,table,extendingTable,glassCoffeeTable,wardrobe,stool,rug,plant,floorLamp,pendant,vase,books,bowl};
+ // Carmo 412030023165. The left arm and three backs share the 71 cm top line.
+ function carmo(){
+  const g=new THREE.Group(),fabric=cloneProjected(materials.cloth||materials.wood);
+  fabric.color.set('#737457');
+  const foot=new THREE.MeshStandardMaterial({color:'#302f2b',roughness:.48});
+  const pipe=fabric.clone();pipe.color.multiplyScalar(.72);
+  for(const x of [-1.08,-.24,.44,1.08])for(const z of [-.38,.38])
+   mesh(g,new THREE.CylinderGeometry(.032,.025,.05,16),foot,[x,.025,z]);
+  soft(g,-1.05,.05,0,.22,.66,.91,fabric,'upholstery',.05);
+  for(let i=0;i<3;i++){
+   const x=-.59+i*.70+(i===2 ? .001 : 0);
+   soft(g,x,.05,.118,.698,.37,.674,fabric,'upholstery',.055);
+   soft(g,x,.05,-.335,.698,.66,.24,fabric,'upholstery',.052);
+   // Cord along the rounded front edges of the three cushions.
+   const outline=new THREE.Shape();
+   outline.moveTo(-.29,.366);outline.lineTo(.29,.366);
+   outline.quadraticCurveTo(.345,.366,.345,.31);outline.lineTo(.345,.06);
+   outline.quadraticCurveTo(.345,.001,.29,.001);outline.lineTo(-.29,.001);
+   outline.quadraticCurveTo(-.345,.001,-.345,.06);outline.lineTo(-.345,.31);
+   outline.quadraticCurveTo(-.345,.366,-.29,.366);
+   const path=new THREE.CatmullRomCurve3(outline.getSpacedPoints(72).slice(0,-1).map(p=>new THREE.Vector3(p.x,p.y,0)),true);
+   mesh(g,new THREE.TubeGeometry(path,96,.003,6,true),pipe,[x,.05,.42],'upholstery');
+  }
+  return g;
+ }
+
+ // Togo petite banquette. Sweep a padded side profile across two tufted seats.
+ function togo(){
+  const g=new THREE.Group(),fabric=cloneProjected(materials.cloth||materials.wood);
+  fabric.color.set('#ae3528');
+  // z, y, half-width. The broadest point is the folded front lip.
+  const contour=[[.39,0,.50],[.46,.11,.56],[.51,.25,.655],[.44,.35,.60],
+   [.32,.38,.56],[.12,.34,.54],[-.11,.29,.54],[-.21,.32,.54],
+   [-.26,.46,.54],[-.32,.62,.54],[-.34,.685,.56],[-.44,.66,.54],
+   [-.51,.55,.51],[-.50,.24,.50],[-.43,.04,.48],[-.30,0,.48]];
+  const profile=new THREE.CatmullRomCurve3(contour.map(p=>new THREE.Vector3(...p)),true);
+  const verts=[],indices=[],cols=96,rows=128;
+  for(let j=0;j<rows;j++){
+   const t=j/rows,p=profile.getPoint(t),tangent=profile.getTangent(t);
+   for(let i=0;i<=cols;i++){
+    const u=i/cols*2-1,edge=Math.abs(u),x=u*Math.min(.655,p.z);
+    const tuft=Math.exp(-Math.pow((edge-.34)/.075,2));
+    const folds=Math.sin(2*Math.PI*(t*21+edge*edge*.66+.085*Math.cos(u*9)));
+    const padded=THREE.MathUtils.smoothstep(t,.12,.22)*(1-THREE.MathUtils.smoothstep(t,.57,.65));
+    const offset=padded*(.012*folds-.026*tuft-.016*Math.exp(-Math.pow((folds+1)/.32,2))+.018*edge**8);
+    const y=p.y+offset*tangent.x*-1,z=p.x+offset*tangent.y;
+    verts.push(x,Math.max(0,y),z);
+    if(i<cols){
+     const a=j*(cols+1)+i,b=((j+1)%rows)*(cols+1)+i;
+     indices.push(a,a+1,b,b,a+1,b+1);
+    }
+   }
+  }
+  // Close the sides with a recessed centre and radiating pleats.
+  for(const side of [0,cols]){
+   const centre=verts.length/3;
+   verts.push(side ? .49 : -.49,.22,-.27);
+   for(let j=0;j<rows;j++){
+    const a=j*(cols+1)+side,b=((j+1)%rows)*(cols+1)+side;
+    if(side)indices.push(centre,b,a);else indices.push(centre,a,b);
+   }
+  }
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));geo.setIndex(indices);
+  geo.computeBoundingBox();
+  const box=geo.boundingBox,centre=box.getCenter(new THREE.Vector3()),size=box.getSize(new THREE.Vector3());
+  geo.translate(-centre.x,-box.min.y,-centre.z);
+  // Set the crown of the front seat to 38 cm independently of the back.
+  const pos=geo.attributes.position;
+  let crown=0;
+  for(let i=0;i<pos.count;i++)if(pos.getZ(i)>.1)crown=Math.max(crown,pos.getY(i));
+  for(let i=0;i<pos.count;i++){
+   const h=pos.getY(i);
+   pos.setY(i,h<=crown?h*.38/crown:.38+.32*(h-crown)/(size.y-crown));
+  }
+  geo.scale(1.31/size.x,1,1.02/size.z);
+  geo.computeVertexNormals();
+  mesh(g,geo,fabric,[0,0,0],'upholstery');
+  return g;
+ }
+
+ function beads(){
+  const g=new THREE.Group(),wool=new THREE.MeshStandardMaterial({color:'#c6b6a4',roughness:1});
+  // Staggered rows of wool knots, tiled to avoid thousands of individual meshes.
+  const n=128,texels=new Uint8Array(n*n*4);
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+   const row=Math.floor(y/16),u=((x+8*(row%2))%16-7.5)/8,v=(y%16-7.5)/8;
+   const shade=95+146*Math.sqrt(Math.max(0,1-u*u-v*v))+11*Math.sin(13*x+17*y);
+   texels.set([shade,shade,shade,255],4*(y*n+x));
+  }
+  const knots=new THREE.DataTexture(texels,n,n);
+  knots.wrapS=knots.wrapT=THREE.RepeatWrapping;
+  knots.repeat.set(10,16);knots.generateMipmaps=true;
+  knots.minFilter=THREE.LinearMipmapLinearFilter;knots.magFilter=THREE.LinearFilter;
+  knots.needsUpdate=true;
+  wool.map=wool.bumpMap=knots;wool.bumpScale=.002;
+  // Benuta size 11026, published thickness 11–20 mm.
+  const rug=soft(g,0,0,0,1.60,.015,2.30,wool,'upholstery',.006);
+  const {position,uv}=rug.geometry.attributes;
+  for(let i=0;i<position.count;i++)uv.setXY(i,position.getX(i)/1.6+.5,position.getZ(i)/2.3+.5);
+  return g;
+ }
+ return {carmo,togo,beads,lacquerWardrobe,woodWardrobe,sofa,loungeSofa,foldingArmchair,tableLamp,sideTableWithLamp,chair,armDiningChair,bed,table,extendingTable,glassCoffeeTable,wardrobe,stool,rug,plant,floorLamp,pendant,vase,books,bowl};
 }
 // Each editable part gets private material instances; adjacent chairs never share tint.
 export function isolateFurnitureMaterials(object){const clones=new Map(),parts={};object.traverse(mesh=>{const part=mesh.userData.furniturePart;if(!mesh.isMesh||!part)return;const key=part+':'+mesh.material.uuid;if(!clones.has(key)){const m=cloneProjected(mesh.material);clones.set(key,m);(parts[part]??=[]).push({material:m,original:m.color.clone()});}mesh.material=clones.get(key);});return parts;}

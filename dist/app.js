@@ -1,22 +1,22 @@
-import {library,registerLibrary,fitsFloor,measureFloor} from './furnish.js?v=83ace00a79d5';
-import {createCity} from './city.js?v=83ace00a79d5';
-import {cityMaterials} from './building-intro.js?v=83ace00a79d5';
-import {diningChairPlaces,tidyDiningLayout,createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=83ace00a79d5';
-import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=83ace00a79d5';
-import {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,reachInside,distanceToSegment,wallSightBoxes,sightLevel,needsClearance,limitBoom,turnPlayCamera,gameStick,walkVector,actionScore} from './play-physics.js?v=83ace00a79d5';
-import {createScannedPerson} from './scanned-person.js?v=83ace00a79d5';
+import {library,registerLibrary,fitsFloor,measureFloor} from './furnish.js?v=f978b1392b10';
+import {createCity} from './city.js?v=f978b1392b10';
+import {cityMaterials} from './building-intro.js?v=f978b1392b10';
+import {diningChairPlaces,tidyDiningLayout,createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=f978b1392b10';
+import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=f978b1392b10';
+import {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,reachInside,distanceToSegment,wallSightBoxes,sightLevel,needsClearance,limitBoom,turnPlayCamera,gameStick,walkVector,actionScore} from './play-physics.js?v=f978b1392b10';
+import {createScannedPerson} from './scanned-person.js?v=f978b1392b10';
 import {GLTFLoader} from './vendor/addons/GLTFLoader.js';
-import {paintTargets,nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=83ace00a79d5';
-import {configureTiles,boxProject} from './surface-materials.js?v=83ace00a79d5';
-import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=83ace00a79d5';
-import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=83ace00a79d5';
-import {createPipeline,createContactShadows} from './render-pipeline.js?v=83ace00a79d5';
-import {daylightFor,formatTime,compassPoint} from './daylight.js?v=83ace00a79d5';
-import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=83ace00a79d5';
-import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=83ace00a79d5';
-import {createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=83ace00a79d5';
-import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=83ace00a79d5';
-import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=83ace00a79d5';
+import {paintTargets,nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=f978b1392b10';
+import {configureTiles,boxProject} from './surface-materials.js?v=f978b1392b10';
+import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=f978b1392b10';
+import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=f978b1392b10';
+import {createPipeline,createContactShadows} from './render-pipeline.js?v=f978b1392b10';
+import {daylightFor,formatTime,compassPoint} from './daylight.js?v=f978b1392b10';
+import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=f978b1392b10';
+import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=f978b1392b10';
+import {createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=f978b1392b10';
+import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=f978b1392b10';
+import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=f978b1392b10';
 import * as THREE from 'three';
 import {OrbitControls} from './vendor/OrbitControls.js';
 const $=id=>document.getElementById(id), wrap=$('canvas-wrap'),query=new URLSearchParams(location.search);
@@ -1207,7 +1207,7 @@ interactables.push({label:()=>(oven.open?'Close':'Open')+' the oven',at:()=>new 
 interactables.push({label:()=>($('laundry-open').checked?'Close':'Open')+' the washing-machine cupboard',at:()=>new THREE.Vector3(sdbRoom.ml+.4,1,(sdbRoom.lining+sdbRoom.partition)/2),reach:1.0,act:()=>{$('laundry-open').checked=!$('laundry-open').checked;$('laundry-open').onchange();play.dirty=true;invalidate();}});
 interactables.push({label:()=>diningTable.userData.extending.extended?'Close the table to 120':'Extend the table to 240',at:()=>diningTable.position.clone().setY(.8),reach:1.5,usable:()=>!diningTable.userData.furniture.removed,act:()=>{setTableLength(!diningTable.userData.extending.extended);play.dirty=true;}});
 // Seats: height of the cushion, how far in front of the piece's origin to sit, and the places along it.
-const SEATS=[[/^chair-(west|east)/,.48,.03,[0]],[/^desk-chair/,.49,.02,[0]],[/^stool/,.67,.01,[0]],[/^sofa-living/,.40,.12,[-.62,0,.62]],[/^sofa-office/,.51,.08,[-.36,.36]],[/^armchair-north/,.51,.08,[0]],[/^armchair-south/,.46,.12,[0]],[/^bed-1/,.62,.72,[-.4,.4]],[/^bed-2/,.62,.72,[0]]];
+const SEATS=[[/^sofa-carmo/,.42,.12,[-.59,.11,.81]],[/^sofa-togo/,.38,.14,[-.30,.30]],[/^chair-(west|east)/,.48,.03,[0]],[/^desk-chair/,.49,.02,[0]],[/^stool/,.67,.01,[0]],[/^sofa-living/,.40,.12,[-.62,0,.62]],[/^sofa-office/,.51,.08,[-.36,.36]],[/^armchair-north/,.51,.08,[0]],[/^armchair-south/,.46,.12,[0]],[/^bed-1/,.62,.72,[-.4,.4]],[/^bed-2/,.62,.72,[0]]];
 function seatsNear(position){const found=[];for(const object of movableObjects){const f=object.userData.furniture;if(f.removed||people.includes(object))continue;const spec=SEATS.find(([pattern])=>pattern.test(f.of||f.id));if(!spec)continue;const [,height,forward,places]=spec,c=Math.cos(object.rotation.y),s=Math.sin(object.rotation.y);
 for(const dx of places){const x=object.position.x+dx*c+forward*s,z=object.position.z-dx*s+forward*c,distance=Math.hypot(x-position.x,z-position.z),taken=people.some(other=>other!==person&&other.visible&&Math.hypot(other.position.x-x,other.position.z-z)<.35);if(distance<1.05&&!taken)found.push({distance,x,z,height,angle:object.rotation.y,label:f.label.replace(/^.*· /,'')});}}
 const wcSeat={x:X(827)+.595,z:.35+.3,height:.42,angle:0,label:'toilet'};wcSeat.distance=Math.hypot(wcSeat.x-position.x,wcSeat.z-position.z);if(wcSeat.distance<.95)found.push(wcSeat);
@@ -1587,12 +1587,12 @@ for(const kind of new Set(['All',...library.map(row=>row[2])])){
  };
  $('categories').append(chip);
 }
-library.forEach(([id,label,kind,size],i)=>{
+library.forEach(([id,label,kind,size,detail],i)=>{
  const card=document.createElement('button');
  card.dataset.kind=kind;
  card.dataset.product=id;
- card.innerHTML='<i></i><strong>'+label+'</strong><small>'+size+' cm</small>';
- card.firstChild.style.backgroundPosition=(i%4*100/3)+'% '+Math.floor(i/4)*20+'%';
+ card.innerHTML='<i></i><strong>'+label+'</strong><small>'+size+' cm</small>'+(detail?'<small>'+detail+'</small>':'');
+ card.firstChild.style.backgroundPosition=(i%4*100/3)+'% '+Math.floor(i/4)*100/6+'%';
  card.onclick=()=>beginTool(id,label);
  $('products').append(card);
 });
