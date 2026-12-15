@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import {boxProject,cloneProjected} from './surface-materials.js?v=be33eae0fd05';
+import {boxProject,cloneProjected} from './surface-materials.js?v=1b4de73f212e';
 
 // Dimensions are metres. Bevels stay within the specified furniture envelope.
 export function softBoxGeometry(w,h,d,r=.03){
@@ -480,10 +480,11 @@ export function furnitureBuilder(materials){
   const g=new THREE.Group(),linen=materials.opal||materials.linen||materials.wood,rib=new THREE.MeshStandardMaterial({color:'#c9a878',roughness:.7}),cord=new THREE.MeshStandardMaterial({color:'#f2efe8',roughness:.6});
   mesh(g,new THREE.CylinderGeometry(.045,.045,.025,20),cord,[0,-.0125,0],null);
   mesh(g,new THREE.CylinderGeometry(.003,.003,drop,8),cord,[0,-drop/2,0],null);
-  const y=-drop-height/2,shade=mesh(g,new THREE.SphereGeometry(radius,40,20),linen,[0,y,0],null);
+  // The ribs stand proud of the linen, so the shade is slightly smaller than the overall size.
+  const y=-drop-height/2,r=radius-.008,shade=mesh(g,new THREE.SphereGeometry(r,40,20),linen,[0,y,0],null);
   shade.scale.y=height/2/radius;shade.castShadow=false;shade.userData.bulb=true;
-  const band=mesh(g,new THREE.TorusGeometry(radius+.002,.006,8,64),rib,[0,y,0],null);band.rotation.x=Math.PI/2;
-  for(let i=0;i<3;i++){const hoop=mesh(g,new THREE.TorusGeometry(radius+.002,.005,8,64),rib,[0,y,0],null);hoop.scale.y=height/2/radius;hoop.rotation.y=i*Math.PI/3;}
+  const band=mesh(g,new THREE.TorusGeometry(r+.002,.006,8,64),rib,[0,y,0],null);band.rotation.x=Math.PI/2;
+  for(let i=0;i<3;i++){const hoop=mesh(g,new THREE.TorusGeometry(r+.002,.005,8,64),rib,[0,y,0],null);hoop.scale.y=height/2/radius;hoop.rotation.y=i*Math.PI/3;}
   return g;
  }
  // Robin Rania wall lamp: a white fabric cylinder, 18 cm across and 25 cm high, standing
