@@ -362,3 +362,6 @@ body.playing #play-switch{left:16px}
 }
 #drawing-shortcut{display:none}
 .plan-view #drawing-shortcut{display:flex;position:absolute;top:14px;left:14px;align-items:center;gap:6px;padding:0 12px;height:40px;border:0;border-radius:10px;background:white;box-shadow:var(--shadow)}
+#play-pov{position:absolute;top:14px;right:14px;height:40px;display:flex;align-items:center;gap:7px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:white;box-shadow:var(--shadow);font-weight:600}
+#play-pov[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+body.playing #toast{top:64px}

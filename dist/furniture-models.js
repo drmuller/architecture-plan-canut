@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import {boxProject,cloneProjected} from './surface-materials.js?v=8da8b3fcf303';
+import {boxProject,cloneProjected} from './surface-materials.js?v=f8c502083bfb';
 
 // Dimensions are metres. Bevels stay within the specified furniture envelope.
 export function softBoxGeometry(w,h,d,r=.03){
@@ -226,13 +226,23 @@ export function furnitureBuilder(materials){
  function rug(w,d){const g=new THREE.Group();soft(g,0,0,0,w,.014,d,materials.rug||materials.cloth,'upholstery',.006);return g;}
  // Tall leafy plant in a ceramic pot: arching stems, each ending in one broad leaf.
  function plant(height=1.5){const g=new THREE.Group(),pot=materials.terracotta||materials.wood,leafMaterial=materials.leaf||materials.blanket;let seed=311;const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
- mesh(g,new THREE.CylinderGeometry(.19,.14,.34,28),pot,[0,.17,0],'frame');mesh(g,new THREE.CylinderGeometry(.2,.2,.03,28),pot,[0,.345,0],'frame');mesh(g,new THREE.CylinderGeometry(.175,.175,.02,24),materials.soil||materials.metal,[0,.345,0],null);
- const outline=new THREE.Shape();outline.moveTo(0,0);outline.bezierCurveTo(.1,.05,.115,.27,0,.44);outline.bezierCurveTo(-.115,.27,-.1,.05,0,0);const leafGeometry=new THREE.ShapeGeometry(outline,10);
- // Fold each leaf slightly along its midrib.
- const lp=leafGeometry.attributes.position;for(let i=0;i<lp.count;i++)lp.setZ(i,Math.abs(lp.getX(i))*.42-Math.pow(lp.getY(i),2)*.25);leafGeometry.computeVertexNormals();
- const count=9;for(let i=0;i<count;i++){const angle=i/count*Math.PI*2+random()*.5,reach=.1+random()*.2,top=height*(.48+random()*.4),start=new THREE.Vector3(Math.cos(angle)*.05,.34,Math.sin(angle)*.05),end=new THREE.Vector3(Math.cos(angle)*reach,top,Math.sin(angle)*reach),curve=new THREE.QuadraticBezierCurve3(start,new THREE.Vector3(Math.cos(angle)*.04,top*.72,Math.sin(angle)*.04),end);
+ const profile=[[0,0],[.135,0],[.144,.012],[.183,.305],[.196,.31],[.199,.351],[.193,.36],[.178,.36],[.172,.35],[.167,.294],[0,.294]];
+ mesh(g,new THREE.LatheGeometry(profile.map(([r,y])=>new THREE.Vector2(r,y)),40),pot,[0,0,0],'frame');
+ mesh(g,new THREE.CylinderGeometry(.171,.164,.022,36),materials.soil||materials.metal,[0,.314,0],null);
+ // Curved blade with a pale raised midrib and gently rippled, tapering edges.
+ const leafGeometry=new THREE.PlaneGeometry(2,1,16,24),lp=leafGeometry.attributes.position,colours=[];
+ for(let i=0;i<lp.count;i++){
+  const u=lp.getX(i),v=lp.getY(i)+.5,w=Math.pow(Math.sin(Math.PI*v),.72);
+  lp.setXYZ(i,u*w*.09,.44*v,.042*Math.abs(u)*w-.105*v*v+.006*Math.sin(v*28)*u*u*w);
+  const tone=.62+.35*v+.065*Math.sin(52*v-6*Math.abs(u));
+  colours.push(...(u===0?[1.32,1.3,.85]:[tone,tone,tone*.94]));
+ }
+ leafGeometry.setAttribute('color',new THREE.Float32BufferAttribute(colours,3));
+ leafGeometry.computeVertexNormals();
+ const blade=leafMaterial.clone();blade.vertexColors=true;blade.side=THREE.DoubleSide;
+ const count=9;for(let i=0;i<count;i++){const angle=i/count*Math.PI*2+random()*.5,reach=.1+random()*.2,top=height*(.48+random()*.4),start=new THREE.Vector3(Math.cos(angle)*.05,.32,Math.sin(angle)*.05),end=new THREE.Vector3(Math.cos(angle)*reach,top,Math.sin(angle)*reach),curve=new THREE.QuadraticBezierCurve3(start,new THREE.Vector3(Math.cos(angle)*.04,top*.72,Math.sin(angle)*.04),end);
  const stem=mesh(g,new THREE.TubeGeometry(curve,10,.008,6),leafMaterial,[0,0,0],null);stem.userData.noCap=true;
- const leaf=mesh(g,leafGeometry,leafMaterial,end.toArray(),null),direction=curve.getTangent(1).lerp(new THREE.Vector3(Math.cos(angle),-.15,Math.sin(angle)),.55).normalize();leaf.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),direction);leaf.rotateY(random()*.8-.4);leaf.scale.setScalar(.78+random()*.5);}
+ const leaf=mesh(g,leafGeometry,blade,end.toArray(),null),direction=curve.getTangent(1).lerp(new THREE.Vector3(Math.cos(angle),-.15,Math.sin(angle)),.55).normalize();leaf.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),direction);leaf.rotateY(random()*.8-.4);leaf.scale.setScalar(.78+random()*.5);}
  return g;}
  // Arc floor lamp with a linen drum shade. The bulb glows when lamps are switched on.
  function floorLamp(){const g=new THREE.Group(),brass=materials.brass||materials.metal;

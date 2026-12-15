@@ -4,7 +4,7 @@ import {EffectComposer} from './vendor/addons/EffectComposer.js';
 import {Pass} from './vendor/addons/Pass.js';
 import {GTAOPass} from './vendor/addons/GTAOPass.js';
 import {OutputPass} from './vendor/addons/OutputPass.js';
-import {createSky} from './textures.js?v=8da8b3fcf303';
+import {createSky} from './textures.js?v=f8c502083bfb';
 
 
 class ScenePass extends Pass{
@@ -14,7 +14,6 @@ render(renderer,writeBuffer,readBuffer){this.draw(this.renderToScreen?null:readB
 
 export function createPipeline({renderer,scene,overlay}){
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
-// The cut is a per-material plane so that shadows are cut with it: what is hidden casts nothing.
 renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.NeutralToneMapping;
 
 // Soft studio reflections for every material, in place of a flat ambient term.
@@ -84,4 +83,60 @@ ground.material.opacity=.08+.16*Math.min(1,light.sunPower/3);
 renderer.toneMappingExposure=light.exposure;renderer.shadowMap.needsUpdate=true;
 }
 return {render,setSize,setQuality,setDaylight,setScope,sun,ground,get quality(){return quality;}};
+}
+
+// One batch of soft contact shadows for the floor and thin rugs. Kept outside
+// the furniture hierarchy so these never affect picking, bounds or collision.
+export function createContactShadows(scene){
+ const canvas=document.createElement('canvas');
+ canvas.width=canvas.height=128;
+ const ctx=canvas.getContext('2d'),fade=ctx.createRadialGradient(64,64,0,64,64,64);
+ fade.addColorStop(0,'rgba(34,24,16,.32)');
+ fade.addColorStop(.52,'rgba(34,24,16,.18)');
+ fade.addColorStop(1,'rgba(34,24,16,0)');
+ ctx.fillStyle=fade;
+ ctx.fillRect(0,0,128,128);
+ const map=new THREE.CanvasTexture(canvas);
+ map.colorSpace=THREE.SRGBColorSpace;
+ const material=new THREE.MeshBasicMaterial({map,transparent:true,depthWrite:false,toneMapped:false});
+ const batch=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),material,128);
+ batch.frustumCulled=false;
+ batch.count=0;
+ scene.add(batch);
+ const transform=new THREE.Object3D(),size=new THREE.Vector3(),centre=new THREE.Vector3();
+ function shadow(x,y,z,angle,width,depth){
+  transform.position.set(x,y+.019,z);
+  transform.rotation.y=angle;
+  transform.scale.set(width,1,depth);
+  transform.updateMatrix();
+  batch.setMatrixAt(batch.count++,transform.matrix);
+ }
+ return function update(objects,people,bounds){
+  batch.count=0;
+  material.opacity=.78;
+  for(const object of objects){
+   if(!object.visible||!object.parent.visible)continue;
+   const {x,y,z}=object.position,angle=object.rotation.y;
+   if(people.includes(object)){
+    const bones=object.userData.scanned?.bones;
+    if(bones){
+     for(const foot of [bones.foot_l,bones.foot_r]){
+      foot.getWorldPosition(centre);
+      if(centre.y-y<.24)shadow(centre.x,y,centre.z,angle,.29,.45);
+     }
+    }else shadow(x,y,z,angle,.64,.48);
+    continue;
+   }
+   const box=bounds(object);
+   box.getSize(size);
+   if(size.y<.05||box.min.y>.12)continue;
+   if(object.userData.furniture.id.startsWith('plant-')){
+    shadow(x,y,z,angle,.57,.57);
+    continue;
+   }
+   box.getCenter(centre).applyQuaternion(object.quaternion).add(object.position);
+   shadow(centre.x,y,centre.z,angle,size.x*1.35+.14,size.z*1.35+.14);
+  }
+  batch.instanceMatrix.needsUpdate=true;
+ };
 }

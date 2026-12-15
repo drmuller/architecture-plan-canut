@@ -1,6 +1,6 @@
 import * as THREE from './vendor/three.module.js';
-import {boxProject,cloneProjected} from './surface-materials.js?v=8da8b3fcf303';
-import {casementBars} from './window-pattern.js?v=8da8b3fcf303';
+import {boxProject,cloneProjected} from './surface-materials.js?v=f8c502083bfb';
+import {casementBars} from './window-pattern.js?v=f8c502083bfb';
 
 // The apartment in its building: a corner block on the slopes of the Croix-Rousse,
 // second floor, long façade to the south and one window round the corner to the east.
@@ -186,5 +186,18 @@ function dispose(){group.traverse(object=>{object.geometry?.dispose();for(const 
 apply(introStage(0));
 // How far the apartment's own ceilings rise with the floors above, and when they go.
 const ceilingLift=stage=>2.7*stage.split+44*stage.clear*stage.clear;
-return {group,apply,dispose,ceilingLift,street:STREET};
+// Reuse the surrounding streets through the apartment windows, without the
+// introduction's duplicate shell. Only nearby blocks need to be drawn indoors.
+function interior(inside,night){
+ if(hero.visible===inside){
+  hero.visible=!inside;
+  apply(introStage(0),0,night);
+  for(const piece of pieces){
+   piece.visible=!inside||piece.position.length()<75;
+   piece.traverse(mesh=>{if(mesh.isMesh)mesh.castShadow=!inside;});
+  }
+ }
+ for(const material of glowing)material.emissiveIntensity=night*1.1;
+}
+return {group,apply,dispose,ceilingLift,street:STREET,interior};
 }

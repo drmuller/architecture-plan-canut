@@ -67,3 +67,67 @@ export function reachInside(from,to,polygon,margin=.22,steps=40){if(!wellInside(
 for(let i=1;i<=steps;i++){const t=i/steps;if(!wellInside(from.x+(to.x-from.x)*t,from.z+(to.z-from.z)*t,polygon,margin))break;best=t;}return best;}
 export function distanceToSegment(px,pz,a,b){const dx=b[0]-a[0],dz=b[1]-a[1],l=dx*dx+dz*dz,t=l?Math.max(0,Math.min(1,((px-a[0])*dx+(pz-a[1])*dz)/l)):0;return Math.hypot(px-a[0]-t*dx,pz-a[1]-t*dz);}
 export function segmentsCross(a,b,c,d){const cross=(p,q,r)=>(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);return cross(a,b,c)*cross(a,b,d)<0&&cross(c,d,a)*cross(c,d,b)<0;}
+
+// Work from the uncut solids so lowering a wall cannot clear its own sight test.
+// Leave openings empty and ignore trim, glazing and thin handles.
+export function wallSightBoxes(w,height){
+ // Cabinets are enclosed volumes even when the panels are only 18 mm thick.
+ if(w.isFurniture){
+  const bounds=new THREE.Box3().setFromObject(w.g);
+  bounds.min.y=0;
+  bounds.max.y=height;
+  return [bounds];
+ }
+ const boxes=[];
+ for(const part of w.parts){
+  const {mesh}=part;
+  if(mesh.material.transparent||mesh.geometry.type==='PlaneGeometry')continue;
+  const {width,depth}=mesh.geometry.parameters;
+  if(mesh.geometry.type==='BoxGeometry'&&(Math.min(width,depth)<.045||part.height<.06))continue;
+  const box=new THREE.Box3().setFromObject(mesh);
+  const delta=height-w.h;
+  box.min.y=part.bottom+(part.topAnchored?delta:0);
+  box.max.y=part.top+(part.followsCeiling?delta:0);
+  boxes.push(box);
+ }
+ return boxes;
+}
+
+const sightRay=new THREE.Ray(),intersection=new THREE.Vector3();
+// A covered head and torso or a camera inside a solid requires immediate clearance.
+// A single obscured point must persist before we lower anything.
+export function sightLevel(boxes,lens,head,torso){
+ let mask=0;
+ for(const box of boxes){
+  if(box.containsPoint(lens))return 2;
+  for(let i=0;i<2;i++){
+   const point=i?torso:head;
+   sightRay.set(lens,intersection.subVectors(point,lens).normalize());
+   if(sightRay.intersectBox(box,intersection)&&lens.distanceTo(intersection)<lens.distanceTo(point)-.12)mask|=1<<i;
+  }
+  if(mask===3)return 2;
+ }
+ return mask?1:0;
+}
+export function needsClearance(state,level,now){
+ if(level){
+  state.since??=now;
+  if(level===2||now-state.since>=110||now<state.until)state.until=now+260;
+ }else state.since=null;
+ return now<state.until;
+}
+
+// Shorten the boom before cutting scenery. In very tight spaces keep enough
+// distance for a third-person view and let the sight test clear that obstruction.
+export function limitBoom(origin,lens,sections){
+ const length=origin.distanceTo(lens);
+ if(length<1.25)return;
+ sightRay.set(origin,intersection.subVectors(lens,origin).normalize());
+ let allowed=length;
+ for(const {boxes} of sections)for(const box of boxes){
+  if(!sightRay.intersectBox(box,intersection))continue;
+  const distance=origin.distanceTo(intersection)-.16;
+  if(distance>=1.15)allowed=Math.min(allowed,distance);
+ }
+ if(allowed<length)sightRay.at(allowed,lens);
+}
