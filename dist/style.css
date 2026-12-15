@@ -431,3 +431,25 @@ body.panel-hidden #build-tools,body:not(.panel-hidden) #drawing-shortcut{display
  main:has(#inspector.open) #toast{top:auto;bottom:8px;font-size:12px;padding:6px 10px}
  main:has(#inspector.open) .float-bar{display:none}
 }
+
+.design-tools{justify-self:end;display:flex;align-items:center;gap:6px}
+#open-designs{height:40px;padding:0 12px;border:0;border-radius:12px;background:var(--green-soft);color:var(--green);font-weight:600}
+#open-designs:hover{background:#dce9da}
+body.playing #open-designs,body.intro-playing #open-designs{display:none}
+#design-actions{margin:16px 0 0;padding:0;min-width:0;border:0}
+#save-dialog #save-local{grid-column:auto;background:var(--green);color:white}
+#load-default{display:flex;align-items:center;justify-content:center;gap:8px;background:white}
+#save-dialog .hint{font-size:13px;margin:8px 0 12px}
+#design-status{color:var(--green);font-weight:600}
+#shared-options{border-top:1px solid var(--line);padding-top:12px}
+#shared-options summary{cursor:pointer;font-weight:600}
+#shared-options .save-status{margin:10px 0}
+@media(max-width:680px){
+ .appbar .brand,.toolbar .tool svg,#panel-toggle svg{display:none}
+ .appbar{grid-template-columns:auto auto;justify-content:space-between}
+ #open-designs,.toolbar .tool,#panel-toggle{font-size:13px;padding:0 7px}
+}
+@media(max-width:360px){
+ .appbar,.toolbar,.design-tools{gap:2px}
+ #open-designs,.toolbar .tool,#panel-toggle{padding:0 5px;font-size:12px}
+}

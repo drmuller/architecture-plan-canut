@@ -145,7 +145,9 @@ Three.js, OrbitControls and the add-ons in `dist/vendor/addons` (r170: EffectCom
 
 ## Save, export and shared editing
 
-**Save & share** provides a complete JSON export/import and automatic local drafts in IndexedDB, including furniture, finishes, uploaded textures and ceiling heights. JSON exports can be imported on another device. PNG exports are pictures only.
+**Designs** provides a complete JSON export/import and automatic local drafts in IndexedDB, including furniture, finishes, uploaded textures and ceiling heights. JSON exports can be imported on another device. PNG exports are pictures only.
+
+**Save locally** keeps one separate snapshot in this browser. **Load local save** restores that snapshot. Autosave updates only the draft. **Reload default design** restores the original apartment and retains your daylight preferences. After loading, importing or restoring defaults, **Undo replacement** brings back the previous draft until you reload or replace it again. Use **Export JSON** to keep multiple versions or move a design between devices.
 
 GitHub Pages serves the application. Supabase stores one shared apartment design. Everyone who can access the page can read and save it; there is no sign-in or editor restriction. Shared saves are explicit. Visitors check for new revisions every 10 seconds while the page is visible. A newer shared revision never silently overwrites an unsaved local draft: load the latest version or explicitly replace it. Export a draft before replacing it if you want a separate copy.
 
@@ -154,7 +156,7 @@ Setup:
 1. Run `supabase/schema.sql` in the project's Supabase SQL Editor.
 2. Set the project origin and **publishable** key in `dist/shared-config.js`. A legacy anon key is also supported. Never use a secret or service-role key.
 3. Run `npm test` and `npm run build`, then publish the updated root `index.html` to GitHub Pages.
-4. Open **Save & share**, save the first shared design, and check it from another browser.
+4. Open **Designs**, save the first shared design, and check it from another browser.
 
 The SQL keeps previous shared revisions in `app_private.ivry_history`, accessible to the project administrator. Writes use an atomic revision check. Local drafts remain available when the connection fails. This is shared snapshot editing, not simultaneous per-object merging.
 
@@ -171,7 +173,7 @@ Click a wall face in the model, or pick a named one under **Paint → Materials 
 
 The SDB bathroom and SDE shower room have separate floor and wall palettes, including the shower recess returns and the ML cupboard return. Tiles are 50 × 50 mm with 2 mm grout; their world-space grid stays the same size during cutaways and ceiling-height changes. Custom colours leave the grout neutral.
 
-Colours are included in automatic local recovery, JSON export/import and **Save & share → Save shared design**. Older designs inherit their previous plaster finish on the new wall faces. Repeated uploaded textures use validated references to avoid inflating exports. The update needs no Supabase schema changes.
+Colours are included in automatic local recovery, JSON export/import and **Designs → Shared design → Save shared design**. Older designs inherit their previous plaster finish on the new wall faces. Repeated uploaded textures use validated references to avoid inflating exports. The update needs no Supabase schema changes.
 
 
 ## Reuse colours and select multiple walls

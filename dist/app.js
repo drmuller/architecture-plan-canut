@@ -1,22 +1,22 @@
-import {library,registerLibrary,fitsFloor,measureFloor} from './furnish.js?v=f978b1392b10';
-import {createCity} from './city.js?v=f978b1392b10';
-import {cityMaterials} from './building-intro.js?v=f978b1392b10';
-import {diningChairPlaces,tidyDiningLayout,createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=f978b1392b10';
-import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=f978b1392b10';
-import {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,reachInside,distanceToSegment,wallSightBoxes,sightLevel,needsClearance,limitBoom,turnPlayCamera,gameStick,walkVector,actionScore} from './play-physics.js?v=f978b1392b10';
-import {createScannedPerson} from './scanned-person.js?v=f978b1392b10';
+import {library,registerLibrary,fitsFloor,measureFloor} from './furnish.js?v=057deac24be5';
+import {createCity} from './city.js?v=057deac24be5';
+import {cityMaterials} from './building-intro.js?v=057deac24be5';
+import {diningChairPlaces,tidyDiningLayout,createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=057deac24be5';
+import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=057deac24be5';
+import {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,reachInside,distanceToSegment,wallSightBoxes,sightLevel,needsClearance,limitBoom,turnPlayCamera,gameStick,walkVector,actionScore} from './play-physics.js?v=057deac24be5';
+import {createScannedPerson} from './scanned-person.js?v=057deac24be5';
 import {GLTFLoader} from './vendor/addons/GLTFLoader.js';
-import {paintTargets,nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=f978b1392b10';
-import {configureTiles,boxProject} from './surface-materials.js?v=f978b1392b10';
-import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=f978b1392b10';
-import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=f978b1392b10';
-import {createPipeline,createContactShadows} from './render-pipeline.js?v=f978b1392b10';
-import {daylightFor,formatTime,compassPoint} from './daylight.js?v=f978b1392b10';
-import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=f978b1392b10';
-import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=f978b1392b10';
-import {createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=f978b1392b10';
-import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=f978b1392b10';
-import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=f978b1392b10';
+import {paintTargets,nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=057deac24be5';
+import {configureTiles,boxProject} from './surface-materials.js?v=057deac24be5';
+import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=057deac24be5';
+import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=057deac24be5';
+import {createPipeline,createContactShadows} from './render-pipeline.js?v=057deac24be5';
+import {daylightFor,formatTime,compassPoint} from './daylight.js?v=057deac24be5';
+import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=057deac24be5';
+import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=057deac24be5';
+import {createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=057deac24be5';
+import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=057deac24be5';
+import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=057deac24be5';
 import * as THREE from 'three';
 import {OrbitControls} from './vendor/OrbitControls.js';
 const $=id=>document.getElementById(id), wrap=$('canvas-wrap'),query=new URLSearchParams(location.search);
@@ -1081,14 +1081,14 @@ window.addEventListener('keydown',e=>{if(e.key!=='Escape'||e.defaultPrevented)re
 
 
 // ---------- Complete local recovery and portable design export/import.
-let designReady=false,applyingDesign=false,designSaveTimer=null,designEpoch=0,previousImportedDesign=null;
+let designReady=false,applyingDesign=false,designSaveTimer=null,designEpoch=0,previousDesign=null;
 const designSpec={surfaces:Object.keys(defaults),surfaceDefaults:Object.fromEntries(Object.keys(surfaceMeta).map(key=>[key,defaults[key]])),surfaceParents,finishes:catalog.map(f=>f.id),furnitureIds:movableObjects.filter(o=>!o.userData.furniture.of).map(o=>o.userData.furniture.id),copyBases:[...furnitureFactories.keys()],retiredFurnitureIds,furnitureDefaults:Object.fromEntries(movableObjects.map(o=>[o.userData.furniture.id,{...o.userData.furniture.original}]))};
 const designStorage=new Promise((resolve,reject)=>{try{const request=indexedDB.open('ivry-designs',1);request.onupgradeneeded=()=>request.result.createObjectStore('designs');request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);request.onblocked=()=>reject(new Error('Close older editor tabs and try saving again.'));}catch(error){reject(error)}});
 designStorage.catch(()=>{});
 async function designStore(mode,key,value){const db=await designStorage;return new Promise((resolve,reject)=>{const tx=db.transaction('designs',mode),store=tx.objectStore('designs');let result;const req=mode==='readwrite'?store.put(value,key):store.get(key);req.onsuccess=()=>result=req.result;tx.oncomplete=()=>resolve(result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Save was interrupted'));});}
 function captureDesign(){const textures={},sources=new Map();for(const [key,texture]of Object.entries(customTextures)){if(!texture.userData.exportData)texture.userData.exportData=texture.image.toDataURL('image/webp',.86);const data=texture.userData.exportData;textures[key]=sources.has(data)?'@'+sources.get(data):data;if(!sources.has(data))sources.set(data,key);}return validateDesign({format:DESIGN_FORMAT,version:1,units:'metres',materials:structuredClone(state),recentColours:[...recentColours],furnitureColours:structuredClone(Object.fromEntries(Object.entries(furnitureColours).filter(([id])=>furnitureParts.has(id)))),textures,furniture:layoutSnapshot(),ceilings:{box:boxH,main:mainH},...(sophia.userData.pose==='stand'?{}:{figure:{pose:sophia.userData.pose}}),diningTable:{extended:diningTable.userData.extending.extended}},designSpec);}
 function queueDesignSave(){if(applyingDesign)return;designEpoch++;if(!designReady)return;window.ivrySharing?.changed();clearTimeout(designSaveTimer);$('design-status').textContent='Saving a recovery copy on this device…';designSaveTimer=setTimeout(()=>saveCompleteDesign(false),650);}
-async function saveCompleteDesign(notify=true){clearTimeout(designSaveTimer);try{await designStore('readwrite','current',{design:captureDesign(),savedAt:new Date().toISOString(),sharedBase:window.ivrySharing?.base()||null});$('design-status').textContent='Saved on this device at '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+'. Export a file for a portable backup.';if(notify)toast('Complete design saved on this device');return true;}catch(error){$('design-status').textContent='Local save failed: '+error.message+'. Export a design file to keep your changes.';if(notify)toast('Could not save locally. Please export the design.');return false;}}
+async function saveCompleteDesign(notify=true){clearTimeout(designSaveTimer);try{await designStore('readwrite','current',{design:captureDesign(),savedAt:new Date().toISOString(),sharedBase:window.ivrySharing?.base()||null});$('design-status').textContent='Draft autosaved at '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+'. Export a file for a portable backup.';if(notify)toast('Complete design saved on this device');return true;}catch(error){$('design-status').textContent='Local save failed: '+error.message+'. Export a design file to keep your changes.';if(notify)toast('Could not save locally. Please export the design.');return false;}}
 function decodeDesignTexture(data){return new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>{if(image.width>4096||image.height>4096){reject(new Error('An imported texture is larger than 4096 pixels.'));return}const canvas=document.createElement('canvas');canvas.width=image.width;canvas.height=image.height;canvas.getContext('2d').drawImage(image,0,0);const texture=new THREE.CanvasTexture(canvas);texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=8;texture.userData.exportData=data;resolve(texture)};image.onerror=()=>reject(new Error('An imported texture could not be decoded.'));image.src=data;});}
 async function applyCompleteDesign(input,{markChanged=true}={}){
 const design=validateDesign(input,designSpec),startEpoch=designEpoch,decoded=new Map();const entries=await Promise.all(Object.keys(design.textures).map(async key=>{const data=resolveDesignTexture(design.textures,key);if(!decoded.has(data))decoded.set(data,decodeDesignTexture(data));const source=await decoded.get(data);return[key,source.clone()];}));for(const promise of decoded.values())(await promise).dispose();
@@ -1099,11 +1099,84 @@ finally{applyingDesign=false;}
 invalidate();if(markChanged)queueDesignSave();
 }
 function downloadDesign(){try{const file={...captureDesign(),exportedAt:new Date().toISOString()};const blob=new Blob([JSON.stringify(file,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ivry-design-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('design-status').textContent='Design file exported with furniture, finishes, textures and ceiling heights.';}catch(error){$('design-status').textContent='Export failed: '+error.message;}}
-$('save-share').onclick=()=>$('save-dialog').showModal();$('close-save').onclick=()=>$('save-dialog').close();$('save-local').onclick=()=>saveCompleteDesign();$('export-design').onclick=downloadDesign;$('import-design').onclick=()=>$('design-file').click();
-const undoImport=document.createElement('button');undoImport.className='wide';undoImport.textContent='Undo design import';undoImport.hidden=true;$('design-status').before(undoImport);undoImport.onclick=async()=>{if(!previousImportedDesign)return;try{await applyCompleteDesign(previousImportedDesign);previousImportedDesign=null;undoImport.hidden=true;await saveCompleteDesign(false);toast('Previous design restored');}catch(error){$('design-status').textContent=error.message;}};
-$('design-file').onchange=async()=>{const file=$('design-file').files[0];if(!file)return;try{if(file.size>MAX_DESIGN_BYTES)throw new Error('Choose a design file smaller than 8 MB.');const design=validateDesign(JSON.parse(await file.text()),designSpec),before=captureDesign();await applyCompleteDesign(design);previousImportedDesign=before;undoImport.hidden=false;await saveCompleteDesign(false);$('design-status').textContent='Design imported. Use Save shared design to publish it to everyone.';toast('Complete design imported');}catch(error){$('design-status').textContent='Import failed: '+error.message;}finally{$('design-file').value='';}};
+// The manual save is independent of the draft that autosave and shared sync update.
+const designDialog=$('save-dialog');
+function showLocalSave(record){
+ $('load-local').disabled=!record;
+ $('local-stamp').textContent=record?'Saved in this browser · '+new Date(record.savedAt).toLocaleString():'No local save in this browser yet.';
+}
+async function openDesigns(){
+ closeMenus();
+ endTool();
+ designDialog.showModal();
+ $('design-actions').disabled=true;
+ try{
+  await designRecovery;
+  showLocalSave(await designStore('readonly','manual'));
+ }catch{
+  $('load-local').disabled=$('save-local').disabled=true;
+  $('local-stamp').textContent='Browser storage unavailable. Export a JSON file to keep your design.';
+ }finally{$('design-actions').disabled=false;}
+}
+$('save-share').onclick=$('open-designs').onclick=openDesigns;
+$('close-save').onclick=()=>designDialog.close();
+$('export-design').onclick=downloadDesign;
+$('import-design').onclick=()=>$('design-file').click();
+
+async function designAction(action){
+ $('design-actions').disabled=true;
+ try{await action();}
+ catch(error){$('design-status').textContent=error.message;}
+ finally{$('design-actions').disabled=false;}
+}
+$('save-local').onclick=()=>designAction(async()=>{
+ if(!$('load-local').disabled&&!confirm('Replace your previous local save with this design?'))return;
+ const record={design:captureDesign(),savedAt:new Date().toISOString()};
+ await designStore('readwrite','manual',record);
+ showLocalSave(record);
+ $('design-status').textContent='Saved locally. Autosave will leave this copy unchanged.';
+});
+function defaultDesign(){
+ return {format:DESIGN_FORMAT,version:1,units:'metres',materials:structuredClone(defaults),
+  textures:{},furniture:initialFurniture,furnitureColours:{},recentColours:[],
+  diningTable:{extended:false},ceilings:{box:2.55,main:4}};
+}
+async function replaceDraft(input,message,undo=false){
+ const before=captureDesign();
+ await applyCompleteDesign(input);
+ resetPicking();
+ previousDesign=undo?null:before;
+ $('undo-design').hidden=undo;
+ const stored=await saveCompleteDesign(false);
+ $('design-status').textContent=message+(stored?'':' Draft recovery failed. Export a file before leaving.');
+}
+$('load-local').onclick=()=>designAction(async()=>{
+ const saved=await designStore('readonly','manual');
+ if(!saved?.design){showLocalSave(null);throw new Error('No local save found.');}
+ await replaceDraft(saved.design,'Local save loaded.');
+});
+$('load-default').onclick=()=>designAction(async()=>{
+ if(!confirm('Replace the current draft with the default apartment? Your local save and shared design will stay unchanged.'))return;
+ await replaceDraft(defaultDesign(),'Default design loaded.');
+});
+$('undo-design').onclick=()=>designAction(async()=>{
+ if(previousDesign)await replaceDraft(previousDesign,'Previous draft restored.',true);
+});
+$('design-file').onchange=()=>designAction(async()=>{
+ const file=$('design-file').files[0];
+ $('design-file').value='';
+ if(!file)return;
+ if(file.size>MAX_DESIGN_BYTES)throw new Error('Choose a design file smaller than 8 MB.');
+ let input;
+ try{input=JSON.parse(await file.text());}catch{throw new Error('Choose a valid JSON design file.');}
+ await replaceDraft(input,'Design imported into your draft.');
+});
+// Keep editor shortcuts from moving or deleting a selected piece behind the dialog.
+window.addEventListener('keydown',event=>{
+ if(designDialog.open)event.stopPropagation();
+},true);
 window.addEventListener('beforeunload',()=>{if(designReady&&!applyingDesign)saveCompleteDesign(false);});
-window.ivryDesign={capture:captureDesign,apply:applyCompleteDesign,saveLocal:saveCompleteDesign,validate:input=>validateDesign(input,designSpec),fingerprint:designFingerprint,get epoch(){return designEpoch},get busy(){return !!furnitureDrag||applyingDesign}};
+window.ivryDesign={capture:captureDesign,apply:applyCompleteDesign,saveLocal:saveCompleteDesign,validate:input=>validateDesign(input,designSpec),fingerprint:designFingerprint,get epoch(){return designEpoch},get busy(){return !!furnitureDrag||applyingDesign||$('design-actions').disabled}};
 const recoveryEpoch=designEpoch;
 const designRecovery=designStore('readonly','current').then(async saved=>{if(saved?.design&&designEpoch===recoveryEpoch&&!furnitureDrag){await applyCompleteDesign(saved.design,{markChanged:false});$('design-status').textContent='Complete design recovered from this device.';return{hasDraft:true,base:saved.sharedBase||null};}return{hasDraft:false,base:null};}).catch(error=>{$('design-status').textContent='Local recovery unavailable: '+error.message+'. Export files can still be used.';return{hasDraft:false,base:null};}).finally(()=>{designReady=true;});
 window.ivryDesign.ready=designRecovery;window.dispatchEvent(new Event('ivry-design-ready'));
