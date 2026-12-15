@@ -71,7 +71,7 @@ Licence: the model is Renderpeople content. Check their licence terms before pub
 - **Contact:** she is stopped by walls, doors and furniture and slides along them; below hip height (sofas, tables, chairs) a body squeezes 7 cm closer, as one turns sideways to pass. Standing up steps onto the nearest spot where the body fits, and a body caught in a gap it cannot fit (for example after furniture is moved onto it) is moved to the nearest free spot; she steps up onto low things such as the shower tray. The camera comes closer rather than pass through a wall. Contact is rebuilt from the model, so moved or copied furniture counts.
 - **POV** or **V** switches to eye level. Drag to look up, down or around. Walking, sitting, switching people and interacting work in either view. Walls remain full height in POV. Press V again for the shoulder camera.
 - **Third person** follows the person over one shoulder. The camera moves closer when a wall blocks the view. In tight spaces, a wall lowers when it obstructs both the head and torso or covers one of them for at least 110 ms. It stays down for 260 ms after the view clears. Open doorways and passing hands or feet do not trigger a cutaway.
-- From inside the apartment, the windows look out onto the introduction’s schematic neighbourhood. Its building positions and heights are approximate.
+- Choose **Camera → Part-Dieu · living room** for a zoomed southeast view from the window. Move between windows in POV to see how nearby buildings occlude the towers.
 
 - **Actions:** open and close the room doors, the front door, the fridge (the tall kitchen column next to the worktop, with a freezer above), the two pantry columns, the oven and the washing-machine cupboard; extend or close the dining table; sit on chairs, stools, sofas, armchairs, beds and the toilet, and stand up again by walking away.
 - **The figure** is one jointed rig (`dist/character-model.js`): it walks, runs, idles and sits on seats of different heights. Contact maths is in `dist/play-physics.js`.
@@ -100,11 +100,21 @@ As on the architect's view from above: the corridor walls and its doors are deep
 
 Room names and areas are hidden by default. Switch them on under **Display → Room names & areas**, or press **L**. The choice is remembered on the device.
 
+### Lyon through the windows
+
+Interior views use 184 nearby building footprints, a terrain grid and aerial imagery. A cylindrical panorama covers roughly 125 m to 4.95 km. Le Crayon, Incity, Oxygène, Silex² and To-Lyon have separate 3D models. Their angular sizes and positions follow the viewpoint. Some overlap or disappear behind the building across the street. The introductory animation retains its own schematic city.
+
+The model assumes a floor altitude of 256.054 m based on local ground elevation and the existing second-floor height. The surveyed corner anchors the street façade. Roof shapes, window patterns and night lighting are illustrative. Nearby blocks cast shadows indoors and the distant horizon attenuates low sunlight. This is a reconstructed view, not a photograph or a certified sunlight study.
+
+Data © IGN, France, [Licence Ouverte 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/). Sources accessed via [Géoplateforme](https://cartes.gouv.fr/) in December 2026 include BD TOPO buildings, BD ORTHO imagery, RGE ALTI terrain, LiDAR HD surface heights and the high-resolution digital surface model. Acquisition dates vary. Tower offsets in `dist/part-dieu.js` are estimates from IGN footprints and surface peaks.
+
+The generated `dist/lyon-data.js` is bundled for offline use. To refresh it, run `python3 scripts/lyon.py /tmp/lyon-cache` with NumPy and Pillow installed, then `npm run build`. Use a fresh cache to download newer data. Recheck the corner and tower locations if the source changes.
+
 ### Light and rendering
 
 The sun stands where it really is over the building. **Light** follows the current date and time in Lyon by default (**Now**), or shows any moment you choose: a time slider, a date field with solstice and equinox shortcuts, and Morning, Midday, Golden hour and Evening, which are worked out from that day's sunrise and sunset. The menu states sunrise, sunset and where the sun is. Daylight enters through the real window openings; after sunset the sky darkens and the pendants and floor lamp come on.
 
-The sun is worked out for the apartment's own coordinates, set as `SITE` in `dist/building-intro.js`. The street façade is taken to face 172° (just east of due south), read from the building on the map; **Light → Orientation** adjusts it, and the camera ball's compass follows. `?date=2026-06-21&time=15:30` in the address pins a moment.
+The sun is worked out for the apartment's own coordinates, set as `SITE` in `dist/building-intro.js`. The street façade is taken to face 182° (slightly west of south), estimated from the IGN footprint. **Light → Orientation** adjusts it, and the camera ball's compass follows. `?date=2026-06-21&time=15:30` in the address pins a moment.
 
 **Realistic** rendering adds ambient occlusion, finer shadows and multisampling; **Fast** is lighter and is the default on touch devices. If frames stay slow the app first skips occlusion while moving, then switches to Fast. `?quality=high|standard` forces a setting.
 

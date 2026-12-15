@@ -1,10 +1,11 @@
+import {skylineLight} from './city.js?v=9271a864ae25';
 import * as THREE from 'three';
 import {RoomEnvironment} from './vendor/addons/RoomEnvironment.js';
 import {EffectComposer} from './vendor/addons/EffectComposer.js';
 import {Pass} from './vendor/addons/Pass.js';
 import {GTAOPass} from './vendor/addons/GTAOPass.js';
 import {OutputPass} from './vendor/addons/OutputPass.js';
-import {createSky} from './textures.js?v=f8c502083bfb';
+import {createSky} from './textures.js?v=9271a864ae25';
 
 
 class ScenePass extends Pass{
@@ -69,11 +70,25 @@ const sunDirection=new THREE.Vector3(0,1,0),white=[1,1,1],mix=(a,b,t)=>a.map((v,
 scene.fog=new THREE.FogExp2(0xffffff,0);
 // The shadow map normally hugs the apartment. Wide views spread it over the block.
 let scope=12.5;
-function placeSun(){sun.position.copy(centre).addScaledVector(sunDirection,scope*2+10);}
+let indoors=false,currentLight;
+function placeSun(){
+ // Extend shadow depth toward the city without wasting resolution across the room.
+ sun.position.copy(centre).addScaledVector(sunDirection,indoors?165:scope*2+10);
+ sun.shadow.camera.far=indoors?205:scope*4+60;
+ sun.shadow.camera.updateProjectionMatrix();
+ sun.shadow.bias=indoors?-.00012:-.0005;
+ if(currentLight)sun.intensity=currentLight.sunPower*(indoors&&!currentLight.night?skylineLight(currentLight.sunDirection):1);
+}
+function setInterior(value){
+ if(indoors===value)return;
+ indoors=value;
+ placeSun();
+ renderer.shadowMap.needsUpdate=true;
+}
 function setScope(half=12.5){if(Math.abs(half-scope)<.01)return;scope=half;const frustum=sun.shadow.camera;frustum.left=frustum.bottom=-half;frustum.right=frustum.top=half;frustum.far=half*4+60;frustum.updateProjectionMatrix();sun.shadow.normalBias=.022*Math.max(1,half/16);placeSun();renderer.shadowMap.needsUpdate=true;}
 function setDaylight(light){
-sunDirection.set(...light.sunDirection).normalize();placeSun();
-sun.color.setRGB(...light.sunColor);sun.intensity=light.sunPower;
+currentLight=light;sunDirection.set(...light.sunDirection).normalize();placeSun();
+sun.color.setRGB(...light.sunColor);
 hemisphere.color.setRGB(...mix(light.skyTop,white,.5));hemisphere.groundColor.setRGB(...mix(light.skyHorizon,[.72,.69,.62],.7));hemisphere.intensity=.5*light.ambient;
 scene.environmentIntensity=.55*light.ambient;
 // The studio floor keeps a warm neutral tone and only dims with the daylight.
@@ -82,7 +97,7 @@ sky.update(light.skyTop,light.skyHorizon,groundTone);flatBackground.setRGB(...gr
 ground.material.opacity=.08+.16*Math.min(1,light.sunPower/3);
 renderer.toneMappingExposure=light.exposure;renderer.shadowMap.needsUpdate=true;
 }
-return {render,setSize,setQuality,setDaylight,setScope,sun,ground,get quality(){return quality;}};
+return {render,setSize,setQuality,setDaylight,setScope,setInterior,sun,ground,get quality(){return quality;}};
 }
 
 // One batch of soft contact shadows for the floor and thin rugs. Kept outside

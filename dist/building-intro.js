@@ -1,11 +1,11 @@
 import * as THREE from './vendor/three.module.js';
-import {boxProject,cloneProjected} from './surface-materials.js?v=f8c502083bfb';
-import {casementBars} from './window-pattern.js?v=f8c502083bfb';
+import {boxProject,cloneProjected} from './surface-materials.js?v=9271a864ae25';
+import {casementBars} from './window-pattern.js?v=9271a864ae25';
 
 // The apartment in its building: a corner block on the slopes of the Croix-Rousse,
 // second floor, long façade to the south and one window round the corner to the east.
 // The coordinates are the apartment's own, as given by its owner; they steer the sun.
-export const SITE={latitude:45.77717,longitude:4.83703,facadeBearing:172,storey:4.3,level:2,levels:5,depth:23.1};
+export const SITE={latitude:45.77717,longitude:4.83703,facadeBearing:182,storey:4.3,level:2,levels:5,depth:23.1};
 const STOREY=SITE.storey,STREET=-(SITE.level*STOREY+.254);
 
 // ---------- Timeline (pure): fly in, point out the apartment, pull the building apart.
@@ -186,18 +186,27 @@ function dispose(){group.traverse(object=>{object.geometry?.dispose();for(const 
 apply(introStage(0));
 // How far the apartment's own ceilings rise with the floors above, and when they go.
 const ceilingLift=stage=>2.7*stage.split+44*stage.clear*stage.clear;
-// Reuse the surrounding streets through the apartment windows, without the
-// introduction's duplicate shell. Only nearby blocks need to be drawn indoors.
-function interior(inside,night){
- if(hero.visible===inside){
-  hero.visible=!inside;
-  apply(introStage(0),0,night);
-  for(const piece of pieces){
-   piece.visible=!inside||piece.position.length()<75;
-   piece.traverse(mesh=>{if(mesh.isMesh)mesh.castShadow=!inside;});
-  }
- }
- for(const material of glowing)material.emissiveIntensity=night*1.1;
+return {group,apply,dispose,ceilingLift,street:STREET};
 }
-return {group,apply,dispose,ceilingLift,street:STREET,interior};
+
+// Reuse the introduction's painted casements with a less repetitive pattern.
+export function cityMaterials(){
+ const random=makeRandom(4173);
+ return [false,true].map(tall=>{
+  const h=tall?2.85:STOREY,w=2.7,pair=canvasPair(w*5,h*5);
+  paintWall(pair,'#ffffff');
+  for(let row=0;row<5;row++)for(let col=0;col<5;col++){
+   const x=col*w,y=row*h;
+   if(tall){
+    for(const offset of [.23,1.52])paintWindow(pair,x+offset,y+.78,.94,1.58,{random,rail:false});
+   }else paintWindow(pair,x+.69,y+.53,1.32,3.05,{random});
+  }
+  const {map,glow}=finish(pair);
+  for(const tex of [map,glow]){
+   tex.wrapS=tex.wrapT=THREE.RepeatWrapping;
+   tex.repeat.set(.2,.2);
+  }
+  return new THREE.MeshStandardMaterial({map,emissiveMap:glow,emissive:0xffffff,
+   vertexColors:true,roughness:.93,side:THREE.DoubleSide});
+ });
 }

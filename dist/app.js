@@ -1,19 +1,21 @@
-import {createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=f8c502083bfb';
-import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=f8c502083bfb';
-import {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,reachInside,distanceToSegment,wallSightBoxes,sightLevel,needsClearance,limitBoom} from './play-physics.js?v=f8c502083bfb';
-import {createScannedPerson} from './scanned-person.js?v=f8c502083bfb';
+import {createCity} from './city.js?v=9271a864ae25';
+import {cityMaterials} from './building-intro.js?v=9271a864ae25';
+import {createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=9271a864ae25';
+import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=9271a864ae25';
+import {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,reachInside,distanceToSegment,wallSightBoxes,sightLevel,needsClearance,limitBoom} from './play-physics.js?v=9271a864ae25';
+import {createScannedPerson} from './scanned-person.js?v=9271a864ae25';
 import {GLTFLoader} from './vendor/addons/GLTFLoader.js';
-import {nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=f8c502083bfb';
-import {configureTiles,boxProject} from './surface-materials.js?v=f8c502083bfb';
-import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=f8c502083bfb';
-import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=f8c502083bfb';
-import {createPipeline,createContactShadows} from './render-pipeline.js?v=f8c502083bfb';
-import {daylightFor,formatTime,compassPoint} from './daylight.js?v=f8c502083bfb';
-import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=f8c502083bfb';
-import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=f8c502083bfb';
-import {createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=f8c502083bfb';
-import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=f8c502083bfb';
-import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=f8c502083bfb';
+import {nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=9271a864ae25';
+import {configureTiles,boxProject} from './surface-materials.js?v=9271a864ae25';
+import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=9271a864ae25';
+import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=9271a864ae25';
+import {createPipeline,createContactShadows} from './render-pipeline.js?v=9271a864ae25';
+import {daylightFor,formatTime,compassPoint} from './daylight.js?v=9271a864ae25';
+import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=9271a864ae25';
+import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=9271a864ae25';
+import {createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=9271a864ae25';
+import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=9271a864ae25';
+import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=9271a864ae25';
 import * as THREE from 'three';
 import {OrbitControls} from './vendor/OrbitControls.js';
 const $=id=>document.getElementById(id), wrap=$('canvas-wrap'),query=new URLSearchParams(location.search);
@@ -565,11 +567,11 @@ setInterval(()=>{if(view.live&&!document.hidden)applyDaylight();},60000);documen
 
 let activeView='overview',transition=null,spin=null;// Room shortcuts orbit each room from the south-east, like the overview, but close up.
 const rooms=[['kitchen','Kitchen',12.4,2.0,6.5],['living','Living room',11.0,7.0,8.5],['dining','Dining table',12.6,5.8,6],['entry','Entry & bathroom',9.3,1.9,6],['bedroom-1','Bedroom 1',1.5,7.4,7],['bedroom-2','Bedroom 2',4.25,7.5,6.5],['office','Office',7.15,7.5,6.5],['shower','Shower room',3.1,4.35,5]],roomDirection=new THREE.Vector3(12,16,16.8).normalize();
-const presets={...Object.fromEntries(rooms.map(([id,,x,z,d])=>['room-'+id,{p:new THREE.Vector3(x,.8,z).addScaledVector(roomDirection,d).toArray(),t:[x,.8,z]}])),bathroom:{p:[7.0,7.8,5.2],t:[9.45,.6,1.15]},overview:{p:[19,16,21],t:[7,0,4.2]},living:{p:[20,12,17],t:[11.1,1,4.3]},inside:{p:[11.15,1.65,8.1],t:[11.4,1.8,.7]},plan:{p:[7,24,4.34],t:[7,0,4.3]}};
+const presets={...Object.fromEntries(rooms.map(([id,,x,z,d])=>['room-'+id,{p:new THREE.Vector3(x,.8,z).addScaledVector(roomDirection,d).toArray(),t:[x,.8,z]}])),bathroom:{p:[7.0,7.8,5.2],t:[9.45,.6,1.15]},overview:{p:[19,16,21],t:[7,0,4.2]},living:{p:[20,12,17],t:[11.1,1,4.3]},inside:{p:[11.15,1.65,8.1],t:[11.4,1.8,.7]},skyline:{p:[8.84,1.62,8.48],t:[10.48,1.62,10.48]},plan:{p:[7,24,4.34],t:[7,0,4.3]}};
 for(const [id,name] of rooms){const item=document.createElement('button');item.className='menu-item';item.dataset.view='room-'+id;const text=document.createElement('span');text.textContent=name;item.append(text);$('room-list').append(item);}
 const viewFit=()=>{const rect=wrap.getBoundingClientRect();return Math.max(1,1.25/(rect.width/Math.max(1,rect.height)));};
 // A preset's camera position and target, pulled back on narrow screens so the model fits.
-function presetPose(name){const source=presets[name],fit=name==='inside'||name==='plan'?1:viewFit();return {p:source.p.map((v,i)=>source.t[i]+(v-source.t[i])*fit),t:[...source.t]};}
+function presetPose(name){const source=presets[name],fit=name==='inside'||name==='plan'||name==='skyline'?1:viewFit();return {p:source.p.map((v,i)=>source.t[i]+(v-source.t[i])*fit),t:[...source.t]};}
 function markView(name){
  const plan=name==='plan';
  controls.enableRotate=!plan;
@@ -587,7 +589,8 @@ function markView(name){
  });
 }
 let inspectRestore=null;
-function setView(name,instant=false){if(walkthrough?.active)walkthrough.exit(false);if(play.active)stopPlay(false);if(inspectRestore&&name!=='bathroom'){const [wallMode,ceilingMode]=inspectRestore;inspectRestore=null;choose('wall-mode',wallMode);choose('ceiling-mode',ceilingMode);}const previous=camera;camera=name==='plan'?orthographic:perspective;if(camera!==previous){camera.position.copy(previous.position);controls.object=camera;}activeView=name;spin=null;$('viewport').classList.toggle('interior',name==='inside');if(camera.isPerspectiveCamera)camera.fov=name==='inside'?62:40;camera.zoom=1;camera.updateProjectionMatrix();const p=presetPose(name);markView(name);if(instant){camera.position.fromArray(p.p);controls.target.fromArray(p.t);controls.update()}else transition={from:camera.position.clone(),to:new THREE.Vector3(...p.p),ft:controls.target.clone(),tt:new THREE.Vector3(...p.t),start:performance.now()};invalidate(false);}
+function setView(name,instant=false){if(walkthrough?.active)walkthrough.exit(false);if(play.active)stopPlay(false);if(inspectRestore&&name!=='bathroom'){const [wallMode,ceilingMode]=inspectRestore;inspectRestore=null;choose('wall-mode',wallMode);choose('ceiling-mode',ceilingMode);}const previous=camera;camera=name==='plan'?orthographic:perspective;if(camera!==previous){camera.position.copy(previous.position);controls.object=camera;}activeView=name;spin=null;$('viewport').classList.toggle('interior',name==='inside');controls.maxPolarAngle=Math.PI*(name==='skyline' ? .55 : .49);
+if(camera.isPerspectiveCamera)camera.fov=name==='skyline'?15:name==='inside'?62:40;camera.zoom=1;camera.updateProjectionMatrix();const p=presetPose(name);markView(name);if(instant){camera.position.fromArray(p.p);controls.target.fromArray(p.t);controls.update()}else transition={from:camera.position.clone(),to:new THREE.Vector3(...p.p),ft:controls.target.clone(),tt:new THREE.Vector3(...p.t),start:performance.now()};invalidate(false);}
 setView('overview',true);controls.addEventListener('start',()=>{transition=null;spin=null;});
 document.addEventListener('click',event=>{const item=event.target.closest('[data-view]');if(item){setView(item.dataset.view);closeMenus();}const label=event.target.closest('.room-label[data-room]');if(label)setView('room-'+label.dataset.room);});
 // Keep the orbit centre over the apartment so panning can never lose the model.
@@ -1272,7 +1275,7 @@ const turn=Math.atan2(Math.sin(theta-current.theta),Math.cos(theta-current.theta
 });
 
 // ---------- Introduction: the neighbourhood, the building, then only the apartment.
-let building=null,intro=null;
+let building=null,intro=null,city=null;
 const introPose=seconds=>{const overview=presetPose('overview');return introCamera(seconds,{position:overview.p,target:overview.t},viewFit());};
 function ensureBuilding(){
 if(!building){building=createBuildingIntro({south:facadeWindows.map(w=>({at:w.at,width:w.width,sill:w.sill,height:w.height})),east:{at:Z(1049)+.43-kitchenWindow.at-kitchenWindow.width,width:kitchenWindow.width,sill:kitchenWindow.sill,height:kitchenWindow.height}});scene.add(building.group);}
@@ -1282,17 +1285,26 @@ function windowView(){
  const {x,y,z}=camera.position;
  const inside=camera.isPerspectiveCamera&&y<mainH&&x>=0&&x<eastFace(z)&&z>=0&&z<=Z(1049);
  if(inside){
-  ensureBuilding();
-  building.interior(true,daylight.lamps);
+  if(!city){
+   city=createCity(cityMaterials(),invalidate);
+   scene.add(city.group);
+   shadowsDirty=true;
+  }
+  city.update(camera,daylight);
  }
- if(building)building.group.visible=inside;
- scene.fog.density=inside ? .014 : 0;
+ if(city&&city.group.visible!==inside){
+  city.group.visible=inside;
+  shadowsDirty=true;
+ }
+ pipeline.setInterior(inside);
+ scene.fog.density=inside ? .0045 : 0;
  pipeline.ground.visible=!inside;
 }
 function startIntro(){
 if(intro)return;setEditing(false);if(walkthrough?.active)walkthrough.exit(false);if(play.active)stopPlay(false);selectFurniture(null);clearSurfaceSelection();closeMenus();setView('overview',true);
 ensureBuilding();
-building.interior(false,daylight.lamps);
+if(city)city.group.visible=false;
+pipeline.setInterior(false);
 building.group.visible=true;controls.enabled=false;transition=null;spin=null;perspective.near=1;perspective.far=1600;perspective.updateProjectionMatrix();pipeline.ground.visible=false;
 document.body.classList.add('intro-playing');$('intro').hidden=false;intro={start:performance.now(),stage:introStage(0)};stepIntro(intro.start);
 }
