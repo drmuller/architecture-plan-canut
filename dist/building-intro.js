@@ -1,6 +1,6 @@
 import * as THREE from './vendor/three.module.js';
-import {boxProject,cloneProjected} from './surface-materials.js?v=baee9432898b';
-import {casementBars} from './window-pattern.js?v=baee9432898b';
+import {boxProject,cloneProjected} from './surface-materials.js?v=be33eae0fd05';
+import {casementBars} from './window-pattern.js?v=be33eae0fd05';
 
 // The apartment in its building: a corner block on the slopes of the Croix-Rousse,
 // second floor, long façade to the south and one window round the corner to the east.

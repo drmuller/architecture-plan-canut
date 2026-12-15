@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import {boxProject,cloneProjected} from './surface-materials.js?v=baee9432898b';
+import {boxProject,cloneProjected} from './surface-materials.js?v=be33eae0fd05';
 
 // Dimensions are metres. Bevels stay within the specified furniture envelope.
 export function softBoxGeometry(w,h,d,r=.03){
@@ -473,7 +473,42 @@ export function furnitureBuilder(materials){
   for(const x of [-.3505,.3505])for(let row=0;row<3;row++)soft(g,x,.056+row*.226,.241,.695,.214,.018,oak,'timber',.003);
   return g;
  }
- return {cot,birds,storklinta,carmo,togo,beads,lacquerWardrobe,woodWardrobe,sofa,loungeSofa,foldingArmchair,tableLamp,sideTableWithLamp,chair,armDiningChair,bed,table,extendingTable,glassCoffeeTable,wardrobe,stool,rug,plant,floorLamp,pendant,vase,books,bowl};
+
+ // Sklum Patraix pendant: a flattened linen lantern on an iron frame with wheat-coloured
+ // ribs. Hangs from the origin; `drop` is the cord length down to the lantern's top.
+ function lantern(drop,radius=.35,height=.28){
+  const g=new THREE.Group(),linen=materials.opal||materials.linen||materials.wood,rib=new THREE.MeshStandardMaterial({color:'#c9a878',roughness:.7}),cord=new THREE.MeshStandardMaterial({color:'#f2efe8',roughness:.6});
+  mesh(g,new THREE.CylinderGeometry(.045,.045,.025,20),cord,[0,-.0125,0],null);
+  mesh(g,new THREE.CylinderGeometry(.003,.003,drop,8),cord,[0,-drop/2,0],null);
+  const y=-drop-height/2,shade=mesh(g,new THREE.SphereGeometry(radius,40,20),linen,[0,y,0],null);
+  shade.scale.y=height/2/radius;shade.castShadow=false;shade.userData.bulb=true;
+  const band=mesh(g,new THREE.TorusGeometry(radius+.002,.006,8,64),rib,[0,y,0],null);band.rotation.x=Math.PI/2;
+  for(let i=0;i<3;i++){const hoop=mesh(g,new THREE.TorusGeometry(radius+.002,.005,8,64),rib,[0,y,0],null);hoop.scale.y=height/2/radius;hoop.rotation.y=i*Math.PI/3;}
+  return g;
+ }
+ // Robin Rania wall lamp: a white fabric cylinder, 18 cm across and 25 cm high, standing
+ // off the wall on a short arm. The origin is on the wall at the shade's mid height; +x points into the room.
+ function wallLamp(){
+  const g=new THREE.Group(),fabric=materials.opal||materials.linen||materials.wood,metal=new THREE.MeshStandardMaterial({color:'#f0ede6',roughness:.5});
+  const shade=mesh(g,new THREE.CylinderGeometry(.09,.09,.25,32,1,true),fabric,[.09,0,0],null);shade.castShadow=false;shade.userData.bulb=true;
+  mesh(g,new THREE.BoxGeometry(.012,.10,.06),metal,[.006,-.02,0],null);
+  mesh(g,new THREE.BoxGeometry(.08,.012,.012),metal,[.045,-.06,0],null);
+  for(const y of [-.035,.04]){const hoop=mesh(g,new THREE.TorusGeometry(.0905,.0015,6,40),metal,[.09,y,0],null);hoop.rotation.x=Math.PI/2;}
+  return g;
+ }
+ // One curtain panel drawn open: `width` is the gathered stack, hanging in folds from `top`
+ // down to `bottom`. The origin is on the floor under the middle of the stack.
+ function curtain(width,top,bottom,{fold=.12,depth=.045,colour='#d9ccb4',opacity=1}={}){
+  const g=new THREE.Group(),folds=Math.max(2,Math.round(width/fold)),cloth=cloneProjected(materials.linen||materials.wood);
+  cloth.color.set(colour);cloth.side=THREE.DoubleSide;
+  if(opacity<1){cloth.transparent=true;cloth.opacity=opacity;}
+  const geo=new THREE.PlaneGeometry(width,top-bottom,folds*8,1),pos=geo.attributes.position;
+  for(let i=0;i<pos.count;i++)pos.setZ(i,depth*Math.sin((pos.getX(i)/width+.5)*folds*Math.PI*2));
+  geo.computeVertexNormals();
+  mesh(g,geo,cloth,[0,(top+bottom)/2,0],null);
+  return g;
+ }
+ return {lantern,wallLamp,curtain,cot,birds,storklinta,carmo,togo,beads,lacquerWardrobe,woodWardrobe,sofa,loungeSofa,foldingArmchair,tableLamp,sideTableWithLamp,chair,armDiningChair,bed,table,extendingTable,glassCoffeeTable,wardrobe,stool,rug,plant,floorLamp,pendant,vase,books,bowl};
 }
 // Each editable part gets private material instances; adjacent chairs never share tint.
 export function isolateFurnitureMaterials(object){const clones=new Map(),parts={};object.traverse(mesh=>{const part=mesh.userData.furniturePart;if(!mesh.isMesh||!part)return;const key=part+':'+mesh.material.uuid;if(!clones.has(key)){const m=cloneProjected(mesh.material);clones.set(key,m);(parts[part]??=[]).push({material:m,original:m.color.clone()});}mesh.material=clones.get(key);});return parts;}

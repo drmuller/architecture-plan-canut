@@ -235,6 +235,15 @@ Three counter stools stand on the living-room side of the kitchen peninsula, who
 
 `npm test` covers the geometry, the design format and sharing, the walkthrough, and the pure logic of the section cut, the camera ball, the sun and daylight model, the introduction's timeline and the scale figure.
 
+### Curtains and lights
+
+These are fixed to their walls or ceiling rather than listed in the furniture library. Curtains and wall lamps show with the furniture and step aside when their wall is cut away; the pendants show with the ceiling. All are drawn open or lit from the products' published figures.
+
+- **Living room curtains:** [Bonsoirs Médina, Naturel](https://www.bonsoirs.com/fr-fr/products/rideau-medina-occultant-a-oeillets-bijou-naturel?size=140x260), blackout pans of 140 × 260 on eyelets, one each side of both street windows on a dark rod 6 cm above the window head. With the head at 2.90 m, a 260 cm drop ends about 37 cm above the floor.
+- **Living room lights:** the [Sklum Patraix pair](https://www.sklum.com/fr/acheter-suspension/210491-lot-de-2-plafonniers-en-lin-patraix.html) of linen lanterns replaces the three dome pendants over the sofas. The page gives no dimensions; the lanterns are drawn 70 cm across and 28 cm high, after the name of its data sheet, with their undersides 2.10 m up.
+- **Bedroom 1 curtain:** [Heytens Roma](https://www.heytens.com/fr/products/rideau-roma), a made-to-measure linen-look sheer in the Lin colour, floor length on a white track, one panel each side of the window. The track is at 2.98 m; Heytens lists a maximum height of 278 cm.
+- **Bedroom 1 wall lamps:** the [Robin Rania pair](https://www.nedgis.com/products/lot-de-2-appliques-murales-rania-blanc-o18cm-h25cm-robin) (Ø 18 × 25 cm, white fabric) on the wall behind the bed, one over each pillow, centred 1.50 m up. They light up in the evening.
+
 ### Additional furniture references
 
 The first six catalog pieces use the linked configurations. Dimensions are width × depth × height in centimetres. The models are approximations built for layout planning.

@@ -57,3 +57,15 @@ test('Product envelopes, floor contact, Carmo arm and feet, and seat heights in 
   }
  }
 });
+
+test('Fixed fittings: Patraix lantern, Rania wall lamp and curtain panels in metres',()=>{
+ const builder=furnitureBuilder({wood:new THREE.MeshStandardMaterial()});
+ const size=object=>new THREE.Box3().setFromObject(object);
+ const near=(a,b,slack=.012)=>assert.ok(Math.abs(a-b)<slack,a+' vs '+b);
+ const lantern=size(builder.lantern(1.62));
+ near(lantern.max.x-lantern.min.x,.70);near(lantern.min.y,-1.90);near(lantern.max.y,0);
+ const lamp=size(builder.wallLamp());
+ near(lamp.min.x,0);near(lamp.max.x,.18);near(lamp.max.y-lamp.min.y,.25);near(lamp.max.z-lamp.min.z,.18);
+ const pan=size(builder.curtain(.38,3.00,.40));
+ near(pan.max.x-pan.min.x,.38);near(pan.max.y-pan.min.y,2.60,.0001);near(pan.min.y,.40,.0001);
+});

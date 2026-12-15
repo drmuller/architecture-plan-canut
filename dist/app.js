@@ -1,24 +1,24 @@
-import {dressBookcase} from './shelf-details.js?v=baee9432898b';
-import {paxBuilder,paxFrames,paxFinishes,paxDoors,narrowFronts,defaultPax,quarterFront} from './pax.js?v=baee9432898b';
-import {library,registerLibrary,fitsFloor,measureFloor} from './furnish.js?v=baee9432898b';
-import {createCity} from './city.js?v=baee9432898b';
-import {cityMaterials} from './building-intro.js?v=baee9432898b';
-import {diningChairPlaces,tidyDiningLayout,createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=baee9432898b';
-import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=baee9432898b';
-import {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,reachInside,distanceToSegment,wallSightBoxes,sightLevel,needsClearance,limitBoom,turnPlayCamera,gameStick,walkVector,actionScore} from './play-physics.js?v=baee9432898b';
-import {createScannedPerson} from './scanned-person.js?v=baee9432898b';
+import {dressBookcase} from './shelf-details.js?v=be33eae0fd05';
+import {paxBuilder,paxFrames,paxFinishes,paxDoors,narrowFronts,defaultPax,quarterFront} from './pax.js?v=be33eae0fd05';
+import {library,registerLibrary,fitsFloor,measureFloor} from './furnish.js?v=be33eae0fd05';
+import {createCity} from './city.js?v=be33eae0fd05';
+import {cityMaterials} from './building-intro.js?v=be33eae0fd05';
+import {diningChairPlaces,tidyDiningLayout,createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=be33eae0fd05';
+import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=be33eae0fd05';
+import {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,reachInside,distanceToSegment,wallSightBoxes,sightLevel,needsClearance,limitBoom,turnPlayCamera,gameStick,walkVector,actionScore} from './play-physics.js?v=be33eae0fd05';
+import {createScannedPerson} from './scanned-person.js?v=be33eae0fd05';
 import {GLTFLoader} from './vendor/addons/GLTFLoader.js';
-import {paintTargets,nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=baee9432898b';
-import {configureTiles,boxProject} from './surface-materials.js?v=baee9432898b';
-import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=baee9432898b';
-import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=baee9432898b';
-import {createPipeline,createContactShadows} from './render-pipeline.js?v=baee9432898b';
-import {daylightFor,formatTime,compassPoint} from './daylight.js?v=baee9432898b';
-import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=baee9432898b';
-import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=baee9432898b';
-import {createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=baee9432898b';
-import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=baee9432898b';
-import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=baee9432898b';
+import {paintTargets,nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=be33eae0fd05';
+import {configureTiles,boxProject} from './surface-materials.js?v=be33eae0fd05';
+import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=be33eae0fd05';
+import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=be33eae0fd05';
+import {createPipeline,createContactShadows} from './render-pipeline.js?v=be33eae0fd05';
+import {daylightFor,formatTime,compassPoint} from './daylight.js?v=be33eae0fd05';
+import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=be33eae0fd05';
+import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=be33eae0fd05';
+import {createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=be33eae0fd05';
+import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=be33eae0fd05';
+import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=be33eae0fd05';
 import * as THREE from 'three';
 import {OrbitControls} from './vendor/OrbitControls.js';
 const $=id=>document.getElementById(id), wrap=$('canvas-wrap'),query=new URLSearchParams(location.search);
@@ -226,7 +226,7 @@ result=wall(start,end,t,h,openings,out,[edge,edge,edge,edge,faces[0],faces[1]],l
 return result;
 }
 // Exterior: real window gaps, thick masonry and a slightly tapered east wall.
-w(151,Zi(sde.shower),151,1049,.43,4,[],[-1,0],mats.walls,false,[sde.shower-sde.back,0]);
+w(151,Zi(sde.shower),151,1049,.43,4,[],[-1,0],mats.walls,false,[sde.shower-sde.back,0]);const westWall=walls[walls.length-1];
 // The shower room's north side is solid masonry stepped as on the plan; each step is one block.
 for(const [x0,x1,face] of sde.steps)w(Xi(x0),Zi(sde[face]),Xi(x1),Zi(sde[face]),sde[face]-sde.back,4,[],[0,-1],mats.walls,false,[0,0]);
 // Beside the front door the corner of the wall is cut off (a 22 cm chamfer) from the floor
@@ -238,7 +238,7 @@ w(566,600,Xi(cornerCut.x-cornerCut.depth),600,.20,4,[],[0,-1]);w(827,Zi(cornerCu
 // kitchen window, of the same design, starting above the worktop.
 const kitchenWindow={at:.48,width:1.7,sill:KITCHEN_SILL,height:WINDOW_HEAD-KITCHEN_SILL,window:true};
 w(1413,271,1386,1049,.43,4,[kitchenWindow],[1,0],mats.walls,false,[0,0]);
-const facadeWindows=[[172,327],[466,575],[676,786],[930,1080],[1178,1332]].map(([a,b])=>({at:X(a),width:X(b)-X(a),sill:WINDOW_SILL,height:WINDOW_HEAD-WINDOW_SILL,window:true}));w(151,1049,1386,1049,.43,4,facadeWindows,[0,1],mats.walls,false,[.43,.43]);
+const facadeWindows=[[172,327],[466,575],[676,786],[930,1080],[1178,1332]].map(([a,b])=>({at:X(a),width:X(b)-X(a),sill:WINDOW_SILL,height:WINDOW_HEAD-WINDOW_SILL,window:true}));w(151,1049,1386,1049,.43,4,facadeWindows,[0,1],mats.walls,false,[.43,.43]);const facadeWall=walls[walls.length-1];
 // Bedroom partitions, corridor doors and the red entry / bathroom box.
 w(420.5,710,420.5,1049,.10);w(669.5,710,669.5,1049,.10);w(927.5,710,927.5,1049,.10);
 const WARDROBE_H=2.60;
@@ -316,7 +316,10 @@ box(beam,X(1148),mainH-.4,Z(1049)/2,.30,.4,Z(1049),mats.mainbeam);
 // The lights sit in their own group so they stay on when the ceiling is hidden from above.
 const hang=(x,z,height,ceiling,radius)=>{const p=detailedFurniture.pendant(ceiling-height,radius);p.position.set(x,ceiling,z);lamps.add(p);};
 const glowAt=(x,y,z,power,reach=7)=>{const light=new THREE.PointLight('#ffe0b8',0,reach,1.7);light.position.set(x,y,z);light.userData.power=power;light.visible=false;lampGlow.add(light);lampLights.push(light);};
-for(const dz of [-.72,0,.72])hang(12.63,Z(793)+dz,1.62,mainH,.15);glowAt(12.63,1.5,Z(793),4.5);
+// Living room: the pair of Patraix linen lanterns (about 70 cm across), their undersides 2.10 m up.
+for(const dz of [-.55,.55]){const p=detailedFurniture.lantern(mainH-2.38);p.position.set(12.63,mainH,Z(793)+dz);lamps.add(p);}glowAt(12.63,2.0,Z(793),4.5);
+// Bedroom 1: the two Rania wall lamps above the ledge share one light.
+glowAt(.45,1.55,Z(912),2.4,5);
 for(const dx of [-.45,.45])hang(kitchen.peninsula.x+dx,kitchen.peninsula.z,1.72,mainH,.12);glowAt(kitchen.peninsula.x,1.6,kitchen.peninsula.z,3);
 for(const [x,z] of [[1.47,7],[4.3,7],[7.15,7]]){hang(x,z,2.45,mainH-.20,.2);glowAt(x,2.3,z,3.6);}
 glowAt(5.2,3.3,4.3,3.2);glowAt(9.75,boxH-.25,2.1,3,6);glowAt(3.1,3.2,4.4,2.2,5);
@@ -453,6 +456,23 @@ piece(()=>detailedFurniture.rug(1.5,2.2),2.75,Z(912),0,'rug-bedroom','Bedroom 1 
 piece(()=>detailedFurniture.birds(),4.29,7.10,0,'rug-birds','Bedroom 2 · bird rug');
 piece(()=>detailedFurniture.cot(),5.38,7.20,0,'cot-mokee','Bedroom 2 · cot');
 piece(()=>detailedFurniture.storklinta(),3.275,7.00,Math.PI/2,'chest-storklinta','Bedroom 2 · chest of drawers');
+// Curtains and wall lamps are fixed to their walls: they show with the furniture and step
+// aside with the wall when it is cut away for the camera.
+const wallFixtures=[];
+function fixture(object,wall,x,y,z,rotation=0){object.position.set(x,y,z);object.rotation.y=rotation;furn.add(object);wallFixtures.push({object,wall});return object;}
+{const face=Z(1049),rodMetal=new THREE.MeshStandardMaterial({color:'#2b2a27',roughness:.45,metalness:.5}),track=new THREE.MeshStandardMaterial({color:'#f3f1ec',roughness:.6});
+// Living room: Bonsoirs Médina blackout pans, 140 x 260 cm, on eyelets, one each side of
+// both windows. The rod sits just above the window head, so a 260 cm drop ends 37 cm above the floor.
+for(const win of facadeWindows.slice(3)){const z=face-.22,top=WINDOW_HEAD+.10,rod=new THREE.Mesh(new THREE.CylinderGeometry(.015,.015,win.width+.30,12),rodMetal);rod.rotation.z=Math.PI/2;rod.castShadow=true;
+fixture(rod,facadeWall,win.at+win.width/2,top-.04,z);
+for(const end of [win.at-.15,win.at+win.width+.15]){const knob=new THREE.Mesh(new THREE.SphereGeometry(.024,12,10),rodMetal);fixture(knob,facadeWall,end,top-.04,z);}
+for(const x of [win.at+.14,win.at+win.width-.14])fixture(detailedFurniture.curtain(.38,top,top-2.60,{colour:'#d8cab0'}),facadeWall,x,0,z);}
+// Bedroom 1: Heytens Roma sheer, made to measure, floor length on a white track, one panel each side.
+{const win=facadeWindows[0],z=face-.22,top=WINDOW_HEAD+.08,rail=new THREE.Mesh(new THREE.BoxGeometry(win.width+.30,.022,.03),track);
+fixture(rail,facadeWall,win.at+win.width/2,top+.011,z);
+for(const x of [win.at+.16,win.at+win.width-.16])fixture(detailedFurniture.curtain(.34,top,.015,{fold:.07,depth:.028,colour:'#e6dcc6',opacity:.82}),facadeWall,x,0,z);}
+// Bedroom 1: the pair of Rania wall lamps on the wall behind the bed, one over each pillow.
+for(const dz of [-.55,.55])fixture(detailedFurniture.wallLamp(),westWall,0,1.50,Z(912)+dz);}
 piece(()=>detailedFurniture.plant(1.55),11.60,8.25,0,'plant-living','Living room · plant');
 piece(()=>detailedFurniture.plant(1.2),8.15,Z(1012),0,'plant-office','Office · plant');
 piece(()=>detailedFurniture.floorLamp(),10.95,8.1,0,'lamp-living','Living room · floor lamp');
@@ -693,6 +713,7 @@ if(elevated&&!w.out&&!w.lowBox)scale=.29;if((front&&elevated)||obstruct)scale=.0
 const target=scale*h;if(w.cutHeight!==target||w.shownHeight!==h){const rate=target<w.cutHeight?(play.active?24:12):7;
 w.cutHeight+=(target-w.cutHeight)*(1-Math.exp(-rate*dt));if(snap||(play.active&&play.pov)||Math.abs(target-w.cutHeight)<.003)w.cutHeight=target;w.shownHeight=h;applyWallCut(w,h,w.cutHeight);changed=true;}
 const visible=w.isFurniture||mode!=='off';if(w.g.visible!==visible){w.g.visible=visible;changed=true;}}
+for(const {object,wall} of wallFixtures){const show=wall.g.visible&&wall.cutHeight>1.6;if(object.visible!==show){object.visible=show;changed=true;}}
 const cm=staged?(staged.clear<.7?'full':'auto'):roaming()?'full':$('ceiling-mode').value,y=camera.position.y,underBox=camera.position.x>X(931)&&camera.position.x<X(1134)&&camera.position.z<Z(600);
 const showRoof=cm==='full'||(cm==='auto'&&y<mainH-.12),showJoists=cm==='full'||cm==='structure'||(cm==='auto'&&y<mainH),showBeam=cm!=='off'&&activeView!=='plan';
 let showBox=cm==='full'||(cm==='auto'&&(y>boxH+.25||underBox));if(cm==='structure'||(activeView==='plan'&&cm==='auto'))showBox=false;
