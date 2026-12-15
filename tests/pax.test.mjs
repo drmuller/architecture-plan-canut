@@ -64,7 +64,7 @@ test('office PAX keeps three doors and a left-facing 20 cm extension after resty
   assert.ok(doors.every(o=>o.geometry.parameters.width===.495));
   const side=root.children.filter(o=>o.position.x<-.651);
   const shelves=side.filter(o=>o.geometry.parameters?.height===.018);
-  assert.equal(shelves.length,6);
+  assert.equal(shelves.length,9);
   assert.ok(shelves.every(o=>o.geometry.parameters.depth===.544));
  }
 });

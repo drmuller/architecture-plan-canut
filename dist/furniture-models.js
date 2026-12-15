@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import {boxProject,cloneProjected} from './surface-materials.js?v=e3380b7b827e';
+import {boxProject,cloneProjected} from './surface-materials.js?v=340b5afd43cb';
 
 // Dimensions are metres. Bevels stay within the specified furniture envelope.
 export function softBoxGeometry(w,h,d,r=.03){
@@ -511,7 +511,51 @@ export function furnitureBuilder(materials){
   mesh(g,geo,cloth,[0,(top+bottom)/2,0],null);
   return g;
  }
- return {lantern,wallLamp,curtain,cot,birds,storklinta,carmo,togo,beads,lacquerWardrobe,woodWardrobe,sofa,loungeSofa,foldingArmchair,tableLamp,sideTableWithLamp,chair,armDiningChair,bed,table,extendingTable,glassCoffeeTable,wardrobe,stool,rug,plant,floorLamp,pendant,vase,books,bowl};
+
+ // Desk top spanning a room from wall to wall: an oak board on wall battens with a slim
+ // panel under the middle. The origin is on the floor under the middle of the top.
+ function wallDesk(width=2.72,depth=.60,height=.73){
+  const g=new THREE.Group(),top=.03;
+  soft(g,0,height-top,0,width,top,depth,materials.wood,'wood',.006);
+  for(const x of [-1,1])soft(g,x*(width/2-.012),height-top-.05,-.02,.024,.05,depth-.10,materials.wood,'wood',.004);
+  soft(g,0,height-top-.09,-depth/2+.012,width-.05,.09,.024,materials.wood,'wood',.004);
+  soft(g,0,0,-.04,.03,height-top,depth-.20,materials.wood,'wood',.004);
+  return g;
+ }
+ // Apple Pro Display XDR on its Pro Stand: a 71.8 x 41.2 cm panel, 53.3 cm tall at its lowest.
+ // It is drawn standing on a desk top `surface` metres up; the screen faces +z.
+ function proDisplay(surface=.73){
+  const g=new THREE.Group(),aluminium=new THREE.MeshStandardMaterial({color:'#c9ccce',roughness:.38,metalness:.75}),glass=new THREE.MeshStandardMaterial({color:'#0b0d12',roughness:.12,emissive:'#27406a',emissiveIntensity:.35});
+  soft(g,0,surface,-.02,.186,.01,.236,aluminium,'frame',.004);
+  soft(g,0,surface+.01,-.085,.055,.36,.03,aluminium,'frame',.006);
+  soft(g,0,surface+.26,-.055,.12,.12,.04,aluminium,'frame',.008);
+  soft(g,0,surface+.121,-.02,.718,.412,.027,aluminium,'frame',.006);
+  const screen=mesh(g,new THREE.BoxGeometry(.702,.396,.002),glass,[0,surface+.327,-.0055],null);screen.castShadow=false;
+  return g;
+ }
+ // Apple MacBook Pro 16-inch, open: 35.57 x 24.81 cm and 1.68 cm thick when closed.
+ function macbook(surface=.73){
+  const g=new THREE.Group(),aluminium=new THREE.MeshStandardMaterial({color:'#b9bcbf',roughness:.4,metalness:.75}),keys=new THREE.MeshStandardMaterial({color:'#17181a',roughness:.6}),glass=new THREE.MeshStandardMaterial({color:'#0b0d12',roughness:.12,emissive:'#27406a',emissiveIntensity:.35});
+  const W=.3557,D=.2481,base=.011,lid=.006,open=THREE.MathUtils.degToRad(108);
+  soft(g,0,surface,0,W,base,D,aluminium,'frame',.004);
+  mesh(g,new THREE.BoxGeometry(W-.07,.001,.11),keys,[0,surface+base+.0005,-.035],null);
+  mesh(g,new THREE.BoxGeometry(.15,.001,.085),new THREE.MeshStandardMaterial({color:'#a9acaf',roughness:.3,metalness:.7}),[0,surface+base+.0005,.075],null);
+  // The lid turns about the hinge along the back edge.
+  const hinge=new THREE.Group();hinge.position.set(0,surface+base,-D/2+lid/2);hinge.rotation.x=Math.PI/2-open;g.add(hinge);
+  mesh(hinge,softBoxGeometry(W,D,lid,.003),aluminium,[0,D/2,0],'frame');
+  const screen=mesh(hinge,new THREE.BoxGeometry(W-.014,D-.02,.001),glass,[0,D/2,lid/2+.0005],null);screen.castShadow=false;
+  return g;
+ }
+ // Narrow drawer unit to slide under a desk: 30 x 50 cm and 58 cm high, three drawers.
+ function drawerUnit(){
+  const g=new THREE.Group(),white=new THREE.MeshStandardMaterial({color:'#f1efe9',roughness:.5}),shadow=new THREE.MeshStandardMaterial({color:'#55524c',roughness:.9});
+  soft(g,0,0,-.02,.27,.04,.42,white,'lacquer',.003);
+  soft(g,0,.04,-.009,.30,.54,.482,white,'lacquer',.004);
+  mesh(g,new THREE.BoxGeometry(.29,.53,.004),shadow,[0,.31,.233],null);
+  for(let row=0;row<3;row++)soft(g,0,.046+row*.178,.241,.294,.168,.018,white,'lacquer',.003);
+  return g;
+ }
+ return {wallDesk,proDisplay,macbook,drawerUnit,lantern,wallLamp,curtain,cot,birds,storklinta,carmo,togo,beads,lacquerWardrobe,woodWardrobe,sofa,loungeSofa,foldingArmchair,tableLamp,sideTableWithLamp,chair,armDiningChair,bed,table,extendingTable,glassCoffeeTable,wardrobe,stool,rug,plant,floorLamp,pendant,vase,books,bowl};
 }
 // Each editable part gets private material instances; adjacent chairs never share tint.
 export function isolateFurnitureMaterials(object){const clones=new Map(),parts={};object.traverse(mesh=>{const part=mesh.userData.furniturePart;if(!mesh.isMesh||!part)return;const key=part+':'+mesh.material.uuid;if(!clones.has(key)){const m=cloneProjected(mesh.material);clones.set(key,m);(parts[part]??=[]).push({material:m,original:m.color.clone()});}mesh.material=clones.get(key);});return parts;}

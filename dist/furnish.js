@@ -1,7 +1,11 @@
-import {insidePolygon} from './play-physics.js?v=e3380b7b827e';
+import {insidePolygon} from './play-physics.js?v=340b5afd43cb';
 
 // Stable factory keys are also used by saved layouts and the design importer.
 export const library=[
+ ['desk-wall','Wall-to-wall desk','Tables','272×60','H 73 · oak top'],
+ ['display-pro','Apple Pro Display XDR','Decor','72×24','On a desk · H 53'],
+ ['macbook-pro','MacBook Pro 16″','Decor','36×32','On a desk · open'],
+ ['drawer-unit','Drawer unit','Storage','30×50','H 58 · 3 drawers'],
  ['cot-mokee','Mokee Mini cot','Beds','64×125','H 84 · Mattress 60×120'],
  ['rug-birds','Bleuu Oiseaux rug','Decor','100×130','Bordeaux · 1 cm thick'],
  ['chest-storklinta','IKEA STORKLINTA','Storage','140×50','H 75 · 6 drawers'],
@@ -27,6 +31,8 @@ export function registerLibrary(factories,builder){
   'cot-mokee':builder.cot,'rug-birds':builder.birds,'chest-storklinta':builder.storklinta,
   // No single bed stands in the apartment any more; the library still offers one.
   'bed-2':()=>builder.bed(.9,2),
+  'desk':()=>builder.table(1.15,.60,.73),
+  'desk-wall':()=>builder.wallDesk(),'display-pro':()=>builder.proDisplay(),'macbook-pro':()=>builder.macbook(),'drawer-unit':builder.drawerUnit,
   'sofa-carmo':builder.carmo,'sofa-togo':builder.togo,'rug-beads':builder.beads,
   'oak-table':()=>builder.table(1.6,.85,.7),
   'oak-side':()=>builder.table(.52,.52,.45),

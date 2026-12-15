@@ -98,44 +98,27 @@ export function dressBookcase(group,centre,front,width){
  }
 }
 
-// Local +Z points out of the side unit. The front opening faces office left.
+// Books for the eight shelves of the office side unit. Local +Z points out of the unit,
+// whose opening faces office left; the shelves are 54 cm long and 18 cm deep.
 export function officeAccessories(){
- const {block,rod,add,bake}=details();
- for(const x of [-.128,.128]){
-  block(x,.088,0,.241,.205,.157,'#b99973');
-  block(x,.088,0,.243,.082,.159,'#75503b');
-  block(x,.242,.08,.062,.015,.003,'#563c30');
-  for(let i=0;i<14;i++)block(x,.18+i*.008,.079,.24,.0016,.002,'#d7bc93');
- }
- for(const [x,y,w,c] of [[-.12,1.667,.266,'#63594f'],[-.12,1.757,.266,'#7c7568'],[.139,1.667,.221,'#a1937e'],[.095,1.899,.31,'#c29b73'],[-.12,2.131,.232,'#52483f'],[.122,2.131,.23,'#a76d55']]){
-  block(x,y,0,w,.085,.157,c);
-  block(x,y+.075,0,w+.006,.016,.163,c);
-  block(x,y+.033,.08,.052,.022,.004,'#ddcba9');
- }
- const brass='#ad8960';
- rod(V(0,1.47,0),V(0,1.65,0),.006,brass);
- for(const s of [-1,1])rod(V(0,1.51,0),V(.203*s,1.412,0),.012,'#49362c');
- // Folded coat and a quilted gilet on the central hanger.
- for(let i=0;i<10;i++)block((i-4.5)*.037,.526+.008*Math.cos(i),-.03,.038,.86,.06+.016*Math.cos(i*2),'#695144');
- for(const s of [-1,1]){
-  // Quilting drawn across a continuous shell with curved armholes.
-  const shell=new THREE.SphereGeometry(1,32,90);
-  const pos=shell.attributes.position;
-  for(let j=0;j<pos.count;j++){
-   const t=(pos.getY(j)+1)/2;
-   const width=.218-.069*THREE.MathUtils.smoothstep(t,.66,.94);
-   const taper=Math.min(1,Math.sqrt(Math.min(t,1-t)*80));
-   const phi=Math.atan2(pos.getZ(j),pos.getX(j));
-   const rounded=v=>Math.sign(v)*Math.pow(Math.abs(v),.36);
-   const quilt=.5-.5*Math.cos(t*18*Math.PI);
-   pos.setXYZ(j,s*(width/2+.002)+rounded(Math.cos(phi))*(width/2-.003+.003*quilt)*taper,
-    .82+t*.62,.026+rounded(Math.sin(phi))*(.044+.011*quilt)*taper);
+ const {block,bake}=details();
+ const palette=['#28484b','#cca15f','#ba6647','#ebdfc6','#4a596f','#853f39','#91a08e','#d1b99a','#343239','#d9d4c2'];
+ let seed=4127;
+ const random=()=>((seed=seed*16807%2147483647)/2147483647);
+ // Shelf tops and the clear height above each.
+ for(const [row,[y,clear]] of [[.088,.232],[.338,.314],[.67,.314],[1.002,.314],[1.334,.315],[1.667,.214],[1.899,.214],[2.131,.21]].entries()){
+  let x=-.255;const end=.255,lying=row%3===1?.17:0;
+  // Upright books, spines out; every third shelf ends in a short stack lying flat.
+  while(end-lying-x>.02){
+   const w=Math.min(end-lying-x,.018+random()*.028),h=Math.min(clear-.02,.17+random()*.1),d=.125+random()*.03,c=palette[Math.floor(random()*palette.length)];
+   block(x+w/2,y+.003,-.01,w-.005,h-.006,d-.004,'#e1d5bc');
+   for(const side of [-1,1])block(x+w/2+side*(w-.003)/2,y,-.01,.003,h,d,c);
+   block(x+w/2,y,-.01+d/2,w,h,.004,c);
+   block(x+w/2,y+h*.7,-.01+d/2+.0022,w*.6,.012,.001,'#eadcb9');
+   x+=w+.002;
   }
-  shell.computeVertexNormals();
-  add(shell,'#ac5b32',0,0,0);
-  block(s*.075,1.417,.025,.113,.063,.078,'#944522');
-  rod(V(s*.159,.957,.079),V(s*.119,.874,.079),.004,'#703819');
+  if(lying){let base=y;for(let i=0;i<3;i++){const h=.022+random()*.014,w=.15-.012*i,c=palette[(row+3*i)%palette.length];
+   block(end-.085,base+.002,0,w-.006,h-.004,.14,'#eddfc7');for(const dy of [0,h-.002])block(end-.085,base+dy,0,w,.002,.146,c);block(end-.085,base,.072,w,h,.004,c);base+=h;}}
  }
- rod(V(0,.824,.074),V(0,1.43,.074),.004,brass);
  return bake();
 }
