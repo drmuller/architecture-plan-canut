@@ -28,7 +28,7 @@ The apartment opens in **Camera**. Drag to orbit and scroll or pinch to zoom. Se
 
 Choose **Furnish** to open the editor. Choose **Done** to return to browsing.
 
-- **Furniture** has 28 models with width and depth in centimetres. Search or filter them, choose one and tap the floor or drag it into place. R turns the preview by 90°. The 5 cm snap setting applies to placement and dragging. Use **In my home** for existing pieces and **Library** to return.
+- **Furniture** has 31 models with width and depth in centimetres. Search or filter them, choose one and tap the floor or drag it into place. R turns the preview by 90°. The 5 cm snap setting applies to placement and dragging. Use **In my home** for existing pieces and **Library** to return.
 - **Furniture → IKEA PAX** lets you edit each wardrobe separately, including library copies. Select a wardrobe in the room or use the dropdown. The office has three 50 cm doors and a left-facing [oak PAX side unit](https://www.ikea.com/fr/fr/p/pax-element-complementaire-lateral-motif-chene-70603851/) (58 × 20 × 236 cm). The complete run is 170 cm wide. The shelves move with the wardrobe and retain their oak finish. Use **Apply this style to all wardrobes** to match them. Choose a [frame finish](https://www.ikea.com/fr/fr/cat/pax-caissons-pour-portes-battantes-19106/) and a [hinged door and colour](https://www.ikea.com/fr/fr/cat/pax-portes-battantes-19112/). The 25 cm door matches when available and otherwise defaults to an ÅHEIM mirror. You can override it separately. The narrow recess and washing-machine enclosure use matching custom fronts. Finishes are visual approximations. Verify installation clearances and wet-room suitability separately.
 - **Ruler** measures between two points on the floor in Plan or Camera. Hold Shift to align the second point with an apartment axis. Tap again to start over or press Esc to clear.
 - **Paint** lets you choose a swatch or custom colour and tap walls. **Hall · walls & doors** paints the corridor, its trimmed corner, interior corridor doors and front door together. The yellow entry and its bathroom door remain separate. Use **Undo paint** to reverse the last brush stroke.
@@ -237,8 +237,11 @@ Three counter stools stand on the living-room side of the kitchen peninsula, who
 
 ### Additional furniture references
 
-The first three catalog pieces use the linked configurations. Dimensions are width × depth × height in centimetres. The models are approximations built for layout planning.
+The first six catalog pieces use the linked configurations. Dimensions are width × depth × height in centimetres. The models are approximations built for layout planning.
 
+- [Mokee Mini cot, Cachemire](https://mokee.fr/products/mini-lit-bebe-60-x-120-cachemire) measures 64 × 125 × 84 and takes a 60 × 120 mattress. The base is drawn in a middle position of its seven. It replaces the single bed in bedroom 2 and stands along the office wall, clear of the door.
+- [Bleuu Studio Oiseaux, bordeaux](https://www.smallable.com/fr/product/tapis-oiseaux-bordeaux-bleuu-studio-444877) is drawn in the 100 × 130 size, 1 cm thick (the range also has 120 × 170). The six birds follow the brand's other colourways, in bordeaux tones on a cream ground; the shop page for this colour could not be read, so the tones are an assumption.
+- [IKEA STORKLINTA 306.275.47](https://www.ikea.com/fr/fr/p/storklinta-commode-6-tiroirs-motif-chene-30627547/) measures 140 × 50 × 75 in oak effect: two columns of three drawers with grip gaps instead of handles. It stands against the bedroom 1 wall of bedroom 2.
 - [BoConcept Carmo 412030023165](https://www.boconcept.com/fr-fr/p/carmo/4123002-10:416_sofaleg_1-14:3165/) measures 232 × 91 × 71. Seat height is 42, arm height 71 and feet 5. The single arm is on the left when viewed from the front. Upholstery approximates Skagen green 3165.
 - [Ligne Roset Togo petite banquette](https://www.ligne-roset.com/fr/p/canapes/petite-banquette-togo-1178) measures 131 × 102 × 70. Its two-seat cushion reaches 38 at the front. The upholstery starts in red.
 - [Benuta Beads beige](https://www.benuta.fr/tapis-de-laine-beads-beige-60005959-21101.html?selected_size=11026) uses size 11026, SKU 60005959-21101-11103, measuring 160 × 230. The published thickness range is 11–20 mm. The model uses 15 mm.

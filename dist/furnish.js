@@ -1,7 +1,10 @@
-import {insidePolygon} from './play-physics.js?v=b686d882642d';
+import {insidePolygon} from './play-physics.js?v=baee9432898b';
 
 // Stable factory keys are also used by saved layouts and the design importer.
 export const library=[
+ ['cot-mokee','Mokee Mini cot','Beds','64×125','H 84 · Mattress 60×120'],
+ ['rug-birds','Bleuu Oiseaux rug','Decor','100×130','Bordeaux · 1 cm thick'],
+ ['chest-storklinta','IKEA STORKLINTA','Storage','140×50','H 75 · 6 drawers'],
  ['sofa-carmo','BoConcept Carmo','Seats','232×91','H 71 · Seat 42 cm'],
  ['sofa-togo','Ligne Roset Togo','Seats','131×102','H 70 · Seat 38 cm'],
  ['rug-beads','Benuta Beads','Decor','160×230','11–20 mm thick'],
@@ -21,6 +24,9 @@ export const library=[
 ];
 export function registerLibrary(factories,builder){
  const extra={
+  'cot-mokee':builder.cot,'rug-birds':builder.birds,'chest-storklinta':builder.storklinta,
+  // No single bed stands in the apartment any more; the library still offers one.
+  'bed-2':()=>builder.bed(.9,2),
   'sofa-carmo':builder.carmo,'sofa-togo':builder.togo,'rug-beads':builder.beads,
   'oak-table':()=>builder.table(1.6,.85,.7),
   'oak-side':()=>builder.table(.52,.52,.45),

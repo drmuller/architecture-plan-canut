@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import {boxProject,cloneProjected} from './surface-materials.js?v=b686d882642d';
+import {boxProject,cloneProjected} from './surface-materials.js?v=baee9432898b';
 
 // Dimensions are metres. Bevels stay within the specified furniture envelope.
 export function softBoxGeometry(w,h,d,r=.03){
@@ -387,7 +387,93 @@ export function furnitureBuilder(materials){
   for(let i=0;i<position.count;i++)uv.setXY(i,position.getX(i)/1.6+.5,position.getZ(i)/2.3+.5);
   return g;
  }
- return {carmo,togo,beads,lacquerWardrobe,woodWardrobe,sofa,loungeSofa,foldingArmchair,tableLamp,sideTableWithLamp,chair,armDiningChair,bed,table,extendingTable,glassCoffeeTable,wardrobe,stool,rug,plant,floorLamp,pendant,vase,books,bowl};
+
+ // Mokee Mini cot, 60 x 120 mattress, in painted beech (Cachemire). Outside 64 x 125 x 84 cm.
+ function cot(){
+  const g=new THREE.Group(),W=.64,L=1.25,H=.84,post=.035,rail=.028;
+  const paint=new THREE.MeshStandardMaterial({color:'#e6dcc8',roughness:.55}),sheet=cloneProjected(materials.linen||materials.wood);
+  sheet.color.set('#f4f0e8');
+  const bar=(x,z)=>mesh(g,new THREE.CylinderGeometry(.007,.007,.62,10),paint,[x,.485,z],'frame');
+  for(const x of [-1,1])for(const z of [-1,1])soft(g,x*(W-post)/2,0,z*(L-post)/2,post,H,post,paint,'frame',.006);
+  // Long sides: top rail, the rail the mattress base hangs from, bottom rail and 17 bars.
+  for(const x of [-1,1]){
+   const at=x*(W-rail)/2;
+   for(const [y,h] of [[.79,.05],[.33,.03],[.13,.045]])soft(g,at,y,0,rail,h,L-post*2,paint,'frame',.005);
+   for(let i=1;i<=17;i++)bar(at,-(L-post*2)/2+i*(L-post*2)/18);
+  }
+  // Ends: top and bottom rails and 8 bars.
+  for(const z of [-1,1]){
+   const at=z*(L-rail)/2;
+   for(const [y,h] of [[.79,.05],[.13,.045]])soft(g,0,y,at,W-post*2,h,rail,paint,'frame',.005);
+   for(let i=1;i<=8;i++)bar(-(W-post*2)/2+i*(W-post*2)/9,at);
+  }
+  // Slatted base in a middle position and the 60 x 120 mattress.
+  soft(g,0,.34,0,W-rail*2,.02,L-rail*2,paint,'frame',.004);
+  soft(g,0,.36,0,.60,.10,1.20,sheet,'bedding',.03);
+  return g;
+ }
+
+ // Bleuu Studio Oiseaux, bordeaux: six cut-out birds tufted on a cream ground, 100 x 130 cm.
+ let birdsMap=null;
+ function birdsTexture(){
+  if(birdsMap)return birdsMap;
+  const W=1,D=1.3,px=320,nx=Math.round(W*px),nz=Math.round(D*px),texels=new Uint8Array(nx*nz*4);
+  const bird=new THREE.Shape();
+  bird.moveTo(1,-.12);bird.lineTo(.66,.10);
+  bird.quadraticCurveTo(.50,.22,.38,.40);bird.quadraticCurveTo(.30,.92,-.12,.90);
+  bird.quadraticCurveTo(-.45,.88,-.42,.50);bird.lineTo(-.80,.52);
+  bird.quadraticCurveTo(-.95,.52,-.95,.38);bird.lineTo(-.93,.02);
+  bird.quadraticCurveTo(-.93,-.08,-.82,-.10);bird.lineTo(-.55,-.12);bird.lineTo(-1,-.88);
+  bird.quadraticCurveTo(-.2,-.60,.30,-.22);bird.quadraticCurveTo(.60,-.20,1,-.12);
+  const outline=bird.getPoints(10);
+  const inside=(x,y)=>{let hit=false;for(let i=0,j=outline.length-1;i<outline.length;j=i++){const a=outline[i],b=outline[j];if((a.y>y)!==(b.y>y)&&x<a.x+(y-a.y)*(b.x-a.x)/(b.y-a.y))hit=!hit;}return hit;};
+  // Centre (m from the rug's corner), half-size, heading and mirror of each bird.
+  const flock=[[.27,.12,.24,-.35,1,'#8c3340'],[.74,.30,.23,1.0,1,'#c0898a'],[.35,.47,.25,-.05,1,'#6b1d2a'],
+   [.73,.82,.24,-.55,-1,'#7d2634'],[.30,.92,.23,.75,1,'#a9505a'],[.66,1.24,.22,1.45,-1,'#93404a']];
+  const ground=new THREE.Color('#ead9bd'),eye=new THREE.Color('#2a2224'),tone=new THREE.Color(),sum=new THREE.Color();
+  const sample=(x,z)=>{
+   for(const [cx,cz,size,turn,flip,colour] of flock){
+    const dx=(x-cx)/size,dy=-(z-cz)/size;if(dx*dx+dy*dy>1.6)continue;
+    const c=Math.cos(turn),s=Math.sin(turn),u=dx*c+dy*s,v=(dy*c-dx*s)*flip;
+    if(Math.hypot(u-.60,v+.02)<.045)return eye;
+    if(inside(u,v))return tone.set(colour);
+   }
+   return ground;
+  };
+  for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){
+   sum.setRGB(0,0,0);
+   for(const [ox,oz] of [[.25,.25],[.75,.25],[.25,.75],[.75,.75]])sum.add(sample((i+ox)/px,(j+oz)/px));
+   // A little tufted grain keeps the flat colours from looking printed.
+   const pile=.96+.04*Math.sin(i*12.9898+j*78.233)*Math.sin(i*.37+j*1.91);
+   texels.set([sum.r*pile*63.75,sum.g*pile*63.75,sum.b*pile*63.75,255],4*(j*nx+i));
+  }
+  birdsMap=new THREE.DataTexture(texels,nx,nz);
+  birdsMap.generateMipmaps=true;birdsMap.minFilter=THREE.LinearMipmapLinearFilter;birdsMap.magFilter=THREE.LinearFilter;
+  birdsMap.needsUpdate=true;
+  return birdsMap;
+ }
+ function birds(){
+  const g=new THREE.Group(),cotton=new THREE.MeshStandardMaterial({color:'#ffffff',roughness:1,map:birdsTexture()});
+  // Hand-tufted cotton, published thickness 1 cm.
+  const rug=soft(g,0,0,0,1,.01,1.3,cotton,'upholstery',.004);
+  const {position,uv}=rug.geometry.attributes;
+  for(let i=0;i<position.count;i++)uv.setXY(i,position.getX(i)+.5,position.getZ(i)/1.3+.5);
+  return g;
+ }
+
+ // IKEA STORKLINTA chest of six drawers in oak effect: 140 x 50 x 75 cm, two columns of three.
+ function storklinta(){
+  const g=new THREE.Group(),oak=boxProject(materials.wood.clone(),{space:'local',grain:'x'}),shadow=new THREE.MeshStandardMaterial({color:'#4a3c2c',roughness:.9});
+  oak.color.set('#d9bf93');
+  soft(g,0,0,-.03,1.34,.05,.40,oak,'timber',.003);
+  soft(g,0,.05,-.009,1.40,.68,.482,oak,'timber',.003);
+  soft(g,0,.73,0,1.40,.02,.50,oak,'timber',.003);
+  // Fronts stop short of the top and of each other: the gap above each is its grip.
+  mesh(g,new THREE.BoxGeometry(1.39,.676,.004),shadow,[0,.39,.233]);
+  for(const x of [-.3505,.3505])for(let row=0;row<3;row++)soft(g,x,.056+row*.226,.241,.695,.214,.018,oak,'timber',.003);
+  return g;
+ }
+ return {cot,birds,storklinta,carmo,togo,beads,lacquerWardrobe,woodWardrobe,sofa,loungeSofa,foldingArmchair,tableLamp,sideTableWithLamp,chair,armDiningChair,bed,table,extendingTable,glassCoffeeTable,wardrobe,stool,rug,plant,floorLamp,pendant,vase,books,bowl};
 }
 // Each editable part gets private material instances; adjacent chairs never share tint.
 export function isolateFurnitureMaterials(object){const clones=new Map(),parts={};object.traverse(mesh=>{const part=mesh.userData.furniturePart;if(!mesh.isMesh||!part)return;const key=part+':'+mesh.material.uuid;if(!clones.has(key)){const m=cloneProjected(mesh.material);clones.set(key,m);(parts[part]??=[]).push({material:m,original:m.color.clone()});}mesh.material=clones.get(key);});return parts;}
