@@ -1,3 +1,4 @@
+import {officeAccessories} from './shelf-details.js?v=b686d882642d';
 import * as THREE from './vendor/three.module.js';
 
 // IKEA France, 236 cm high PAX frames and 229 cm hinged fronts.
@@ -81,7 +82,22 @@ export function paxBuilder(wood){
    part.position.set(x,y+h/2,z);part.castShadow=part.receiveShadow=true;root.add(part);
   };
   const face=depth/2-.02;
+  // IKEA 706.038.51 adds 20 cm to the run. Keep the centre of the
+  // combined footprint on the saved anchor, including when rotated.
   let left=-width/2;
+  if(root.userData.pax.sideUnit){
+   left+=.10;
+   const x=left-.10,z=-.01,oak=finish('oak');
+   panel(left-.009,0,z,.018,height,.58,oak);
+   for(const edge of [-1,1])panel(x-.009,0,z+edge*.281,.182,height,.018,oak);
+   panel(x,0,z,.175,.07,.544,oak);
+   for(const y of [.07,.32,1.649,1.881,2.113,height-.018])
+    panel(x-.009,y,z,.182,.018,.544,oak);
+   const clothes=officeAccessories();
+   clothes.rotation.y=-Math.PI/2;
+   clothes.position.set(x-.009,0,z);
+   root.add(clothes);
+  }
   for(const span of modules){
    if(!frontOnly){
     panel(left+span/2,.07,-.01,span-.002,height-.07,depth-.02,frame);

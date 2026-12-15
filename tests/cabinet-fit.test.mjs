@@ -1,10 +1,11 @@
+import {dressBookcase} from '../dist/shelf-details.js';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import * as THREE from '../dist/vendor/three.module.js';
 const source=fs.readFileSync(new URL('../dist/app.js',import.meta.url),'utf8');
 const material=new THREE.MeshBasicMaterial();
-const context={THREE,furn:new THREE.Group(),walls:[],mats:{joinery:material},dark:material,basic:()=>material,rand:()=>.5,
+const context={THREE,dressBookcase,furn:new THREE.Group(),walls:[],mats:{joinery:material},dark:material,basic:()=>material,rand:()=>.5,
 box(parent,x,y,z,w,h,d,mat){const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);mesh.position.set(x,y+h/2,z);parent.add(mesh);return mesh;}};
 vm.createContext(context);
 vm.runInContext(source.slice(source.indexOf('const anchors='),source.indexOf('const footprint=')),context);

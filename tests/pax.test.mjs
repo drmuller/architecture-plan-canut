@@ -50,3 +50,21 @@ test('independent wardrobe finishes survive export and are validated for copies'
  assert.throws(()=>validatePax({...defaultPax,byId:{shower:{...office,frame:'invalid'}}}),/Unsupported/);
  assert.throws(()=>validatePax({...defaultPax,byId:{desk:office}}),/Unknown wardrobe/);
 });
+
+test('office PAX keeps three doors and a left-facing 20 cm extension after restyling',()=>{
+ const {make,populate}=paxBuilder();
+ const root=make([1,.5],defaultPax,{sideUnit:true});
+ for(const style of [defaultPax,{...defaultPax,door:'BERGSBO',frame:'graphite'}]){
+  populate(root,style);
+  const {min,max}=new Box3().setFromObject(root);
+  assert.ok(Math.abs(min.x+.85)<1e-6&&Math.abs(max.x-.849)<1e-6);
+  assert.ok(Math.abs(max.y-2.364)<1e-6);
+  const doors=root.children.filter(o=>o.geometry.parameters?.depth===.014);
+  assert.equal(doors.length,3);
+  assert.ok(doors.every(o=>o.geometry.parameters.width===.495));
+  const side=root.children.filter(o=>o.position.x<-.651);
+  const shelves=side.filter(o=>o.geometry.parameters?.height===.018);
+  assert.equal(shelves.length,6);
+  assert.ok(shelves.every(o=>o.geometry.parameters.depth===.544));
+ }
+});

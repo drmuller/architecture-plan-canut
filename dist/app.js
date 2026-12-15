@@ -1,23 +1,24 @@
-import {paxBuilder,paxFrames,paxFinishes,paxDoors,narrowFronts,defaultPax,quarterFront} from './pax.js?v=1a53514a6c90';
-import {library,registerLibrary,fitsFloor,measureFloor} from './furnish.js?v=1a53514a6c90';
-import {createCity} from './city.js?v=1a53514a6c90';
-import {cityMaterials} from './building-intro.js?v=1a53514a6c90';
-import {diningChairPlaces,tidyDiningLayout,createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=1a53514a6c90';
-import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=1a53514a6c90';
-import {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,reachInside,distanceToSegment,wallSightBoxes,sightLevel,needsClearance,limitBoom,turnPlayCamera,gameStick,walkVector,actionScore} from './play-physics.js?v=1a53514a6c90';
-import {createScannedPerson} from './scanned-person.js?v=1a53514a6c90';
+import {dressBookcase} from './shelf-details.js?v=b686d882642d';
+import {paxBuilder,paxFrames,paxFinishes,paxDoors,narrowFronts,defaultPax,quarterFront} from './pax.js?v=b686d882642d';
+import {library,registerLibrary,fitsFloor,measureFloor} from './furnish.js?v=b686d882642d';
+import {createCity} from './city.js?v=b686d882642d';
+import {cityMaterials} from './building-intro.js?v=b686d882642d';
+import {diningChairPlaces,tidyDiningLayout,createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=b686d882642d';
+import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=b686d882642d';
+import {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,reachInside,distanceToSegment,wallSightBoxes,sightLevel,needsClearance,limitBoom,turnPlayCamera,gameStick,walkVector,actionScore} from './play-physics.js?v=b686d882642d';
+import {createScannedPerson} from './scanned-person.js?v=b686d882642d';
 import {GLTFLoader} from './vendor/addons/GLTFLoader.js';
-import {paintTargets,nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=1a53514a6c90';
-import {configureTiles,boxProject} from './surface-materials.js?v=1a53514a6c90';
-import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=1a53514a6c90';
-import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=1a53514a6c90';
-import {createPipeline,createContactShadows} from './render-pipeline.js?v=1a53514a6c90';
-import {daylightFor,formatTime,compassPoint} from './daylight.js?v=1a53514a6c90';
-import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=1a53514a6c90';
-import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=1a53514a6c90';
-import {createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=1a53514a6c90';
-import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=1a53514a6c90';
-import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=1a53514a6c90';
+import {paintTargets,nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=b686d882642d';
+import {configureTiles,boxProject} from './surface-materials.js?v=b686d882642d';
+import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=b686d882642d';
+import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=b686d882642d';
+import {createPipeline,createContactShadows} from './render-pipeline.js?v=b686d882642d';
+import {daylightFor,formatTime,compassPoint} from './daylight.js?v=b686d882642d';
+import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=b686d882642d';
+import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=b686d882642d';
+import {createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=b686d882642d';
+import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=b686d882642d';
+import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=b686d882642d';
 import * as THREE from 'three';
 import {OrbitControls} from './vendor/OrbitControls.js';
 const $=id=>document.getElementById(id), wrap=$('canvas-wrap'),query=new URLSearchParams(location.search);
@@ -373,7 +374,7 @@ const boxFurn=new THREE.Group();boxFurn.name='Entry cupboard and living-room boo
 // Built to the 2.55 m box ceiling; the 64 cm deep cupboard faces the kitchen.
 const cabinetH=2.65,cabinetDeep=.64,cabinetRearFace=X(1076)+.035,cabinetBack=cabinetRearFace+.0125,cabinetFront=cabinetRearFace+cabinetDeep-.011;
 function furnitureSection(name,a,b){const g=new THREE.Group();g.name=name;boxFurn.add(g);return {g,a,b};}
-function finishFurnitureSection(section){const parts=section.g.children.map(mesh=>{const height=mesh.geometry.parameters.height,bottom=mesh.position.y-height/2,top=bottom+height;const followsCeiling=Math.abs(top-cabinetH)<.00001;return{mesh,height,bottom,top,followsCeiling,topAnchored:followsCeiling&&height<.05};});walls.push({...section,out:null,h:cabinetH,lowBox:true,isFurniture:true,capped:true,parts,cutHeight:cabinetH});}
+function finishFurnitureSection(section){const parts=section.g.children.map(mesh=>{const height=mesh.geometry.parameters?.height??mesh.geometry.boundingBox.getSize(new THREE.Vector3()).y,bottom=mesh.position.y-height/2,top=bottom+height;const followsCeiling=Math.abs(top-cabinetH)<.00001;return{mesh,height,bottom,top,followsCeiling,topAnchored:followsCeiling&&height<.05};});walls.push({...section,out:null,h:cabinetH,lowBox:true,isFurniture:true,capped:true,parts,cutHeight:cabinetH});}
 const cupboardStart=Z(435)+.035,cupboardEnd=Z(600),cupboardDepth=cupboardEnd-cupboardStart;
 const tallCupboard=furnitureSection('64 cm deep kitchen-side cupboard',[cabinetFront,cupboardStart],[cabinetFront,cupboardEnd]);
 box(tallCupboard.g,cabinetBack,0,(cupboardStart+cupboardEnd)/2,.025,cabinetH,cupboardDepth,mats.joinery);
@@ -393,10 +394,10 @@ for(const x of [shelfLeft+.0125,shelfX,shelfRight-.0125])box(bookcase.g,x,0,(she
 // As drawn: two columns of open shelves, every 40 cm above 0.96 m, over four doors.
 for(const y of [.0,.94,1.36,1.76,2.16,cabinetH-.025])box(bookcase.g,shelfX,y,(shelfBack+shelfFront)/2,shelfW,.025,shelfDepth,mats.joinery);
 for(const column of [0,1])for(const half of [0,1]){const w=shelfW/4;box(bookcase.g,shelfLeft+(column*2+half+.5)*w,.02,shelfFront-.0125,w-.006,.92,.025,mats.joinery);}
-for(let i=0;i<9;i++)box(bookcase.g,shelfLeft+.08+i*.065,.965,shelfFront-.09,.045,.23+rand()*.08,.15,basic(['#a59c83','#8b9c88','#bba88d'][i%3]));
+dressBookcase(bookcase.g,shelfX,shelfFront,shelfW);
 finishFurnitureSection(bookcase);
-function wardrobe(modules,x,z,rotation,id,label){
- return piece(()=>pax.make(modules,paxStyle),x,z,rotation,id,label);
+function wardrobe(modules,x,z,rotation,id,label,options){
+ return piece(()=>pax.make(modules,paxStyle,options),x,z,rotation,id,label);
 }
 const pax=paxBuilder(furnitureMaterials.wood);
 let paxStyle={...defaultPax},paxTarget='wardrobe-1';
@@ -418,7 +419,7 @@ furnitureFactories.set('pax100',{label:'PAX 100',make:()=>pax.make([1],paxStyle)
 wardrobe([1,.75],1.13,sde.south+.40,0,'wardrobe-1','Bedroom 1 · PAX 175');
 placeFurniture(pax.make([1],paxStyle,{id:"shower",label:"Shower room · PAX 100"}),furn,sdeCupboardStart+.505,Z(710)+.25,Math.PI);
 wardrobe([.5],sdeCupboardEnd+.07+.255,Z(710)+.35,0,'wardrobe-2','Bedroom 2 · PAX 50');
-wardrobe([1,.5],7.55,Z(710)+.35,0,'wardrobe-office','Office · PAX 150');
+wardrobe([1,.5],7.55,Z(710)+.35,0,'wardrobe-office','Office · PAX 150 + 20 cm oak shelves',{sideUnit:true});
 function bed(x,z,w,d,rot,id,label){piece(()=>detailedFurniture.bed(w,d),x,z,rot,id,label);}
 bed(1.34,Z(912),1.6,2,Math.PI/2,'bed-1','Bedroom 1 · bed');bed(5.08,Z(952),.9,2,0,'bed-2','Bedroom 2 · bed');
 // The living-room sofa is the owners' three-seat lounge sofa (198 x 99 cm), back to the dining set.
