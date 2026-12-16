@@ -1,3 +1,4 @@
+import * as THREE from "../dist/vendor/three.module.js";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -34,4 +35,27 @@ test('DET 00.3 clear widths, 30.4 ceiling zones and partial wall heights',()=>{
  near(wallHeight({capped:true}),2.55);
  env.mainH=4.2;
  for(const h of [1.2,2.07,2.36])near(wallHeight({h}),h);
+});
+
+test('Corridor paint covers both ceiling legs and the step closes up to the deck',()=>{
+ const ceiling=new THREE.MeshBasicMaterial(),paint=new THREE.MeshBasicMaterial();
+ Object.assign(env,{THREE,mats:{ceiling,'corridor-corner':paint}});
+ for(const [start,end] of [['function slab(','polygon(architecture,footprint'],['function buildCorridorCeiling(','function makeCeilings(']])
+  vm.runInContext(app.slice(app.indexOf(start),app.indexOf(end)),env);
+ const {X,Z}=vm.runInContext('({X,Z})',env);
+ for(const deck of [4,4.2]){
+  const roof=new THREE.Group(),level=deck-.615;
+  env.buildCorridorCeiling(roof,level,deck,2.55,X(936)-.035,Z(435),Z(576)+.035);
+  roof.updateMatrixWorld();
+  const hit=(origin,dir)=>new THREE.Raycaster(new THREE.Vector3(...origin),new THREE.Vector3(...dir)).intersectObjects(roof.children)[0];
+  for(const [x,z,material] of [[6,4.35,paint],[8.1,2.4,paint],[4,6,ceiling],[8,1,ceiling]]){
+   const h=hit([x,1,z],[0,1,0]);
+   assert.ok(Math.abs(h.point.y-level)<1e-5);
+   assert.equal(h.object.material[0]??h.object.material,material);
+  }
+  for(const z of [3,4.25])for(const y of [level+.025,deck-.2,deck-.04])
+   assert.ok(hit([10,y,z],[-1,0,0]));
+  assert.equal(hit([10,2.8,3],[-1,0,0]).object.name,'Entry upper return');
+  assert.equal(hit([10,2.8,4.25],[-1,0,0]),undefined);
+ }
 });

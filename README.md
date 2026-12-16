@@ -139,7 +139,7 @@ A young woman, 1.65 m tall with long brown hair, stands by the kitchen island as
 
 Layout and material choices save in browser storage.
 
-DET 30.4 and sections 40.2–3 give a 2.38 m entry, 2.48 m bathroom, 2.55 m fitted joinery, approximately 3.38 m plaster ceiling (3.385 m in section) and 3.88 m under the exposed joists. The model assumes a 4 m timber deck. The entry and joinery move with the bathroom slider. Legacy 2.55 and 2.90 m box defaults migrate to 2.48 m.
+DET 30.4 and sections 40.2–3 give a 2.38 m entry, 2.48 m bathroom, 2.55 m fitted joinery, approximately 3.38 m plaster ceiling (3.385 m in section) and 3.88 m under the exposed joists. The model assumes a 4 m timber deck. The corridor ceiling shares the hall paint, with a white vertical face up to the timber deck. The entry and joinery move with the bathroom slider. Legacy 2.55 and 2.90 m box defaults migrate to 2.48 m.
 
 The windows are drawn from a photograph of the rooms during the works, not from measurements. Their widths come from the plan; the glazing runs from about 0.90 m to 2.90 m above the floor. Each has two opening leaves with a grid of small panes at the top, a tall pane and a shorter one below; the wide windows (about 1.70 m) add a fixed side light at each end, the narrow ones (about 1.20 m) do not. The kitchen window has the same design but starts at 1.10 m, above the worktop. The pattern lives in `dist/window-pattern.js` and is reused on the façades in the introduction. The same goes for the person, the lamps, rugs and plants, the sun path and the plain ceilings over the bedrooms and hall.
 
