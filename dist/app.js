@@ -1,26 +1,26 @@
-import {setupElectrical} from './electrical.js?v=d67addc3293f';
-import {dressBookcase} from './shelf-details.js?v=d67addc3293f';
-import {paxBuilder,paxFrames,paxFinishes,paxDoors,narrowFronts,defaultPax,quarterFront} from './pax.js?v=d67addc3293f';
-import {library,registerLibrary,fitsFloor,measureFloor} from './furnish.js?v=d67addc3293f';
-import {createCity} from './city.js?v=d67addc3293f';
-import {cityMaterials} from './building-intro.js?v=d67addc3293f';
-import {diningChairPlaces,tidyDiningLayout,createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=d67addc3293f';
-import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=d67addc3293f';
-import {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,reachInside,distanceToSegment,wallSightBoxes,sightLevel,needsClearance,limitBoom,turnPlayCamera,gameStick,walkVector,actionScore} from './play-physics.js?v=d67addc3293f';
-import {createScannedPerson} from './scanned-person.js?v=d67addc3293f';
+import {setupElectrical,electricalMounts} from './electrical.js?v=431482b557f8';
+import {dressBookcase} from './shelf-details.js?v=431482b557f8';
+import {paxBuilder,paxFrames,paxFinishes,paxDoors,narrowFronts,defaultPax,quarterFront} from './pax.js?v=431482b557f8';
+import {library,registerLibrary,fitsFloor,measureFloor} from './furnish.js?v=431482b557f8';
+import {createCity} from './city.js?v=431482b557f8';
+import {cityMaterials} from './building-intro.js?v=431482b557f8';
+import {diningChairPlaces,tidyDiningLayout,createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=431482b557f8';
+import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=431482b557f8';
+import {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,reachInside,distanceToSegment,wallSightBoxes,sightLevel,needsClearance,limitBoom,turnPlayCamera,gameStick,walkVector,actionScore} from './play-physics.js?v=431482b557f8';
+import {createScannedPerson} from './scanned-person.js?v=431482b557f8';
 import {GLTFLoader} from './vendor/addons/GLTFLoader.js';
-import {paintTargets,nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=d67addc3293f';
-import {configureTiles,boxProject} from './surface-materials.js?v=d67addc3293f';
-import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=d67addc3293f';
-import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=d67addc3293f';
-import {createPipeline,createContactShadows} from './render-pipeline.js?v=d67addc3293f';
-import {daylightFor,formatTime,compassPoint} from './daylight.js?v=d67addc3293f';
-import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=d67addc3293f';
-import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=d67addc3293f';
-import {createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=d67addc3293f';
-import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=d67addc3293f';
-import {TOUR_SHOTS,tourFrame,tourCaptionAlpha} from './tour.js?v=d67addc3293f';
-import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=d67addc3293f';
+import {paintTargets,nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=431482b557f8';
+import {configureTiles,boxProject} from './surface-materials.js?v=431482b557f8';
+import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=431482b557f8';
+import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=431482b557f8';
+import {createPipeline,createContactShadows} from './render-pipeline.js?v=431482b557f8';
+import {daylightFor,formatTime,compassPoint} from './daylight.js?v=431482b557f8';
+import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=431482b557f8';
+import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=431482b557f8';
+import {createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=431482b557f8';
+import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=431482b557f8';
+import {TOUR_SHOTS,tourFrame,tourCaptionAlpha} from './tour.js?v=431482b557f8';
+import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=431482b557f8';
 import * as THREE from 'three';
 import {OrbitControls} from './vendor/OrbitControls.js';
 const $=id=>document.getElementById(id), wrap=$('canvas-wrap'),query=new URLSearchParams(location.search);
@@ -228,7 +228,11 @@ const rooms=[],faces=[1,-1].map(side=>{const outside=out&&(nx*side*out[0]+nz*sid
 const paint=outside?null:room==='Hall'?'corridor-red':room==='Entry'?'entry-yellow':null;if(paint)architectWalls.add(key);rooms.push(outside?'Exterior':room);
 // Faces are picked together: the whole corridor at once, elsewhere one wall of a room.
 wallGroups[key]=room==='Hall'?'Hall':room+' · '+direction;
-return addSurface(key,label+(count>1?' · section '+count:''),{parent:'walls',group:outside?'Exterior wall faces':'Individual wall faces',initial:paint?{finish:paint,tint:'#ffffff',roughness:.9,scale:1}:null});});
+const face=addSurface(key,label+(count>1?' · section '+count:''),{parent:'walls',group:outside?'Exterior wall faces':'Individual wall faces',initial:paint?{finish:paint,tint:'#ffffff',roughness:.9,scale:1}:null});
+// Break depth ties on crossing cut tops. Keep trim and joinery in front.
+face.polygonOffset=true;
+face.polygonOffsetUnits=Math.abs(dx)>Math.abs(dz)?4:8;
+return face;});
 const openings=o.filter(open=>open.at<to*len&&open.at+open.width>from*len).map(open=>({...open,at:open.at-from*len}));
 // In the corridor the skirting, the door reveals and the wall ends are painted like the wall.
 const hall=rooms.indexOf('Hall'),edge=faces[hall<0?0:hall];
@@ -344,8 +348,11 @@ const west=X(936)-.035,step=Z(435),east=X(1130)+.045,back=Z(576)+.035;
 buildCorridorCeiling(roof,plasterHeight(),mainH,joineryHeight(),west,step,back);
 const bathOutline=[[west,0],[east,0],[east,step],[west,step]];
 const entryOutline=[[west,step],[X(1076)+.035,step],[X(1076)+.035,back],[west,back]];
-slab(boxRoof,bathOutline,joineryHeight(),.07,mats.ceiling);
-slab(boxRoof,entryOutline,joineryHeight(),.17,mats.ceiling);
+// Full-height end walls already occupy the perimeter. Stop the caps at
+// their inside faces so the plaster cannot compete with the painted tops.
+const innerWest=west+.07,innerEast=X(1076)-.035;
+slab(boxRoof,[[innerWest,0],[east,0],[east,step],[innerWest,step]],joineryHeight(),.07,mats.ceiling);
+slab(boxRoof,[[innerWest,step],[innerEast,step],[innerEast,back-.07],[innerWest,back-.07]],joineryHeight(),.17,mats.ceiling);
 for(let z=.17;z<Z(1049);z+=.32){const right=eastFace(z),left=X(931);box(joists,(left+right)/2,mainH-.12,z,right-left,.12,.10,mats.beams)}
 box(beam,X(1148),mainH-.52,Z(1049)/2,.30,.52,Z(1049),mats.mainbeam);
 // Pendants hang from the boards; each cluster shares one warm light, lit in the evening.
@@ -503,6 +510,50 @@ piece(()=>detailedFurniture.storklinta(),3.275,7.00,Math.PI/2,'chest-storklinta'
 // aside with the wall when it is cut away for the camera.
 const wallFixtures=[];
 function fixture(object,wall,x,y,z,rotation=0){object.position.set(x,y,z);object.rotation.y=rotation;furn.add(object);wallFixtures.push({object,wall});return object;}
+// Fixed electrical fittings follow the host wall when it drops away.
+const fittings=electricalMounts({X,Z,sde,eastFace});
+{
+ const porcelain=basic('#eeeae1',.46),rim=basic('#bcb7ad',.55),hole=basic('#322f2c',.7);
+ const templates=new Map();
+ function fitting(type){
+  if(templates.has(type))return templates.get(type).clone();
+  const g=new THREE.Group();
+  box(g,0,-.041,.006,.082,.082,.012,porcelain);
+  function disc(x,y,z,r,depth,mat){
+   const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,depth,24),mat);
+   m.rotation.x=Math.PI/2;m.position.set(x,y,z);g.add(m);
+  }
+  if(type==='socket'){
+   disc(0,0,.013,.023,.003,rim);
+   disc(0,0,.015,.020,.002,porcelain);
+   for(const x of [-.0095,.0095])disc(x,0,.0165,.0029,.001,hole);
+   disc(0,.01,.021,.0025,.01,brass);
+  }else if(type==='dial'){
+   disc(0,0,.019,.021,.014,porcelain);
+   box(g,0,.01,.027,.002,.008,.002,hole);
+  }else{
+   box(g,0,-.028,.013,.056,.056,.003,rim);
+   const count=type==='double'?2:1;
+   for(let i=0;i<count;i++)box(g,(i-(count-1)/2)*.027,-.026,.016,.054/count-.002,.052,.006,porcelain).rotation.x=.075;
+  }
+  templates.set(type,g);return g;
+ }
+ for(const [id,{row,x,y,z,rotation}] of fittings){
+  const type=row[2]==='Outlet'?'socket':/dimmer/i.test(row[3])?'dial':row[3]==='Double switch'?'double':'rocker';
+  const plate=fitting(type);
+  plate.name=id+' · '+row[3];
+  const point=new THREE.Vector2(x,z);
+  let nearest=Infinity,host;
+  for(const w of walls){
+   const a=new THREE.Vector2(...w.a),axis=new THREE.Vector2(...w.b).sub(a);
+   if(!axis.lengthSq()||Math.abs(axis.normalize().dot(new THREE.Vector2(Math.sin(rotation),Math.cos(rotation))))>.1)continue;
+   const length=a.distanceTo(new THREE.Vector2(...w.b));
+   const distance=a.addScaledVector(axis,THREE.MathUtils.clamp(point.clone().sub(a).dot(axis),0,length)).distanceTo(point);
+   if(distance<nearest){nearest=distance;host=w;}
+  }
+  fixture(plate,host,x,y,z,rotation);
+ }
+}
 {const face=Z(1049),rodMetal=new THREE.MeshStandardMaterial({color:'#2b2a27',roughness:.45,metalness:.5}),track=new THREE.MeshStandardMaterial({color:'#f3f1ec',roughness:.6});
 // Living room: Bonsoirs Médina blackout pans, 140 x 260 cm, on eyelets, one each side of
 // both windows. The rod sits just above the window head, so a 260 cm drop ends 37 cm above the floor.
@@ -945,7 +996,22 @@ document.querySelectorAll('#day-seasons [data-day]').forEach(b=>b.onclick=()=>sh
 $('facade-bearing').oninput=()=>{view.bearing=Number($('facade-bearing').value);applyDaylight();saveView();};
 function setQuality(quality){view.quality=quality;$('quality').value=quality;$('quality').syncSegmented?.();$('quality-note').textContent=quality==='high'?'Soft contact shadows and fine sunlight.':'Lighter on phones and older computers.';occlusionWhileMoving=true;slowFrames=0;pipeline.setQuality(quality);resize();saveView();invalidate();}
 $('quality').value=view.quality;$('quality').onchange=()=>setQuality($('quality').value);
-setupElectrical();
+// A temporary locator stays visible even for feeds behind cabinetry.
+const circuitRing=new THREE.Mesh(new THREE.RingGeometry(.067,.072,48),
+ new THREE.MeshBasicMaterial({color:0x42dba3,depthTest:false,depthWrite:false,toneMapped:false}));
+circuitRing.visible=false;
+overlay.add(circuitRing);
+let ringTimer;
+setupElectrical(id=>{
+ const {x,y,z,rotation}=fittings.get(id);
+ setView('inside',true);
+ window.ivryModel.lookFrom([x+.55*Math.sin(rotation),y+.14,z+.55*Math.cos(rotation)],[x,y,z]);
+ circuitRing.position.set(x,y,z);
+ circuitRing.quaternion.copy(camera.quaternion);
+ circuitRing.visible=true;
+ clearTimeout(ringTimer);
+ ringTimer=setTimeout(()=>{circuitRing.visible=false;invalidate(false);},3200);
+});
 function zoom(f){if(play.active){if(play.pov)return;play.distance=THREE.MathUtils.clamp(play.distance*f,1.2,6);return;}if(walkthrough?.active){walkthrough.zoom(f);return;}transition=null;spin=null;if(camera.isOrthographicCamera){camera.zoom=Math.max(.4,Math.min(8,camera.zoom/f));camera.updateProjectionMatrix();return}const d=camera.position.clone().sub(controls.target);d.multiplyScalar(f);d.clampLength(.35,60);camera.position.copy(controls.target).add(d);controls.update()}$('zoom-in').onclick=()=>zoom(.83);$('zoom-out').onclick=()=>zoom(1.2);$('export').onclick=()=>{drawNow(true);const a=document.createElement('a');a.href=renderer.domElement.toDataURL('image/png');a.download='ivry-apartment-view.png';a.click();toast('View saved as PNG')};$('drawing-shortcut').onclick=$('enlarge-plan').onclick=()=>$('plan-dialog').showModal();$('close-plan').onclick=()=>$('plan-dialog').close();
 window.addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(document.activeElement.tagName))return;if(e.key==='Home')setView('overview');if(e.key==='+')zoom(.9);if(e.key==='-')zoom(1.1)});
 // Read-only model metadata is useful when inspecting the saved reconstruction.

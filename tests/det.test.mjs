@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-import {electricalPoints} from '../dist/electrical.js';
+import {electricalPoints,electricalMounts} from '../dist/electrical.js';
 
 test('20.1 distinct points, power types, shared T controls and blind feeds',()=>{
  const category=k=>electricalPoints.filter(r=>r[2]===k);
@@ -58,4 +58,36 @@ test('Corridor paint covers both ceiling legs and the step closes up to the deck
   assert.equal(hit([10,2.8,3],[-1,0,0]).object.name,'Entry upper return');
   assert.equal(hit([10,2.8,4.25],[-1,0,0]),undefined);
  }
+});
+
+test('Each socket and control has a separate wall mount at its nominal height',()=>{
+ vm.runInContext(app.match(/const eastFace=[^;]+;/)[0],env);
+ const mounts=electricalMounts(vm.runInContext('({X,Z,sde,eastFace})',env));
+ const points=electricalPoints.filter(row=>['Control','Outlet'].includes(row[2]));
+ assert.equal(mounts.size,71);
+ for(const row of points){
+  const mount=mounts.get(row[0]);
+  assert.equal(mount.row,row);
+  const {x,y,z,rotation}=mount;
+  assert.ok([x,y,z,rotation].every(Number.isFinite));
+  if(typeof row[6]==='number')assert.equal(y,row[6]/100);
+  for(const other of mounts.values()){
+   if(other===mount||other.rotation!==rotation)continue;
+   assert.ok(Math.hypot(x-other.x,z-other.z)>=.082||Math.abs(y-other.y)>=.082,row[0]+' overlaps '+other.row[0]);
+  }
+ }
+});
+
+test('Entry cap fits between the painted wall tops without coplanar overlap',()=>{
+ const caps=[];
+ const scope=vm.createContext({mainH:4,mats:{},plasterHeight:()=>3.385,joineryHeight:()=>2.55,boxRoof:{},slab:(_,outline)=>caps.push(outline)});
+ vm.runInContext(app.slice(app.indexOf('const anchors='),app.indexOf('const footprint=')),scope);
+ scope.buildCorridorCeiling=()=>{};
+ scope.roof={};
+ vm.runInContext(app.slice(app.indexOf('const west=X(936)'),app.indexOf('for(let z=.17;')),scope);
+ const [bath,entry]=caps;
+ assert.ok(Math.abs(entry[0][0]-env.X(936)-.035)<1e-6);
+ assert.ok(Math.abs(entry[1][0]-env.X(1076)+.035)<1e-6);
+ assert.ok(Math.abs(entry[2][1]-vm.runInContext('Z(576)-.035',scope))<1e-6);
+ assert.equal(bath[3][1],entry[0][1]);
 });

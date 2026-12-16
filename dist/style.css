@@ -519,3 +519,16 @@ body.presenting #viewport>*:not(#canvas-wrap):not(#presentation),body.presenting
 #circuit-list{flex:1 1 200px}
 #circuit-view{max-height:54vh}
 #circuit-map{max-width:none}
+@media(max-width:1020px){
+ .toolbar #main-circuit span{display:none}
+ .toolbar #main-circuit svg{display:block;width:17px;height:17px}
+}
+@media(max-width:480px){
+ .toolbar #present-start span,.toolbar [data-view="plan"] span{display:none}
+ .toolbar #present-start svg,.toolbar [data-view="plan"] svg{display:block;width:16px;height:16px}
+}
+@media(min-width:681px) and (max-width:950px){
+ .appbar .brand{display:none}
+ .appbar{grid-template-columns:1fr auto}
+ .toolbar{justify-self:start}
+}

@@ -106,7 +106,7 @@ export const electricalPoints=[
 
 // The drawing remains visible behind the markers, including the circuit paths.
 // The list is also a keyboard/touch alternative for tightly grouped symbols.
-export function setupElectrical(){
+export function setupElectrical(onLocate){
  const get=id=>document.getElementById(id);
  const dialog=get('electrical'),board=get('circuit-map'),list=get('circuit-list');
  const room=get('circuit-room'),kind=get('circuit-kind'),view=get('circuit-view');
@@ -118,6 +118,7 @@ export function setupElectrical(){
  let chosen;
  function select(point,focus){
   chosen=point;
+  get('circuit-3d').disabled=!point||!['Outlet','Control'].includes(point[2]);
   if(!point){get('circuit-info').textContent='No matching symbols in this room.';return;}
   const [id,zone,type,label,x,y,height,note]=point;
   get('circuit-info').textContent=[id,zone,label,height==='Confirm'?'Height to verify':height?height+' cm above floor':'',note].filter(Boolean).join(' · ');
@@ -158,5 +159,50 @@ export function setupElectrical(){
  get('circuit-fit').onclick=()=>board.style.width='100%';
  get('circuit-find').onclick=()=>select(chosen,true);
  get('open-circuit').onclick=()=>{dialog.showModal();refresh();};
+ get('main-circuit').onclick=get('open-circuit').onclick;
+ get('circuit-3d').onclick=()=>{dialog.close();onLocate(chosen[0]);};
  get('close-circuit').onclick=()=>dialog.close();
+}
+
+// DET symbols are offset from walls for readability. Project each bank
+// onto its finished room face, with small jamb corrections at openings.
+export function electricalMounts({X,Z,sde,eastFace}){
+ const mounts=new Map(),right=Math.PI/2;
+ function bank(ids,rotation,face,along=[]){
+  ids.split(' ').forEach((id,i)=>{
+   const row=electricalPoints.find(p=>p[0]===id);
+   const vertical=Math.abs(rotation)===right;
+   const t=along[i]??(vertical?Z(row[5]):X(row[4]));
+   const y=row[6]==='Confirm'?(id==='O35'?2.1:.30):row[6]/100;
+   const east=face===eastFace;
+   mounts.set(id,{row,x:east?eastFace(t):vertical?face:t,y,z:vertical?t:face,
+    rotation:east?rotation+Math.atan(eastFace(1)-eastFace(0)):rotation});
+  });
+ }
+ bank('O01 C01 C02 C03',right,0,[Z(783)]);
+ bank('O02 O03 O04 O05',right,.20);
+ bank('O06 O11 O12 O16 O17 O26 O27 O28 O29 O30',Math.PI,Z(1049));
+ bank('O07',-right,X(420.5)-.05);
+ bank('O08 O09',right,X(420.5)+.05);
+ bank('O10',-right,X(669.5)-.05);
+ bank('O14 O15',-right,X(927.5)-.05);
+ bank('C04 C05',right,2.08,[Z(731),Z(741)]);
+ bank('C08 C09 O13',0,Z(710)+.05,[X(560),X(757),X(767)]);
+ bank('O18 O19',0,Z(576)+.055,[X(947),X(1044)]);
+ bank('O20 O21 O22 O23 C15 C16',right,X(927.5)+.05,[,,,,Z(719),Z(729)]);
+ bank('O24 O25 C17 C18',-right,eastFace);
+ bank('O40',-right,eastFace,[2.28]); // clear the kitchen window jamb
+ bank('O31 O32 O33 O34 O35 O36 O37 O38 O39',0,0,[X(1154),X(1164),X(1174)]);
+ bank('O41 O42',right,X(1076)+.06);
+ bank('O43 O44',0,Z(600)+.10,[X(577),X(587)]);
+ bank('O45 C12',Math.PI,Z(710)-.05,[X(759),X(666)]);
+ bank('C13',right,X(827),[Z(560)]);
+ bank('O46 C14',0,Z(435)+.035,[X(948),X(957)]);
+ bank('O47',Math.PI,Z(576)-.035);
+ bank('O48 O49 O50 O51',right,X(936)+.035,[Z(307),Z(317),Z(408),Z(418)]);
+ bank('O52 O53 C06',0,sde.mid+.013,[2.32,2.415,2.51]);
+ bank('C07',Math.PI,sde.south-.013,[X(547)]);
+ bank('C10',Math.PI,Z(435)-.035,[X(919)]);
+ bank('C11',Math.PI,Z(435)-.035,[X(972)]);
+ return mounts;
 }
