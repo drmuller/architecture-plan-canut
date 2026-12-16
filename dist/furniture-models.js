@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import {boxProject,cloneProjected} from './surface-materials.js?v=8c74e9ec5185';
+import {boxProject,cloneProjected} from './surface-materials.js?v=b1b8c491a71b';
 
 // Dimensions are metres. Bevels stay within the specified furniture envelope.
 export function softBoxGeometry(w,h,d,r=.03){
@@ -514,7 +514,7 @@ export function furnitureBuilder(materials){
 
  // Desk top spanning a room from wall to wall: an oak board on wall battens with a slim
  // panel under the middle. The origin is on the floor under the middle of the top.
- function wallDesk(width=2.72,depth=.60,height=.73){
+ function wallDesk(width=2.68,depth=.60,height=.73){
   const g=new THREE.Group(),top=.03;
   soft(g,0,height-top,0,width,top,depth,materials.wood,'wood',.006);
   for(const x of [-1,1])soft(g,x*(width/2-.012),height-top-.05,-.02,.024,.05,depth-.10,materials.wood,'wood',.004);

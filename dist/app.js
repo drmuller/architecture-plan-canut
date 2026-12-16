@@ -1,25 +1,26 @@
-import {dressBookcase} from './shelf-details.js?v=8c74e9ec5185';
-import {paxBuilder,paxFrames,paxFinishes,paxDoors,narrowFronts,defaultPax,quarterFront} from './pax.js?v=8c74e9ec5185';
-import {library,registerLibrary,fitsFloor,measureFloor} from './furnish.js?v=8c74e9ec5185';
-import {createCity} from './city.js?v=8c74e9ec5185';
-import {cityMaterials} from './building-intro.js?v=8c74e9ec5185';
-import {diningChairPlaces,tidyDiningLayout,createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=8c74e9ec5185';
-import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=8c74e9ec5185';
-import {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,reachInside,distanceToSegment,wallSightBoxes,sightLevel,needsClearance,limitBoom,turnPlayCamera,gameStick,walkVector,actionScore} from './play-physics.js?v=8c74e9ec5185';
-import {createScannedPerson} from './scanned-person.js?v=8c74e9ec5185';
+import {setupElectrical} from './electrical.js?v=b1b8c491a71b';
+import {dressBookcase} from './shelf-details.js?v=b1b8c491a71b';
+import {paxBuilder,paxFrames,paxFinishes,paxDoors,narrowFronts,defaultPax,quarterFront} from './pax.js?v=b1b8c491a71b';
+import {library,registerLibrary,fitsFloor,measureFloor} from './furnish.js?v=b1b8c491a71b';
+import {createCity} from './city.js?v=b1b8c491a71b';
+import {cityMaterials} from './building-intro.js?v=b1b8c491a71b';
+import {diningChairPlaces,tidyDiningLayout,createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=b1b8c491a71b';
+import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=b1b8c491a71b';
+import {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,reachInside,distanceToSegment,wallSightBoxes,sightLevel,needsClearance,limitBoom,turnPlayCamera,gameStick,walkVector,actionScore} from './play-physics.js?v=b1b8c491a71b';
+import {createScannedPerson} from './scanned-person.js?v=b1b8c491a71b';
 import {GLTFLoader} from './vendor/addons/GLTFLoader.js';
-import {paintTargets,nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=8c74e9ec5185';
-import {configureTiles,boxProject} from './surface-materials.js?v=8c74e9ec5185';
-import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=8c74e9ec5185';
-import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=8c74e9ec5185';
-import {createPipeline,createContactShadows} from './render-pipeline.js?v=8c74e9ec5185';
-import {daylightFor,formatTime,compassPoint} from './daylight.js?v=8c74e9ec5185';
-import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=8c74e9ec5185';
-import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=8c74e9ec5185';
-import {createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=8c74e9ec5185';
-import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=8c74e9ec5185';
-import {TOUR_SHOTS,tourFrame,tourCaptionAlpha} from './tour.js?v=8c74e9ec5185';
-import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=8c74e9ec5185';
+import {paintTargets,nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=b1b8c491a71b';
+import {configureTiles,boxProject} from './surface-materials.js?v=b1b8c491a71b';
+import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=b1b8c491a71b';
+import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=b1b8c491a71b';
+import {createPipeline,createContactShadows} from './render-pipeline.js?v=b1b8c491a71b';
+import {daylightFor,formatTime,compassPoint} from './daylight.js?v=b1b8c491a71b';
+import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=b1b8c491a71b';
+import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=b1b8c491a71b';
+import {createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=b1b8c491a71b';
+import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=b1b8c491a71b';
+import {TOUR_SHOTS,tourFrame,tourCaptionAlpha} from './tour.js?v=b1b8c491a71b';
+import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=b1b8c491a71b';
 import * as THREE from 'three';
 import {OrbitControls} from './vendor/OrbitControls.js';
 const $=id=>document.getElementById(id), wrap=$('canvas-wrap'),query=new URLSearchParams(location.search);
@@ -88,7 +89,14 @@ Object.keys(state).forEach(applyMaterial);
 // Fixed fittings: lacquer and sanitaryware, brushed metal, water and window glass.
 const white=new THREE.MeshStandardMaterial({color:'#efece4',roughness:.5}),dark=new THREE.MeshStandardMaterial({color:'#3a423e',roughness:.45}),metal=new THREE.MeshStandardMaterial({color:'#b3b9b7',roughness:.26,metalness:.92}),water=new THREE.MeshStandardMaterial({color:'#cfe0de',roughness:.06,metalness:.15}),tile=basic('#e3ded1',.55);
 const glass=new THREE.MeshStandardMaterial({color:'#e3f0ef',transparent:true,opacity:.13,roughness:.03,envMapIntensity:1.8,depthWrite:false});
-let architecture=new THREE.Group(),furn=new THREE.Group(),roof=new THREE.Group(),boxRoof=new THREE.Group(),joists=new THREE.Group(),beam=new THREE.Group(),zones=new THREE.Group(),dims=new THREE.Group(),lamps=new THREE.Group(),lampGlow=new THREE.Group();scene.add(architecture,furn,roof,boxRoof,joists,beam,zones,dims,lamps,lampGlow);const walls=[],roomLabels=[],dimensionLabels=[],lampLights=[];let mainH=4,boxH=2.55;
+let architecture=new THREE.Group(),furn=new THREE.Group(),roof=new THREE.Group(),boxRoof=new THREE.Group(),joists=new THREE.Group(),beam=new THREE.Group(),zones=new THREE.Group(),dims=new THREE.Group(),lamps=new THREE.Group(),lampGlow=new THREE.Group();scene.add(architecture,furn,roof,boxRoof,joists,beam,zones,dims,lamps,lampGlow);const walls=[],roomLabels=[],dimensionLabels=[],lampLights=[];let mainH=4,boxH=2.48;
+// DET 30.4 and 40.2–3. Box slider controls the bathroom datum.
+const plasterHeight=()=>mainH-.615,entryHeight=()=>boxH-.10,joineryHeight=()=>boxH+.07;
+function ceilingAt(x,z){
+ if(x>=X(936)-.035&&z<=Z(435)&&x<=X(1130)+.045)return boxH;
+ if(x>=X(936)-.035&&z>Z(435)&&z<=Z(576)+.035&&x<=X(1076)+.035)return entryHeight();
+ return x<X(931)?plasterHeight():mainH-.12;
+}
 function box(parent,x,y,z,w,h,d,mat){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y+h/2,z);m.castShadow=!mat.transparent;m.receiveShadow=true;parent.add(m);return m;}
 function cyl(parent,x,y,z,r,h,mat){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,40),mat);m.position.set(x,y+h/2,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;}
 // Movable objects keep every component together and rotate about their centre.
@@ -111,9 +119,9 @@ const pieces=furn.children.slice(start),group=new THREE.Group();group.position.s
 for(const piece of pieces){piece.position.x-=x;piece.position.z-=z;group.add(piece);}
 return registerFurniture(group,id,label);
 }
-// Widths along the façade from the architect's plan (PRO ind. 2, 1:50): 291.5 | 10 | 269.5 |
-// 10 | 272 | 10 | 512.5 cm. x and z are measured from the inner faces of the outer walls.
-const anchors=[[151,0],[417,2.915],[424,3.015],[666,5.71],[673,5.81],[924,8.53],[931,8.63],[1386,13.755],[1413,14.055]];
+// Widths along the façade from the architect's plan (DET 00.3, 1:50): 291.5 | 10 | 273.5 |
+// 10 | 268 | 10 | 512.5 cm. x and z are measured from the inner faces of the outer walls.
+const anchors=[[151,0],[417,2.915],[424,3.015],[666,5.75],[673,5.85],[924,8.53],[931,8.63],[1386,13.755],[1413,14.055]];
 function X(p){for(let i=1;i<anchors.length;i++)if(p<=anchors[i][0]){const [a,b]=anchors[i-1],[c,d]=anchors[i];return b+(p-a)/(c-a)*(d-b)}return 14.055+(p-1413)/89.7}const Z=p=>(p-271)/89.7;
 // Plan pixels for a distance in metres, for walls placed from the plan's written dimensions.
 function Xi(m){for(let i=1;i<anchors.length;i++)if(m<=anchors[i][1]){const [a,b]=anchors[i-1],[c,d]=anchors[i];return a+(m-b)/(d-b)*(c-a)}return 1413+(m-14.055)*89.7}const Zi=m=>271+m*89.7;
@@ -244,8 +252,8 @@ w(1413,271,1386,1049,.43,4,[kitchenWindow],[1,0],mats.walls,false,[0,0]);
 const facadeWindows=[[172,327],[466,575],[676,786],[930,1080],[1178,1332]].map(([a,b])=>({at:X(a),width:X(b)-X(a),sill:WINDOW_SILL,height:WINDOW_HEAD-WINDOW_SILL,window:true}));w(151,1049,1386,1049,.43,4,facadeWindows,[0,1],mats.walls,false,[.43,.43]);const facadeWall=walls[walls.length-1];
 // Bedroom partitions, corridor doors and the red entry / bathroom box.
 w(420.5,710,420.5,1049,.10);w(669.5,710,669.5,1049,.10);w(927.5,710,927.5,1049,.10);
-const WARDROBE_H=2.60;
-// Bedroom 1 is open to its shower room above a 2.60 m wall that backs the wardrobe; the 82.5 cm
+const WARDROBE_H=2.36;
+// Bedroom 1 is open to its shower room above a 2.36 m wall that backs the wardrobe; the 82.5 cm
 // gap beside the wardrobe is the way in. Further east the partition stays full height.
 w(151,710,Xi(2.08),710,.10,WARDROBE_H);
 // DET 60.1: two shower-room doors and a single bedroom door.
@@ -254,9 +262,10 @@ wall([sdeCupboardStart,Z(710)+.59],[sdeCupboardEnd,Z(710)+.59],.07,WARDROBE_H);
 wall([sdeCupboardEnd+.035,Z(710)+.05],[sdeCupboardEnd+.035,Z(710)+.625],.07,WARDROBE_H);
 w(151,710,927.5,710,.10,4,[{at:sdeCupboardStart,width:1.01,height:WARDROBE_H},{at:0,width:X(416),height:4},{at:X(335),width:X(416)-X(335),height:2.2},{at:X(572),width:X(661)-X(572),height:2.2},{at:X(682),width:X(751)-X(682),height:2.2}]);
 w(566,600,566,710,.07,4,[{at:sde.east-Z(600)+.10,width:.80,height:2.1}]);
-// The box: WC 118.5 | wall | ML 63.5 | 77.5 | bath 70 | 9 cm wall to the kitchen (plan).
-w(936,271,936,576,.07,boxH,[{at:Z(435)+.035,width:.93,height:2.5}],null,mats.walls,true);
-w(827,435,936,435,.07,boxH,[{at:.08,width:.80,height:2.1}],null,mats.walls,true);
+// The box: WC ~116 | wall | ML 73.5 | 67.5 | bath 70 | 9 cm wall to the kitchen (plan).
+w(936,271,936,435,.07);
+w(936,435,936,576,.07,boxH,[{at:.035,width:.93,height:2.38}],null,mats.walls,true);
+w(827,435,936,435,.07,4,[{at:.08,width:.80,height:2.1}]);
 w(936,435,1130,435,.07,boxH,[{at:X(987)-X(936),width:X(1064)-X(987),height:2.1}],null,mats.walls,true);
 // White partitions step inward below the bath; the 62 cm cupboard sits outside.
 w(1130,271,1130,435,.09,boxH,[],null,mats.walls,true);
@@ -284,7 +293,7 @@ const skin=.011;
 // Bathroom (SDB). A 19 cm lining stands in front of the north wall; above the head of the
 // bath it stops at 1.20 m, leaving a tiled niche. Cream tiles north and south, warm grey on
 // the bath wall above a blue band, blue in the niche.
-const sdbRoom={west:X(936)+.035,east:X(1130)-.045,south:Z(435)-.035,lining:.19};Object.assign(sdbRoom,{ml:sdbRoom.west+.635,bath:sdbRoom.east-.70,niche:sdbRoom.east-.48,partition:1.0});
+const sdbRoom={west:X(936)+.035,east:X(1130)-.045,south:Z(435)-.035,lining:.19};Object.assign(sdbRoom,{ml:sdbRoom.west+.735,bath:sdbRoom.east-.70,niche:sdbRoom.east-.48,partition:.94});
 addSurface('sdb-blue-sides','Bathroom · SDB · niche and basin splashback sides',{tile:true,axis:'x',group:'Bathroom · 5 × 5 cm tiles',initial:sdbTile('tile-blue')});
 addSurface('sdb-laundry-return','Bathroom · SDB · painted wall beside the basin',{parent:'walls',initial:{finish:'paint',tint:'#efedd6',roughness:.9,scale:1}});
 {const r=sdbRoom,above=[{at:0,width:9,height:1.20}];
@@ -292,16 +301,16 @@ wall([r.west,r.lining/2],[r.niche,r.lining/2],r.lining,boxH,[],null,mats.walls,t
 tileWall('sdb','north',[r.ml,r.lining+skin],[r.niche,r.lining+skin],boxH,[],true);tileWall('sdb','north',[r.niche,r.lining+skin],[r.east,r.lining+skin],1.20);
 tileWall('sdb','blue-sides',[r.niche,skin],[r.east,skin],boxH,above,true);tileWall('sdb','blue',[r.niche+skin,0],[r.niche+skin,r.lining],boxH,above,true);
 box(architecture,(r.niche+r.east)/2,1.20,r.lining/2,r.east-r.niche,.004,r.lining,mats['sdb-blue-sides']);
-tileWall('sdb','south',[r.west+.48,r.south-skin],[r.east,r.south-skin],boxH,[{at:X(987)-r.west-.48,width:X(1064)-X(987),height:2.1}],true);
+tileWall('sdb','south',[r.west+.49,r.south-skin],[r.east,r.south-skin],boxH,[{at:X(987)-r.west-.49,width:X(1064)-X(987),height:2.1}],true);
 tileWall('sdb','east',[r.east-skin,0],[r.east-skin,r.south],boxH,[],true);tileWall('sdb','blue',[r.east-skin-.003,r.lining],[r.east-skin-.003,r.south],1.20);
-// The ML cupboard: a 5 cm painted partition towards the basin, and its door on the room side.
-wall([r.west,r.partition],[r.ml+.0125,r.partition],.05,boxH,[],null,mats['sdb-laundry-return'],true,false);}
+// The ML cupboard: a 7 cm painted partition towards the basin, and its door on the room side.
+wall([r.west,r.partition],[r.ml+.0125,r.partition],.07,boxH,[],null,mats['sdb-laundry-return'],true,false);}
 // Shower room (SDE): cream tiles to 2.10 m and white paint above; the shower sits behind a
-// 10 cm tiled wing wall, 52 cm long, with its entrance beside it.
+// 10 cm tiled wing wall, 55.5 cm long, with its entrance beside it.
 for(const key of ['recess-228','recess-286','recess-383'])addSurface('sde-'+key,'Shower room · SDE · return '+({'recess-228':'beside the shower','recess-286':'left of the basin','recess-383':'right of the basin'}[key]),{tile:true,axis:'z',group:'Shower room · 5 × 5 cm tiles',initial:sdbTile('tile-cream')});
 for(const [x0,x1,face] of sde.steps)if(face!=='recess'||x0<2)tileWall('sde','north',[x0,sde[face]+skin],[x1,sde[face]+skin],sde.tiles);
 tileWall('sde','recess-228',[.855-skin,sde.shower],[.855-skin,sde.mid],sde.tiles);tileWall('sde','recess-286',[1.49+skin,sde.recess],[1.49+skin,sde.mid],sde.tiles);tileWall('sde','recess-383',[2.07-skin,sde.recess],[2.07-skin,sde.mid],sde.tiles);tileWall('sde','recess-383',[3.03+skin,sde.mid],[3.03+skin,sde.east],sde.tiles);
-wall([.905,sde.mid],[.905,sde.mid+.52],.10,sde.tiles,[],null,mats['sde-recess-228'],false,false);
+wall([.905,sde.mid],[.905,sde.south-.645],.10,2.07,[],null,mats['sde-recess-228'],false,false);
 tileWall('sde','west',[skin,sde.shower],[skin,sde.south],sde.tiles);
 tileWall('sde','south',[0,sde.south-skin],[2.08,sde.south-skin],sde.tiles);tileWall('sde','south',[sdeCupboardEnd,sde.south-skin],[X(566),sde.south-skin],sde.tiles);
 tileWall('sde','east',[X(566)-.035-skin,sde.east],[X(566)-.035-skin,sde.south],sde.tiles,[{at:.10,width:.80,height:2.1}]);
@@ -311,10 +320,15 @@ function makeCeilings(){for(const g of [roof,boxRoof,joists,beam,zones,dims,lamp
 const mainShape=[[X(931),0],[X(1413),0],[X(1386),Z(1049)],[X(931),Z(1049)]];
 // Boards over the joists, and plain plaster ceilings over the bedrooms, hall and shower room.
 slab(roof,mainShape,mainH+.045,.045,mats.beams);
-slab(roof,[[0,sde.back],[X(566),sde.back],[X(566),Z(600)],[X(827),Z(600)],[X(827),0],[X(931),0],[X(931),Z(1049)],[0,Z(1049)]],mainH-.20+.06,.06,mats.ceiling);
-{const x0=X(936)-.035,x1=X(1130)+.045,rear=X(1076)+.035;slab(boxRoof,[[x0,0],[x1,0],[x1,Z(435)+.035],[rear,Z(435)+.035],[rear,Z(576)+.035],[x0,Z(576)+.035]],boxH+.10,.10,mats.ceiling);}
-for(let z=.17;z<Z(1049);z+=.32){const right=eastFace(z),left=X(931);box(joists,(left+right)/2,mainH-.16,z,right-left,.16,.10,mats.beams)}
-box(beam,X(1148),mainH-.4,Z(1049)/2,.30,.4,Z(1049),mats.mainbeam);
+const plasterOutline=[[0,sde.back],[X(566),sde.back],[X(566),Z(600)],[X(827),Z(600)],[X(827),0],[X(931),0],[X(931),Z(1049)],[0,Z(1049)]];
+slab(roof,plasterOutline,plasterHeight()+.06,.06,mats.ceiling);
+const west=X(936)-.035,step=Z(435),east=X(1130)+.045,back=Z(576)+.035;
+const bathOutline=[[west,0],[east,0],[east,step],[west,step]];
+const entryOutline=[[west,step],[X(1076)+.035,step],[X(1076)+.035,back],[west,back]];
+slab(boxRoof,bathOutline,joineryHeight(),.07,mats.ceiling);
+slab(boxRoof,entryOutline,joineryHeight(),.17,mats.ceiling);
+for(let z=.17;z<Z(1049);z+=.32){const right=eastFace(z),left=X(931);box(joists,(left+right)/2,mainH-.12,z,right-left,.12,.10,mats.beams)}
+box(beam,X(1148),mainH-.52,Z(1049)/2,.30,.52,Z(1049),mats.mainbeam);
 // Pendants hang from the boards; each cluster shares one warm light, lit in the evening.
 // The lights sit in their own group so they stay on when the ceiling is hidden from above.
 const hang=(x,z,height,ceiling,radius)=>{const p=detailedFurniture.pendant(ceiling-height,radius);p.position.set(x,ceiling,z);lamps.add(p);};
@@ -322,17 +336,19 @@ const glowAt=(x,y,z,power,reach=7)=>{const light=new THREE.PointLight('#ffe0b8',
 // The living-room lanterns are movable pieces; they keep hanging from the boards.
 for(const object of movableObjects)if(object.userData.hang)object.userData.hang.position.y=mainH;
 for(const dx of [-.45,.45])hang(kitchen.peninsula.x+dx,kitchen.peninsula.z,1.72,mainH,.12);glowAt(kitchen.peninsula.x,1.6,kitchen.peninsula.z,3);
-for(const [x,z] of [[1.47,7],[4.3,7],[7.15,7]]){hang(x,z,2.45,mainH-.20,.2);glowAt(x,2.3,z,3.6);}
-glowAt(5.2,3.3,4.3,3.2);glowAt(9.75,boxH-.25,2.1,3,6);glowAt(3.1,3.2,4.4,2.2,5);
-const red=new THREE.MeshBasicMaterial({color:'#d68473',transparent:true,opacity:.22,side:THREE.DoubleSide,depthWrite:false});const blue=new THREE.MeshBasicMaterial({color:'#668fab',transparent:true,opacity:.13,side:THREE.DoubleSide,depthWrite:false});polygon(zones,mainShape,.042,blue);polygon(zones,[[X(931),0],[X(1134),0],[X(1134),Z(600)],[X(931),Z(600)]],.052,red);zones.visible=$('zone-colors').checked;
+for(const [x,z] of [[1.47,7],[4.3,7],[7.15,7]]){hang(x,z,2.45,plasterHeight(),.2);glowAt(x,2.3,z,3.6);}
+glowAt(5.2,3.3,4.3,3.2);glowAt(9.75,entryHeight()-.25,2.1,3,6);glowAt(3.1,3.2,4.4,2.2,5);
+const red=new THREE.MeshBasicMaterial({color:'#d68473',transparent:true,opacity:.22,side:THREE.DoubleSide,depthWrite:false});const blue=new THREE.MeshBasicMaterial({color:'#668fab',transparent:true,opacity:.13,side:THREE.DoubleSide,depthWrite:false});polygon(zones,mainShape,.042,blue);
+polygon(zones,plasterOutline,.043,new THREE.MeshBasicMaterial({color:'#ae6276',transparent:true,opacity:.22,depthWrite:false,side:THREE.DoubleSide}));polygon(zones,bathOutline,.052,red);
+polygon(zones,entryOutline,.052,new THREE.MeshBasicMaterial({color:'#e4b934',transparent:true,opacity:.32,depthWrite:false,side:THREE.DoubleSide}));zones.visible=$('zone-colors').checked;
 const dimLine=(a,b,text)=>{const geo=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...a),new THREE.Vector3(...b)]);dims.add(new THREE.Line(geo,new THREE.LineBasicMaterial({color:'#58755d'})));for(const p of [a,b])box(dims,p[0],p[1]-.04,p[2],.035,.08,.16,mats.walls);label(text,'',new THREE.Vector3((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2),true)};
-for(const [a,b,txt]of[[0,2.915,'2.915 m'],[3.015,5.71,'2.695 m'],[5.81,8.53,'2.72 m'],[8.63,13.755,'5.125 m']])dimLine([a,.08,9.25],[b,.08,9.25],txt);
-dimLine([14.65,0,3],[14.65,mainH,3],mainH.toFixed(2)+' m');dimLine([10.65,0,3.9],[10.65,boxH,3.9],boxH.toFixed(2)+' m');dims.visible=$('dimensions').checked;
+for(const [a,b,txt]of[[0,2.915,'2.915 m'],[3.015,5.75,'2.735 m'],[5.85,8.53,'2.68 m'],[8.63,13.755,'5.125 m']])dimLine([a,.08,9.25],[b,.08,9.25],txt);
+dimLine([14.65,0,3],[14.65,mainH,3],mainH.toFixed(2)+' m');dimLine([10.65,0,3.9],[10.65,entryHeight(),3.9],entryHeight().toFixed(2)+' m');dimLine([6,0,6],[6,plasterHeight(),6],plasterHeight().toFixed(3)+' m');dims.visible=$('dimensions').checked;
 }const labelRooms={'Chambre 1':'bedroom-1','Chambre 2':'bedroom-2','Bureau':'office','Séjour':'living','Cuisine':'kitchen','Entrée + SDB':'entry','Salle d’eau':'shower'};
 function label(name,area,pos,isDim=false){const el=document.createElement(labelRooms[name]?'button':'div');el.className='room-label'+(isDim?' dim':'');el.textContent=name;if(area){const s=document.createElement('span');s.textContent=area;el.append(s)}if(labelRooms[name]){el.dataset.room=labelRooms[name];el.title='Fly to this room';}$('labels').append(el);(isDim?dimensionLabels:roomLabels).push({el,pos});}
 // Kitchen after the architect's drawings (PRO ind. 2): a 64 cm run of oak base units along
 // the north wall with a blue-grey linoleum worktop on a birch-ply edge, 5 cm white tiles up
-// to sand-coloured wall cupboards, the oven under the hob, and an 86 x 184 cm peninsula
+// to sand-coloured wall cupboards, the oven under the hob, and a 91 x 184 cm peninsula
 // against the window wall, 100 cm in front of the run.
 addSurface('kitchen-uppers','Kitchen · wall cupboards',{parent:'joinery',initial:{finish:'sand',tint:'#ffffff',roughness:.55,scale:1}});
 addSurface('kitchen-splash','Kitchen · splashback',{tile:true,axis:'x',group:'Kitchen · 5 × 5 cm tiles'});
@@ -365,18 +381,18 @@ box(furn,hobX,k.top,.32,.58,.004,.51,hobGlass);for(const [dx,dz,r] of [[-.15,-.1
 const upperCount=5;box(furn,(x0+x1)/2,k.upperBottom,k.upperDepth/2-.01,kitchenRun,k.upperTop-k.upperBottom,k.upperDepth-.02,dark);
 fronts(furn,x0,Array(upperCount).fill(kitchenRun/upperCount),k.upperBottom,k.upperTop,k.upperDepth-.0095,mats['kitchen-uppers']);
 // Peninsula against the window wall: oak sides on a recessed plinth, worktop overhanging
-// 24 cm on the living side for the stools.
-const p0=1.64,p1=2.50,pz=(p0+p1)/2,pe=eastFace(pz),pw=pe-1.84;kitchen.peninsula={x:(pw+pe)/2,z:pz,west:pw,east:pe,front:p1};
-box(furn,(pw+pe)/2+.01,0,p0+.32,pe-pw-.06,k.plinth,.52,dark);
-box(furn,(pw+pe)/2+.01,k.plinth,p0+.32,pe-pw-.02,k.carcassTop-k.plinth,.60,mats.joinery);
+// 25 cm on the living side for the stools.
+const p0=1.64,p1=2.55,pz=(p0+p1)/2,pe=eastFace(pz),pw=pe-1.84;kitchen.peninsula={x:(pw+pe)/2,z:pz,west:pw,east:pe,front:p1};
+box(furn,(pw+pe)/2+.01,0,p0+.34,pe-pw-.06,k.plinth,.56,dark);
+box(furn,(pw+pe)/2+.01,k.plinth,p0+.34,pe-pw-.02,k.carcassTop-k.plinth,.64,mats.joinery);
 worktop(furn,pw,pe,p0,p1,k.top);
 }
 makeCeilings();
 // Built-in furniture is separate from the plaster partitions, with its own
 // carcass, doors and shelves, fitted flush to the walls and box ceiling.
 const boxFurn=new THREE.Group();boxFurn.name='Entry cupboard and living-room bookcase';furn.add(boxFurn);
-// Built to the 2.55 m box ceiling; the 64 cm deep cupboard faces the kitchen.
-const cabinetH=2.65,cabinetDeep=.64,cabinetRearFace=X(1076)+.035,cabinetBack=cabinetRearFace+.0125,cabinetFront=cabinetRearFace+cabinetDeep-.011;
+// Built to the 2.55 m joinery datum; the 64 cm deep cupboard faces the kitchen.
+const cabinetH=2.55,cabinetDeep=.64,cabinetRearFace=X(1076)+.035,cabinetBack=cabinetRearFace+.0125,cabinetFront=cabinetRearFace+cabinetDeep-.011;
 function furnitureSection(name,a,b){const g=new THREE.Group();g.name=name;boxFurn.add(g);return {g,a,b};}
 function finishFurnitureSection(section){const parts=section.g.children.map(mesh=>{const height=mesh.geometry.parameters?.height??mesh.geometry.boundingBox.getSize(new THREE.Vector3()).y,bottom=mesh.position.y-height/2,top=bottom+height;const followsCeiling=Math.abs(top-cabinetH)<.00001;return{mesh,height,bottom,top,followsCeiling,topAnchored:followsCeiling&&height<.05};});walls.push({...section,out:null,h:cabinetH,lowBox:true,isFurniture:true,capped:true,parts,cutHeight:cabinetH});}
 const cupboardStart=Z(435)+.035,cupboardEnd=Z(600),cupboardDepth=cupboardEnd-cupboardStart;
@@ -546,11 +562,11 @@ box(bathroom,bxc-.05,.76,z0+.035,.20,.05,.05,anthracite);for(const dx of[-.11,.1
 box(bathroom,bxc-.05,.745,z0+.09,.03,.022,.10,anthracite);box(bathroom,bxc+.17,.80,z0+.03,.03,.05,.04,anthracite);cyl(bathroom,bxc+.17,.84,z0+.045,.012,.16,anthracite);const head=lying(cyl(bathroom,bxc+.17,1.03,z0+.06,.045,.02,anthracite),'x');head.position.y=1.03;
 towelLadder(bathroom,r.west+1.05,z0-.004,.75,.82,.50);
 // ML cupboard: washing machine behind a full-height oak door with a round pull on its edge.
-const washer=new THREE.Group();washer.name='ML · washing machine';bathroom.add(washer);const mz=(r.lining+r.partition-.025)/2;
+const washer=new THREE.Group();washer.name='ML · washing machine';bathroom.add(washer);const mz=(r.lining+r.partition-.035)/2;
 box(washer,r.west+.31,.02,mz,.60,.83,.60,white);box(washer,r.west+.612,.71,mz,.008,.10,.55,metal);
 const drum=lying(cyl(washer,r.west+.613,.44,mz,.21,.012,dark),'z');drum.position.y=.44;const drumGlass=lying(cyl(washer,r.west+.616,.44,mz,.16,.014,glass),'z');drumGlass.position.y=.44;}
 // The washer needs its existing clear opening. A custom leaf follows the PAX fronts.
-const laundryLength=sdbRoom.partition-.025-sdbRoom.lining;
+const laundryLength=sdbRoom.partition-.035-sdbRoom.lining;
 const laundryDoor=new THREE.Group();
 laundryDoor.position.set(sdbRoom.ml,0,sdbRoom.lining);
 laundryDoor.rotation.y=-Math.PI/2;
@@ -568,7 +584,7 @@ function laundryParts(){
 laundryParts();walls.push(laundryDoorWall);
 // Basin niche, 48 cm deep and 77 cm wide: oak cabinet on an oak plinth, pale-blue top, vessel
 // basin, spout and mixer on the wall, blue tiles 40 cm up on three sides, mirror and globe light.
-{const r=sdbRoom,x0=r.west+.002,x1=r.west+.48,z0=r.partition+.025+.002,z1=r.south-.002,zc=(z0+z1)/2,width=z1-z0,top=.85;
+{const r=sdbRoom,x0=r.west+.002,x1=r.west+.49,z0=r.partition+.035+.002,z1=r.south-.002,zc=(z0+z1)/2,width=z1-z0,top=.85;
 box(bathroom,(x0+x1)/2-.02,0,zc,x1-x0-.04,.09,width,mats.joinery);box(bathroom,(x0+x1)/2-.01,.09,zc,x1-x0-.02,top-.03-.09,width,mats.joinery);
 for(const side of[-1,1])box(bathroom,x1-.008,.10,zc+side*width/4,.016,top-.03-.11,width/2-.005,mats.joinery);
 linoTop(bathroom,x0,x1,z0,z1,top,paleLino);
@@ -579,9 +595,9 @@ const rose=lying(cyl(bathroom,x0+.012,top+.24,zc-.11,.03,.012,anthracite),'z');r
 box(bathroom,x0+.008,top+.40,zc,.008,1.0,width-.05,mirror);
 const lamp=lying(cyl(bathroom,x0+.012,2.39,zc,.045,.02,anthracite),'z');lamp.position.y=2.39;const globe=new THREE.Mesh(new THREE.SphereGeometry(.075,24,16),furnitureMaterials.opal);globe.position.set(x0+.095,2.39,zc);bathroom.add(globe);}
 
-// ---- WC, 118.5 cm wide: a 35 cm duct at the back, white to 1.20 m with an oak cupboard
+// ---- WC, approx. 116 cm wide: a 42 cm duct at the back, white to 1.20 m with an oak cupboard
 // above, the wall-hung pan in the middle and a small hand basin on the east wall by the door.
-{const x0=X(827),x1=X(936)-.035,front=.35,xc=x0+.595;
+{const x0=X(827),x1=X(936)-.035,front=.42,xc=(x0+x1)/2;
 wall([x0,front-.02],[x1,front-.02],.04,4,[],null,mats.walls,false,false);
 for(const [a,b] of [[x0,x0+(x1-x0)*.62],[x0+(x1-x0)*.62,x1]])box(wc,(a+b)/2,1.20,front+.0095,b-a-.004,1.60,.019,mats.joinery);
 const pull=new THREE.Mesh(new THREE.CylinderGeometry(.014,.014,1.50,16),mats.joinery);pull.position.set(x0+(x1-x0)*.62,1.25+.75,front+.032);pull.castShadow=true;wc.add(pull);
@@ -600,7 +616,7 @@ const S=sde.south-skin,top=.85,up=top+.30;
 // Shower: a white tray raised 10 cm on a tiled kerb, 85 x 156 cm; mixer and head on the wing wall.
 box(g,.4275,0,(sde.shower+S)/2,.855,.10,S-sde.shower,mats['sde-recess-228']);box(g,.4275-.01,.10,(sde.shower+S)/2,.80,.025,S-sde.shower-.04,enamel);
 box(g,.4275,.111,(sde.shower+S)/2-.2,.10,.016,.10,anthracite);
-const mz=sde.mid+.26;box(g,.855-skin-.03,1.15,mz,.05,.06,.18,anthracite);cyl(g,.855-skin-.03,1.21,mz,.011,.95,anthracite);const arm=lying(cyl(g,.855-skin-.13,2.15,mz,.009,.22,anthracite),'z');arm.position.y=2.15;const rain=cyl(g,.855-skin-.24,2.12,mz,.10,.012,anthracite);
+const mz=sde.mid+.2775;box(g,.855-skin-.03,1.15,mz,.05,.06,.18,anthracite);cyl(g,.855-skin-.03,1.21,mz,.011,.95,anthracite);const arm=lying(cyl(g,.855-skin-.13,2.15,mz,.009,.22,anthracite),'z');arm.position.y=2.15;const rain=cyl(g,.855-skin-.24,2.12,mz,.10,.012,anthracite);
 // Towel ladder on the south wall, facing the basin.
 towelLadder(g,1.31,S-.004,.55,1.35,.50,Math.PI);
 // Vanity, 22 cm deep along the wall and running back into the first recess under the basin,
@@ -618,11 +634,11 @@ const rose=lying(cyl(g,bx+.16,top+.24,rback+.008,.03,.012,anthracite),'x');rose.
 box(g,bx,up,rback+.008,rx1-rx0-.03,.95,.008,mirror);box(g,bx,2.16,rback+.07,rx1-rx0-.02,.06,.13,new THREE.MeshStandardMaterial({color:'#f7f4ec',emissive:'#fff1d6',emissiveIntensity:.35,roughness:.5}));
 // The 44 cm tiled recess cannot accept a 50 cm frame.
 placeFurniture(pax.make([.436],paxStyle,{id:"recess",label:"Shower room · narrow recess",depth:sde.east-sde.recess-.005,custom:true}),g,2.81,(sde.recess+sde.east)/2,0);}
-// Bedroom 1: an oak ledge at 95 cm along the wall behind the bed, up to the wardrobe.
-{const z0=sde.south+.77,z1=Z(1049);wall([.10,z0],[.10,z1],.20,.93,[],null,mats.walls,false,true);box(furn,.105,.93,(z0+z1)/2,.21,.03,z1-z0,mats.joinery);}
+// Bedroom 1: an oak ledge at 100 cm along the wall behind the bed, up to the wardrobe.
+{const z0=sde.south+.77,z1=Z(1049);wall([.10,z0],[.10,z1],.20,.97,[],null,mats.walls,false,true);box(furn,.10,.97,(z0+z1)/2,.20,.03,z1-z0,mats.joinery);}
 // Radiators follow the long exterior walls.
 for(const [x,z,len,rot]of[[.95,Z(1043),1.5,0],[(X(676)+X(786))/2,Z(1043),1.15,0],[9.4,Z(1043),1.35,0],[13.75,Z(960),.8,Math.PI/2]]){const g=new THREE.Group();furn.add(g);g.position.set(x,0,z);g.rotation.y=rot;for(let i=0;i<len/.075;i++)box(g,-len/2+i*.075,.14,0,.05,.55,.13,white)}
-label('Chambre 1','11.16 m²',new THREE.Vector3(1.47,.2,7.8));label('Chambre 2','9.48 m²',new THREE.Vector3(4.25,.2,7.8));label('Bureau','10.36 m²',new THREE.Vector3(7.15,.2,7.7));label('Séjour','26.48 m² · H 4.00 m',new THREE.Vector3(11.05,.2,6.3));label('Cuisine','12.43 m² · H 4.00 m',new THREE.Vector3(12.15,.2,2.8));label('Entrée + SDB','H 2.55 m',new THREE.Vector3(9.6,2.64,1.6));label('Salle d’eau','6.43 m²',new THREE.Vector3(3.1,.2,4.35));
+label('Chambre 1','11.16 m²',new THREE.Vector3(1.47,.2,7.8));label('Chambre 2','9.64 m²',new THREE.Vector3(4.25,.2,7.8));label('Bureau','10.21 m²',new THREE.Vector3(7.15,.2,7.7));label('Séjour','26.48 m² · 3.88 m under joists',new THREE.Vector3(11.05,.2,6.3));label('Cuisine','12.43 m² · 3.88 m under joists',new THREE.Vector3(12.15,.2,2.8));label('Entrée + SDB','2.38 / 2.48 m',new THREE.Vector3(9.6,2.64,1.6));label('Salle d’eau','6.35 m²',new THREE.Vector3(3.1,.2,4.35));
 
 
 const contactShadows=createContactShadows(scene);
@@ -712,7 +728,18 @@ function segmentCross(a,b,c,d){const cross=(p,q,r)=>(q[0]-p[0])*(r[1]-p[1])-(q[1
 // Walls ease to their cutaway height and ceilings come and go with the camera height.
 // Returns true while something is still changing so the frame loop keeps drawing.
 // Joinery round the box stands 10 cm above its ceiling, hiding the edge of the slab.
-function wallHeight(w){return w.lowBox?boxH+(w.capped?.10:0):w.h+(mainH-4);}
+function wallHeight(w){
+ if(w.capped)return joineryHeight();
+ if(w.lowBox){
+  if(Math.min(w.a[1],w.b[1])>=Z(435)&&Math.max(w.a[1],w.b[1])>Z(435))return joineryHeight();
+  return boxH;
+ }
+ // Fixed returns, niches and tile bands never grow with the shell.
+ if(w.h!==4)return w.h;
+ const officeBoundary=w.a[0]===X(927.5)&&w.b[0]===X(927.5);
+ if(!w.out&&!officeBoundary&&Math.max(w.a[0],w.b[0])<=X(936))return plasterHeight();
+ return mainH;
+}
 let aboveRooms=false;
 function updateCutaway(dt){let changed=false,mode=roaming()?'full':$('wall-mode').value;
 // During the introduction the apartment stays closed until the building has been lifted away.
@@ -734,8 +761,8 @@ const target=scale*h;if(w.cutHeight!==target||w.shownHeight!==h){const rate=targ
 w.cutHeight+=(target-w.cutHeight)*(1-Math.exp(-rate*dt));if(snap||(play.active&&play.pov)||Math.abs(target-w.cutHeight)<.003)w.cutHeight=target;w.shownHeight=h;applyWallCut(w,h,w.cutHeight);changed=true;}
 const visible=w.isFurniture||mode!=='off';if(w.g.visible!==visible){w.g.visible=visible;changed=true;}}
 for(const {object,wall} of wallFixtures){const show=wall.g.visible&&wall.cutHeight>1.6;if(object.visible!==show){object.visible=show;changed=true;}}
-const cm=staged?(staged.clear<.7?'full':'auto'):roaming()?'full':$('ceiling-mode').value,y=camera.position.y,underBox=camera.position.x>X(931)&&camera.position.x<X(1134)&&camera.position.z<Z(600);
-const showRoof=cm==='full'||(cm==='auto'&&y<mainH-.12),showJoists=cm==='full'||cm==='structure'||(cm==='auto'&&y<mainH),showBeam=cm!=='off'&&activeView!=='plan';
+const cm=staged?(staged.clear<.7?'full':'auto'):roaming()?'full':$('ceiling-mode').value,y=camera.position.y,underBox=ceilingAt(camera.position.x,camera.position.z)<=boxH;
+const showRoof=cm==='full'||(cm==='auto'&&y<(camera.position.x<X(931)?plasterHeight():mainH-.12)),showJoists=cm==='full'||cm==='structure'||(cm==='auto'&&y<mainH),showBeam=cm!=='off'&&activeView!=='plan';
 let showBox=cm==='full'||(cm==='auto'&&(y>boxH+.25||underBox));if(cm==='structure'||(activeView==='plan'&&cm==='auto'))showBox=false;
 for(const [group,show] of [[roof,showRoof],[boxRoof,showBox],[joists,showJoists],[beam,showBeam],[lamps,showJoists&&cm!=='off']])if(group.visible!==show){group.visible=show;changed=true;}
 return changed;
@@ -887,8 +914,8 @@ $('furniture').onchange=()=>{furn.visible=$('furniture').checked;if(!furn.visibl
 // Room names and areas are off unless switched on (Display menu, or the L key); the choice is remembered.
 try{$('room-labels').checked=localStorage.getItem('ivry-room-labels')==='on';}catch{}
 $('room-labels').onchange=()=>{try{localStorage.setItem('ivry-room-labels',$('room-labels').checked?'on':'off');}catch{}invalidate(false);};
-window.addEventListener('keydown',e=>{if(e.key.toLowerCase()!=='l'||e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;$('room-labels').checked=!$('room-labels').checked;$('room-labels').onchange();toast($('room-labels').checked?'Room names shown · L hides them':'Room names hidden · L shows them');});$('zone-colors').onchange=()=>zones.visible=$('zone-colors').checked;$('laundry-open').onchange=()=>{const open=$('laundry-open').checked;laundryDoorWall.sightHeight=null;laundryDoor.rotation.y=open?0:-Math.PI/2;const length=sdbRoom.partition-.025-sdbRoom.lining;laundryDoorWall.b=[sdbRoom.ml+(open?length:0),sdbRoom.lining+(open?0:length)];};$('inspect-bathroom').onclick=()=>{inspectRestore??=[$('wall-mode').value,$('ceiling-mode').value];choose('ceiling-mode','off');choose('wall-mode','low');setView('bathroom');};$('wall-mode').onchange=()=>{$('status').textContent={auto:'Near walls lower as you orbit.',full:'Every wall at full height.',low:'All walls lowered to the skirting.',off:'Walls hidden.'}[$('wall-mode').value]};
-function heights(){queueDesignSave();boxH=Number($('box-height').value);mainH=Number($('main-height').value);document.querySelector('.height-card>div').innerHTML='<b>'+boxH.toFixed(2)+' m</b><i>→</i><b>'+mainH.toFixed(2)+' m</b>';$('box-height-value').value=boxH.toFixed(2)+' m';$('main-height-value').value=mainH.toFixed(2)+' m';makeCeilings();applyDaylight();for(const l of roomLabels){if(l.el.firstChild.textContent==='Entrée + SDB'){l.pos.y=boxH+.09;l.el.querySelector('span').textContent='H '+boxH.toFixed(2)+' m'}else if(['Séjour','Cuisine'].includes(l.el.firstChild.textContent))l.el.querySelector('span').textContent=l.el.firstChild.textContent==='Séjour'?'26.48 m² · H '+mainH.toFixed(2)+' m':'12.43 m² · H '+mainH.toFixed(2)+' m'}}$('box-height').oninput=heights;$('main-height').oninput=heights;$('restore-height').onclick=()=>{$('box-height').value=2.55;$('main-height').value=4;heights()};
+window.addEventListener('keydown',e=>{if(e.key.toLowerCase()!=='l'||e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;$('room-labels').checked=!$('room-labels').checked;$('room-labels').onchange();toast($('room-labels').checked?'Room names shown · L hides them':'Room names hidden · L shows them');});$('zone-colors').onchange=()=>zones.visible=$('zone-colors').checked;$('laundry-open').onchange=()=>{const open=$('laundry-open').checked;laundryDoorWall.sightHeight=null;laundryDoor.rotation.y=open?0:-Math.PI/2;const length=sdbRoom.partition-.035-sdbRoom.lining;laundryDoorWall.b=[sdbRoom.ml+(open?length:0),sdbRoom.lining+(open?0:length)];};$('inspect-bathroom').onclick=()=>{inspectRestore??=[$('wall-mode').value,$('ceiling-mode').value];choose('ceiling-mode','off');choose('wall-mode','low');setView('bathroom');};$('wall-mode').onchange=()=>{$('status').textContent={auto:'Near walls lower as you orbit.',full:'Every wall at full height.',low:'All walls lowered to the skirting.',off:'Walls hidden.'}[$('wall-mode').value]};
+function heights(){queueDesignSave();boxH=Number($('box-height').value);mainH=Number($('main-height').value);document.querySelector('.height-card>div').innerHTML='<b>'+boxH.toFixed(2)+' m</b><i>→</i><b>'+mainH.toFixed(2)+' m</b>';$('box-height-value').value=boxH.toFixed(2)+' m';$('main-height-value').value=mainH.toFixed(2)+' m';makeCeilings();applyDaylight();for(const l of roomLabels){if(l.el.firstChild.textContent==='Entrée + SDB'){l.pos.y=boxH+.09;l.el.querySelector('span').textContent=entryHeight().toFixed(2)+' / '+boxH.toFixed(2)+' m'}else if(['Séjour','Cuisine'].includes(l.el.firstChild.textContent))l.el.querySelector('span').textContent=l.el.firstChild.textContent==='Séjour'?'26.48 m² · '+(mainH-.12).toFixed(2)+' m under joists':'12.43 m² · '+(mainH-.12).toFixed(2)+' m under joists'}}$('box-height').oninput=heights;$('main-height').oninput=heights;$('restore-height').onclick=()=>{$('box-height').value=2.48;$('main-height').value=4;heights()};
 // Choosing a time or date leaves "now"; the Now chip goes back to following the clock.
 function showMoment(minutes,date=view.date){view.live=false;view.date=date;view.minutes=Math.max(0,Math.min(1439,Math.round(minutes)));applyDaylight();saveView();}
 $('day-hour').oninput=()=>showMoment(Number($('day-hour').value)*60);
@@ -899,10 +926,11 @@ document.querySelectorAll('#day-seasons [data-day]').forEach(b=>b.onclick=()=>sh
 $('facade-bearing').oninput=()=>{view.bearing=Number($('facade-bearing').value);applyDaylight();saveView();};
 function setQuality(quality){view.quality=quality;$('quality').value=quality;$('quality').syncSegmented?.();$('quality-note').textContent=quality==='high'?'Soft contact shadows and fine sunlight.':'Lighter on phones and older computers.';occlusionWhileMoving=true;slowFrames=0;pipeline.setQuality(quality);resize();saveView();invalidate();}
 $('quality').value=view.quality;$('quality').onchange=()=>setQuality($('quality').value);
+setupElectrical();
 function zoom(f){if(play.active){if(play.pov)return;play.distance=THREE.MathUtils.clamp(play.distance*f,1.2,6);return;}if(walkthrough?.active){walkthrough.zoom(f);return;}transition=null;spin=null;if(camera.isOrthographicCamera){camera.zoom=Math.max(.4,Math.min(8,camera.zoom/f));camera.updateProjectionMatrix();return}const d=camera.position.clone().sub(controls.target);d.multiplyScalar(f);d.clampLength(.35,60);camera.position.copy(controls.target).add(d);controls.update()}$('zoom-in').onclick=()=>zoom(.83);$('zoom-out').onclick=()=>zoom(1.2);$('export').onclick=()=>{drawNow(true);const a=document.createElement('a');a.href=renderer.domElement.toDataURL('image/png');a.download='ivry-apartment-view.png';a.click();toast('View saved as PNG')};$('drawing-shortcut').onclick=$('enlarge-plan').onclick=()=>$('plan-dialog').showModal();$('close-plan').onclick=()=>$('plan-dialog').close();
 window.addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(document.activeElement.tagName))return;if(e.key==='Home')setView('overview');if(e.key==='+')zoom(.9);if(e.key==='-')zoom(1.1)});
 // Read-only model metadata is useful when inspecting the saved reconstruction.
-window.ivryModel={units:'metres',bedroomWidths:[2.915,2.695,2.72],livingWidth:5.125,roomAreaSum:90.65,mainBeam:{width:.30,depth:.40,source:'inferred section; plan-aligned position'},get heights(){return{box:boxH,main:mainH}},get camera(){return camera.position.toArray()},get materials(){return structuredClone(state)},get furniture(){return movableObjects.map(o=>({id:o.userData.furniture.id,name:o.userData.furniture.label,x:o.position.x,z:o.position.z,angle:THREE.MathUtils.radToDeg(o.rotation.y)}))},get wallCount(){return walls.length},get moment(){return {live:view.live,date:view.date,minutes:view.minutes,bearing:view.bearing,sunHeight:daylight.sunHeight,lamps:daylight.lamps}},get intro(){return intro?(performance.now()-intro.start)/1000:null},introAt(seconds,hold=false){if(!intro)startIntro();intro.start=performance.now()-seconds*1000;intro.hold=hold?seconds:null;invalidate();},get quality(){return view.quality},lookFrom(position,target){if(walkthrough?.active)walkthrough.exit(false);transition=null;spin=null;camera.position.fromArray(position);controls.target.fromArray(target);controls.update();invalidate(false);},
+window.ivryModel={units:'metres',bedroomWidths:[2.915,2.735,2.68],livingWidth:5.125,roomAreaSum:90.55,mainBeam:{width:.30,depth:.52,source:'inferred section; plan-aligned position'},get heights(){return{box:boxH,main:mainH,entry:entryHeight(),plaster:plasterHeight(),joinery:joineryHeight()}},get camera(){return camera.position.toArray()},get materials(){return structuredClone(state)},get furniture(){return movableObjects.map(o=>({id:o.userData.furniture.id,name:o.userData.furniture.label,x:o.position.x,z:o.position.z,angle:THREE.MathUtils.radToDeg(o.rotation.y)}))},get wallCount(){return walls.length},get moment(){return {live:view.live,date:view.date,minutes:view.minutes,bearing:view.bearing,sunHeight:daylight.sunHeight,lamps:daylight.lamps}},get intro(){return intro?(performance.now()-intro.start)/1000:null},introAt(seconds,hold=false){if(!intro)startIntro();intro.start=performance.now()-seconds*1000;intro.hold=hold?seconds:null;invalidate();},get quality(){return view.quality},lookFrom(position,target){if(walkthrough?.active)walkthrough.exit(false);transition=null;spin=null;camera.position.fromArray(position);controls.target.fromArray(target);controls.update();invalidate(false);},
 // Draws one still for the tour film (scripts/tour-video.cjs): the frame loop stops and the
 // camera, the hour, the walls and ceilings and the people are set outright, with no easing.
 film(shot){filming=true;transition=null;spin=null;if(shot.walls)$('wall-mode').value=shot.walls;if(shot.ceiling)$('ceiling-mode').value=shot.ceiling;
@@ -916,6 +944,8 @@ const normalizedAngle=r=>((THREE.MathUtils.radToDeg(r)%360)+360)%360;
 // A layout lists every piece: where it stands, whether it has been removed, and for a
 // copy the standard piece it was made from.
 let objectListReady=false;
+// Move only unchanged fixtures from the pre-DET layout. Preserve removed flags and custom groups.
+const priorDet={'wardrobe-office':[7.8,5.15,0],'wardrobe-2':[4.36,5.229,0],'cupboard-entry':[9.475,3.08,Math.PI],'desk-wall':[7.17,Z(1049)-.30,0]};
 const formerPlaces={'wardrobe-2':{x:3.8,z:Z(740)},'bed-1':{x:1.14,z:(912-271)/89.7},'wardrobe-1':[{x:1,z:(740-271)/89.7},{x:X(335)/2,z:Z(710)+.05+.335}],'stool-0':{x:12.32,z:(460-271)/89.7+.70},'stool-1':{x:12.9,z:(460-271)/89.7+.70},'stool-2':{x:13.48,z:(460-271)/89.7+.70}};
 function layoutSnapshot(){return movableObjects.map(o=>{const f=o.userData.furniture;return {id:f.id,x:o.position.x,z:o.position.z,angle:o.rotation.y,group:f.group??null,...(people.includes(o)?{pose:o.userData.pose,...(Number.isFinite(o.userData.seat)?{seat:o.userData.seat}:{})}:{}),...(f.removed?{removed:true}:{}),...(f.of?{of:f.of}:{})};});}
 const copyCount=()=>movableObjects.filter(o=>o.userData.furniture.of).length;
@@ -931,15 +961,17 @@ for(const item of wanted.values()){if(![item.x,item.z,item.angle].every(Number.i
 // A piece still at a place it had by default in an earlier version was never moved: it takes its new place.
 if(migrate&&[formerPlaces[item.id]||[]].flat().some(former=>Math.abs(former.x-item.x)<1e-6&&Math.abs(former.z-item.z)<1e-6))continue;
 let object=movableObjects.find(o=>o.userData.furniture.id===item.id);if(!object&&typeof item.of==='string'&&item.id.startsWith(item.of+'~'))object=spawnCopy(item.of,item.id,item.x,item.z,item.angle);if(!object)continue;
-object.position.set(item.x,0,item.z);object.rotation.y=item.angle;const f=object.userData.furniture;f.group='group' in item?item.group:(f.defaultGroup??null);if(!f.of&&object!==sophia){f.removed=item.removed===true;object.visible=!f.removed;}
+const f=object.userData.furniture,prior=priorDet[item.id];
+const pose=migrate&&prior&&!item.group&&[item.x,item.z,item.angle].every((v,i)=>Math.abs(v-prior[i])<.00001)?f.original:item;
+object.position.set(pose.x,0,pose.z);object.rotation.y=pose.angle;f.group='group' in item?item.group:(f.defaultGroup??null);if(!f.of&&object!==sophia){f.removed=item.removed===true;object.visible=!f.removed;}
 if(people.includes(object)&&(item.pose==='sit'||item.pose==='stand')){if(Number.isFinite(item.seat))object.userData.seat=item.seat;setCharacterPose(object,item.pose,object.userData.seat);object.userData.bounds=null;}}
 if(selectedFurniture?.userData.furniture.removed)selectFurniture(null);for(const [id,parts] of furnitureParts)applyFurnitureColours(parts,furnitureColours[id]);rememberGroupPose();renderObjectList();syncSelectionBar();invalidate();}
 // The owners' arrangement of 15 December 2026 is the default: where each piece stands, which
 // standard pieces are put away, and the Carmo sofa, Togo and Beads rug brought in as copies.
 const homeLayout=[
  {"id":"wardrobe-1","x":1.13,"z":5.267,"angle":0,"group":null},
- {"id":"wardrobe-2","x":4.36,"z":5.229,"angle":0,"group":null},
- {"id":"wardrobe-office","x":7.8,"z":5.15,"angle":0,"group":null},
+ {"id":"wardrobe-2","x":4.36,"z":5.25,"angle":0,"group":null},
+ {"id":"wardrobe-office","x":7.67,"z":5.25,"angle":0,"group":null},
  {"id":"bed-1","x":1.34,"z":7.146,"angle":1.5708,"group":null},
  {"id":"sofa-living","x":11.25,"z":6.85,"angle":1.5708,"group":null,"removed":true},
  {"id":"sofa-office","x":8.03,"z":7.012,"angle":4.7124,"group":null},
@@ -970,7 +1002,7 @@ const homeLayout=[
  {"id":"plant-office","x":6.0,"z":7.8,"angle":0,"group":null},
  {"id":"lamp-living","x":10.95,"z":8.1,"angle":0,"group":null,"removed":true},
  {"id":"side-table-lamp","x":11.6,"z":8.15,"angle":0,"group":null},
- {"id":"cupboard-entry","x":9.475,"z":3.08,"angle":3.1416,"group":null},
+ {"id":"cupboard-entry","x":9.475,"z":3.06,"angle":3.1416,"group":null},
  {"id":"person","x":11.955,"z":6.449,"angle":5.2232,"group":null,"pose":"stand"},
  {"id":"person-nathan","x":11.955,"z":5.616,"angle":5.8643,"group":null,"pose":"stand"},
  {"id":"sofa-carmo~1","x":11.35,"z":6.55,"angle":1.5708,"group":null,"of":"sofa-carmo"},
@@ -1336,7 +1368,7 @@ async function applyCompleteDesign(input,{markChanged=true}={}){
 const design=validateDesign(input,designSpec),startEpoch=designEpoch,decoded=new Map();const entries=await Promise.all(Object.keys(design.textures).map(async key=>{const data=resolveDesignTexture(design.textures,key);if(!decoded.has(data))decoded.set(data,decodeDesignTexture(data));const source=await decoded.get(data);return[key,source.clone()];}));for(const promise of decoded.values())(await promise).dispose();
 if(designEpoch!==startEpoch){entries.forEach(([,texture])=>texture.dispose());throw new Error('The design changed while loading. Try again.');}
 applyingDesign=true;
-try{setPax(design.pax||defaultPax);furnitureColours=structuredClone(design.furnitureColours||{});for(const [id,parts] of furnitureParts)applyFurnitureColours(parts,furnitureColours[id]);state=structuredClone(design.materials);for(const key of Object.keys(state))if(unchosen(key,state[key]))state[key]=structuredClone(defaults[key]);recentColours=design.recentColours||recentColours;for(const m of Object.values(state))if(m.tint!=='#ffffff'&&!recentColours.includes(m.tint))recentColours=[...recentColours,m.tint].slice(0,12);renderRecentColours();for(const key of Object.keys(customTextures))delete customTextures[key];for(const [key,texture]of entries){texture.needsUpdate=true;customTextures[key]=texture;}Object.keys(state).forEach(applyMaterial);restoreSnapshot(tidyDiningLayout(design.furniture,design.diningTable?.extended));if(!design.furniture.find(item=>item.id==='person'&&item.pose))setPose(design.figure?.pose||'stand',false,sophia);setTableLength(design.diningTable?.extended??false,false);$('box-height').value=design.ceilings.box===2.9?2.55:design.ceilings.box;$('main-height').value=design.ceilings.main;heights();surfaceUI();syncObjectFields();furnitureColourUI();layoutHistory.length=0;setUndo(false);paintHistory.length=0;$('undo-paint').disabled=true;try{localStorage.setItem('ivry-recent-colours-v1',JSON.stringify(recentColours));localStorage.setItem('ivry-finishes-v1',JSON.stringify(state));storeLayout();}catch{}}
+try{setPax(design.pax||defaultPax);furnitureColours=structuredClone(design.furnitureColours||{});for(const [id,parts] of furnitureParts)applyFurnitureColours(parts,furnitureColours[id]);state=structuredClone(design.materials);for(const key of Object.keys(state))if(unchosen(key,state[key]))state[key]=structuredClone(defaults[key]);recentColours=design.recentColours||recentColours;for(const m of Object.values(state))if(m.tint!=='#ffffff'&&!recentColours.includes(m.tint))recentColours=[...recentColours,m.tint].slice(0,12);renderRecentColours();for(const key of Object.keys(customTextures))delete customTextures[key];for(const [key,texture]of entries){texture.needsUpdate=true;customTextures[key]=texture;}Object.keys(state).forEach(applyMaterial);restoreSnapshot(tidyDiningLayout(design.furniture,design.diningTable?.extended));if(!design.furniture.find(item=>item.id==='person'&&item.pose))setPose(design.figure?.pose||'stand',false,sophia);setTableLength(design.diningTable?.extended??false,false);$('box-height').value=[2.9,2.55].includes(design.ceilings.box)?2.48:design.ceilings.box;$('main-height').value=design.ceilings.main;heights();surfaceUI();syncObjectFields();furnitureColourUI();layoutHistory.length=0;setUndo(false);paintHistory.length=0;$('undo-paint').disabled=true;try{localStorage.setItem('ivry-recent-colours-v1',JSON.stringify(recentColours));localStorage.setItem('ivry-finishes-v1',JSON.stringify(state));storeLayout();}catch{}}
 finally{applyingDesign=false;}
 invalidate();if(markChanged)queueDesignSave();
 }
@@ -1449,7 +1481,7 @@ $('save-local').onclick=()=>designAction(async()=>{
 function defaultDesign(){
  return {format:DESIGN_FORMAT,version:1,units:'metres',materials:structuredClone(defaults),
   textures:{},furniture:initialFurniture,pax:structuredClone(homePax),furnitureColours:structuredClone(homeColours),recentColours:[],
-  diningTable:{extended:false},ceilings:{box:2.55,main:4}};
+  diningTable:{extended:false},ceilings:{box:2.48,main:4}};
 }
 async function replaceDraft(input,message,undo=false){
  const before=captureDesign();
@@ -1483,7 +1515,7 @@ $('design-file').onchange=()=>designAction(async()=>{
 });
 // Keep editor shortcuts from moving or deleting a selected piece behind the dialog.
 window.addEventListener('keydown',event=>{
- if(designDialog.open)event.stopPropagation();
+ if(designDialog.open||$('electrical').open)event.stopPropagation();
 },true);
 window.addEventListener('beforeunload',()=>{if(designReady&&!applyingDesign)saveCompleteDesign(false);});
 window.ivryDesign={capture:captureDesign,apply:applyCompleteDesign,saveLocal:saveCompleteDesign,validate:input=>validateDesign(input,designSpec),fingerprint:designFingerprint,get epoch(){return designEpoch},get busy(){return !!furnitureDrag||applyingDesign||$('design-actions').disabled}};
@@ -1729,7 +1761,7 @@ const wanted=chaseCamera(target,play.yaw,play.pitch,zoom),goal=new THREE.Vector3
 // Stay inside the apartment; when an outer wall brings her close, look down over her a little more.
 const t=reachInside(person.position,goal,footprint,.25);if(t<1){goal.lerpVectors(target,goal,Math.max(t,.3));goal.y+=(1-t)*.7;}
 // Stay under the ceiling of the room the camera is in.
-const inBox=goal.x>X(936)-.05&&goal.x<X(1134)&&goal.z<Z(600),ceiling=inBox?boxH:mainH-.2;goal.y=Math.min(goal.y,ceiling-.18);
+const ceiling=ceilingAt(goal.x,goal.z);goal.y=Math.min(goal.y,ceiling-.18);
 const ease=1-Math.exp(-dt*7);if(!play.started){play.camera.copy(goal);play.started=true;}else play.camera.lerp(goal,ease);
 if(!play.aim)play.aim=target.clone();else play.aim.lerp(target,1-Math.exp(-dt*10));
 const pivot=person.position.clone().setY(person.position.y+eye);

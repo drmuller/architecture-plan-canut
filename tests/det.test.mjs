@@ -1,0 +1,37 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import {electricalPoints} from '../dist/electrical.js';
+
+test('20.1 distinct points, power types, shared T controls and blind feeds',()=>{
+ const category=k=>electricalPoints.filter(r=>r[2]===k);
+ assert.equal(new Set(electricalPoints.map(r=>r[0])).size,electricalPoints.length);
+ assert.ok(electricalPoints.every(([, , , ,x,y])=>x>=75&&x<=1445&&y>=190&&y<=1080));
+ const outlets=category('Outlet');
+ assert.equal(outlets.length,53);
+ assert.deepEqual(['16A','High 16A','Hood 16A','Controlled 16A','20A','32A'].map(s=>outlets.filter(r=>r[3]===s).length),[30,19,1,1,1,1]);
+ assert.equal(category('Control').length,18);
+ assert.ok(category('Control').every(r=>r[6]===120));
+ assert.deepEqual(category('Control').filter(r=>r[3].startsWith('T ·')).map(r=>r[3]),['T · push-button','T · dimmer','T · dimmer']);
+ assert.equal(category('Service').filter(r=>r[3]==='BSO feed').length,6);
+ assert.equal(category('Fan').length,3);
+});
+
+const app=fs.readFileSync(new URL('../dist/app.js',import.meta.url),'utf8');
+const env=vm.createContext({mainH:4,boxH:2.48});
+for(const [start,end] of [['const anchors=','const footprint='],['const plasterHeight=','const furnitureMaterials='],['function wallHeight(','let aboveRooms=']]){
+ const code=app.slice(app.indexOf(start),app.indexOf(end,app.indexOf(start)));
+ vm.runInContext(code,env);
+}
+test('DET 00.3 clear widths, 30.4 ceiling zones and partial wall heights',()=>{
+ const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-6,a+' vs '+b);
+ const {X,ceilingAt,wallHeight}=env;
+ near(X(666)-X(424),2.735);near(X(924)-X(673),2.68);
+ near(X(669.5),5.80);near(X(1386),13.755);
+ for(const [x,z,h] of [[1,6,3.385],[4,6,3.385],[7,6,3.385],[8,1,3.385],[9,1,2.48],[9,2.6,2.38],[12,5,3.88]])near(ceilingAt(x,z),h);
+ near(wallHeight({a:[5.8,5],b:[5.8,8],h:4}),3.385);
+ near(wallHeight({capped:true}),2.55);
+ env.mainH=4.2;
+ for(const h of [1.2,2.07,2.36])near(wallHeight({h}),h);
+});

@@ -1,11 +1,11 @@
-import {insidePolygon} from './play-physics.js?v=8c74e9ec5185';
+import {insidePolygon} from './play-physics.js?v=b1b8c491a71b';
 
 // Stable factory keys are also used by saved layouts and the design importer.
 export const library=[
  ['sofa-auron','AURON sofa bed','Seats','194×98','H 76 · Kaki bouclé · bed 140×190'],
  ['chair-classica','Classica chair','Seats','47×53','H 84 · seat 46 · leopard velvet'],
  ['print-kusama','Kusama pumpkin print','Decor','2×33','A3 · oak frame · hangs on a wall'],
- ['desk-wall','Wall-to-wall desk','Tables','272×60','H 73 · oak top'],
+ ['desk-wall','Wall-to-wall desk','Tables','268×60','H 73 · oak top'],
  ['display-pro','Apple Pro Display XDR','Decor','72×24','On a desk · H 53'],
  ['macbook-pro','MacBook Pro 16″','Decor','36×32','On a desk · open'],
  ['drawer-unit','Drawer unit','Storage','30×50','H 58 · 3 drawers'],

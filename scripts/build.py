@@ -4,7 +4,7 @@ import base64,hashlib,pathlib,re
 repo=pathlib.Path(__file__).resolve().parents[1]
 root=repo/'dist'
 # Local modules in dependency order. Each keeps its own scope in the standalone page.
-MODULES=['shelf-details.js','pax.js','design-format.js','surface-materials.js','window-pattern.js','textures.js','solar.js','daylight.js','lyon-data.js','part-dieu.js','city.js','building-intro.js','view-joystick.js','play-physics.js','surface-editor.js','furniture-models.js','character-model.js','scanned-person.js','render-pipeline.js','walkthrough.js','furnish.js','tour.js','app.js']
+MODULES=['electrical.js','shelf-details.js','pax.js','design-format.js','surface-materials.js','window-pattern.js','textures.js','solar.js','daylight.js','lyon-data.js','part-dieu.js','city.js','building-intro.js','view-joystick.js','play-physics.js','surface-editor.js','furniture-models.js','character-model.js','scanned-person.js','render-pipeline.js','walkthrough.js','furnish.js','tour.js','app.js']
 # Three.js add-ons, also in dependency order. Each keeps its own scope.
 ADDONS=['CopyShader.js','OutputShader.js','SimplexNoise.js','PoissonDenoiseShader.js','GTAOShader.js','Pass.js','ShaderPass.js','MaskPass.js','EffectComposer.js','RoomEnvironment.js','GTAOPass.js','OutputPass.js','BufferGeometryUtils.js','GLTFLoader.js']
 # Version local modules too: WebViews may otherwise keep stale module responses.
@@ -59,8 +59,9 @@ css='\n'.join(line for line in (root/'style.css').read_text().splitlines() if no
 css=css.replace('url(furniture.webp)','url(data:image/webp;base64,'+base64.b64encode((root/'furniture.webp').read_bytes()).decode()+')')
 html=normalize((root/'index.html').read_text()).replace('<link rel="stylesheet" href="style.css">','<style>'+css+'</style>')
 html=re.sub(r'<script type="importmap">.*?</script>','',html)
-image='data:image/png;base64,'+base64.b64encode((root/'plan.png').read_bytes()).decode()
-html=html.replace('src="plan.png"','src="'+image+'"')
+for drawing in ['plan.png','electrical.png']:
+    image='data:image/png;base64,'+base64.b64encode((root/drawing).read_bytes()).decode()
+    html=html.replace('src="'+drawing+'"','src="'+image+'"')
 assert '<script type="module" src="app.js"></script>' in html,'Entry script tag missing'
 html=html.replace('<script type="module" src="app.js"></script>','<script>'+js.replace('</script','<\\/script')+'</script>')
 session_code=(root/'shared-session.js').read_text().replace('export ','')

@@ -1,6 +1,6 @@
-import {createPartDieu} from './part-dieu.js?v=8c74e9ec5185';
+import {createPartDieu} from './part-dieu.js?v=b1b8c491a71b';
 import * as THREE from './vendor/three.module.js';
-import {LYON} from './lyon-data.js?v=8c74e9ec5185';
+import {LYON} from './lyon-data.js?v=b1b8c491a71b';
 
 // +Z faces the street. Panorama columns run from +Z towards +X.
 const scale=8192/(2*Math.PI);

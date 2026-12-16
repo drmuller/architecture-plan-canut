@@ -1,6 +1,6 @@
 # Ivry · Atelier Canut
 
-Interactive 3D reconstruction of a Lyon canut apartment based on the ASEPT PRO ind. 1 plan and 3D views dated 12 October 2026.
+Interactive 3D reconstruction of a Lyon canut apartment, reviewed against ASEPT DET ind. 1 of 4 December 2026.
 
 Open `index.html` directly, or visit the GitHub Pages URL after enabling **Settings → Pages → Deploy from a branch → main → / (root)**. The root page embeds its scripts, styles, and cropped plan, so Pages needs no build step.
 
@@ -43,21 +43,23 @@ Choose **Furnish** to open the editor. Choose **Done** to return to browsing.
 
 The ball at the bottom right is a thumbstick: push it and the view keeps orbiting that way, release and it springs back. It also works as a compass. The N, E, S and W markers and the ▲ top marker follow the real camera, and tapping one brings that side to the front (▲ gives a top view). In walkthrough the ball turns your head instead. When it has keyboard focus, the arrow keys steer it.
 
-### Plan and kitchen (architect's PRO ind. 2)
+### Plan and kitchen (DET ind. 1)
 
-The model follows the architect's project plan (PRO ind. 2, 1:50), shown in Furnish → More. Room widths along the façade are 2.915, 2.695, 2.72 and 5.125 m with 10 cm partitions; the outer walls stand outside these dimension lines. The entry and bathroom box, its ceiling and the fitted joinery are 2.55 m high (designs saved with the former 2.90 m default load at 2.55 m).
+The project plan in Furnish → More follows DET 00.3. Façade widths are 2.915, 2.735, 2.680 and 5.125 m separated by three 10 cm partitions. The ten room labels sum to 90.55 m². This is a drawing total, not a surveyed area.
 
-The kitchen follows the architect's views: oak base units 64 cm deep with a blue-grey linoleum worktop on a birch-ply edge, a 4 cm upstand and 5 × 5 cm white tiles up to sand-coloured wall cupboards, an undermount sink with a swan-neck tap, the induction hob with the oven under it, and an 86 × 184 cm peninsula against the window wall, 1 m in front of the run. The 64 cm deep tall cupboard facing the kitchen has three columns of handleless doors with full-height round oak pulls; the bookcase facing the living room has open shelves every 40 cm over four doors. The worktop and wall cupboard finishes can be changed under Finishes (Worktops, Kitchen · wall cupboards, Kitchen · splashback).
+**Outlets & light controls** shows sheet 20.1. Filter by room and type, then select a point to locate it. The list records 53 power symbols, 18 lighting controls, ceiling and wall points, fan positions, blind supplies, the boiler feed and ETEL. C12 is the corridor push-button. C13 and C14 dim that same lighting group. Heights are nominal. The register documents the design and does not simulate circuits or certify installation.
+
+The model retains the earlier kitchen appearance with oak base units 64 cm deep with a blue-grey linoleum worktop on a birch-ply edge, a 4 cm upstand and 5 × 5 cm white tiles up to sand-coloured wall cupboards, an undermount sink with a swan-neck tap, the induction hob with the oven under it, and a 91 × 184 cm peninsula against the window wall, 1 m in front of the run. DET 40.1 specifies stainless steel and a raised oven instead. Confirm the final appliance layout before fabrication. The 64 cm deep tall cupboard facing the kitchen has three columns of handleless doors with full-height round oak pulls; the bookcase facing the living room has open shelves every 40 cm over four doors. The worktop and wall cupboard finishes can be changed under Finishes (Worktops, Kitchen · wall cupboards, Kitchen · splashback).
 
 ### Bathrooms and WC (architect's plan and views)
 
 Positions come from the plan's written dimensions; colours and details from the architect's views.
 
-- **Box layout:** WC 118.5 cm | wall | ML cupboard 63.5 | 77.5 | bath 70 | 9 cm wall to the kitchen. A 19 cm lining stands in front of the north wall.
-- **Bathroom (SDB):** bath 70 × 160 along the kitchen wall with its mixer and hand shower at the north end; above the head of the bath the lining stops at 1.20 m, leaving a blue tiled niche. Cream tiles north and south, the bath wall blue to 1.20 m and warm grey above, sky-blue floor. Towel ladder (50 × 82 cm) on the north wall. The ML cupboard has a custom front matching the selected wardrobe finish. South of it, the 48 × 77 cm basin niche: oak cabinet, pale-blue top, vessel basin, wall spout and mixer, blue tiles 40 cm up on three sides, mirror and globe light, painted walls.
-- **WC:** 35 cm duct at the back, white to 1.20 m with an oak cupboard above, wall-hung pan, small hand basin on the east wall by the door, terrazzo floor.
+- **Bathroom layout** follows the 73.5 cm laundry enclosure, 67.5 cm passage and nominal 70 cm bath in 00.3 and 50.1. Resolve the 115.5 versus 119 cm WC dimension before ordering fitted elements.
+- **Bathroom (SDB):** bath 70 × 160 along the kitchen wall with its mixer and hand shower at the north end; above the head of the bath the lining stops at 1.20 m, leaving a blue tiled niche. Cream tiles north and south, the bath wall blue to 1.20 m and warm grey above, sky-blue floor. Towel ladder (50 × 82 cm) on the north wall. The ML cupboard has a custom front matching the selected wardrobe finish. South of it, the 49 × 82 cm basin niche: oak cabinet, pale-blue top, vessel basin, wall spout and mixer, blue tiles 40 cm up on three sides, mirror and globe light, painted walls.
+- **WC:** 42 cm duct at the back, white to 1.20 m with an oak cupboard above, wall-hung pan, small hand basin on the east wall by the door, terrazzo floor.
 - **Shower room (SDE, off bedroom 1):** 0.98 m wide at the door, 1.20 m in front of the basin, 1.56 m in the shower. The 85.5 cm shower sits behind a 10 cm tiled wing wall with its entrance beside it, on a tray raised 10 cm; mixer and head on the wing wall. The vanity is 22 cm deep along the wall and runs back into a 58 cm recess under the basin (door, two drawers, door; dark linoleum top; terracotta tiles 30 cm up; mirror and light bar in the recess). A tall cupboard with a matching custom front fills the 44 cm recess. Towel ladder on the south wall. Cream tiles to 2.10 m, white above; terracotta floor.
-- **Bedroom 1:** open to the shower room above a 2.60 m wall. Against it stands the 175 cm PAX wardrobe (50, 50, 50 and 25 cm doors, 58 cm frame depth) between a 25 cm filler and a 7 cm end wall; the 82.5 cm gap beside it is the way in. An oak ledge runs along the wall behind the bed.
+- **Bedroom 1:** open to the shower room above a 2.36 m wall. Against it stands the 175 cm PAX wardrobe (50, 50, 50 and 25 cm doors, 58 cm frame depth) between a 25 cm filler and a 7 cm end wall; the 82.5 cm gap beside it is the way in. An oak ledge runs along the wall behind the bed.
 
 Every tile colour can be changed under Paint → Materials & textures. Finishes still at an earlier default take these colours; ones you chose are kept.
 
@@ -137,7 +139,7 @@ A young woman, 1.65 m tall with long brown hair, stands by the kitchen island as
 
 Layout and material choices save in browser storage.
 
-Printed widths from the plan guide the model. The entry and bathroom box has a 2.55 m plasterboard ceiling; the kitchen/living area reaches 4.00 m with a main beam and timber joists. Beam section, joist spacing and furniture sizes are illustrative and should not be treated as survey dimensions.
+DET 30.4 and sections 40.2–3 give a 2.38 m entry, 2.48 m bathroom, 2.55 m fitted joinery, approximately 3.38 m plaster ceiling (3.385 m in section) and 3.88 m under the exposed joists. The model assumes a 4 m timber deck. The entry and joinery move with the bathroom slider. Legacy 2.55 and 2.90 m box defaults migrate to 2.48 m.
 
 The windows are drawn from a photograph of the rooms during the works, not from measurements. Their widths come from the plan; the glazing runs from about 0.90 m to 2.90 m above the floor. Each has two opening leaves with a grid of small panes at the top, a tall pane and a shorter one below; the wide windows (about 1.70 m) add a fixed side light at each end, the narrow ones (about 1.20 m) do not. The kitchen window has the same design but starts at 1.10 m, above the worktop. The pattern lives in `dist/window-pattern.js` and is reused on the façades in the introduction. The same goes for the person, the lamps, rugs and plants, the sun path and the plain ceilings over the bedrooms and hall.
 
@@ -217,7 +219,7 @@ Click a piece in the model, or choose it in the **Furniture** list (which also f
 
 ## Kitchen counter stools
 
-Three counter stools stand on the living-room side of the kitchen peninsula, whose worktop overhangs that side by 20 cm so the seats tuck under it. They follow the supplied product sheet: 88 cm overall height, 67 cm seat height with a 3 cm cushion, 43.5 × 41 cm seat, 40 × 20 cm backrest, 48 × 51 cm leg footprint and footrest at 19.5 cm. They have a sage-green metal frame, rust seat and mustard velvet backrest. Each stool can be moved like other furniture. Its **Metal frame**, **Upholstery / fabric** and **Backrest** colours can be changed separately. Older local drafts, JSON exports and shared designs still load; stools missing from them appear in their default place.
+Three counter stools stand on the living-room side of the kitchen peninsula, whose worktop overhangs that side by 25 cm so the seats tuck under it. They follow the supplied product sheet: 88 cm overall height, 67 cm seat height with a 3 cm cushion, 43.5 × 41 cm seat, 40 × 20 cm backrest, 48 × 51 cm leg footprint and footrest at 19.5 cm. They have a sage-green metal frame, rust seat and mustard velvet backrest. Each stool can be moved like other furniture. Its **Metal frame**, **Upholstery / fabric** and **Backrest** colours can be changed separately. Older local drafts, JSON exports and shared designs still load; stools missing from them appear in their default place.
 
 
 ## Navigating the 3D model
@@ -265,7 +267,7 @@ The former two-seat sofa and desk chair stay in the library.
 
 ### Office desk
 
-The office radiator stands under the office window. An oak top (272 × 60 cm, 73 cm high) spans the room from wall to wall along the window wall, above the radiator. On it stand an Apple Pro Display XDR (71.8 × 41.2 cm panel on its Pro Stand) and an open 16-inch MacBook Pro (35.6 × 24.8 cm); below it is a 30 × 50 × 58 cm three-drawer unit. All four are ordinary pieces: select, drag, turn, duplicate or delete them, and find them in the library. The screen and the laptop are drawn at desk height (73 cm) wherever they are placed. The former 115 cm desk is still in the library.
+The office radiator stands under the office window. An oak top (268 × 60 cm, 73 cm high) spans the room from wall to wall along the window wall, above the radiator. On it stand an Apple Pro Display XDR (71.8 × 41.2 cm panel on its Pro Stand) and an open 16-inch MacBook Pro (35.6 × 24.8 cm); below it is a 30 × 50 × 58 cm three-drawer unit. All four are ordinary pieces: select, drag, turn, duplicate or delete them, and find them in the library. The screen and the laptop are drawn at desk height (73 cm) wherever they are placed. The former 115 cm desk is still in the library.
 
 ### Default arrangement
 
