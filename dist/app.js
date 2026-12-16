@@ -1,26 +1,26 @@
-import {setupElectrical,electricalMounts} from './electrical.js?v=431482b557f8';
-import {dressBookcase} from './shelf-details.js?v=431482b557f8';
-import {paxBuilder,paxFrames,paxFinishes,paxDoors,narrowFronts,defaultPax,quarterFront} from './pax.js?v=431482b557f8';
-import {library,registerLibrary,fitsFloor,measureFloor} from './furnish.js?v=431482b557f8';
-import {createCity} from './city.js?v=431482b557f8';
-import {cityMaterials} from './building-intro.js?v=431482b557f8';
-import {diningChairPlaces,tidyDiningLayout,createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=431482b557f8';
-import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=431482b557f8';
-import {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,reachInside,distanceToSegment,wallSightBoxes,sightLevel,needsClearance,limitBoom,turnPlayCamera,gameStick,walkVector,actionScore} from './play-physics.js?v=431482b557f8';
-import {createScannedPerson} from './scanned-person.js?v=431482b557f8';
+import {setupElectrical,electricalMounts} from './electrical.js?v=c0478cbbf700';
+import {dressBookcase} from './shelf-details.js?v=c0478cbbf700';
+import {paxBuilder,paxFrames,paxFinishes,paxDoors,narrowFronts,defaultPax,quarterFront} from './pax.js?v=c0478cbbf700';
+import {library,registerLibrary,fitsFloor,measureFloor} from './furnish.js?v=c0478cbbf700';
+import {createCity} from './city.js?v=c0478cbbf700';
+import {cityMaterials} from './building-intro.js?v=c0478cbbf700';
+import {diningChairPlaces,tidyDiningLayout,createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=c0478cbbf700';
+import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=c0478cbbf700';
+import {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,reachInside,distanceToSegment,wallSightBoxes,sightLevel,needsClearance,limitBoom,turnPlayCamera,gameStick,walkVector,actionScore} from './play-physics.js?v=c0478cbbf700';
+import {createScannedPerson} from './scanned-person.js?v=c0478cbbf700';
 import {GLTFLoader} from './vendor/addons/GLTFLoader.js';
-import {paintTargets,nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=431482b557f8';
-import {configureTiles,boxProject} from './surface-materials.js?v=431482b557f8';
-import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=431482b557f8';
-import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=431482b557f8';
-import {createPipeline,createContactShadows} from './render-pipeline.js?v=431482b557f8';
-import {daylightFor,formatTime,compassPoint} from './daylight.js?v=431482b557f8';
-import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=431482b557f8';
-import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=431482b557f8';
-import {createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=431482b557f8';
-import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=431482b557f8';
-import {TOUR_SHOTS,tourFrame,tourCaptionAlpha} from './tour.js?v=431482b557f8';
-import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=431482b557f8';
+import {paintTargets,nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=c0478cbbf700';
+import {configureTiles,boxProject} from './surface-materials.js?v=c0478cbbf700';
+import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=c0478cbbf700';
+import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=c0478cbbf700';
+import {createPipeline,createContactShadows} from './render-pipeline.js?v=c0478cbbf700';
+import {daylightFor,formatTime,compassPoint} from './daylight.js?v=c0478cbbf700';
+import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=c0478cbbf700';
+import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=c0478cbbf700';
+import {createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=c0478cbbf700';
+import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=c0478cbbf700';
+import {TOUR_SHOTS,tourFrame,tourCaptionAlpha} from './tour.js?v=c0478cbbf700';
+import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=c0478cbbf700';
 import * as THREE from 'three';
 import {OrbitControls} from './vendor/OrbitControls.js';
 const $=id=>document.getElementById(id), wrap=$('canvas-wrap'),query=new URLSearchParams(location.search);
@@ -321,8 +321,7 @@ tileWall('sde','east',[X(566)-.035-skin,sde.east],[X(566)-.035-skin,sde.south],s
 // Bedroom 1's wardrobe stands against the wall, between a 25 cm filler and a 7 cm end wall.
 wall([2.045,sde.south+.10],[2.045,sde.south+.77],.07,WARDROBE_H,[],null,mats.walls,false,false);wall([0,sde.south+.745],[.25,sde.south+.745],.05,WARDROBE_H,[],null,mats.walls,false,false);
 // DET 30.4. The red L-shaped corridor ends at the timber ceiling.
-// Keep the two vertical returns with the roof so they lift and hide with it.
-function buildCorridorCeiling(parent,level,deck,caseTop,west,step,back){
+function buildCorridorCeiling(parent,level,deck,west,step,back){
  const edge=X(931),end=Z(710),hall=X(827),shower=X(566);
  const cap=(outline,material)=>slab(parent,outline,level+.06,.06,material);
  cap([[0,sde.back],[shower,sde.back],[shower,end],[0,end]],mats.ceiling);
@@ -331,13 +330,8 @@ function buildCorridorCeiling(parent,level,deck,caseTop,west,step,back){
  const corridor=cap([[hall,step],[west,step],[west,back],[edge,back],
   [edge,end],[shower,end],[shower,Z(600)],[hall,Z(600)]],[mats['corridor-corner'],mats.ceiling]);
  corridor.name='Corridor ceiling';
- // The bathroom and entry share a lower joinery line. Close the void above
- // it as well as the exposed 61.5 cm step over the open end of the hall.
- const drop=Math.min(caseTop,level);
+ // Only close the ceiling step. Leave the space above the entry open.
  box(parent,edge-.035,level+.06,end/2,.07,deck-level-.06,end,mats.ceiling).name='Ceiling step';
- const white=mats.ceiling;
- if(level>drop)box(parent,west+.035,drop,(step+back)/2,.07,level-drop,back-step,
-  [white,mats['corridor-corner'],white,white,white,white]).name='Entry upper return';
 }
 function makeCeilings(){for(const g of [roof,boxRoof,joists,beam,zones,dims,lamps,lampGlow]){while(g.children.length){const m=g.children.pop();m.traverse(o=>o.geometry?.dispose());m.parent=null;}}for(const l of dimensionLabels)l.el.remove();dimensionLabels.length=0;lampLights.length=0;
 const mainShape=[[X(931),0],[X(1413),0],[X(1386),Z(1049)],[X(931),Z(1049)]];
@@ -345,7 +339,7 @@ const mainShape=[[X(931),0],[X(1413),0],[X(1386),Z(1049)],[X(931),Z(1049)]];
 slab(roof,mainShape,mainH+.045,.045,mats.beams);
 const plasterOutline=[[0,sde.back],[X(566),sde.back],[X(566),Z(600)],[X(827),Z(600)],[X(827),0],[X(931),0],[X(931),Z(1049)],[0,Z(1049)]];
 const west=X(936)-.035,step=Z(435),east=X(1130)+.045,back=Z(576)+.035;
-buildCorridorCeiling(roof,plasterHeight(),mainH,joineryHeight(),west,step,back);
+buildCorridorCeiling(roof,plasterHeight(),mainH,west,step,back);
 const bathOutline=[[west,0],[east,0],[east,step],[west,step]];
 const entryOutline=[[west,step],[X(1076)+.035,step],[X(1076)+.035,back],[west,back]];
 // Full-height end walls already occupy the perimeter. Stop the caps at

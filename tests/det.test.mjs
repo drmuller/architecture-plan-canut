@@ -45,7 +45,7 @@ test('Corridor paint covers both ceiling legs and the step closes up to the deck
  const {X,Z}=vm.runInContext('({X,Z})',env);
  for(const deck of [4,4.2]){
   const roof=new THREE.Group(),level=deck-.615;
-  env.buildCorridorCeiling(roof,level,deck,2.55,X(936)-.035,Z(435),Z(576)+.035);
+  env.buildCorridorCeiling(roof,level,deck,X(936)-.035,Z(435),Z(576)+.035);
   roof.updateMatrixWorld();
   const hit=(origin,dir)=>new THREE.Raycaster(new THREE.Vector3(...origin),new THREE.Vector3(...dir)).intersectObjects(roof.children)[0];
   for(const [x,z,material] of [[6,4.35,paint],[8.1,2.4,paint],[4,6,ceiling],[8,1,ceiling]]){
@@ -55,8 +55,8 @@ test('Corridor paint covers both ceiling legs and the step closes up to the deck
   }
   for(const z of [3,4.25])for(const y of [level+.025,deck-.2,deck-.04])
    assert.ok(hit([10,y,z],[-1,0,0]));
-  assert.equal(hit([10,2.8,3],[-1,0,0]).object.name,'Entry upper return');
-  assert.equal(hit([10,2.8,4.25],[-1,0,0]),undefined);
+  for(const z of [2,3,4.25])for(const y of [2.56,2.8,level-.01])
+   assert.equal(hit([10,y,z],[-1,0,0]),undefined);
  }
 });
 
