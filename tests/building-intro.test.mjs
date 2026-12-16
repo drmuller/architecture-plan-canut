@@ -1,8 +1,11 @@
 import assert from 'node:assert/strict';
 import {introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from '../dist/building-intro.js';
+import {FLOOR_ALTITUDE} from '../dist/lyon-data.js';
 const near=(a,b,eps=1e-6)=>Math.abs(a-b)<=eps,overview={position:[19,16,21],target:[7,0,4.2]},distance=p=>Math.hypot(...p.position.map((v,i)=>v-p.target[i]));
-// The apartment is on the second of five levels (ground floor = 0).
-assert.equal(SITE.level,2);assert.equal(SITE.levels,5);assert.ok(SITE.level*SITE.storey>8&&SITE.level*SITE.storey<9.5,'second floor is about 8.6 m above the street');
+// The apartment is on the first of five levels (ground floor = 0), one storey above the street,
+// and the window scenery is generated for that floor.
+assert.equal(SITE.level,1);assert.equal(SITE.levels,5);assert.ok(SITE.level*SITE.storey>4&&SITE.level*SITE.storey<4.6,'first floor is about 4.3 m above the street');
+assert.ok(near(FLOOR_ALTITUDE,247.2+SITE.level*SITE.storey+.254,1e-6),'window scenery built for the same floor');
 // Stages run in order: approach, highlight, split, clear, settle.
 const start=introStage(0),end=introStage(INTRO_SECONDS);
 assert.deepEqual({...start,done:undefined},{approach:0,glow:0,split:0,sink:0,clear:0,settle:0,done:undefined});assert.equal(start.done,false);
@@ -24,5 +27,5 @@ assert.ok(step<9,'no jump between frames: '+step.toFixed(2));
 // On a narrow screen the whole path is pulled back with the overview.
 const narrow={position:overview.position.map((v,i)=>overview.target[i]+(v-overview.target[i])*2.5),target:overview.target};
 assert.ok(distance(introCamera(4,narrow,2.5))>distance(introCamera(4,overview))*2);assert.ok(near(distance(introCamera(INTRO_SECONDS,narrow,2.5)),distance(narrow),1e-9));
-assert.match(introCaption(0),/Croix-Rousse/);assert.match(introCaption(4),/Second floor/);assert.match(introCaption(INTRO_SECONDS),/apartment/i);
+assert.match(introCaption(0),/Croix-Rousse/);assert.match(introCaption(4),/First floor/);assert.match(introCaption(INTRO_SECONDS),/apartment/i);
 console.log('PASS: intro stages in order, apartment highlighted on the whole building, smooth camera from the neighbourhood to the overview');

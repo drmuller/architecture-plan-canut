@@ -1,11 +1,11 @@
 import * as THREE from './vendor/three.module.js';
-import {boxProject,cloneProjected} from './surface-materials.js?v=617903bf4940';
-import {casementBars} from './window-pattern.js?v=617903bf4940';
+import {boxProject,cloneProjected} from './surface-materials.js?v=8c74e9ec5185';
+import {casementBars} from './window-pattern.js?v=8c74e9ec5185';
 
 // The apartment in its building: a corner block on the slopes of the Croix-Rousse,
-// second floor, long façade to the south and one window round the corner to the east.
+// first floor (one storey above the street), long façade to the south and one window round the corner to the east.
 // The coordinates are the apartment's own, as given by its owner; they steer the sun.
-export const SITE={latitude:45.77717,longitude:4.83703,facadeBearing:182,storey:4.3,level:2,levels:5,depth:23.1};
+export const SITE={latitude:45.77717,longitude:4.83703,facadeBearing:182,storey:4.3,level:1,levels:5,depth:23.1};
 const STOREY=SITE.storey,STREET=-(SITE.level*STOREY+.254);
 
 // ---------- Timeline (pure): fly in, point out the apartment, pull the building apart.
@@ -19,7 +19,7 @@ sink:span(t,5,8.2),// the neighbourhood folds away
 clear:span(t,6.9,8.6),// everything but the apartment leaves
 settle:span(t,8.6,INTRO_SECONDS),// the camera eases into the usual overview
 done:seconds>=INTRO_SECONDS};}
-export function introCaption(seconds){return seconds<3?'A corner building on the slopes of the Croix-Rousse':seconds<5.2?'Second floor · five tall windows on the street, one round the corner':seconds<8.6?'Lifting the building away…':'The apartment';}
+export function introCaption(seconds){return seconds<3?'A corner building on the slopes of the Croix-Rousse':seconds<5.2?'First floor · five tall windows on the street, one round the corner':seconds<8.6?'Lifting the building away…':'The apartment';}
 // Camera path as orbit coordinates around a moving target, splined through key poses.
 export function introCamera(seconds,overview,fit=1){
 const offset=overview.position.map((v,i)=>v-overview.target[i]),radius=Math.hypot(...offset),theta=Math.atan2(offset[0],offset[2]),phi=Math.acos(offset[1]/radius);

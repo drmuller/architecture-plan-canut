@@ -16,7 +16,7 @@ export const TOUR_SHOTS=[
  {id:'building',seconds:9,intro:[0,10.4],title:'Atelier Canut',text:'A canut apartment on the slopes of the Croix-Rousse, Lyon'},
  {id:'overview',seconds:7,fov:40,walls:'auto',ceiling:'auto',minutes:DAY,
   orbit:{centre:[7.2,.6,4.8],radius:[16,13.5],height:[12.5,9.5],angle:[26,62]},
-  title:'90 m² on the second floor',text:'Two bedrooms, an office, two bathrooms and a 5 m wide living room facing south',
+  title:'90 m² on the first floor',text:'Two bedrooms, an office, two bathrooms and a 5 m wide living room facing south',
   people:[still(SOPHIA,10.75,6.7,25),still(NATHAN,12.2,4.4,200)]},
  {id:'entry',seconds:6,fov:64,walls:'full',ceiling:'full',minutes:DAY,
   camera:[[8.45,1.62,4.28],[7.3,1.6,4.28]],target:[[4.0,1.35,4.3],[3.0,1.3,4.3]],
@@ -60,7 +60,7 @@ export const TOUR_SHOTS=[
   people:[still(SOPHIA,10.55,6.0,150),walk(NATHAN,[[10.9,4.4],[10.7,5.3]],1.5)]},
  {id:'closing',seconds:7,fov:40,walls:'auto',ceiling:'auto',minutes:DUSK,
   orbit:{centre:[7.2,.6,4.8],radius:[13,18],height:[9,13],angle:[58,82]},
-  title:'Atelier Canut',text:'90.65 m² · second floor · Croix-Rousse, Lyon',
+  title:'Atelier Canut',text:'90.65 m² · first floor · Croix-Rousse, Lyon',
   people:[still(SOPHIA,10.55,6.0,150),still(NATHAN,10.7,5.3,350)]}
 ];
 

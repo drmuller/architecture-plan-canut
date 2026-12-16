@@ -24,7 +24,9 @@ X,Y,K=538455.71655,5744712.17925,.69745
 angle=math.radians(2)
 c,s=math.cos(angle),math.sin(angle)
 ox,oz=13.18,9.30
-floor=247.2+8.854
+# Ground at the street corner, plus one 4.30 m storey and the 0.254 m floor build-up:
+# the apartment is on the first floor.
+floor=round(247.2+4.3+.254,3)
 def world(x,z):
     return (x-ox)*c-(z-oz)*s,(x-ox)*s+(z-oz)*c
 def local(x,y,*_):
@@ -126,5 +128,5 @@ lights=np.asarray(Image.fromarray(lights).filter(ImageFilter.GaussianBlur(.52)))
 scene=dict(lights=webp(lights,86),blocks=blocks,terrain=np.rint((terrain-floor)*10).astype(int).flatten().tolist(),
            skyline=webp(pan,88),aerial=webp(ortho,80),horizon=(top-horizon.reshape(-1,4).min(axis=1)).tolist())
 out=Path(__file__).resolve().parents[1]/'dist/lyon-data.js'
-out.write_text('// IGN BD TOPO, BD ORTHO, LiDAR HD and RGE ALTI. Licence Ouverte 2.0. See scripts/lyon.py.\nexport const LYON='+json.dumps(scene,separators=(',',':'))+';\n')
+out.write_text('// IGN BD TOPO, BD ORTHO, LiDAR HD and RGE ALTI. Licence Ouverte 2.0. See scripts/lyon.py.\n// Heights are metres above the apartment floor, which stands at FLOOR_ALTITUDE (NGF).\nexport const FLOOR_ALTITUDE='+str(floor)+';\nexport const LYON='+json.dumps(scene,separators=(',',':'))+';\n')
 print(len(blocks),'blocks',out.stat().st_size,'bytes',horizon.min(),horizon.max())

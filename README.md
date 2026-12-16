@@ -14,7 +14,7 @@ Then open <http://localhost:4173>.
 
 ## Introduction: the apartment in its building
 
-The optional introduction opens on the neighbourhood: terraces of canut buildings on the slopes of the Croix-Rousse, the two white towers across the side street and the Rhône beyond. The camera flies down to the corner building and the apartment is picked out on its façades (second floor: five tall windows on the street and one round the corner). The building then comes apart like an exploded drawing. The roof and the floors above lift away, the floors below drop, the rest of the block folds into the ground, and only the apartment is left in the usual overview.
+The optional introduction opens on the neighbourhood: terraces of canut buildings on the slopes of the Croix-Rousse, the two white towers across the side street and the Rhône beyond. The camera flies down to the corner building and the apartment is picked out on its façades (first floor, one storey above the street: five tall windows on the street and one round the corner). The building then comes apart like an exploded drawing. The roof and the floors above lift away, the floors below drop, the rest of the block folds into the ground, and only the apartment is left in the usual overview.
 
 - Choose **Camera → Play the introduction** or use `?intro=1`. **Skip intro** or Esc ends it.
 - The apartment's storey in the building is the real model, so its own windows, and its lamps at night, show through the façade. The other floors repeat its window positions.
@@ -115,7 +115,7 @@ Room names and areas are hidden by default. Switch them on under **Display → R
 
 Interior views use 183 nearby building footprints, a terrain grid and aerial imagery. A cylindrical panorama covers roughly 125 m to 4.95 km. Le Crayon, Incity, Oxygène, Silex² and To-Lyon have separate 3D models. Their angular sizes and positions follow the viewpoint. Some overlap or disappear behind the building across the street. The introductory animation retains its own schematic city.
 
-The model assumes a floor altitude of 256.054 m based on local ground elevation and the existing second-floor height. The surveyed corner anchors the street façade. Roof shapes, window patterns and night lighting are illustrative. Nearby blocks cast shadows indoors and the distant horizon attenuates low sunlight. This is a reconstructed view, not a photograph or a certified sunlight study.
+The model assumes a floor altitude of 251.754 m: the ground at the corner (247.2 m) plus one 4.30 m storey and the 0.254 m floor build-up, as the apartment is on the first floor. `scripts/lyon.py` writes it to `dist/lyon-data.js` as `FLOOR_ALTITUDE`, and every neighbouring roof, the terrain, the panorama and the Part-Dieu towers are placed relative to it. The surveyed corner anchors the street façade. Roof shapes, window patterns and night lighting are illustrative. Nearby blocks cast shadows indoors and the distant horizon attenuates low sunlight. This is a reconstructed view, not a photograph or a certified sunlight study.
 
 Data © IGN, France, [Licence Ouverte 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/). Sources accessed via [Géoplateforme](https://cartes.gouv.fr/) in December 2026 include BD TOPO buildings, BD ORTHO imagery, RGE ALTI terrain, LiDAR HD surface heights and the high-resolution digital surface model. Acquisition dates vary. Tower offsets in `dist/part-dieu.js` are estimates from IGN footprints and surface peaks.
 

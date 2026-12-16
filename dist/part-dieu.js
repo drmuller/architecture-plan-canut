@@ -1,4 +1,5 @@
 import * as THREE from './vendor/three.module.js';
+import {FLOOR_ALTITUDE} from './lyon-data.js?v=8c74e9ec5185';
 
 // East and south offsets from SITE in metres, then roof altitude (NGF).
 // IGN LiDAR HD for the older towers, MNS for To-Lyon. Incity's mast
@@ -12,7 +13,7 @@ export const LANDMARKS=[
 ];
 export function landmarkPosition(east,south,altitude){
  const a=Math.PI/90,c=Math.cos(a),s=Math.sin(a);
- return [13.18+east*c+south*s,altitude-256.054,9.3-east*s+south*c];
+ return [13.18+east*c+south*s,altitude-FLOOR_ALTITUDE,9.3-east*s+south*c];
 }
 
 function curtainWall(name,width,height){
