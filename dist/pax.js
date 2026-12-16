@@ -1,4 +1,4 @@
-import {officeAccessories} from './shelf-details.js?v=a4dfde582423';
+import {officeAccessories} from './shelf-details.js?v=dbd21caad5ac';
 import * as THREE from './vendor/three.module.js';
 
 // IKEA France, 236 cm high PAX frames and 229 cm hinged fronts.

@@ -51,3 +51,28 @@ test('First use brightens a faint dusk glow and switches off full evening light'
  lights.setAuto(1);
  assert.deepEqual(lights.press('C09'),['office',0]);
 });
+
+test('Switches preserve visible light count and update power without changing the daylight rig',async()=>{
+ const {readFileSync}=await import('node:fs');
+ const {runInNewContext}=await import('node:vm');
+ const {PointLight}=await import('../dist/vendor/three.module.js');
+ const source=readFileSync(new URL('../dist/app.js',import.meta.url),'utf8');
+ const lighting=createLighting();
+ const lampLights=Array.from({length:4},()=>Object.assign(new PointLight(),{name:'corridor',userData:{power:2}}));
+ const portable=new PointLight();
+ const context={lighting,lampLights,plates:new Map(),lampShades:new Map(),bindShade(){},
+  movableObjects:[{userData:{lamp:portable,furniture:{id:'lamp'}}}],portableCircuits:{lamp:'plug-in lamps'}};
+ const update=runInNewContext(source.slice(source.indexOf('let lightingPending='),source.indexOf('function buildCorridorCeiling('))+'\nrefreshLighting',context);
+ update();
+ assert.equal(portable.intensity,0);
+ for(const id of ['C12','C13','C14','C12','C16','C16']){
+  const [name]=lighting.press(id);
+  update(name);
+  for(const light of lampLights){
+   assert.equal(light.visible,true);
+   assert.equal(light.intensity,2*lighting.level('corridor'));
+  }
+  assert.equal(portable.visible,true);
+  assert.equal(portable.intensity,2.6*lighting.level('plug-in lamps'));
+ }
+});

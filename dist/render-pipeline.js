@@ -1,12 +1,30 @@
-import {skylineLight} from './city.js?v=a4dfde582423';
+import {skylineLight} from './city.js?v=dbd21caad5ac';
 import * as THREE from 'three';
 import {RoomEnvironment} from './vendor/addons/RoomEnvironment.js';
 import {EffectComposer} from './vendor/addons/EffectComposer.js';
 import {Pass} from './vendor/addons/Pass.js';
 import {GTAOPass} from './vendor/addons/GTAOPass.js';
 import {OutputPass} from './vendor/addons/OutputPass.js';
-import {createSky} from './textures.js?v=a4dfde582423';
+import {createSky} from './textures.js?v=dbd21caad5ac';
 
+
+// Avoid unrolling a copy of the full BRDF for every fitting. Use Three's
+// original lighting math in a compact loop and skip only zero contributions.
+// Shadow samplers require constant indexing, so retain the stock path there.
+const roomLights=THREE.ShaderChunk.lights_fragment_begin.replace(
+ /#pragma unroll_loop_start\s+for \( int i = 0; i < NUM_POINT_LIGHTS; i \+\+ \) \{[\s\S]*?#pragma unroll_loop_end/,
+ loop=>`#if NUM_POINT_LIGHT_SHADOWS > 0
+${loop}
+#else
+ for (int i = 0; i < NUM_POINT_LIGHTS; ++i) {
+  pointLight = pointLights[i];
+  if (pointLight.color == vec3(0.0)) continue;
+  getPointLightInfo(pointLight, geometryPosition, directLight);
+  if (!directLight.visible) continue;
+  RE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );
+ }
+#endif`
+);
 
 class ScenePass extends Pass{
 constructor(draw){super();this.draw=draw;this.needsSwap=false;}
@@ -208,7 +226,7 @@ function windowFill(roots,windows){
   m.onBeforeCompile=function(shader,renderer){
    compile.call(this,shader,renderer);
    shader.uniforms.skyFill=strength;
-   shader.fragmentShader=header+shader.fragmentShader.replace('#include <lights_fragment_end>','#include <lights_fragment_end>'+fill);
+   shader.fragmentShader=header+shader.fragmentShader.replace('#include <lights_fragment_begin>',roomLights).replace('#include <lights_fragment_end>','#include <lights_fragment_end>'+fill);
   };
   m.needsUpdate=true;
  }

@@ -1,26 +1,26 @@
-import {setupElectrical,electricalMounts,createLighting} from './electrical.js?v=a4dfde582423';
-import {dressBookcase} from './shelf-details.js?v=a4dfde582423';
-import {paxBuilder,paxFrames,paxFinishes,paxDoors,narrowFronts,defaultPax,quarterFront} from './pax.js?v=a4dfde582423';
-import {library,registerLibrary,fitsFloor,measureFloor} from './furnish.js?v=a4dfde582423';
-import {createCity} from './city.js?v=a4dfde582423';
-import {cityMaterials} from './building-intro.js?v=a4dfde582423';
-import {diningChairPlaces,tidyDiningLayout,createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=a4dfde582423';
-import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=a4dfde582423';
-import {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,reachInside,distanceToSegment,wallSightBoxes,sightLevel,needsClearance,limitBoom,turnPlayCamera,gameStick,walkVector,actionScore} from './play-physics.js?v=a4dfde582423';
-import {createScannedPerson} from './scanned-person.js?v=a4dfde582423';
+import {setupElectrical,electricalMounts,createLighting} from './electrical.js?v=dbd21caad5ac';
+import {dressBookcase} from './shelf-details.js?v=dbd21caad5ac';
+import {paxBuilder,paxFrames,paxFinishes,paxDoors,narrowFronts,defaultPax,quarterFront} from './pax.js?v=dbd21caad5ac';
+import {library,registerLibrary,fitsFloor,measureFloor} from './furnish.js?v=dbd21caad5ac';
+import {createCity} from './city.js?v=dbd21caad5ac';
+import {cityMaterials} from './building-intro.js?v=dbd21caad5ac';
+import {diningChairPlaces,tidyDiningLayout,createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=dbd21caad5ac';
+import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=dbd21caad5ac';
+import {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,reachInside,distanceToSegment,wallSightBoxes,sightLevel,needsClearance,limitBoom,turnPlayCamera,gameStick,walkVector,actionScore} from './play-physics.js?v=dbd21caad5ac';
+import {createScannedPerson} from './scanned-person.js?v=dbd21caad5ac';
 import {GLTFLoader} from './vendor/addons/GLTFLoader.js';
-import {paintTargets,nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=a4dfde582423';
-import {configureTiles,boxProject} from './surface-materials.js?v=a4dfde582423';
-import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=a4dfde582423';
-import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=a4dfde582423';
-import {createPipeline,createContactShadows} from './render-pipeline.js?v=a4dfde582423';
-import {daylightFor,formatTime,compassPoint} from './daylight.js?v=a4dfde582423';
-import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=a4dfde582423';
-import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=a4dfde582423';
-import {createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=a4dfde582423';
-import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=a4dfde582423';
-import {TOUR_SHOTS,tourFrame,tourCaptionAlpha} from './tour.js?v=a4dfde582423';
-import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=a4dfde582423';
+import {paintTargets,nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=dbd21caad5ac';
+import {configureTiles,boxProject} from './surface-materials.js?v=dbd21caad5ac';
+import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=dbd21caad5ac';
+import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=dbd21caad5ac';
+import {createPipeline,createContactShadows} from './render-pipeline.js?v=dbd21caad5ac';
+import {daylightFor,formatTime,compassPoint} from './daylight.js?v=dbd21caad5ac';
+import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=dbd21caad5ac';
+import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=dbd21caad5ac';
+import {createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=dbd21caad5ac';
+import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=dbd21caad5ac';
+import {TOUR_SHOTS,tourFrame,tourCaptionAlpha} from './tour.js?v=dbd21caad5ac';
+import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=dbd21caad5ac';
 import * as THREE from 'three';
 import {OrbitControls} from './vendor/OrbitControls.js';
 const $=id=>document.getElementById(id), wrap=$('canvas-wrap'),query=new URLSearchParams(location.search);
@@ -337,10 +337,14 @@ function bindShade(root,name){
   mesh.material=lampShades.get(key).material;
  });
 }
-function refreshLighting(){
+let lightingPending=false;
+function refreshLighting(changed){
  function apply(lamp,name){
+  if(changed&&changed!==name)return;
   const level=lighting.level(name);
-  lamp.visible=level>.02;lamp.intensity=(lamp.userData.power||2.6)*level;
+  // Three keys every lit shader by visible light count. Keep the same
+  // lights registered and change only their uniforms, including at zero.
+  lamp.intensity=level>.02?(lamp.userData.power||2.6)*level:0;
  }
  for(const lamp of lampLights)apply(lamp,lamp.name);
  for(const object of movableObjects){
@@ -361,7 +365,7 @@ function refreshLighting(){
    else plate.children[2+i].rotation.x=level>.02?-.075:.075;
   });
  }
- invalidate(false);
+ lightingPending=true;
 }
 // DET 30.4. The red L-shaped corridor ends at the timber ceiling.
 function buildCorridorCeiling(parent,level,deck,west,step,back){
@@ -400,7 +404,7 @@ const hang=(name,x,z,height,ceiling,radius)=>{
 const glowAt=(name,x,y,z,power,reach=7)=>{
  const light=new THREE.PointLight('#ffe0b8',0,reach,1.7);
  light.position.set(x,y,z);light.userData.power=power;light.name=name;
- light.visible=false;lampGlow.add(light);lampLights.push(light);
+ lampGlow.add(light);lampLights.push(light);
 };
 for(const object of movableObjects)if(object.userData.hang)object.userData.hang.position.y=mainH;
 for(const dx of [-.45,.45])hang('kitchen',kitchen.peninsula.x+dx,kitchen.peninsula.z,1.72,mainH,.12);
@@ -916,17 +920,28 @@ if(intro)stepIntro(t);
 const steering=joystick.update(dt,camera.quaternion);
 stepAnimations(dt);if(walkthrough?.active)walkthrough.update(t);else if(play.active)stepPlay(dt,t/1000);else if(!intro){controls.update();keepTargetInside();}
 const easing=updateCutaway(dt);if(easing)shadowsDirty=true;
+const relight=lightingPending;lightingPending=false;
 if(cameraMoved()||easing||steering||renderFrames>0||transition||spin||furnitureDrag||intro||play.active){
 if(renderFrames>0)renderFrames--;
 // Sustained slow frames: first skip occlusion while moving, then fall back to fast rendering.
 if(t-lastChange<120){slowFrames=dt>.05?slowFrames+1:Math.max(0,slowFrames-1);if(slowFrames>20&&occlusionWhileMoving){occlusionWhileMoving=false;slowFrames=0;}else if(slowFrames>90&&view.quality==='high'&&!query.get('quality')){slowFrames=0;setQuality('standard');toast('Switched to fast rendering to keep things smooth');}}
-drawNow(false);lastChange=t;settled=false;
+drawNow(relight);lastChange=t;settled=false;
+}else if(relight){
+ // A stationary switch needs one full-quality frame, without a settle pass.
+ drawNow(true);settled=true;
 }else if(!settled&&t-lastChange>160){drawNow(true);settled=true;}
 else if(t-lastDrawn>1000)drawNow(true);
 }
 function toast(msg){$('toast').textContent=msg;$('toast').style.opacity=1;clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').style.opacity=0,2800)}
 function persist(){queueDesignSave();try{localStorage.setItem('ivry-finishes-v1',JSON.stringify(state))}catch{toast('Browser storage unavailable; finishes remain for this visit.')}}
-for(const type of ['pointerdown','pointerup','keydown','keyup','input','change','click'])document.addEventListener(type,()=>invalidate(),{capture:true,passive:true});
+for(const type of ['pointerdown','pointerup','keydown','keyup','input','change','click'])document.addEventListener(type,event=>{
+ if(event.target.closest?.('#electrical,#play-action'))return;
+ if(play.active&&event.code==='KeyE')return;
+ // Camera motion and actual edits already schedule frames. Avoid rebuilding
+ // the sun shadow map for each pointer event of a switch click.
+ if(event.target===renderer.domElement&&(play.active||document.body.classList.contains('panel-hidden')))return;
+ invalidate();
+},{capture:true,passive:true});
 
 // ---------- Surfaces: click a wall or floor, then choose its finish.
 const overlayMaterial=new THREE.MeshBasicMaterial({color:0x13a6d5,transparent:true,opacity:.32,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4,toneMapped:false});
@@ -1712,7 +1727,7 @@ function resetLighting(){
 }
 function operateSwitch(id,index=0){
  const [name,value]=lighting.press(id,index);
- refreshLighting();
+ refreshLighting(name);
  toast(name+' · '+(value?Math.round(value*100)+'%':'off'));
 }
 for(const [id,plate] of plates){
@@ -1883,7 +1898,7 @@ function sitDown(seat){play.seat={...seat,from:person.position.clone(),heading:p
 // Standing up steps out in front of the seat, onto the nearest spot where the body fits.
 function standUp(){if(!play.seat)return;const s=play.seat;play.seat=null;if(play.dirty)buildColliders();
 const spot=freeSpot(s.from.x,s.from.z,BODY,play.boxes.blocking,{prefer:s.angle})||{x:s.from.x,z:s.from.z};person.position.set(spot.x,0,spot.z);}
-function interact(){const prompt=playPrompt();if(prompt){prompt.act();invalidate();}}
+function interact(){const prompt=playPrompt();if(prompt){prompt.act();if(!lightingPending)invalidate();}}
 // Take control of a person: a seated one stays seated until you walk off.
 function takeControl(figure){
  restoreScreens();
@@ -2010,7 +2025,7 @@ window.addEventListener('keyup',event=>{play.keys.delete(event.code);});
 Object.defineProperty(window.ivryModel,'actions',{get:()=>interactables.map(item=>item.label())});// For checking from the console: put the person you play at a place and heading.
 Object.defineProperty(window.ivryModel,'playView',{get:()=>({pov:!!play.pov,yaw:play.yaw,pitch:play.pitch,prompt:play.prompt,camera:camera.position.toArray().map(v=>+v.toFixed(2)),person:[+person.position.x.toFixed(2),+person.position.z.toFixed(2)],hidden:[...(play.hidden||[])].map(o=>o.userData.furniture?.id||'door'),lowered:[...(play.occluders||[])].map(w=>[w.a,w.b].map(p=>p.map(v=>+v.toFixed(2)))),screens:(play.screens||[]).length})});
 window.ivryModel.placePerson=(x,z,angle)=>{if(play.seat)play.seat=null;play.sit=0;person.position.set(x,0,z);person.rotation.y=angle;play.yaw=angle;play.started=false;play.aim=null;invalidate();};
-window.ivryModel.act=text=>{const item=interactables.find(entry=>entry.label().toLowerCase().includes(text.toLowerCase()));if(item){item.act();invalidate();}return !!item;};window.addEventListener('blur',clearPlayInput);
+window.ivryModel.act=text=>{const item=interactables.find(entry=>entry.label().toLowerCase().includes(text.toLowerCase()));if(item){item.act();if(!lightingPending)invalidate();}return !!item;};window.addEventListener('blur',clearPlayInput);
 function clearPlayInput(){
  play.keys.clear();
  play.look=null;
