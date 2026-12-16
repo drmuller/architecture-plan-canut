@@ -16,7 +16,7 @@ test('Placement respects rotated furniture and the apartment outline',()=>{
  assert.ok(fitsFloor(box,.6,1.5,Math.PI/2,room));
 });
 test('Library products have stable ids and new models match their footprint labels',()=>{
- assert.equal(new Set(library.map(([id])=>id)).size,35);
+ assert.equal(new Set(library.map(([id])=>id)).size,38);
  const factories=new Map();
  registerLibrary(factories,furnitureBuilder({wood:new THREE.MeshStandardMaterial()}));
  for(const [id,factory] of factories){

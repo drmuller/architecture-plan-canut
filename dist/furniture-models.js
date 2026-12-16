@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import {boxProject,cloneProjected} from './surface-materials.js?v=340b5afd43cb';
+import {boxProject,cloneProjected} from './surface-materials.js?v=617903bf4940';
 
 // Dimensions are metres. Bevels stay within the specified furniture envelope.
 export function softBoxGeometry(w,h,d,r=.03){
@@ -555,7 +555,171 @@ export function furnitureBuilder(materials){
   for(let row=0;row<3;row++)soft(g,0,.046+row*.178,.241,.294,.168,.018,white,'lacquer',.003);
   return g;
  }
- return {wallDesk,proDisplay,macbook,drawerUnit,lantern,wallLamp,curtain,cot,birds,storklinta,carmo,togo,beads,lacquerWardrobe,woodWardrobe,sofa,loungeSofa,foldingArmchair,tableLamp,sideTableWithLamp,chair,armDiningChair,bed,table,extendingTable,glassCoffeeTable,wardrobe,stool,rug,plant,floorLamp,pendant,vase,books,bowl};
+
+ // Convertible Center AURON sofa bed in Kaki bouclé: 194 x 98 x 76 cm, seat 43 cm high and
+ // 64 cm deep, 15 cm arms about 59 cm high. One fixed seat and one fixed back, both
+ // biscuit-tufted in six columns, upholstered down to the floor. Opens to a 140 x 190 bed.
+ // The origin is on the floor at the centre; the back is towards -z.
+ function auron(){
+  const g=new THREE.Group(),W=1.94,D=.98,arm=.155,inner=W-arm*2,columns=6,cell=inner/columns;
+  const fabric=cloneProjected(materials.cloth||materials.wood);
+  const stitch=new THREE.MeshStandardMaterial({color:'#2c2a24',roughness:1});
+  fabric.color.set('#4f4a3e');if(materials.rug?.bumpMap){fabric.bumpMap=materials.rug.bumpMap;fabric.bumpScale=2.4;}
+  for(const side of [-1,1]){
+   // Arms are full-depth slabs with a heavily rounded front.
+   soft(g,side*(W-arm)/2,.012,0,arm,.578,D,fabric,'upholstery',.075);
+   for(const z of [-.16,.16])mesh(g,new THREE.BoxGeometry(.002,.50,.004),stitch,[side*W/2,.31,z],'upholstery');
+  }
+  // Seat: a continuous cushion with shallow biscuits, six columns, two deep on the top and
+  // two high on the front. Neighbouring biscuits overlap so only a soft groove shows.
+  soft(g,0,.03,.08,inner,.36,.78,fabric,'upholstery',.05);
+  for(let i=0;i<columns;i++){
+   const x=-inner/2+(i+.5)*cell;
+   for(const [z,d] of [[-.02,.36],[.29,.30]])soft(g,x,.33,z,cell+.012,.10,d+.02,fabric,'upholstery',.045);
+   for(const y of [.035,.20])soft(g,x,y,D/2-.07,cell+.012,.19,.10,fabric,'upholstery',.05);
+  }
+  // Back: a panel against the wall, and two bands of biscuits under a rounded crest,
+  // leaning back about 12°.
+  soft(g,0,.20,-D/2+.075,inner,.50,.15,fabric,'upholstery',.05);
+  const back=new THREE.Group();back.position.set(0,.40,-.235);back.rotation.x=-.21;g.add(back);
+  soft(back,0,0,-.06,inner,.30,.16,fabric,'upholstery',.05);
+  soft(back,0,.255,-.07,inner,.11,.22,fabric,'upholstery',.055);
+  for(let i=0;i<columns;i++)for(let row=0;row<2;row++)soft(back,-inner/2+(i+.5)*cell,.035+row*.125,.0,cell+.012,.135,.07,fabric,'upholstery',.04);
+  // Two loose square cushions in the same bouclé, as on the product photograph.
+  for(const side of [-1,1]){const pillow=soft(g,side*(inner/2-.25),.36,-.17,.46,.42,.13,fabric,'upholstery',.065);pillow.rotation.x=-.25;pillow.rotation.z=side*.12;}
+  return g;
+ }
+
+ // Colour textures drawn pixel by pixel, so they also build outside a browser.
+ function paintTexture(width,height,colourAt,repeat=null){
+  const texels=new Uint8Array(width*height*4),c=new THREE.Color();
+  for(let row=0;row<height;row++)for(let col=0;col<width;col++){
+   colourAt((col+.5)/width,(row+.5)/height,c);const i=(row*width+col)*4;
+   texels[i]=Math.round(THREE.MathUtils.clamp(c.r,0,1)*255);texels[i+1]=Math.round(THREE.MathUtils.clamp(c.g,0,1)*255);texels[i+2]=Math.round(THREE.MathUtils.clamp(c.b,0,1)*255);texels[i+3]=255;
+  }
+  const map=new THREE.DataTexture(texels,width,height);map.colorSpace=THREE.SRGBColorSpace;map.magFilter=THREE.LinearFilter;map.minFilter=THREE.LinearMipmapLinearFilter;map.generateMipmaps=true;
+  if(repeat){map.wrapS=map.wrapT=THREE.RepeatWrapping;map.repeat.set(...repeat);}
+  map.anisotropy=8;map.needsUpdate=true;return map;
+ }
+ // Bonsoirs percale "Rayure émeraude": every 17 cm a 2.6 cm group of emerald lines on
+ // ecru, mirrored about a 6 mm band: the band, a 1.3 mm line, then three 1.2 mm lines.
+ let stripeMap=null;
+ function emeraldStripe(){
+  if(stripeMap)return stripeMap;
+  const emerald=new THREE.Color('#1f4a3e'),ecru=new THREE.Color('#e8decf');
+  // Edges of the green lines in millimetres from the centre of a group.
+  const lines=[[0,3],[3.6,4.9],[8.4,9.6],[10.2,11.4],[12,13.2]];
+  stripeMap=paintTexture(680,2,(u,v,c)=>{const mm=Math.abs(u*170-85);let cover=0;
+   for(const [a,b] of lines)cover=Math.max(cover,THREE.MathUtils.clamp(Math.min(mm-a+.125,b-mm+.125)/.25,0,1));
+   c.copy(ecru).lerp(emerald,cover);},[1/.17,1]);
+  return stripeMap;
+ }
+ function percale(){const m=cloneProjected(materials.linen);m.color.set('#ffffff');m.map=emeraldStripe();m.roughness=.9;m.bumpScale=.35;return boxProject(m,{space:'local',grain:'z'});}
+ // Double bed dressed in that set: a fitted sheet on the mattress, a 200 x 200 duvet that
+ // falls about 20 cm over each side and over the foot, and two 65 x 65 pillowcases.
+ function stripedBed(w,d){
+  const g=new THREE.Group(),cloth=percale();
+  for(const x of [-w/2+.1,w/2-.1])for(const z of [-d/2+.12,d/2-.12])rod(g,[x,.02,z],[x,.20,z],.027,.025);
+  soft(g,0,.16,0,w,.22,d,materials.wood,'wood',.025);soft(g,0,.20,-d/2,w+.04,.78,.07,materials.wood,'wood',.025);
+  soft(g,0,.38,0,w-.03,.24,d-.03,cloth,'bedding',.07);
+  const top=.62,start=-d/2+.50,length=d/2-start;
+  soft(g,0,top,start+length/2,w+.03,.10,length+.02,cloth,'bedding',.05);
+  for(const side of [-1,1])soft(g,side*(w/2+.022),.41,start+length/2+.01,.03,.28,length,cloth,'bedding',.012);
+  soft(g,0,.41,d/2+.022,w+.07,.28,.03,cloth,'bedding',.012);
+  // The top of the duvet turned back below the pillows.
+  soft(g,0,top+.085,start+.07,w+.035,.035,.16,cloth,'bedding',.016);
+  for(let i=0;i<2;i++){const pillow=soft(g,(i-.5)*w/2,.62,-d/2+.36,.62,.15,.46,cloth,'bedding',.065);pillow.rotation.x=-.28;pillow.rotation.y=(i?.03:-.03);pillow.position.y+=.06;}
+  return g;
+ }
+ // The Socialite Family "Classica" chair: 47.5 x 52 x 84 cm, seat 46 cm, a cantilevered
+ // frame bent from one chromed tube (Ø 25 mm) carrying a seat pad and a back pad in
+ // Roseanna leopard velvet jacquard. The origin is on the floor; the back is towards -z.
+ let leopardMap=null;
+ function leopard(){
+  if(leopardMap)return leopardMap;
+  let seed=7041;const random=()=>((seed=seed*16807%2147483647)/2147483647);
+  const tile=.20,ground=new THREE.Color('#bca697'),peach=new THREE.Color('#d0a07c'),ink=new THREE.Color('#1a120e');
+  // Dashes and commas follow a swirling fur direction; a few are broken rings.
+  const spots=[];
+  for(let i=0;i<380;i++){const x=random(),y=random(),flow=Math.sin(x*2*Math.PI*2+Math.cos(y*2*Math.PI)*1.4)*1.1+Math.cos(y*2*Math.PI*1)*.8;
+   const size=(.0024+Math.pow(random(),2.4)*.0042)/tile;spots.push([x,y,flow+(random()-.5)*.6,size*(1.1+random()*.6),size*(.55+random()*.35),random()<.08,random()<.35?(random()-.5)*1.6:0]);}
+  leopardMap=paintTexture(384,384,(u,v,c)=>{
+   const cloud=.5+.25*Math.sin(2*Math.PI*(u*2+v))+.25*Math.sin(2*Math.PI*(v*3-u)+1.3);
+   c.copy(ground).lerp(peach,THREE.MathUtils.smoothstep(cloud,.62,.95)*.35);
+   for(const [x,y,turn,a,b,ring,bend] of spots){let dx=u-x,dy=v-y;dx-=Math.round(dx);dy-=Math.round(dy);if(Math.abs(dx)>a*1.3||Math.abs(dy)>a*1.3)continue;
+    const cs=Math.cos(turn),sn=Math.sin(turn);let p=(dx*cs+dy*sn)/a,q=(dy*cs-dx*sn)/b;q-=bend*p*p;const r=p*p+q*q;
+    if(ring?(r<1&&r>.42&&p>-.55):r<1){c.copy(ink);break;}}
+  },[1/tile,1/tile]);
+  return leopardMap;
+ }
+ function velvet(){const m=new THREE.MeshPhysicalMaterial({color:'#ffffff',map:leopard(),roughness:.82,sheen:1,sheenColor:new THREE.Color('#f3e4d6'),sheenRoughness:.45});return boxProject(m,{space:'local',grain:'y'});}
+ // A path through corner points, each corner rounded with the given radius.
+ function bentTube(points,radius,tube){
+  const path=new THREE.CurvePath(),v=points.map(p=>new THREE.Vector3(...p));let from=v[0];
+  for(let i=1;i<v.length-1;i++){const a=v[i].clone().sub(v[i-1]).normalize(),b=v[i+1].clone().sub(v[i]).normalize(),r=Math.min(radius[i-1]??radius,v[i].distanceTo(v[i-1])/2,v[i].distanceTo(v[i+1])/2);
+   const into=v[i].clone().addScaledVector(a,-r),out=v[i].clone().addScaledVector(b,r);path.add(new THREE.LineCurve3(from,into));path.add(new THREE.QuadraticBezierCurve3(into,v[i].clone(),out));from=out;}
+  path.add(new THREE.LineCurve3(from,v[v.length-1]));
+  return new THREE.TubeGeometry(path,320,tube,14,false);
+ }
+ function classica(){
+  const g=new THREE.Group(),cloth=velvet(),glide=new THREE.MeshStandardMaterial({color:'#1b1b1b',roughness:.7}),t=.0125,y0=.008+t;
+  const side=(sx,list)=>list.map(([x,y,z])=>[sx*x,y,z]);
+  const left=side(-1,[[.205,.62,-.228],[.205,.375,-.19],[.22,.375,.205],[.22,y0,.205],[.22,y0,-.235]]);
+  const right=side(1,[[.22,y0,-.235],[.22,y0,.205],[.22,.375,.205],[.205,.375,-.19],[.205,.62,-.228]]);
+  mesh(g,bentTube([...left,...right],[.075,.06,.055,.05,.05,.05,.055,.06,.075],t),materials.chrome,[0,0,0],'frame');
+  for(const x of [-.22,.22])for(const z of [-.20,.17])mesh(g,new THREE.BoxGeometry(.022,.008,.03),glide,[x,.004,z],null);
+  soft(g,0,.38,.035,.475,.08,.455,cloth,'upholstery',.032);
+  const back=soft(g,0,.565,-.228,.47,.27,.05,cloth,'upholstery',.02);back.rotation.x=-.12;back.position.y=.565+.135;
+  return g;
+ }
+ // Yayoi Kusama yellow pumpkin print: black dots in rows on a yellow, seven-lobed pumpkin
+ // against a black ground netted in ochre, on a cream A3 sheet (29.7 x 42 cm) titled
+ // KUSAMA and signed, in a thin light-oak frame. It hangs with its back on the wall at
+ // x = 0, facing +x; y is the height of its centre.
+ let kusamaMap=null;
+ function kusamaPoster(){
+  if(kusamaMap)return kusamaMap;
+  const paper=new THREE.Color('#f5efe3'),black=new THREE.Color('#171314'),net=new THREE.Color('#aa9871'),yellow=new THREE.Color('#f2c83c'),dot=new THREE.Color('#211108'),ink=new THREE.Color('#0d0b0b');
+  // 5 x 7 capitals for the title.
+  const font={K:['10001','10010','10100','11000','10100','10010','10001'],U:['10001','10001','10001','10001','10001','10001','01110'],S:['01111','10000','10000','01110','00001','00001','11110'],A:['00100','01010','10001','10001','11111','10001','10001'],M:['10001','11011','10101','10101','10001','10001','10001']};
+  let seed=315;const random=()=>((seed=seed*16807%2147483647)/2147483647);
+  const cells=[];for(let i=0;i<20;i++)for(let j=0;j<20;j++)cells.push([(i+.15+random()*.7)/20,(j+.15+random()*.7)/20]);
+  kusamaMap=paintTexture(594,840,(u,v,c)=>{
+   const top=1-v;c.copy(paper);
+   // Title, centred along the top margin.
+   if(top>.035&&top<.095){const word='KUSAMA',cw=.105,x0=.5-word.length*cw/2+.01,i=Math.floor((u-x0)/cw);
+    if(i>=0&&i<word.length){const lx=(u-x0-i*cw)/(cw*.78),ly=(top-.035)/.06;if(lx<1){const g=font[word[i]][Math.min(6,Math.floor(ly*7))][Math.min(4,Math.floor(lx*5))];if(g==='1')c.copy(ink);}}return;}
+   // Signature: a looping stroke under the panel.
+   if(top>.915&&top<.985&&u>.32&&u<.68){const s=(u-.32)/.36,y=.95+.018*Math.sin(s*Math.PI*9)*Math.sin(s*Math.PI)+.006*Math.sin(s*31);if(Math.abs(top-y)<.0028)c.copy(ink);return;}
+   const pu=(u-.066)/.865,pv=(top-.127)/.773;if(pu<0||pu>1||pv<0||pv>1)return;
+   // Ground: black with an ochre net drawn on the edges between irregular cells.
+   c.copy(black);{let d1=9,d2=9;for(const [x,y] of cells){let dx=pu-x,dy=pv*1.25-y*1.25;if(Math.abs(dx)>.12||Math.abs(dy)>.12)continue;const d=Math.hypot(dx,dy);if(d<d1){d2=d1;d1=d;}else if(d<d2)d2=d;}if(d2-d1<.0045)c.copy(net);}
+   // Stem: a short curved stroke rising up and to the left.
+   const stem=t=>[.5-.13*t*t-.02*t,.23-.19*t];
+   for(let k=0;k<=24;k++){const [sx,sy]=stem(k/24),w=.045-.022*k/24;if(Math.hypot(pu-sx,pv-sy)<w){c.copy(yellow);const dk=Math.hypot(((pu-sx)/w)*1.4,(k%3)-1);if(Math.hypot(pu-sx,(pv-sy)*1.3)<w*.45&&k%3===1)c.copy(dot);return;}}
+   const tt=(pv-.20)/.72;if(tt<0||tt>1)return;
+   const half=.415*Math.pow(Math.max(0,1-Math.pow(2*tt-1,4)),.5)*(.80+.20*tt),s=(pu-.5)/half;if(Math.abs(s)>=1)return;
+   const phi=Math.asin(s),lobe=phi*7/Math.PI,l=lobe-Math.round(lobe),shade=.84+.16*Math.cos(phi)*(.85+.15*Math.cos(l*Math.PI));
+   c.copy(yellow).multiplyScalar(shade);
+   if(Math.abs(l)>.46){c.copy(dot);return;}
+   // Dots in rows down each lobe, largest along its centre and smaller towards the ends.
+   const across=l*4,col=Math.round(across),ring=Math.abs(col)/2,rowStep=.042*(.75+.25*Math.cos(l*Math.PI)),row=Math.round((tt*.72)/rowStep+(col%2)*.5)-(col%2)*.5;
+   const r=.44*(1-ring*.55)*Math.sin(Math.PI*Math.min(1,Math.max(0,tt))**.9)*.9+.08;
+   if(Math.hypot((across-col)*1.0,((tt*.72)/rowStep-row))<r*.95*Math.cos(phi)**.35)c.copy(dot);
+  });
+  return kusamaMap;
+ }
+ function kusama(){
+  const g=new THREE.Group(),W=.297,H=.42,face=.018,depth=.022,oak=cloneProjected(materials.wood);oak.color.set('#d2b07c');
+  const art=new THREE.MeshStandardMaterial({map:kusamaPoster(),roughness:.8});
+  const plane=mesh(g,new THREE.PlaneGeometry(W,H),art,[depth-.006,0,0],null);plane.rotation.y=Math.PI/2;plane.castShadow=false;
+  for(const s of [-1,1]){mesh(g,new THREE.BoxGeometry(depth,face,W+face*2),oak,[depth/2,s*(H+face)/2,0],'frame');mesh(g,new THREE.BoxGeometry(depth,H,face),oak,[depth/2,0,s*(W+face)/2],'frame');}
+  mesh(g,new THREE.BoxGeometry(.004,H,W),new THREE.MeshStandardMaterial({color:'#8b7d6a',roughness:1}),[.002,0,0],null);
+  return g;
+ }
+ // The print as a piece: its centre 1.45 m above the floor, its back at the origin.
+ function kusamaPrint(height=1.45){const g=new THREE.Group(),print=kusama();print.position.y=height;g.add(print);return g;}
+ return {stripedBed,classica,kusama,kusamaPrint,auron,wallDesk,proDisplay,macbook,drawerUnit,lantern,wallLamp,curtain,cot,birds,storklinta,carmo,togo,beads,lacquerWardrobe,woodWardrobe,sofa,loungeSofa,foldingArmchair,tableLamp,sideTableWithLamp,chair,armDiningChair,bed,table,extendingTable,glassCoffeeTable,wardrobe,stool,rug,plant,floorLamp,pendant,vase,books,bowl};
 }
 // Each editable part gets private material instances; adjacent chairs never share tint.
 export function isolateFurnitureMaterials(object){const clones=new Map(),parts={};object.traverse(mesh=>{const part=mesh.userData.furniturePart;if(!mesh.isMesh||!part)return;const key=part+':'+mesh.material.uuid;if(!clones.has(key)){const m=cloneProjected(mesh.material);clones.set(key,m);(parts[part]??=[]).push({material:m,original:m.color.clone()});}mesh.material=clones.get(key);});return parts;}

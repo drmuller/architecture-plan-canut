@@ -382,7 +382,7 @@ body.playing #toast{top:64px}
 #products button[hidden]{display:none}
 #products button:hover,#products button[aria-pressed=true],#paint-hall:hover{border-color:var(--green);box-shadow:0 2px 6px #19322518}
 #products button:after{content:'+';position:absolute;top:7px;right:7px;line-height:21px;width:21px;border-radius:50%;text-align:center;background:#fffd;color:var(--green);font-size:18px}
-#products i{width:100%;aspect-ratio:1.5;background:url(furniture.webp) no-repeat;background-size:400% 900%}
+#products i{width:100%;aspect-ratio:1.5;background:url(furniture.webp) no-repeat;background-size:400% 1000%}
 #products strong,#products small{padding:0 10px;font-size:13px}
 #products small{font-size:12px;color:#626c62}
 #sunlight .menu-form{width:auto;padding:14px 0}
@@ -486,3 +486,17 @@ body.playing #open-designs,body.intro-playing #open-designs{display:none}
 
 #pax-options [hidden]{display:none}
 #pax-options label[for="pax-target"]{display:block;margin-top:12px}
+
+/* Presentation: the viewport fills the window, captions sit bottom left, Stop top right. */
+body.presenting #viewport{position:fixed!important;inset:0!important;z-index:60}
+body.presenting #viewport>*:not(#canvas-wrap):not(#presentation),body.presenting #intro-caption{display:none!important}
+#presentation{position:absolute;inset:0;pointer-events:none;z-index:5}
+#presentation-caption{position:absolute;left:5%;bottom:8%;max-width:min(62%,720px);padding:16px 22px 17px;border-radius:14px;background:rgba(24,30,26,.62);color:#fff;backdrop-filter:blur(6px);transition:opacity .1s linear}
+#presentation-caption i{display:block;width:44px;height:3px;margin-bottom:11px;border-radius:2px;background:#d9b77a}
+#presentation-caption b{display:block;font-size:clamp(20px,3.4vw,34px);font-weight:600;letter-spacing:.01em;line-height:1.15}
+#presentation-caption span{display:block;margin-top:6px;font-size:clamp(13px,1.8vw,18px);line-height:1.35;opacity:.92}
+#presentation-bar{position:absolute;top:16px;right:16px;display:flex;align-items:center;gap:10px;pointer-events:auto}
+#presentation-step{padding:6px 10px;border-radius:999px;background:rgba(24,30,26,.55);color:#fff;font-size:13px;font-variant-numeric:tabular-nums}
+#presentation-stop{display:flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:0;border-radius:10px;background:rgba(255,255,255,.92);color:var(--ink);font-weight:600;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+#presentation-stop svg{width:16px;height:16px}
+@media (max-width:640px){#presentation-caption{left:12px;right:12px;bottom:12px;max-width:none}}

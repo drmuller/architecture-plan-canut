@@ -28,7 +28,7 @@ The apartment opens in **Camera**. Drag to orbit and scroll or pinch to zoom. Se
 
 Choose **Furnish** to open the editor. Choose **Done** to return to browsing.
 
-- **Furniture** has 35 models with width and depth in centimetres. Search or filter them, choose one and tap the floor or drag it into place. R turns the preview by 90°. The 5 cm snap setting applies to placement and dragging. Use **In my home** for existing pieces and **Library** to return.
+- **Furniture** has 38 models with width and depth in centimetres. Search or filter them, choose one and tap the floor or drag it into place. R turns the preview by 90°. The 5 cm snap setting applies to placement and dragging. Use **In my home** for existing pieces and **Library** to return.
 - **Furniture → IKEA PAX** lets you edit each wardrobe separately, including library copies. Select a wardrobe in the room or use the dropdown. The office has three 50 cm doors and a left-facing [oak PAX side unit](https://www.ikea.com/fr/fr/p/pax-element-complementaire-lateral-motif-chene-70603851/) (58 × 20 × 236 cm). The complete run is 170 cm wide. It has nine shelves filled with books only. The shelves move with the wardrobe and retain their oak finish. Use **Apply this style to all wardrobes** to match them. Choose a [frame finish](https://www.ikea.com/fr/fr/cat/pax-caissons-pour-portes-battantes-19106/) and a [hinged door and colour](https://www.ikea.com/fr/fr/cat/pax-portes-battantes-19112/). The 25 cm door matches when available and otherwise defaults to an ÅHEIM mirror. You can override it separately. The narrow recess and washing-machine enclosure use matching custom fronts. Finishes are visual approximations. Verify installation clearances and wet-room suitability separately.
 - **Ruler** measures between two points on the floor in Plan or Camera. Hold Shift to align the second point with an apartment axis. Tap again to start over or press Esc to clear.
 - **Paint** lets you choose a swatch or custom colour and tap walls. **Hall · walls & doors** paints the corridor, its trimmed corner, interior corridor doors and front door together. The yellow entry and its bathroom door remain separate. Use **Undo paint** to reverse the last brush stroke.
@@ -244,11 +244,24 @@ The curtains are fixed to their wall: they show with the furniture and step asid
 - **Bedroom 1 curtain:** [Heytens Roma](https://www.heytens.com/fr/products/rideau-roma), a made-to-measure linen-look sheer in the Lin colour, floor length on a white track, one panel each side of the window. The track is at 2.98 m; Heytens lists a maximum height of 278 cm.
 - **Bedroom 1 wall lamps:** the [Robin Rania pair](https://www.nedgis.com/products/lot-de-2-appliques-murales-rania-blanc-o18cm-h25cm-robin) (Ø 18 × 25 cm, white fabric) on the wall behind the bed, one over each pillow, centred 1.50 m up. They light up in the evening.
 
+### Presentation
+
+**Present** in the toolbar plays the guided visit live in the model: the building introduction, the whole floor, then each room with a caption, the two figures walking or standing, and the evening with the lamps lit. It fills the window; **Stop** (top right) or Esc ends it and puts the camera, the hour, the walls and the people back as they were. A slow computer plays it more slowly rather than skipping shots.
+
 ### Tour film
 
 `npm run tour` films a guided visit and writes `video/atelier-canut-tour.mp4` (about 1 min 30 s, 1280 × 720, 24 frames a second). It opens on the building, shows the whole floor, then goes room by room with a caption for each, the two figures walking or standing in the background, and ends in the evening with the lamps lit.
 
-It needs Playwright with Chromium (`npm i -D playwright`, then `npx playwright install chromium`) and `ffmpeg`. Useful options: `--stills` draws three stills per shot into `video/stills/` to check framing, `--only living,kitchen` redraws just those shots and cuts the film again from the kept frames (`--clean` deletes them), and `--size 1920x1080`, `--fps 30`, `--workers 4` and `--out file.mp4` change the output. The shot list at the top of `scripts/tour-video.cjs` holds every camera move, caption, time of day and walking path, in metres. Each frame is drawn through `ivryModel.film()`, so the film is identical on every run. The `video/` folder is not committed.
+It needs Playwright with Chromium (`npm i -D playwright`, then `npx playwright install chromium`) and `ffmpeg`. Useful options: `--stills` draws three stills per shot into `video/stills/` to check framing, `--only living,kitchen` redraws just those shots and cuts the film again from the kept frames (`--clean` deletes them), and `--size 1920x1080`, `--fps 30`, `--workers 4` and `--out file.mp4` change the output. The shot list in `dist/tour.js`, shared with the Present button, holds every camera move, caption, time of day and walking path, in metres. Each frame is drawn through `ivryModel.film()`, so the film is identical on every run. The `video/` folder is not committed.
+
+### Bedding, office seating and the print
+
+- Bed 1 is dressed in the [Bonsoirs percale set, Rayure émeraude](https://www.bonsoirs.com/fr-fr/products/parure-percale-de-coton-120-fils-rayure-emeraude?options=140x190,200x200,65x65): fitted sheet 140 × 190, a 200 × 200 duvet cover that falls about 20 cm over the sides and foot, and two 65 × 65 pillowcases. Every 17 cm there is a 2.6 cm group of emerald lines (#1f4a3e) on ecru (#e8decf), running head to foot.
+- The desk chair is [The Socialite Family Classica](https://www.thesocialitefamily.com/fr-fr/products/chaise-classica-velours-roseanna-jacquard-leopard?ean=3701673806506): 47.5 × 52 × 84 cm, seat 46 cm, a cantilevered frame bent from one Ø 25 mm chromed tube, and seat and back pads in Roseanna leopard velvet jacquard (black flecks of about 5 mm on a pinkish beige ground).
+- The office sofa is the [Convertible Center AURON](https://www.convertiblecenter.fr/products/auron-canape-convertible-4-places-velours-bouclette?variant=54878698373500) in Kaki bouclé: 194 × 98 × 76 cm, seat 43 cm high and 64 cm deep, 15 cm arms, fixed biscuit-tufted seat and back, opening to a 140 × 190 bed (215 cm long open). The link's variant is the 194 cm model, although the page address says four seats; the four-seat AURON is 215 cm wide.
+- A Yayoi Kusama yellow pumpkin print hangs above the cot: A3 (29.7 × 42 cm) in a thin light-oak frame, centred 1.45 m above the floor. The Etsy listing could not be read, so the design drawn is the usual pumpkin print sold under that name: black dots on a seven-lobed yellow pumpkin, on black netted in ochre, titled KUSAMA. It is a piece like the others and can be moved along the walls.
+
+The former two-seat sofa and desk chair stay in the library.
 
 ### Office desk
 

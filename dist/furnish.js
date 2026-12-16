@@ -1,7 +1,10 @@
-import {insidePolygon} from './play-physics.js?v=340b5afd43cb';
+import {insidePolygon} from './play-physics.js?v=617903bf4940';
 
 // Stable factory keys are also used by saved layouts and the design importer.
 export const library=[
+ ['sofa-auron','AURON sofa bed','Seats','194×98','H 76 · Kaki bouclé · bed 140×190'],
+ ['chair-classica','Classica chair','Seats','47×53','H 84 · seat 46 · leopard velvet'],
+ ['print-kusama','Kusama pumpkin print','Decor','2×33','A3 · oak frame · hangs on a wall'],
  ['desk-wall','Wall-to-wall desk','Tables','272×60','H 73 · oak top'],
  ['display-pro','Apple Pro Display XDR','Decor','72×24','On a desk · H 53'],
  ['macbook-pro','MacBook Pro 16″','Decor','36×32','On a desk · open'],
@@ -17,8 +20,8 @@ export const library=[
  ['bed-1','Double bed','Beds','164×204'],['cupboard-entry','PAX 150','Storage','150×61','236 cm high'],
  ['chair-west-0','Dining chair','Seats','50×55'],['oak-table','Dining table','Tables','160×85'],
  ['coffee-table','Glass coffee table','Tables','56×111'],['side-table-lamp','Bedside lamp','Decor','45×45'],
- ['sofa-office','Two-seat sofa','Seats','165×83'],['armchair-north','Lounge chair','Seats','82×83'],
- ['desk-chair','Desk chair','Seats','46×46'],['stool-0','Counter stool','Seats','48×51'],
+ ['sofa-two','Two-seat sofa','Seats','165×83'],['armchair-north','Lounge chair','Seats','82×83'],
+ ['chair-desk','Desk chair','Seats','46×46'],['stool-0','Counter stool','Seats','48×51'],
  ['bed-2','Single bed','Beds','94×204'],['wardrobe-1','PAX 175','Storage','175×61','236 cm high'],
  ['wardrobe-2','PAX 50','Storage','50×61','236 cm high'],['lamp-living','Floor lamp','Decor','38×38'],
  ['rug-living','Large rug','Decor','260×330'],['rug-bedroom','Small rug','Decor','150×220'],
@@ -32,6 +35,10 @@ export function registerLibrary(factories,builder){
   // No single bed stands in the apartment any more; the library still offers one.
   'bed-2':()=>builder.bed(.9,2),
   'desk':()=>builder.table(1.15,.60,.73),
+  // The office sofa and desk chair are now the AURON and the Classica; the former
+  // models stay in the library under their own ids.
+  'sofa-two':()=>builder.sofa(1.65),'chair-desk':builder.chair,
+  'sofa-auron':builder.auron,'chair-classica':builder.classica,'print-kusama':()=>builder.kusamaPrint(),
   'desk-wall':()=>builder.wallDesk(),'display-pro':()=>builder.proDisplay(),'macbook-pro':()=>builder.macbook(),'drawer-unit':builder.drawerUnit,
   'sofa-carmo':builder.carmo,'sofa-togo':builder.togo,'rug-beads':builder.beads,
   'oak-table':()=>builder.table(1.6,.85,.7),

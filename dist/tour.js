@@ -1,0 +1,91 @@
+// The guided visit of the apartment, shot by shot. The Present button plays it live in the
+// app; scripts/tour-video.cjs films the same shots into an MP4.
+// Cameras and people are in metres, x from the west wall, z from the north wall, y up;
+// times of day are minutes after midnight in Lyon.
+export const TOUR_DATE='2026-09-22';
+const DAY=15*60,DUSK=20*60+5;
+
+// People stand still at a point [x,z,heading in degrees] or walk a path [[x,z],...] at 0.9 m/s.
+const still=(id,x,z,heading)=>({id,at:[x,z,heading]});
+const walk=(id,points,delay=0,speed=.9)=>({id,path:points,delay,speed});
+const away=id=>({id,hidden:true});
+const SOPHIA='person',NATHAN='person-nathan';
+
+// One entry per shot. camera and target each run from the first to the second point.
+export const TOUR_SHOTS=[
+ {id:'building',seconds:9,intro:[0,10.4],title:'Atelier Canut',text:'A canut apartment on the slopes of the Croix-Rousse, Lyon'},
+ {id:'overview',seconds:7,fov:40,walls:'auto',ceiling:'auto',minutes:DAY,
+  orbit:{centre:[7.2,.6,4.8],radius:[16,13.5],height:[12.5,9.5],angle:[26,62]},
+  title:'90 m² on the second floor',text:'Two bedrooms, an office, two bathrooms and a 5 m wide living room facing south',
+  people:[still(SOPHIA,10.75,6.7,25),still(NATHAN,12.2,4.4,200)]},
+ {id:'entry',seconds:6,fov:64,walls:'full',ceiling:'full',minutes:DAY,
+  camera:[[8.45,1.62,4.28],[7.3,1.6,4.28]],target:[[4.0,1.35,4.3],[3.0,1.3,4.3]],
+  title:'The hall',text:'A warm red corridor serves every room, with a full-height wardrobe by the door',
+  people:[walk(NATHAN,[[5.9,4.3],[3.6,4.3]],1.2),away(SOPHIA)]},
+ {id:'living',seconds:9,fov:64,walls:'full',ceiling:'full',minutes:DAY,
+  camera:[[9.3,1.65,4.5],[10.1,1.6,5.1]],target:[[12.4,1.35,7.4],[12.9,1.3,7.9]],
+  title:'Living room',text:'4 m under exposed joists, two tall windows on the street and room for a real sofa corner',
+  people:[walk(SOPHIA,[[12.6,4.6],[13.3,5.6],[13.3,6.6]],1.5),still(NATHAN,12.2,3.75,180)]},
+ {id:'dining',seconds:7,fov:64,walls:'full',ceiling:'full',minutes:DAY,
+  camera:[[13.3,1.6,8.0],[12.6,1.6,8.2]],target:[[10.2,1.3,4.2],[9.8,1.3,4.0]],
+  title:'Dining and library',text:'An extending table for four to eight, against an oak bookcase that hides the entrance',
+  people:[still(SOPHIA,10.6,5.6,200),walk(NATHAN,[[12.4,4.2],[11.2,5.3]],1)]},
+ {id:'kitchen',seconds:7,fov:62,walls:'full',ceiling:'full',minutes:DAY,
+  camera:[[11.5,1.62,5.0],[11.9,1.58,4.4]],target:[[13.2,1.15,1.4],[13.3,1.1,1.0]],
+  title:'Kitchen',text:'Oak units, a linoleum worktop and a peninsula with three stools, open to the living room',
+  people:[still(NATHAN,12.3,1.75,20),still(SOPHIA,11.5,2.3,100)]},
+ {id:'office',seconds:6,fov:64,walls:'full',ceiling:'full',minutes:DAY,
+  camera:[[6.2,1.62,5.2],[6.5,1.58,5.7]],target:[[7.3,1.1,8.3],[7.5,1.05,8.4]],
+  title:'Office',text:'A quiet third room: a wall-to-wall desk at the window and a sofa that opens into a 140 cm bed',
+  people:[away(SOPHIA),away(NATHAN)]},
+ {id:'bedroom-2',seconds:7,fov:66,walls:'full',ceiling:'full',minutes:DAY,
+  camera:[[5.25,1.62,5.15],[5.0,1.58,5.6]],target:[[3.9,.95,7.5],[4.1,.85,7.6]],
+  title:'Child’s bedroom',text:'Cot, chest of drawers, a rug to play on and a Kusama pumpkin, with its own tall window',
+  people:[away(SOPHIA),away(NATHAN)]},
+ {id:'bedroom-1',seconds:8,fov:66,walls:'full',ceiling:'full',minutes:DUSK-35,
+  camera:[[2.55,1.62,5.2],[2.45,1.58,6.0]],target:[[.7,1.15,7.4],[.6,1.1,7.9]],
+  title:'Main bedroom',text:'A double bed in emerald-striped percale, wall lamps and 1.75 m of wardrobes',
+  people:[away(SOPHIA),away(NATHAN)]},
+ {id:'shower',seconds:6,fov:68,walls:'full',ceiling:'full',minutes:DAY,
+  camera:[[2.7,1.62,4.35],[2.45,1.6,4.32]],target:[[.4,1.15,3.9],[.3,1.1,3.85]],
+  title:'Shower room',text:'En suite: walk-in shower, a long vanity and terracotta tiles',
+  people:[away(SOPHIA),away(NATHAN)]},
+ {id:'bathroom',seconds:5,fov:70,walls:'full',ceiling:'full',minutes:DAY,
+  camera:[[9.26,1.61,2.72],[9.3,1.6,2.58]],target:[[10.35,1.12,.95],[10.4,1.1,.9]],
+  title:'Bathroom',text:'A second bathroom with a tub, off the yellow entrance',
+  people:[away(SOPHIA),away(NATHAN)]},
+ {id:'evening',seconds:8,fov:62,walls:'full',ceiling:'full',minutes:DUSK,
+  camera:[[12.9,1.65,4.9],[12.5,1.62,5.3]],target:[[9.9,1.5,7.0],[9.7,1.45,7.2]],
+  title:'In the evening',text:'Linen pendants over the table, and the lights of the Croix-Rousse behind the curtains',
+  people:[still(SOPHIA,10.55,6.0,150),walk(NATHAN,[[10.9,4.4],[10.7,5.3]],1.5)]},
+ {id:'closing',seconds:7,fov:40,walls:'auto',ceiling:'auto',minutes:DUSK,
+  orbit:{centre:[7.2,.6,4.8],radius:[13,18],height:[9,13],angle:[58,82]},
+  title:'Atelier Canut',text:'90.65 m² · second floor · Croix-Rousse, Lyon',
+  people:[still(SOPHIA,10.55,6.0,150),still(NATHAN,10.7,5.3,350)]}
+];
+
+const ease=t=>t*t*(3-2*t),mix=(a,b,t)=>a+(b-a)*t,mix3=(a,b,t)=>a.map((v,i)=>mix(v,b[i],t));
+function personAt(p,seconds){
+ if(p.hidden)return {id:p.id,hidden:true,x:0,z:-30,angle:0};
+ if(p.at)return {id:p.id,x:p.at[0],z:p.at[1],angle:p.at[2]*Math.PI/180};
+ let left=Math.max(0,seconds-p.delay)*p.speed,walked=left,last=p.path.length-2;
+ for(let i=0;i<=last;i++){
+  const [ax,az]=p.path[i],[bx,bz]=p.path[i+1],length=Math.hypot(bx-ax,bz-az),angle=Math.atan2(bx-ax,bz-az);
+  if(left<length||i===last){const t=Math.min(1,left/length),moving=left<length&&seconds>p.delay?1:0;
+   if(!moving)walked=p.path.slice(1).reduce((sum,q,j)=>sum+Math.hypot(q[0]-p.path[j][0],q[1]-p.path[j][1]),0);
+   return {id:p.id,x:mix(ax,bx,t),z:mix(az,bz,t),angle,moving,phase:walked*4.3,walked};}
+  left-=length;
+ }
+}
+// Everything the page needs to draw `shot` at `seconds` into it; t runs from 0 to 1 over the shot.
+export function tourFrame(shot,seconds,t=seconds/shot.seconds){
+ t=Math.max(0,Math.min(1,t));const k=ease(t);
+ if(shot.intro)return {intro:mix(shot.intro[0],shot.intro[1],t)};
+ let camera,target;
+ if(shot.orbit){const o=shot.orbit,a=mix(o.angle[0],o.angle[1],k)*Math.PI/180,r=mix(o.radius[0],o.radius[1],k);
+  camera=[o.centre[0]+Math.sin(a)*r,mix(o.height[0],o.height[1],k),o.centre[2]+Math.cos(a)*r];target=o.centre;}
+ else{camera=mix3(shot.camera[0],shot.camera[1],k);target=mix3(shot.target[0],shot.target[1],k);}
+ return {camera,target,fov:shot.fov,walls:shot.walls,ceiling:shot.ceiling,minutes:shot.minutes,date:TOUR_DATE,time:seconds,people:(shot.people||[]).map(p=>personAt(p,seconds))};
+}
+// Caption opacity: in over the first 0.6 s, out over the last 0.5 s.
+export function tourCaptionAlpha(seconds,duration){return Math.max(0,Math.min(1,seconds/.6,(duration-seconds)/.5));}

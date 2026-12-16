@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import {gaitPose} from './character-model.js?v=340b5afd43cb';
+import {gaitPose} from './character-model.js?v=617903bf4940';
 // A scanned person (a rigged glTF with an idle clip) driven like the drawn figure: the idle
 // plays when she stands, and walking, running and sitting are posed on her own skeleton.
 // The scan's rest pose is its idle pose (crossed legs, a hand on the hip), so a neutral

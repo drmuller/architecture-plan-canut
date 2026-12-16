@@ -1,24 +1,25 @@
-import {dressBookcase} from './shelf-details.js?v=340b5afd43cb';
-import {paxBuilder,paxFrames,paxFinishes,paxDoors,narrowFronts,defaultPax,quarterFront} from './pax.js?v=340b5afd43cb';
-import {library,registerLibrary,fitsFloor,measureFloor} from './furnish.js?v=340b5afd43cb';
-import {createCity} from './city.js?v=340b5afd43cb';
-import {cityMaterials} from './building-intro.js?v=340b5afd43cb';
-import {diningChairPlaces,tidyDiningLayout,createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=340b5afd43cb';
-import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=340b5afd43cb';
-import {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,reachInside,distanceToSegment,wallSightBoxes,sightLevel,needsClearance,limitBoom,turnPlayCamera,gameStick,walkVector,actionScore} from './play-physics.js?v=340b5afd43cb';
-import {createScannedPerson} from './scanned-person.js?v=340b5afd43cb';
+import {dressBookcase} from './shelf-details.js?v=617903bf4940';
+import {paxBuilder,paxFrames,paxFinishes,paxDoors,narrowFronts,defaultPax,quarterFront} from './pax.js?v=617903bf4940';
+import {library,registerLibrary,fitsFloor,measureFloor} from './furnish.js?v=617903bf4940';
+import {createCity} from './city.js?v=617903bf4940';
+import {cityMaterials} from './building-intro.js?v=617903bf4940';
+import {diningChairPlaces,tidyDiningLayout,createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=617903bf4940';
+import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=617903bf4940';
+import {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,reachInside,distanceToSegment,wallSightBoxes,sightLevel,needsClearance,limitBoom,turnPlayCamera,gameStick,walkVector,actionScore} from './play-physics.js?v=617903bf4940';
+import {createScannedPerson} from './scanned-person.js?v=617903bf4940';
 import {GLTFLoader} from './vendor/addons/GLTFLoader.js';
-import {paintTargets,nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=340b5afd43cb';
-import {configureTiles,boxProject} from './surface-materials.js?v=340b5afd43cb';
-import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=340b5afd43cb';
-import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=340b5afd43cb';
-import {createPipeline,createContactShadows} from './render-pipeline.js?v=340b5afd43cb';
-import {daylightFor,formatTime,compassPoint} from './daylight.js?v=340b5afd43cb';
-import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=340b5afd43cb';
-import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=340b5afd43cb';
-import {createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=340b5afd43cb';
-import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=340b5afd43cb';
-import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=340b5afd43cb';
+import {paintTargets,nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=617903bf4940';
+import {configureTiles,boxProject} from './surface-materials.js?v=617903bf4940';
+import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=617903bf4940';
+import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=617903bf4940';
+import {createPipeline,createContactShadows} from './render-pipeline.js?v=617903bf4940';
+import {daylightFor,formatTime,compassPoint} from './daylight.js?v=617903bf4940';
+import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=617903bf4940';
+import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=617903bf4940';
+import {createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=617903bf4940';
+import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=617903bf4940';
+import {TOUR_SHOTS,tourFrame,tourCaptionAlpha} from './tour.js?v=617903bf4940';
+import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=617903bf4940';
 import * as THREE from 'three';
 import {OrbitControls} from './vendor/OrbitControls.js';
 const $=id=>document.getElementById(id), wrap=$('canvas-wrap'),query=new URLSearchParams(location.search);
@@ -426,9 +427,11 @@ placeFurniture(pax.make([1],paxStyle,{id:"shower",label:"Shower room · PAX 100"
 wardrobe([.5],sdeCupboardEnd+.07+.255,Z(710)+.35,0,'wardrobe-2','Bedroom 2 · PAX 50');
 wardrobe([1,.5],7.55,Z(710)+.35,0,'wardrobe-office','Office · PAX 150 + 20 cm oak shelves',{sideUnit:true});
 function bed(x,z,w,d,rot,id,label){piece(()=>detailedFurniture.bed(w,d),x,z,rot,id,label);}
-bed(1.34,Z(912),1.6,2,Math.PI/2,'bed-1','Bedroom 1 · bed');
+// Bonsoirs percale set in Rayure émeraude: fitted sheet 140 x 190, duvet cover 200 x 200
+// and two 65 x 65 pillowcases.
+piece(()=>detailedFurniture.stripedBed(1.6,2),1.34,Z(912),Math.PI/2,'bed-1','Bedroom 1 · bed');
 // The living-room sofa is the owners' three-seat lounge sofa (198 x 99 cm), back to the dining set.
-piece(()=>detailedFurniture.loungeSofa(),11.25,6.85,Math.PI/2,'sofa-living','Living room · sofa');piece(()=>detailedFurniture.sofa(1.65),8.1,Z(900),-Math.PI/2,'sofa-office','Office · sofa');
+piece(()=>detailedFurniture.loungeSofa(),11.25,6.85,Math.PI/2,'sofa-living','Living room · sofa');piece(()=>detailedFurniture.auron(),X(924)-.50,Z(900),-Math.PI/2,'sofa-office','Office · AURON sofa bed');
 function chair(x,z,rot,id,label){return piece(()=>detailedFurniture.chair(),x,z,rot,id,label);}
 // The dining table is the owners' extending table (120-240 x 90 cm), shown closed, with
 // their six armchairs: two along each side and one at each end, with clearance for the arms.
@@ -447,7 +450,9 @@ const retiredFurnitureIds=['chair-north','chair-south','bed-2','desk'];
 // the glass coffee table in front of it, the corduroy armchair at the window end.
 piece(()=>detailedFurniture.glassCoffeeTable(),12.55,6.80,0,'coffee-table','Coffee table');
 piece(()=>detailedFurniture.sofa(.82),10.5,5.95,-.4969679957365552,'armchair-north','Armchair · kitchen side');piece(()=>detailedFurniture.foldingArmchair(),13.10,8.10,THREE.MathUtils.degToRad(220),'armchair-south','Armchair · window side');
-chair(6.45,Z(982),0,'desk-chair','Office · desk chair');
+piece(()=>detailedFurniture.classica(),6.45,Z(982),0,'desk-chair','Office · Classica chair');
+// Kusama pumpkin print above the cot, on the wall shared with the office.
+piece(()=>detailedFurniture.kusamaPrint(),X(666),7.2,Math.PI,'print-kusama','Bedroom 2 · Kusama pumpkin print');
 // Three counter stools on the living-room side of the kitchen peninsula.
 for(const [i,dx] of [-.58,0,.58].entries())piece(()=>detailedFurniture.stool(),kitchen.peninsula.x+dx,kitchen.peninsula.front+.08,Math.PI,'stool-'+i,'Kitchen · counter stool '+(i+1));
 // Soft furnishings, plants and a reading lamp. They are registered after the original
@@ -937,7 +942,7 @@ const homeLayout=[
  {"id":"wardrobe-office","x":7.8,"z":5.15,"angle":0,"group":null},
  {"id":"bed-1","x":1.34,"z":7.146,"angle":1.5708,"group":null},
  {"id":"sofa-living","x":11.25,"z":6.85,"angle":1.5708,"group":null,"removed":true},
- {"id":"sofa-office","x":8.1,"z":7.012,"angle":4.7124,"group":null},
+ {"id":"sofa-office","x":8.03,"z":7.012,"angle":4.7124,"group":null},
  {"id":"dining-table","x":9.6,"z":6.9,"angle":4.7124,"group":null},
  {"id":"chair-west-0","x":9.85,"z":6.45,"angle":0,"group":null},
  {"id":"chair-west-1","x":9.3,"z":6.45,"angle":0,"group":null},
@@ -962,7 +967,7 @@ const homeLayout=[
  {"id":"light-rania-0","x":0,"z":6.596,"angle":0,"group":null},
  {"id":"light-rania-1","x":0,"z":7.696,"angle":0,"group":null},
  {"id":"plant-living","x":11.3,"z":8.45,"angle":0,"group":null},
- {"id":"plant-office","x":8.25,"z":7.97,"angle":0,"group":null},
+ {"id":"plant-office","x":6.0,"z":7.8,"angle":0,"group":null},
  {"id":"lamp-living","x":10.95,"z":8.1,"angle":0,"group":null,"removed":true},
  {"id":"side-table-lamp","x":11.6,"z":8.15,"angle":0,"group":null},
  {"id":"cupboard-entry","x":9.475,"z":3.08,"angle":3.1416,"group":null},
@@ -1063,7 +1068,7 @@ f.group=joining?a.group:null;if(!groupMembers(anchor).length)a.group=null;rememb
 function ungroupSelected(){const o=selectedFurniture;if(!o)return;const g=o.userData.furniture.group;if(!g)return;rememberLayout();for(const m of movableObjects)if(m.userData.furniture.group===g)m.userData.furniture.group=null;setGrouping(false);syncSelectionBar();saveLayout();toast('Group undone · each piece moves on its own');}
 // Browsable furniture list, grouped by room.
 const listGroups=new Map();
-const groupOf=id=>/^person/.test(id)?'People':/^(wardrobe-1|bed-1|rug-bedroom|light-rania)/.test(id)?'Bedroom 1':/^(wardrobe-2|bed-2|cot-mokee|rug-birds|chest-storklinta)/.test(id)?'Bedroom 2':/office|desk|display-pro|macbook|drawer-unit/.test(id)?'Office':/^stool/.test(id)?'Kitchen':/^cupboard-entry/.test(id)?'Entry':/^(chair|dining)/.test(id)?'Dining area':'Living room';
+const groupOf=id=>/^person/.test(id)?'People':/^(wardrobe-1|bed-1|rug-bedroom|light-rania)/.test(id)?'Bedroom 1':/^(wardrobe-2|bed-2|cot-mokee|rug-birds|chest-storklinta|print-kusama)/.test(id)?'Bedroom 2':/office|desk|display-pro|macbook|drawer-unit/.test(id)?'Office':/^stool/.test(id)?'Kitchen':/^cupboard-entry/.test(id)?'Entry':/^(chair|dining)/.test(id)?'Dining area':'Living room';
 for(const title of ['People','Living room','Dining area','Kitchen','Entry','Bedroom 1','Bedroom 2','Office','Removed']){const heading=document.createElement('h4');heading.textContent=title;const box=document.createElement('div');box.className='object-group';box.append(heading);listGroups.set(title,box);}
 // The list is rebuilt whenever a piece is added, removed or put back.
 function renderObjectList(){if(!objectListReady)return;for(const box of listGroups.values())box.querySelectorAll('button').forEach(row=>row.remove());
@@ -1919,6 +1924,50 @@ controls.enabled=true;document.body.classList.remove('intro-playing');$('intro')
 }
 $('intro-skip').onclick=endIntro;$('intro-replay').onclick=()=>{closeMenus();startIntro();};
 window.addEventListener('keydown',e=>{if(intro&&e.key==='Escape'){e.preventDefault();endIntro();}});
+// ---------- Presentation: the guided visit of dist/tour.js, played live with captions.
+// The building shot runs the introduction itself; every other shot is drawn frame by frame
+// through the film hook. Stopping puts back the camera, hour, walls and people as they were.
+const presentation={active:false};
+function startPresentation(){
+ if(presentation.active)return;if(intro)endIntro();setEditing(false);if(walkthrough?.active)walkthrough.exit(false);if(play.active)stopPlay(false);selectFurniture(null);clearSurfaceSelection();closeMenus();
+ const saved={camera:camera.position.toArray(),target:controls.target.toArray(),fov:camera.fov,walls:$('wall-mode').value,ceiling:$('ceiling-mode').value,view:{live:view.live,date:view.date,minutes:view.minutes},
+  people:people.map(figure=>({figure,x:figure.position.x,z:figure.position.z,angle:figure.rotation.y,visible:figure.visible}))};
+ Object.assign(presentation,{active:true,saved,index:-1,clock:0,last:null,inIntro:false});
+ document.body.classList.add('presenting');$('presentation').hidden=false;$('present-start').setAttribute('aria-pressed','true');
+ requestAnimationFrame(stepPresentation);
+}
+function nextShot(now){
+ const p=presentation;p.index++;p.clock=0;const shot=TOUR_SHOTS[p.index];
+ if(!shot){stopPresentation();return null;}
+ $('presentation-step').textContent=(p.index+1)+' / '+TOUR_SHOTS.length;
+ const caption=$('presentation-caption');caption.querySelector('b').textContent=shot.title;caption.querySelector('span').textContent=shot.text;caption.style.opacity=0;
+ if(shot.intro){filming=false;startIntro();p.inIntro=true;}
+ return shot;
+}
+function stepPresentation(now){
+ const p=presentation;if(!p.active)return;requestAnimationFrame(stepPresentation);
+ // A slow frame advances the visit by at most a tenth of a second, so no shot is skipped.
+ p.clock+=p.last===null?0:Math.min(.1,(now-p.last)/1000);p.last=now;
+ let shot=TOUR_SHOTS[p.index];
+ if(!shot){shot=nextShot(now);if(!shot)return;}
+ // The introduction keeps its own pace; the caption fades with it.
+ if(p.inIntro){if(intro){$('presentation-caption').style.opacity=tourCaptionAlpha(p.clock,INTRO_SECONDS);return;}p.inIntro=false;shot=nextShot(now);if(!shot)return;}
+ let seconds=p.clock;
+ if(seconds>=shot.seconds){shot=nextShot(now);if(!shot||p.inIntro)return;seconds=0;}
+ $('presentation-caption').style.opacity=tourCaptionAlpha(seconds,shot.seconds);
+ window.ivryModel.film(tourFrame(shot,seconds));
+}
+function stopPresentation(){
+ const p=presentation;if(!p.active)return;p.active=false;if(intro)endIntro();filming=false;
+ const s=p.saved;$('wall-mode').value=s.walls;$('ceiling-mode').value=s.ceiling;
+ for(const q of s.people){q.figure.position.x=q.x;q.figure.position.z=q.z;q.figure.rotation.y=q.angle;q.figure.visible=q.visible;setCharacterPose(q.figure,q.figure.userData.pose||'stand',q.figure.userData.seat);q.figure.userData.bounds=null;}
+ Object.assign(view,s.view);applyDaylight();
+ camera.fov=s.fov;camera.updateProjectionMatrix();camera.position.fromArray(s.camera);controls.target.fromArray(s.target);controls.update();
+ document.body.classList.remove('presenting');$('presentation').hidden=true;$('present-start').setAttribute('aria-pressed','false');
+ updateCutaway(10);shadowsDirty=true;invalidate();
+}
+$('present-start').onclick=()=>presentation.active?stopPresentation():startPresentation();$('presentation-stop').onclick=stopPresentation;
+window.addEventListener('keydown',e=>{if(presentation.active&&e.key==='Escape'&&!intro){e.preventDefault();stopPresentation();}});
 
 // ---------- Shell: menus, segmented choices, side panel and contextual tips.
 function closeMenus(){let closed=false;document.querySelectorAll('.menu').forEach(menu=>{if(!menu.hidden){menu.hidden=true;closed=true;}});document.querySelectorAll('[data-menu]').forEach(b=>b.setAttribute('aria-expanded','false'));return closed;}
@@ -1971,7 +2020,7 @@ library.forEach(([id,label,kind,size,detail],i)=>{
  card.dataset.kind=kind;
  card.dataset.product=id;
  card.innerHTML='<i></i><strong>'+label+'</strong><small>'+size+' cm</small>'+(detail?'<small>'+detail+'</small>':'');
- card.firstChild.style.backgroundPosition=(i%4*100/3)+'% '+Math.floor(i/4)*100/8+'%';
+ card.firstChild.style.backgroundPosition=(i%4*100/3)+'% '+Math.floor(i/4)*100/9+'%';
  card.onclick=()=>beginTool(id,label);
  $('products').append(card);
 });
