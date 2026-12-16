@@ -1,26 +1,26 @@
-import {setupElectrical,electricalMounts} from './electrical.js?v=c0478cbbf700';
-import {dressBookcase} from './shelf-details.js?v=c0478cbbf700';
-import {paxBuilder,paxFrames,paxFinishes,paxDoors,narrowFronts,defaultPax,quarterFront} from './pax.js?v=c0478cbbf700';
-import {library,registerLibrary,fitsFloor,measureFloor} from './furnish.js?v=c0478cbbf700';
-import {createCity} from './city.js?v=c0478cbbf700';
-import {cityMaterials} from './building-intro.js?v=c0478cbbf700';
-import {diningChairPlaces,tidyDiningLayout,createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=c0478cbbf700';
-import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=c0478cbbf700';
-import {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,reachInside,distanceToSegment,wallSightBoxes,sightLevel,needsClearance,limitBoom,turnPlayCamera,gameStick,walkVector,actionScore} from './play-physics.js?v=c0478cbbf700';
-import {createScannedPerson} from './scanned-person.js?v=c0478cbbf700';
+import {setupElectrical,electricalMounts,createLighting} from './electrical.js?v=a4dfde582423';
+import {dressBookcase} from './shelf-details.js?v=a4dfde582423';
+import {paxBuilder,paxFrames,paxFinishes,paxDoors,narrowFronts,defaultPax,quarterFront} from './pax.js?v=a4dfde582423';
+import {library,registerLibrary,fitsFloor,measureFloor} from './furnish.js?v=a4dfde582423';
+import {createCity} from './city.js?v=a4dfde582423';
+import {cityMaterials} from './building-intro.js?v=a4dfde582423';
+import {diningChairPlaces,tidyDiningLayout,createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=a4dfde582423';
+import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=a4dfde582423';
+import {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,reachInside,distanceToSegment,wallSightBoxes,sightLevel,needsClearance,limitBoom,turnPlayCamera,gameStick,walkVector,actionScore} from './play-physics.js?v=a4dfde582423';
+import {createScannedPerson} from './scanned-person.js?v=a4dfde582423';
 import {GLTFLoader} from './vendor/addons/GLTFLoader.js';
-import {paintTargets,nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=c0478cbbf700';
-import {configureTiles,boxProject} from './surface-materials.js?v=c0478cbbf700';
-import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=c0478cbbf700';
-import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=c0478cbbf700';
-import {createPipeline,createContactShadows} from './render-pipeline.js?v=c0478cbbf700';
-import {daylightFor,formatTime,compassPoint} from './daylight.js?v=c0478cbbf700';
-import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=c0478cbbf700';
-import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=c0478cbbf700';
-import {createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=c0478cbbf700';
-import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=c0478cbbf700';
-import {TOUR_SHOTS,tourFrame,tourCaptionAlpha} from './tour.js?v=c0478cbbf700';
-import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=c0478cbbf700';
+import {paintTargets,nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=a4dfde582423';
+import {configureTiles,boxProject} from './surface-materials.js?v=a4dfde582423';
+import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=a4dfde582423';
+import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=a4dfde582423';
+import {createPipeline,createContactShadows} from './render-pipeline.js?v=a4dfde582423';
+import {daylightFor,formatTime,compassPoint} from './daylight.js?v=a4dfde582423';
+import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=a4dfde582423';
+import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=a4dfde582423';
+import {createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=a4dfde582423';
+import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=a4dfde582423';
+import {TOUR_SHOTS,tourFrame,tourCaptionAlpha} from './tour.js?v=a4dfde582423';
+import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=a4dfde582423';
 import * as THREE from 'three';
 import {OrbitControls} from './vendor/OrbitControls.js';
 const $=id=>document.getElementById(id), wrap=$('canvas-wrap'),query=new URLSearchParams(location.search);
@@ -320,6 +320,49 @@ tileWall('sde','south',[0,sde.south-skin],[2.08,sde.south-skin],sde.tiles);tileW
 tileWall('sde','east',[X(566)-.035-skin,sde.east],[X(566)-.035-skin,sde.south],sde.tiles,[{at:.10,width:.80,height:2.1}]);
 // Bedroom 1's wardrobe stands against the wall, between a 25 cm filler and a 7 cm end wall.
 wall([2.045,sde.south+.10],[2.045,sde.south+.77],.07,WARDROBE_H,[],null,mats.walls,false,false);wall([0,sde.south+.745],[.25,sde.south+.745],.05,WARDROBE_H,[],null,mats.walls,false,false);
+const lighting=createLighting(),lampShades=new Map(),plates=new Map();
+const portableCircuits={
+ 'light-rania-0':'left reading light','light-rania-1':'right reading light',
+ 'light-patraix-0':'dining','light-patraix-1':'lounge',
+ 'lamp-living':'plug-in lamps','side-table-lamp':'plug-in lamps'
+};
+// The stock bulb and fabric materials are shared by all lamps. Clone once
+// per circuit so changing one shade never lights up another room.
+function bindShade(root,name){
+ root.traverse(mesh=>{
+  const material=mesh.material;
+  if(material!==furnitureMaterials.glow&&material!==furnitureMaterials.opal)return;
+  const key=name+material.uuid;
+  if(!lampShades.has(key))lampShades.set(key,{name,material:material.clone(),power:material===furnitureMaterials.glow?3.4:1.5});
+  mesh.material=lampShades.get(key).material;
+ });
+}
+function refreshLighting(){
+ function apply(lamp,name){
+  const level=lighting.level(name);
+  lamp.visible=level>.02;lamp.intensity=(lamp.userData.power||2.6)*level;
+ }
+ for(const lamp of lampLights)apply(lamp,lamp.name);
+ for(const object of movableObjects){
+  const lamp=object.userData.lamp;
+  if(!lamp)continue;
+  const f=object.userData.furniture,name=portableCircuits[f.of||f.id];
+  if(name)bindShade(object,name);
+  apply(lamp,name);
+ }
+ for(const {name,material,power} of lampShades.values())material.emissiveIntensity=lighting.level(name)*power;
+ for(const [id,plate] of plates){
+  lighting.options(id).forEach(([name],i)=>{
+   const level=lighting.level(name);
+   if(plate.userData.dial){
+    const tick=plate.children[2],angle=(.5-level)*4;
+    tick.rotation.z=angle;tick.position.set(-.014*Math.sin(angle),.014*Math.cos(angle),.027);
+   }
+   else plate.children[2+i].rotation.x=level>.02?-.075:.075;
+  });
+ }
+ invalidate(false);
+}
 // DET 30.4. The red L-shaped corridor ends at the timber ceiling.
 function buildCorridorCeiling(parent,level,deck,west,step,back){
  const edge=X(931),end=Z(710),hall=X(827),shower=X(566);
@@ -349,15 +392,35 @@ slab(boxRoof,[[innerWest,0],[east,0],[east,step],[innerWest,step]],joineryHeight
 slab(boxRoof,[[innerWest,step],[innerEast,step],[innerEast,back-.07],[innerWest,back-.07]],joineryHeight(),.17,mats.ceiling);
 for(let z=.17;z<Z(1049);z+=.32){const right=eastFace(z),left=X(931);box(joists,(left+right)/2,mainH-.12,z,right-left,.12,.10,mats.beams)}
 box(beam,X(1148),mainH-.52,Z(1049)/2,.30,.52,Z(1049),mats.mainbeam);
-// Pendants hang from the boards; each cluster shares one warm light, lit in the evening.
-// The lights sit in their own group so they stay on when the ceiling is hidden from above.
-const hang=(x,z,height,ceiling,radius)=>{const p=detailedFurniture.pendant(ceiling-height,radius);p.position.set(x,ceiling,z);lamps.add(p);};
-const glowAt=(x,y,z,power,reach=7)=>{const light=new THREE.PointLight('#ffe0b8',0,reach,1.7);light.position.set(x,y,z);light.userData.power=power;light.visible=false;lampGlow.add(light);lampLights.push(light);};
-// The living-room lanterns are movable pieces; they keep hanging from the boards.
+// Keep the light sources active when the cutaway hides their ceiling.
+const hang=(name,x,z,height,ceiling,radius)=>{
+ const p=detailedFurniture.pendant(ceiling-height,radius);
+ p.position.set(x,ceiling,z);lamps.add(p);bindShade(p,name);
+};
+const glowAt=(name,x,y,z,power,reach=7)=>{
+ const light=new THREE.PointLight('#ffe0b8',0,reach,1.7);
+ light.position.set(x,y,z);light.userData.power=power;light.name=name;
+ light.visible=false;lampGlow.add(light);lampLights.push(light);
+};
 for(const object of movableObjects)if(object.userData.hang)object.userData.hang.position.y=mainH;
-for(const dx of [-.45,.45])hang(kitchen.peninsula.x+dx,kitchen.peninsula.z,1.72,mainH,.12);glowAt(kitchen.peninsula.x,1.6,kitchen.peninsula.z,3);
-for(const [x,z] of [[1.47,7],[4.3,7],[7.15,7]]){hang(x,z,2.45,plasterHeight(),.2);glowAt(x,2.3,z,3.6);}
-glowAt(5.2,3.3,4.3,3.2);glowAt(9.75,entryHeight()-.25,2.1,3,6);glowAt(3.1,3.2,4.4,2.2,5);
+for(const dx of [-.45,.45])hang('kitchen',kitchen.peninsula.x+dx,kitchen.peninsula.z,1.72,mainH,.12);
+glowAt('kitchen',kitchen.peninsula.x,1.6,kitchen.peninsula.z,3);
+for(const [name,x] of [['bedroom light',1.47],['second bedroom',4.3],['office',7.15]]){
+ hang(name,x,7,2.45,plasterHeight(),.2);glowAt(name,x,2.3,7,3.6);
+}
+const spot=(name,x,z,y=plasterHeight(),power=2.2,reach=3.6)=>{
+ const disk=new THREE.Mesh(new THREE.CylinderGeometry(.065,.065,.016,24),furnitureMaterials.glow);
+ disk.position.set(x,y-.009,z);
+ (y===plasterHeight()?roof:boxRoof).add(disk);bindShade(disk,name);
+ glowAt(name,x,y-.22,z,power,reach);
+};
+spot('corridor',X(654),Z(637));spot('corridor',X(860),Z(638));spot('corridor',X(860),Z(469));
+spot('corridor',X(983),Z(469),entryHeight(),1.6,2.6);
+spot('WC',X(862),Z(359),plasterHeight(),2,3);
+spot('bathroom spot',X(1010),Z(351),boxH);
+spot('shower spots',X(187),Z(621));spot('shower spots',X(455),Z(643));
+glowAt('shower mirror',2.2,1.85,sde.mid+.26,1.25,2.1);
+glowAt('bathroom mirror',sdbRoom.west+.32,1.85,1.39,1.25,2.1);
 const red=new THREE.MeshBasicMaterial({color:'#d68473',transparent:true,opacity:.22,side:THREE.DoubleSide,depthWrite:false});const blue=new THREE.MeshBasicMaterial({color:'#668fab',transparent:true,opacity:.13,side:THREE.DoubleSide,depthWrite:false});polygon(zones,mainShape,.042,blue);
 polygon(zones,plasterOutline,.043,new THREE.MeshBasicMaterial({color:'#ae6276',transparent:true,opacity:.22,depthWrite:false,side:THREE.DoubleSide}));polygon(zones,bathOutline,.052,red);
 polygon(zones,entryOutline,.052,new THREE.MeshBasicMaterial({color:'#e4b934',transparent:true,opacity:.32,depthWrite:false,side:THREE.DoubleSide}));zones.visible=$('zone-colors').checked;
@@ -530,11 +593,16 @@ const fittings=electricalMounts({X,Z,sde,eastFace});
    const count=type==='double'?2:1;
    for(let i=0;i<count;i++)box(g,(i-(count-1)/2)*.027,-.026,.016,.054/count-.002,.052,.006,porcelain).rotation.x=.075;
   }
-  templates.set(type,g);return g;
+  templates.set(type,g);return g.clone();
  }
  for(const [id,{row,x,y,z,rotation}] of fittings){
   const type=row[2]==='Outlet'?'socket':/dimmer/i.test(row[3])?'dial':row[3]==='Double switch'?'double':'rocker';
   const plate=fitting(type);
+  if(row[2]==='Control'){
+   plate.userData.controlId=id;
+   plate.userData.dial=type==='dial';
+   plates.set(id,plate);
+  }
   plate.name=id+' · '+row[3];
   const point=new THREE.Vector2(x,z);
   let nearest=Infinity,host;
@@ -657,7 +725,7 @@ vessel(bathroom,x0+.25,top,zc);
 const spout=lying(cyl(bathroom,x0+.09,top+.24,zc,.011,.17,anthracite),'z');spout.position.y=top+.24;cyl(bathroom,x0+.168,top+.19,zc,.011,.05,anthracite);
 const rose=lying(cyl(bathroom,x0+.012,top+.24,zc-.11,.03,.012,anthracite),'z');rose.position.y=top+.24;box(bathroom,x0+.03,top+.21,zc-.11,.012,.06,.012,anthracite);
 box(bathroom,x0+.008,top+.40,zc,.008,1.0,width-.05,mirror);
-const lamp=lying(cyl(bathroom,x0+.012,2.39,zc,.045,.02,anthracite),'z');lamp.position.y=2.39;const globe=new THREE.Mesh(new THREE.SphereGeometry(.075,24,16),furnitureMaterials.opal);globe.position.set(x0+.095,2.39,zc);bathroom.add(globe);}
+const lamp=lying(cyl(bathroom,x0+.012,2.39,zc,.045,.02,anthracite),'z');lamp.position.y=2.39;const globe=new THREE.Mesh(new THREE.SphereGeometry(.075,24,16),furnitureMaterials.opal);globe.position.set(x0+.095,2.39,zc);bathroom.add(globe);bindShade(globe,"bathroom mirror");}
 
 // ---- WC, approx. 116 cm wide: a 42 cm duct at the back, white to 1.20 m with an oak cupboard
 // above, the wall-hung pan in the middle and a small hand basin on the east wall by the door.
@@ -695,7 +763,7 @@ tileWall('sde','upstand-sides',[rx0+.003,rback],[rx0+.003,wallFace],up);tileWall
 const bx=(rx0+rx1)/2,bz=wallFace-.02;vessel(g,bx,top,bz);
 const spout=lying(cyl(g,bx,top+.24,rback+.085,.011,.17,anthracite),'x');spout.position.y=top+.24;cyl(g,bx,top+.19,rback+.165,.011,.05,anthracite);
 const rose=lying(cyl(g,bx+.16,top+.24,rback+.008,.03,.012,anthracite),'x');rose.position.y=top+.24;
-box(g,bx,up,rback+.008,rx1-rx0-.03,.95,.008,mirror);box(g,bx,2.16,rback+.07,rx1-rx0-.02,.06,.13,new THREE.MeshStandardMaterial({color:'#f7f4ec',emissive:'#fff1d6',emissiveIntensity:.35,roughness:.5}));
+box(g,bx,up,rback+.008,rx1-rx0-.03,.95,.008,mirror);bindShade(box(g,bx,2.16,rback+.07,rx1-rx0-.02,.06,.13,furnitureMaterials.opal),'shower mirror');
 // The 44 cm tiled recess cannot accept a 50 cm frame.
 placeFurniture(pax.make([.436],paxStyle,{id:"recess",label:"Shower room · narrow recess",depth:sde.east-sde.recess-.005,custom:true}),g,2.81,(sde.recess+sde.east)/2,0);}
 // Bedroom 1: an oak ledge at 100 cm along the wall behind the bed, up to the wardrobe.
@@ -726,8 +794,8 @@ let joystick=null,daylight=null,dragMoves=false;
 function applyDaylight(){
 if(view.live)Object.assign(view,localTime(Date.now()));
 const sun=sunPosition(toInstant(view.date,view.minutes),SITE.latitude,SITE.longitude),light=daylight=daylightFor(sun,view.bearing);pipeline.setDaylight(light);
-const lit=light.lamps>.02;for(const lamp of [...lampLights,...movableObjects.map(o=>o.userData.lamp).filter(Boolean)]){lamp.visible=lit;lamp.intensity=(lamp.userData.power||2.6)*light.lamps;}
-furnitureMaterials.glow.emissiveIntensity=light.lamps*3.4;furnitureMaterials.opal.emissiveIntensity=light.lamps*1.5;
+lighting.setAuto(light.lamps);
+refreshLighting();
 const times=sunTimes(view.date,SITE.latitude,SITE.longitude),clock=formatTime(view.minutes),polar=times.sunrise===null||times.sunset===null;
 const moments={morning:polar?540:times.sunrise+90,midday:times.noon,golden:polar?1140:times.sunset-70,evening:polar?1290:Math.min(1439,times.sunset+50)};
 $('day-hour').value=view.minutes/60;$('day-hour-value').value=clock;$('day-date').value=view.date;$('light-label').textContent=view.live?'Now · '+clock:clock;$('day-now').classList.toggle('active',view.live);
@@ -1005,7 +1073,7 @@ setupElectrical(id=>{
  circuitRing.visible=true;
  clearTimeout(ringTimer);
  ringTimer=setTimeout(()=>{circuitRing.visible=false;invalidate(false);},3200);
-});
+},{lighting,operate:operateSwitch,reset:resetLighting});
 function zoom(f){if(play.active){if(play.pov)return;play.distance=THREE.MathUtils.clamp(play.distance*f,1.2,6);return;}if(walkthrough?.active){walkthrough.zoom(f);return;}transition=null;spin=null;if(camera.isOrthographicCamera){camera.zoom=Math.max(.4,Math.min(8,camera.zoom/f));camera.updateProjectionMatrix();return}const d=camera.position.clone().sub(controls.target);d.multiplyScalar(f);d.clampLength(.35,60);camera.position.copy(controls.target).add(d);controls.update()}$('zoom-in').onclick=()=>zoom(.83);$('zoom-out').onclick=()=>zoom(1.2);$('export').onclick=()=>{drawNow(true);const a=document.createElement('a');a.href=renderer.domElement.toDataURL('image/png');a.download='ivry-apartment-view.png';a.click();toast('View saved as PNG')};$('drawing-shortcut').onclick=$('enlarge-plan').onclick=()=>$('plan-dialog').showModal();$('close-plan').onclick=()=>$('plan-dialog').close();
 window.addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(document.activeElement.tagName))return;if(e.key==='Home')setView('overview');if(e.key==='+')zoom(.9);if(e.key==='-')zoom(1.1)});
 // Read-only model metadata is useful when inspecting the saved reconstruction.
@@ -1322,6 +1390,7 @@ if(start?.placing&&event.pointerId===start.id&&tool?.id){
 if(!start||event.pointerId!==start.id||start.grabbed||start.armed||roaming()||start.moved>6||Math.hypot(event.clientX-start.x,event.clientY-start.y)>6||performance.now()-start.time>450)return;
 const now=performance.now();
 if(tool){useTool(event);return;}
+if(!brush&&!start.shift&&!editingTab('materials')&&useFitting(event)){lastTap=null;return;}
 if(!brush&&lastTap&&now-lastTap.t<380&&Math.hypot(event.clientX-lastTap.x,event.clientY-lastTap.y)<30){lastTap=null;focusAt(event);return;}lastTap={t:now,x:event.clientX,y:event.clientY};
 tapSelect(event,start.shift);
 },true);
@@ -1579,6 +1648,9 @@ $('load-local').onclick=()=>designAction(async()=>{
 $('load-default').onclick=()=>designAction(async()=>{
  if(!confirm('Replace the current draft with the default apartment? Your local save and shared design will stay unchanged.'))return;
  await replaceDraft(defaultDesign(),'Default design loaded.');
+ for(const mover of movers)if(mover.open)mover.toggle();
+ if($('laundry-open').checked)$('laundry-open').click();
+ resetLighting();
 });
 $('undo-design').onclick=()=>designAction(async()=>{
  if(previousDesign)await replaceDraft(previousDesign,'Previous draft restored.',true);
@@ -1632,13 +1704,56 @@ onExit:restore=>{controls.target.copy(camera.position).add(camera.getWorldDirect
 $('walk-start').onclick=()=>walkthrough.active?walkthrough.exit():walkthrough.start();
 // ---------- Things that open: every moving part eases between closed (0) and open (1).
 const movers=[],interactables=[],easeInOut=t=>t*t*(3-2*t);
+const lightAction=([name,value])=>value?'Set '+name+' · '+Math.round(value*100)+'%':'Turn off '+name;
+function resetLighting(){
+ lighting.reset();
+ refreshLighting();
+ toast('Automatic lighting restored');
+}
+function operateSwitch(id,index=0){
+ const [name,value]=lighting.press(id,index);
+ refreshLighting();
+ toast(name+' · '+(value?Math.round(value*100)+'%':'off'));
+}
+for(const [id,plate] of plates){
+ const {rotation}=fittings.get(id);
+ lighting.options(id).forEach((_,index)=>{
+  const at=plate.localToWorld(new THREE.Vector3(id==='C11'?(index-.5)*.032:0,0,.035));
+  const normal=new THREE.Vector3(Math.sin(rotation),0,Math.cos(rotation));
+  interactables.push({
+   at:()=>at,reach:1.35,
+   usable:()=>normal.dot(person.position.clone().sub(at))>0,
+   label:()=>lightAction(lighting.options(id)[index]),
+   act:()=>operateSwitch(id,index)
+  });
+ });
+}
+// Respect foreground walls and closed doors when aiming at a switch.
+function useFitting(event,inPlay=false){
+ scene.updateMatrixWorld(true);
+ rayFromPointer(event);
+ const hit=pickRay.intersectObjects([architecture,furn,roof,boxRoof],true).find(solidHit);
+ if(!hit)return false;
+ for(let node=hit.object;node;node=node.parent){
+  const id=node.userData.controlId;
+  if(id){
+   if(inPlay&&Math.hypot(person.position.x-node.position.x,person.position.z-node.position.z)>1.35)return false;
+   operateSwitch(id,id==='C11'&&node.worldToLocal(hit.point.clone()).x>0?1:0);
+   return true;
+  }
+  if(!inPlay&&doorLeaves.includes(node)){
+   interactables.find(item=>item.leaf===node).act();return true;
+  }
+ }
+ return false;
+}
 function mover(apply,open=false){const m={t:open?1:0,target:open?1:0,apply,get open(){return m.target===1;},toggle(){m.target=m.target?0:1;invalidate();}};apply(easeInOut(m.t));movers.push(m);return m;}
 function stepAnimations(dt){let busy=false;for(const m of movers){if(m.t===m.target)continue;const step=Math.sign(m.target-m.t)*dt*2.2;m.t=Math.abs(m.target-m.t)<=Math.abs(step)?m.target:m.t+step;m.apply(easeInOut(m.t));busy=true;if(m.t===m.target)play.dirty=true;}if(busy)invalidate();}
 // A hinged door leaf. direction is the way the closed leaf runs from its hinge and swing the
 // quarter turn it opens by (both in radians about the vertical; 0 points east, π/2 north).
 const doorLeaves=[];
 const satin=new THREE.MeshStandardMaterial({color:'#b9bfc3',roughness:.38,metalness:.85});
-function hingedDoor({x,z,width,height=2.08,direction,swing,label,open=true,material=white,panelled=false}){
+function hingedDoor({x,z,width,height=2.08,direction,swing,label,open=false,material=white,panelled=false}){
 const pivot=new THREE.Group();pivot.position.set(x,0,z);furn.add(pivot);doorLeaves.push(pivot);box(pivot,width/2,.01,0,width-.012,height,.04,material);
 // Old panelled door: stiles and rails stand proud of two tall panels and a transom panel.
 if(panelled)for(const side of[-1,1]){const zf=side*.024,w=width-.012,strip=(cx,y0,sx,sy)=>box(pivot,cx,y0,zf,sx,sy,.012,material);
@@ -1948,6 +2063,7 @@ for(const type of ['pointerup','pointercancel','lostpointercapture'])editorCanva
  if(!look||event.pointerId!==look.id)return;
  play.look=null;
  if(!play.active||type!=='pointerup'||look.moved>=8)return;
+ if(useFitting(event,true))return;
  if(event.pointerType!=='mouse'){
   const marker=$('play-target'),r=marker.getBoundingClientRect();
   if(!marker.hidden&&Math.hypot(event.clientX-r.left-r.width/2,event.clientY-r.top-r.height/2)<48)interact();

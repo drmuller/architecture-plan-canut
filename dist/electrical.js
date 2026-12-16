@@ -106,7 +106,7 @@ export const electricalPoints=[
 
 // The drawing remains visible behind the markers, including the circuit paths.
 // The list is also a keyboard/touch alternative for tightly grouped symbols.
-export function setupElectrical(onLocate){
+export function setupElectrical(onLocate,{lighting,operate,reset}){
  const get=id=>document.getElementById(id);
  const dialog=get('electrical'),board=get('circuit-map'),list=get('circuit-list');
  const room=get('circuit-room'),kind=get('circuit-kind'),view=get('circuit-view');
@@ -116,8 +116,22 @@ export function setupElectrical(onLocate){
  for(const x of groups.slice(2))kind.add(new Option(x+'s',x));
  const dots=new Map();
  let chosen;
+ function showActions(){
+  const controls=get('circuit-actions');
+  controls.replaceChildren();
+  if(!chosen)return;
+  const id=chosen[0];
+  lighting.options(id).forEach(([name,next],index)=>{
+   const button=document.createElement('button');
+   const percent=level=>level?Math.round(level*100)+'%':'off';
+   button.textContent=name+' · '+percent(lighting.level(name))+' → '+percent(next);
+   button.onclick=()=>{operate(id,index);showActions();controls.children[index].focus();};
+   controls.append(button);
+  });
+ }
+ get('circuit-auto').onclick=()=>{reset();showActions();};
  function select(point,focus){
-  chosen=point;
+  chosen=point;showActions();
   get('circuit-3d').disabled=!point||!['Outlet','Control'].includes(point[2]);
   if(!point){get('circuit-info').textContent='No matching symbols in this room.';return;}
   const [id,zone,type,label,x,y,height,note]=point;
@@ -205,4 +219,38 @@ export function electricalMounts({X,Z,sde,eastFace}){
  bank('C10',Math.PI,Z(435)-.035,[X(919)]);
  bank('C11',Math.PI,Z(435)-.035,[X(972)]);
  return mounts;
+}
+
+// DET 20.1. Multiple controls can operate one circuit. Manual settings
+// override the solar clock only for the circuits the visitor has used.
+export function createLighting(){
+ const circuits={
+  C01:'left reading light',C02:'right reading light',C03:'bedroom light',C04:'shower spots',
+  C05:'bedroom light',C06:'shower mirror',C07:'shower spots',C08:'second bedroom',
+  C09:'office',C10:'WC',C11:'bathroom spot',C12:'corridor',C13:'corridor',C14:'corridor',
+  C15:'lounge',C16:'plug-in lamps',C17:'kitchen',C18:'dining'
+ };
+ const manual=new Map(),memory=new Map();
+ let auto=0;
+ const level=name=>manual.get(name)??auto;
+ function options(id){
+  const name=circuits[id];
+  if(!name)return [];
+  // A faint automatic dusk glow should brighten on the first press.
+  const active=key=>manual.has(key)?level(key)>0:auto>=.5;
+  const toggle=key=>[key,active(key)?0:memory.get(key)??1];
+  if(id==='C11')return [toggle(name),toggle('bathroom mirror')];
+  if(['C13','C14','C17'].includes(id)){
+   const current=active(name)?level(name):0;
+   return [[name,current>.8?.6:current>.4?.25:current>.02?0:1]];
+  }
+  return [toggle(name)];
+ }
+ function press(id,index=0){
+  const [name,value]=options(id)[index];
+  manual.set(name,value);
+  if(value)memory.set(name,value);
+  return [name,value];
+ }
+ return {level,options,press,setAuto(value){auto=value;},reset(){manual.clear();memory.clear();}};
 }
