@@ -1,4 +1,4 @@
-import {insidePolygon} from './play-physics.js?v=dbd21caad5ac';
+import {insidePolygon} from './play-physics.js?v=8537b14b4534';
 
 // Stable factory keys are also used by saved layouts and the design importer.
 export const library=[
@@ -12,6 +12,10 @@ export const library=[
  ['cot-mokee','Mokee Mini cot','Beds','64×125','H 84 · Mattress 60×120'],
  ['rug-birds','Bleuu Oiseaux rug','Decor','100×130','Bordeaux · 1 cm thick'],
  ['chest-storklinta','IKEA STORKLINTA','Storage','140×50','H 75 · 6 drawers'],
+ ['baby-stacker','Stacking rings','Decor','19×19','H 27 · Wooden baby toy'],
+ ['baby-gym','Baby play gym','Decor','82×82','Padded mat and hanging toys'],
+ ['baby-teddies','Teddy bear pair','Decor','60×35','H 47 · Chestnut and honey'],
+ ['baby-train','Wooden toy train','Decor','43×11','Three carriages'],
  ['sofa-carmo','BoConcept Carmo','Seats','232×91','H 71 · Seat 42 cm'],
  ['sofa-togo','Ligne Roset Togo','Seats','131×102','H 70 · Seat 38 cm'],
  ['rug-beads','Benuta Beads','Decor','160×230','11–20 mm thick'],
@@ -31,6 +35,7 @@ export const library=[
 ];
 export function registerLibrary(factories,builder){
  const extra={
+  'baby-stacker':builder.stacker,'baby-gym':builder.babyGym,'baby-teddies':builder.teddies,'baby-train':builder.toyTrain,
   'cot-mokee':builder.cot,'rug-birds':builder.birds,'chest-storklinta':builder.storklinta,
   // No single bed stands in the apartment any more; the library still offers one.
   'bed-2':()=>builder.bed(.9,2),

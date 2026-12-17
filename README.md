@@ -28,7 +28,9 @@ The apartment opens in **Camera**. Drag to orbit and scroll or pinch to zoom. Se
 
 Choose **Furnish** to open the editor. Choose **Done** to return to browsing.
 
-- **Furniture** has 38 models with width and depth in centimetres. Search or filter them, choose one and tap the floor or drag it into place. R turns the preview by 90°. The 5 cm snap setting applies to placement and dragging. Use **In my home** for existing pieces and **Library** to return.
+- **Furniture** has 42 models with width and depth in centimetres. Search or filter them, choose one and tap the floor or drag it into place. R turns the preview by 90°. The 5 cm snap setting applies to placement and dragging. Use **In my home** for existing pieces and **Library** to return.
+- In **Camera**, close Furnish and click any PAX door to swing it open or closed. In **Play**, face the handle and press E. Each door opens independently.
+- **Bedroom 2** includes a padded play gym, two teddy bears, a train and stacking rings. Move each set separately or add copies from Decor.
 - **Furniture → IKEA PAX** lets you edit each wardrobe separately, including library copies. Select a wardrobe in the room or use the dropdown. The office has three 50 cm doors and a left-facing [oak PAX side unit](https://www.ikea.com/fr/fr/p/pax-element-complementaire-lateral-motif-chene-70603851/) (58 × 20 × 236 cm). The complete run is 170 cm wide. It has nine shelves filled with books only. The shelves move with the wardrobe and retain their oak finish. Use **Apply this style to all wardrobes** to match them. Choose a [frame finish](https://www.ikea.com/fr/fr/cat/pax-caissons-pour-portes-battantes-19106/) and a [hinged door and colour](https://www.ikea.com/fr/fr/cat/pax-portes-battantes-19112/). The 25 cm door matches when available and otherwise defaults to an ÅHEIM mirror. You can override it separately. The narrow recess and washing-machine enclosure use matching custom fronts. Finishes are visual approximations. Verify installation clearances and wet-room suitability separately.
 - **Ruler** measures between two points on the floor in Plan or Camera. Hold Shift to align the second point with an apartment axis. Tap again to start over or press Esc to clear.
 - **Paint** lets you choose a swatch or custom colour and tap walls. **Hall · walls & doors** paints the corridor, its trimmed corner, interior corridor doors and front door together. The yellow entry and its bathroom door remain separate. Use **Undo paint** to reverse the last brush stroke.
@@ -147,6 +149,8 @@ Three.js, OrbitControls and the add-ons in `dist/vendor/addons` (r170: EffectCom
 
 
 ## Save, export and shared editing
+
+**Living and dining presets** are in Designs → Furniture layouts. Everyday pairs four dining seats near the kitchen with two facing sofas. Dinner for six opens the table to 240 cm. Window dining keeps the table at 120 cm and rotates the lounge. The first use saves the previous furniture as “Before living room presets” locally. Presets move the two pendants and relocate occupants in the lounge. Other rooms and extra custom pieces stay in place, so check clearance if you added furniture.
 
 **Designs → Furniture layouts** saves named arrangements in this browser. Load one to switch furniture, groups and dining table length while keeping your finishes, daylight and people in place. Undo returns to the previous arrangement. Update replaces a named layout. Delete removes only that saved copy. JSON and sharing include only the active arrangement.
 

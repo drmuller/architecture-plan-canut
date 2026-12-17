@@ -532,3 +532,8 @@ body.presenting #viewport>*:not(#canvas-wrap):not(#presentation),body.presenting
  .appbar{grid-template-columns:1fr auto}
  .toolbar{justify-self:start}
 }
+#living-presets{display:grid;gap:6px;margin:12px 0}
+#layout-library #living-presets button{display:flex;align-items:center;text-align:left;gap:12px;padding:7px 10px;background:#f5f6f2;color:#566057;font-weight:400;line-height:1.35}
+#layout-library #living-presets button:first-child{background:var(--green-soft)}
+#living-presets svg{stroke:none;width:60px;height:60px;flex-shrink:0}
+#living-presets strong{display:block;color:var(--green);font-size:14px;margin-bottom:2px}

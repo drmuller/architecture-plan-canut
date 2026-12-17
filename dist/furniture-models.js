@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import {boxProject,cloneProjected} from './surface-materials.js?v=dbd21caad5ac';
+import {boxProject,cloneProjected} from './surface-materials.js?v=8537b14b4534';
 
 // Dimensions are metres. Bevels stay within the specified furniture envelope.
 export function softBoxGeometry(w,h,d,r=.03){
@@ -389,6 +389,94 @@ export function furnitureBuilder(materials){
  }
 
  // Mokee Mini cot, 60 x 120 mattress, in painted beech (Cachemire). Outside 64 x 125 x 84 cm.
+ // Nursery pieces face local +Z. Keep small parts together for moving and copying.
+ const felt=color=>new THREE.MeshStandardMaterial({color,roughness:.96});
+ const honey=felt('#d6a36e'),oat=felt('#fff0d6'),rose=felt('#ca694b'),sage=felt('#87a999'),gold=felt('#ecad40'),blue=felt('#536c84'),cocoa=felt('#442d25');
+ function oval(g,m,x,y,z,a,b=a,c=a){
+  const o=mesh(g,new THREE.SphereGeometry(1,20,14),m,[x,y,z]);
+  o.scale.set(a,b,c);return o;
+ }
+ function teddies(){
+  const pair=new THREE.Group();
+  function bear(x,z,scale,turn,fur,scarf){
+   const g=new THREE.Group();pair.add(g);g.position.set(x,0,z);g.scale.setScalar(scale);g.rotation.y=turn;
+   oval(g,fur,0,.135,0,.118,.135,.095);
+   oval(g,oat,0,.129,.054,.084,.093,.055);
+   oval(g,fur,0,.32,0,.139,.125,.116);
+   for(const side of [-1,1]){
+    oval(g,fur,side*.102,.415,0,.054,.054,.034);
+    oval(g,oat,side*.102,.415,.017,.036,.036,.022);
+    oval(g,fur,side*.125,.15,.035,.044,.089,.048).rotation.z=side*.39;
+    oval(g,fur,side*.086,.065,.09,.061,.065,.084);
+    oval(g,oat,side*.086,.066,.155,.039,.043,.022);
+    oval(g,cocoa,side*.05,.334,.109,.011);
+    oval(g,oat,side*.05-.003,.338,.118,.003);
+   }
+   oval(g,oat,0,.285,.097,.063,.049,.043);
+   oval(g,cocoa,0,.299,.138,.022,.015,.011);
+   for(const side of [-1,1])oval(g,scarf,side*.034,.212,.098,.04,.025,.014).rotation.z=side*.26;
+   oval(g,scarf,0,.212,.11,.016);
+  }
+  bear(-.114,0,1,.24,chestnut,sage);
+  bear(.147,.045,.71,-.25,honey,rose);
+  return pair;
+ }
+ const chestnut=felt('#a46a45');
+ function stacker(){
+  const g=new THREE.Group();
+  rod(g,[0,0,0],[0,.028,0],.094,.094,honey,null);
+  rod(g,[0,.02,0],[0,.245,0],.015,.015,honey,null);
+  for(const [i,m] of [blue,sage,gold,oat,rose].entries()){
+   const ring=mesh(g,new THREE.TorusGeometry(.069-i*.009,.019,12,32),m,[0,.047+i*.038,0]);
+   ring.rotation.x=Math.PI/2;
+  }
+  oval(g,honey,0,.243,0,.026);
+  return g;
+ }
+ function babyGym(){
+  const g=new THREE.Group();
+  // Piped cushion, petal border and a beech A-frame.
+  mesh(g,new THREE.CylinderGeometry(.405,.405,.036,64),sage,[0,.018,0],'upholstery');
+  oval(g,oat,0,.034,0,.392,.026,.392);
+  for(let i=0;i<16;i++){
+   const a=i*Math.PI/8;
+   oval(g,sage,.348*Math.sin(a),.038,.348*Math.cos(a),.07,.018,.062).rotation.y=a;
+  }
+  for(const x of [-.30,.30])for(const side of [-1,1])
+   rod(g,[x,.04,side*.20],[x,.55,-side*.027],.018,.018,honey,null);
+  rod(g,[-.35,.49,0],[.35,.49,0],.016,.016,honey,null);
+  for(const [x,y,m] of [[-.17,.285,rose],[0,.24,gold],[.17,.302,sage]]){
+   rod(g,[x,.49,0],[x,y,0],.003,.003,oat,null);
+   oval(g,m,x,.412,0,.019);
+   oval(g,honey,x,.37,0,.014);
+   if(x===0){
+    oval(g,m,x,y,0,.047,.047,.022);
+    for(let i=0;i<8;i++)oval(g,m,.053*Math.cos(i*Math.PI/4),y+.053*Math.sin(i*Math.PI/4),0,.012);
+   }else mesh(g,new THREE.TorusGeometry(.041,.009,10,32),m,[x,y,0]);
+  }
+  return g;
+ }
+ function toyTrain(){
+  const g=new THREE.Group();
+  for(const [x,m] of [[-.145,rose],[0,sage],[.145,blue]]){
+   soft(g,x,.033,0,.137,.03,.082,honey,null,.006);
+   for(const s of [-1,1])for(const t of [-1,1]){
+    const a=x+s*.041;
+    rod(g,[a,.026,t*.04],[a,.026,t*.053],.026,.026,m,null);
+    oval(g,honey,a,.026,t*.054,.008,.008,.003);
+   }
+   if(x<0){
+    soft(g,x+.032,.063,0,.062,.083,.073,rose,null,.008);
+    soft(g,x+.032,.146,0,.078,.013,.087,gold,null,.004);
+    soft(g,x-.034,.063,0,.068,.045,.066,blue,null,.007);
+    rod(g,[x-.043,.106,0],[x-.043,.139,0],.011,.016,honey,null);
+   }else{
+    soft(g,x-.032,.063,0,.06,.06,.06,m,null,.006);
+    oval(g,x?rose:gold,x+.032,.094,0,.031);
+   }
+  }
+  return g;
+ }
  function cot(){
   const g=new THREE.Group(),W=.64,L=1.25,H=.84,post=.035,rail=.028;
   const paint=new THREE.MeshStandardMaterial({color:'#e6dcc8',roughness:.55}),sheet=cloneProjected(materials.linen||materials.wood);
@@ -719,7 +807,7 @@ export function furnitureBuilder(materials){
  }
  // The print as a piece: its centre 1.45 m above the floor, its back at the origin.
  function kusamaPrint(height=1.45){const g=new THREE.Group(),print=kusama();print.position.y=height;g.add(print);return g;}
- return {stripedBed,classica,kusama,kusamaPrint,auron,wallDesk,proDisplay,macbook,drawerUnit,lantern,wallLamp,curtain,cot,birds,storklinta,carmo,togo,beads,lacquerWardrobe,woodWardrobe,sofa,loungeSofa,foldingArmchair,tableLamp,sideTableWithLamp,chair,armDiningChair,bed,table,extendingTable,glassCoffeeTable,wardrobe,stool,rug,plant,floorLamp,pendant,vase,books,bowl};
+ return {stacker,teddies,babyGym,toyTrain,stripedBed,classica,kusama,kusamaPrint,auron,wallDesk,proDisplay,macbook,drawerUnit,lantern,wallLamp,curtain,cot,birds,storklinta,carmo,togo,beads,lacquerWardrobe,woodWardrobe,sofa,loungeSofa,foldingArmchair,tableLamp,sideTableWithLamp,chair,armDiningChair,bed,table,extendingTable,glassCoffeeTable,wardrobe,stool,rug,plant,floorLamp,pendant,vase,books,bowl};
 }
 // Each editable part gets private material instances; adjacent chairs never share tint.
 export function isolateFurnitureMaterials(object){const clones=new Map(),parts={};object.traverse(mesh=>{const part=mesh.userData.furniturePart;if(!mesh.isMesh||!part)return;const key=part+':'+mesh.material.uuid;if(!clones.has(key)){const m=cloneProjected(mesh.material);
@@ -761,4 +849,56 @@ export function tidyDiningLayout(items,extended=false){
   if(prev&&(inside||Math.hypot(item.x-prev.x,item.z-prev.z)<.015))return [{...item,...places[item.id]}];
   return [item];
  });
+}
+
+// Metres in the apartment's X/Z frame. The table runs along local Z.
+export const livingPresets=[
+ {name:'Everyday',note:'Recommended · 4 seats by the kitchen, sofas facing each other.',table:[12.12,4.64]},
+ {name:'Dinner for six',note:'Extended table · 6 seats, with a shorter route for serving.',table:[11.65,4.64],extended:true},
+ {name:'Window dining',note:'4 seats by the windows, with an L-shaped lounge.',table:[10.18,6.91],window:true}
+];
+
+export function livingArrangement(preset,current){
+ const {name,table:[x,z],extended=false,window:byWindow}=preset;
+ const quarter=Math.PI/2,items=new Map(current.map(item=>[item.id,item]));
+ function place(id,x,z,angle=0,group=null){
+  const copy=id.split('~');
+  items.set(id,{id,x,z,angle,group,...(copy.length>1?{of:copy[0]}:{})});
+ }
+ place('dining-table',x,z,quarter,'dining');
+ for(const [id,p] of Object.entries(diningChairPlaces(x,z,quarter,extended))){
+  place(id,p.x,p.z,p.angle,'dining');
+  if(!extended&&id.endsWith('-2'))items.get(id).removed=true;
+ }
+ // Only replace the standard lounge set. Leave extra user copies intact.
+ for(const id of ['sofa-living','rug-living','armchair-north','armchair-south','lamp-living']){
+  const old=items.get(id);
+  if(old)items.set(id,{...old,removed:true,group:null});
+ }
+ if(byWindow){
+  place('sofa-carmo~1',13.12,6.53,-quarter);
+  place('sofa-togo~1',11.92,5.04);
+  place('coffee-table',11.98,6.5);
+  place('rug-beads~1',12.22,5.69,quarter);
+  place('rug-beads~2',12.22,7.29,quarter);
+  place('side-table-lamp',13.1,5.04);
+  place('plant-living',11.45,8.05);
+ }else{
+  place('sofa-carmo~1',10.15,6.94,quarter);
+  place('sofa-togo~1',12.49,6.94,-quarter);
+  place('coffee-table',11.29,6.94);
+  place('rug-beads~1',10.52,6.94);
+  place('rug-beads~2',12.12,6.94);
+  place('side-table-lamp',12.52,7.94);
+  place('plant-living',13.16,6.03);
+ }
+ place('light-patraix-0',x,z);
+ const coffee=items.get('coffee-table');
+ place('light-patraix-1',coffee.x,coffee.z);
+ // Keep the occupants clear of the new seats without moving anyone in other rooms.
+ for(const [id,px,pz] of [['person',9.38,4.46],['person-nathan',11.46,3.43]]){
+  const person=items.get(id);
+  if(person&&person.x>8.63&&person.z>3.9)items.set(id,{...person,x:px,z:pz,pose:'stand',seat:undefined});
+ }
+ return {name,furniture:[...items.values()],diningTable:{extended}};
 }

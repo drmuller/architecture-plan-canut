@@ -1,4 +1,4 @@
-import {officeAccessories} from './shelf-details.js?v=dbd21caad5ac';
+import {officeAccessories} from './shelf-details.js?v=8537b14b4534';
 import * as THREE from './vendor/three.module.js';
 
 // IKEA France, 236 cm high PAX frames and 229 cm hinged fronts.
@@ -74,7 +74,7 @@ export function paxBuilder(wood){
  const pull=new THREE.MeshStandardMaterial({color:'#827a70',metalness:.8,roughness:.36});
  function populate(root,p){
   const {modules,depth,height,custom,frontOnly}=root.userData.pax;
-  root.children.forEach(o=>o.geometry.dispose());
+  root.traverse(o=>o.geometry?.dispose());
   root.clear();root.userData.bounds=null;
   const width=modules.reduce((a,b)=>a+b,0),frame=finish(p.frame);
   const panel=(x,y,z,w,h,d,m)=>{
@@ -100,7 +100,12 @@ export function paxBuilder(wood){
   }
   for(const span of modules){
    if(!frontOnly){
-    panel(left+span/2,.07,-.01,span-.002,height-.07,depth-.02,frame);
+    // Full-depth gables, thin back and shelves leave the case hollow.
+    const inner=span-.038;
+    for(const x of [left+.01,left+span-.01])panel(x,.07,-.01,.018,height-.07,depth-.02,frame);
+    panel(left+span/2,.07,-depth/2+.004,inner,height-.07,.008,frame);
+    for(const y of [.07,.43,.82,1.21,1.60,1.99,height-.018])
+     panel(left+span/2,y,-.01,inner,.018,depth-.04,frame);
     panel(left+span/2,0,-.025,span-.035,.07,depth-.08,frame);
    }
    const leaves=custom?[span]:span===1?[.5,.5]:span===.75?[.5,.25]:[.5];
@@ -109,6 +114,7 @@ export function paxBuilder(wood){
     const [,count,type]=paxDoors[model],m=finish(colour,type);
     const x=left+w/2,h=height-.07,y=.067;
     const edge=x+(i?-1:1)*(w/2-.045);
+    const start=root.children.length;
     panel(x,y,face+.007,w-.005,h,.014,m);
     if(count){
      const rail=.061;
@@ -123,6 +129,17 @@ export function paxBuilder(wood){
      panel(edge,.78,face+.015,.016,.47,.002,finish('graphite'));
     }
     if(type!=='grip'&&model!=='ÅHEIM')panel(edge,.94,face+.023,.014,.135,.02,pull);
+    // The washing machine front already swings on its own parent.
+    if(!frontOnly){
+     const pivot=new THREE.Group(),side=i?1:-1;
+     pivot.position.set(x+side*(w/2-.0025),0,face+.02);
+     pivot.userData.hinge={side,width:w,open:false,progress:0};
+     for(const part of root.children.slice(start)){
+      part.position.sub(pivot.position);
+      pivot.add(part);
+     }
+     root.add(pivot);
+    }
     left+=w;
    }
   }
@@ -134,4 +151,16 @@ export function paxBuilder(wood){
   return populate(root,p);
  }
  return {make,populate};
+}
+
+// Rotate around the outer stile in cabinet space, even after moving a PAX.
+export function stepPaxDoor(pivot,dt){
+ const h=pivot.userData.hinge;
+ const target=h.open?1:0;
+ if(h.progress===target)return false;
+ h.progress+=Math.sign(target-h.progress)*Math.min(Math.abs(target-h.progress),dt*2.35);
+ const t=h.progress;
+ pivot.rotation.y=h.side*t*t*(3-2*t)*Math.PI/2;
+ pivot.parent.userData.bounds=null;
+ return true;
 }
