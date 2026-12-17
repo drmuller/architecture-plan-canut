@@ -16,13 +16,15 @@ test('Placement respects rotated furniture and the apartment outline',()=>{
  assert.ok(fitsFloor(box,.6,1.5,Math.PI/2,room));
 });
 test('Library products have stable ids and new models match their footprint labels',()=>{
- assert.equal(new Set(library.map(([id])=>id)).size,42);
+ assert.equal(new Set(library.map(([id])=>id)).size,43);
  const factories=new Map();
  registerLibrary(factories,furnitureBuilder({wood:new THREE.MeshStandardMaterial()}));
  for(const [id,factory] of factories){
   const box=new THREE.Box3().setFromObject(factory.make());
   const size=box.getSize(new THREE.Vector3());
-  assert.equal(library.find(row=>row[0]===id)[3],[size.x,size.z].map(v=>Math.round(v*100)).join('×'));
+  // Half-centimetre values can land either side of the midpoint in Float32 geometry.
+  const [width,depth]=library.find(row=>row[0]===id)[3].split('×').map(Number);
+  assert.ok(Math.abs(width-size.x*100)<=.50001 && Math.abs(depth-size.z*100)<=.50001,id);
   assert.ok(box.min.y>-.001);
  }
 });
@@ -68,4 +70,14 @@ test('Fixed fittings: Patraix lantern, Rania wall lamp and curtain panels in met
  near(lamp.min.x,0);near(lamp.max.x,.18);near(lamp.max.y-lamp.min.y,.25);near(lamp.max.z-lamp.min.z,.18);
  const pan=size(builder.curtain(.38,3.00,.40));
  near(pan.max.x-pan.min.x,.38);near(pan.max.y-pan.min.y,2.60,.0001);near(pan.min.y,.40,.0001);
+});
+
+test('ÄNGSJÖN matches IKEA assembled dimensions and mounts at an 85 cm rim',()=>{
+ const builder=furnitureBuilder({wood:new THREE.MeshStandardMaterial()});
+ for(const offset of [0,.162]){
+  const item=offset?builder.angsjon():builder.angsjon(0);
+  const box=new THREE.Box3().setFromObject(item);
+  assert.ok(box.getSize(new THREE.Vector3()).distanceTo(new THREE.Vector3(.602,.688,.475))<.0001);
+  assert.ok(Math.abs(box.min.y-offset)<.00001);
+ }
 });

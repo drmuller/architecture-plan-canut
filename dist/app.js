@@ -1,26 +1,26 @@
-import {setupElectrical,electricalMounts,createLighting} from './electrical.js?v=8537b14b4534';
-import {dressBookcase} from './shelf-details.js?v=8537b14b4534';
-import {stepPaxDoor,paxBuilder,paxFrames,paxFinishes,paxDoors,narrowFronts,defaultPax,quarterFront} from './pax.js?v=8537b14b4534';
-import {library,registerLibrary,fitsFloor,measureFloor} from './furnish.js?v=8537b14b4534';
-import {createCity} from './city.js?v=8537b14b4534';
-import {cityMaterials} from './building-intro.js?v=8537b14b4534';
-import {livingPresets,livingArrangement,diningChairPlaces,tidyDiningLayout,createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=8537b14b4534';
-import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=8537b14b4534';
-import {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,reachInside,distanceToSegment,wallSightBoxes,sightLevel,needsClearance,limitBoom,turnPlayCamera,gameStick,walkVector,actionScore} from './play-physics.js?v=8537b14b4534';
-import {createScannedPerson} from './scanned-person.js?v=8537b14b4534';
+import {setupElectrical,electricalMounts,createLighting} from './electrical.js?v=ff00c5c06304';
+import {dressBookcase} from './shelf-details.js?v=ff00c5c06304';
+import {stepPaxDoor,paxBuilder,paxFrames,paxFinishes,paxDoors,narrowFronts,defaultPax,quarterFront} from './pax.js?v=ff00c5c06304';
+import {library,registerLibrary,fitsFloor,measureFloor} from './furnish.js?v=ff00c5c06304';
+import {createCity} from './city.js?v=ff00c5c06304';
+import {cityMaterials} from './building-intro.js?v=ff00c5c06304';
+import {softBoxGeometry,livingPresets,livingArrangement,diningChairPlaces,tidyDiningLayout,createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=ff00c5c06304';
+import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=ff00c5c06304';
+import {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,reachInside,distanceToSegment,wallSightBoxes,sightLevel,needsClearance,limitBoom,turnPlayCamera,gameStick,walkVector,actionScore} from './play-physics.js?v=ff00c5c06304';
+import {createScannedPerson} from './scanned-person.js?v=ff00c5c06304';
 import {GLTFLoader} from './vendor/addons/GLTFLoader.js';
-import {paintTargets,nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=8537b14b4534';
-import {configureTiles,boxProject} from './surface-materials.js?v=8537b14b4534';
-import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=8537b14b4534';
-import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=8537b14b4534';
-import {createPipeline,createContactShadows} from './render-pipeline.js?v=8537b14b4534';
-import {daylightFor,formatTime,compassPoint} from './daylight.js?v=8537b14b4534';
-import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=8537b14b4534';
-import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=8537b14b4534';
-import {createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=8537b14b4534';
-import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=8537b14b4534';
-import {TOUR_SHOTS,tourFrame,tourCaptionAlpha} from './tour.js?v=8537b14b4534';
-import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=8537b14b4534';
+import {paintTargets,nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=ff00c5c06304';
+import {configureTiles,boxProject} from './surface-materials.js?v=ff00c5c06304';
+import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=ff00c5c06304';
+import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=ff00c5c06304';
+import {createPipeline,createContactShadows} from './render-pipeline.js?v=ff00c5c06304';
+import {daylightFor,formatTime,compassPoint} from './daylight.js?v=ff00c5c06304';
+import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=ff00c5c06304';
+import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=ff00c5c06304';
+import {createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=ff00c5c06304';
+import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=ff00c5c06304';
+import {TOUR_SHOTS,tourFrame,tourCaptionAlpha} from './tour.js?v=ff00c5c06304';
+import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=ff00c5c06304';
 import * as THREE from 'three';
 import {OrbitControls} from './vendor/OrbitControls.js';
 const $=id=>document.getElementById(id), wrap=$('canvas-wrap'),query=new URLSearchParams(location.search);
@@ -45,7 +45,7 @@ const homeColours={'sofa-togo~1':{upholstery:'#723a12'}};
 const furnitureParts=new Map();let furnitureColours=structuredClone(homeColours);
 // A saved finish that is exactly a former default was never chosen by anyone; the current
 // default (from the architect's drawings) replaces it.
-const formerDefaults={countertop:{finish:'inox',tint:'#ffffff',roughness:.25,scale:1},tile:{finish:'chalk',tint:'#ffffff',roughness:.65,scale:1},wall:{finish:'chalk',tint:'#ffffff',roughness:.9,scale:1}},architectWalls=new Set();
+const formerDefaults={tile:{finish:'chalk',tint:'#ffffff',roughness:.65,scale:1},wall:{finish:'chalk',tint:'#ffffff',roughness:.9,scale:1}},architectWalls=new Set();
 const architectTiles=new Set(['sdb-north','sdb-east','sdb-south','sdb-west','sdb-floor','sdb-laundry-return','sde-north','sde-east','sde-south','sde-west','sde-floor','sde-recess-228','sde-recess-286','sde-recess-383']);
 function unchosen(key,value){const former=formerDefaults[key]||(architectTiles.has(key)?formerDefaults.tile:architectWalls.has(key)?formerDefaults.wall:null);return !!former&&!!value&&['finish','tint','roughness','scale'].every(k=>String(value[k])===String(former[k]));}
 let state=structuredClone(defaults);try{const saved=savedFinishes=JSON.parse(localStorage.getItem('ivry-finishes-v1'));if(saved)for(const k in defaults)if(saved[k]&&catalog.some(f=>f.id===saved[k].finish)&&!unchosen(k,saved[k]))state[k]={...defaults[k],...saved[k]};}catch{}
@@ -61,17 +61,24 @@ function ownTexture(material,slot,shared,repeat){
 if(material.userData[slot]){material.userData[slot].dispose();material.userData[slot]=null;}
 if(!shared)return null;const copy=shared.clone();copy.repeat.set(repeat,repeat);copy.needsUpdate=true;material.userData[slot]=copy;return copy;
 }
+const worktopLayers=[];
 function applyMaterial(key){
 const s=state[key],f=catalog.find(f=>f.id===s.finish),style=surfaceStyle[key]||{},tiled=surfaceMeta[key]?.tile;
-if(!mats[key]){mats[key]=basic('#ffffff');mats[key].userData.surfaceKey=key;if(!tiled&&!style.ownUV)boxProject(mats[key],{space:'world',grain:style.grain||'y'});}
+if(!mats[key]){mats[key]=key==='countertop'?new THREE.MeshPhysicalMaterial():basic('#ffffff');mats[key].userData.surfaceKey=key;if(!tiled&&!style.ownUV)boxProject(mats[key],{space:'world',grain:style.grain||'y'});}
 const m=mats[key];invalidate();
 if(tiled){m.map=null;m.color.set(f.color).multiply(new THREE.Color(s.tint));m.roughness=Number(s.roughness);m.metalness=0;configureTiles(m,surfaceMeta[key].axis);m.needsUpdate=true;return;}
 const custom=customTextures[key],wood=f.kind==='wood',variant=wood?style.variant||'veneer':null,tileSize=variant==='planks'?PLANK_TILE:1;
 if(custom){custom.repeat.set(s.scale,s.scale);ownTexture(m,'ownMap',null);m.map=custom;m.color.set(s.tint);}
 else{m.map=ownTexture(m,'ownMap',finishMap(f,variant),s.scale/tileSize);m.color.set(m.map?'#ffffff':f.color).multiply(new THREE.Color(s.tint));}
 // Surface relief: plank joints, open grain, honed stone or fine plaster.
-const reliefKind=custom||f.kind==='metal'?null:wood?variant:f.kind==='stone'?'stone':'plaster';
+const inox=key==='countertop'&&f.kind==='metal'&&!custom;
+const reliefKind=inox?'brush':custom||f.kind==='metal'?null:wood?variant:f.kind==='stone'?'stone':'plaster';
 m.bumpMap=ownTexture(m,'ownRelief',reliefKind&&reliefMap(reliefKind),reliefKind==='plaster'?1.4:s.scale/tileSize);m.bumpScale=reliefKind?RELIEF_DEPTH[reliefKind]:1;
+if(key==='countertop'){
+ m.anisotropy=inox?.62:0;
+ m.anisotropyRotation=Math.PI/2;
+ for(const update of worktopLayers)update(inox);
+}
 m.roughness=Number(s.roughness);m.metalness=f.kind==='metal'&&!custom?1:0;m.envMapIntensity=m.metalness?1.25:1;m.needsUpdate=true;if(key==='joinery')syncFurnitureWood();}
 function syncFurnitureWood(){const base=catalog.find(f=>f.id===state.joinery.finish),colour=new THREE.Color(base.color).multiply(new THREE.Color(state.joinery.tint));for(const [id,parts] of furnitureParts){for(const entry of parts.wood||[])entry.original.copy(colour);applyFurnitureColours(parts,furnitureColours[id]);}}
 function addSurface(key,label,{tile=false,axis='x',parent=null,group='Individual wall faces',initial=null}={}){
@@ -441,8 +448,21 @@ addSurface('kitchen-uppers','Kitchen · wall cupboards',{parent:'joinery',initia
 addSurface('kitchen-splash','Kitchen · splashback',{tile:true,axis:'x',group:'Kitchen · 5 × 5 cm tiles'});
 const kitchen={west:X(1076)+.035+.64,depth:.64,plinth:.10,carcassTop:.87,top:.90,upperBottom:1.45,upperTop:2.20,upperDepth:.35,gap:.004},kitchenRun=eastFace(kitchen.depth/2)-kitchen.west;
 const ply=new THREE.MeshStandardMaterial({color:'#dcc7a3',roughness:.6}),ovenGlass=new THREE.MeshStandardMaterial({color:'#121414',roughness:.12,metalness:.4}),hobGlass=new THREE.MeshStandardMaterial({color:'#0d0f10',roughness:.08,metalness:.2}),hobRing=new THREE.MeshStandardMaterial({color:'#7c2a22',roughness:.4,emissive:'#3a0d08'});
-// A worktop: linoleum skin over 28 mm birch ply, whose light edge shows all round.
-function worktop(parent,x0,x1,z0,z1,y){box(parent,(x0+x1)/2,y-.03,(z0+z1)/2,x1-x0,.028,z1-z0,ply);box(parent,(x0+x1)/2,y-.002,(z0+z1)/2,x1-x0-.004,.002,z1-z0-.004,mats.countertop);}
+// Swap the cap without moving the sink or hob. The steel lip projects past the ply.
+function worktop(parent,x0,x1,z0,z1,y){
+ const w=x1-x0,d=z1-z0,x=(x0+x1)/2,z=(z0+z1)/2;
+ const base=box(parent,x,y-.03,z,w,.028,d,ply);
+ const cap=box(parent,x,y-.002,z,w-.004,.002,d-.004,mats.countertop);
+ const sheet=cap.geometry,steel=softBoxGeometry(w+.002,.005,d+.002,.0012);
+ function update(inox){
+  cap.geometry=inox?steel:sheet;
+  cap.position.y=y-(inox?.0025:.001);
+  base.scale.y=inox?.025/.028:1;
+  base.position.y=y-.03+(inox?.0125:.014);
+ }
+ worktopLayers.push(update);
+ update(mats.countertop.metalness>0);
+}
 // Door fronts of a run, with 4 mm shadow gaps.
 function fronts(parent,x0,widths,y0,y1,z,material,depth=.019){let x=x0;const out=[];for(const width of widths){out.push(box(parent,x+width/2,y0,z,width-kitchen.gap,y1-y0,depth,material));x+=width;}return out;}
 {const k=kitchen,x0=k.west,x1=x0+kitchenRun,hobX=x0+kitchenRun*.73,sinkX=x0+kitchenRun*.31,ovenW=.60,left=hobX-ovenW/2-x0,right=x1-hobX-ovenW/2;
@@ -725,13 +745,20 @@ laundryParts();walls.push(laundryDoorWall);
 // Basin niche, 48 cm deep and 77 cm wide: oak cabinet on an oak plinth, pale-blue top, vessel
 // basin, spout and mixer on the wall, blue tiles 40 cm up on three sides, mirror and globe light.
 {const r=sdbRoom,x0=r.west+.002,x1=r.west+.49,z0=r.partition+.035+.002,z1=r.south-.002,zc=(z0+z1)/2,width=z1-z0,top=.85;
-box(bathroom,(x0+x1)/2-.02,0,zc,x1-x0-.04,.09,width,mats.joinery);box(bathroom,(x0+x1)/2-.01,.09,zc,x1-x0-.02,top-.03-.09,width,mats.joinery);
-for(const side of[-1,1])box(bathroom,x1-.008,.10,zc+side*width/4,.016,top-.03-.11,width/2-.005,mats.joinery);
-linoTop(bathroom,x0,x1,z0,z1,top,paleLino);
+// Keep the tap with the basin so removing the unit clears the entire recess.
+const xc=(x0+x1)/2;
+piece(()=>{
+ const unit=new THREE.Group();
+ box(unit,(x0+x1)/2-.02,0,zc,x1-x0-.04,.09,width,mats.joinery);box(unit,(x0+x1)/2-.01,.09,zc,x1-x0-.02,top-.03-.09,width,mats.joinery);
+ for(const side of[-1,1])box(unit,x1-.008,.10,zc+side*width/4,.016,top-.03-.11,width/2-.005,mats.joinery);
+ linoTop(unit,x0,x1,z0,z1,top,paleLino);
+ vessel(unit,x0+.25,top,zc);
+ const spout=lying(cyl(unit,x0+.09,top+.24,zc,.011,.17,anthracite),'z');spout.position.y=top+.24;cyl(unit,x0+.168,top+.19,zc,.011,.05,anthracite);
+ const rose=lying(cyl(unit,x0+.012,top+.24,zc-.11,.03,.012,anthracite),'z');rose.position.y=top+.24;box(unit,x0+.03,top+.21,zc-.11,.012,.06,.012,anthracite);
+ for(const part of unit.children){part.position.x-=xc;part.position.z-=zc;}
+ return unit;
+},xc,zc,0,'sdb-vanity','Bathroom · SDB vanity and basin');
 tileWall('sdb','blue',[x0+.004,z0],[x0+.004,z1],top+.40);tileWall('sdb','blue-sides',[x0,z0+.004],[x1,z0+.004],top+.40);tileWall('sdb','blue-sides',[x0,z1-.004],[x1,z1-.004],top+.40);
-vessel(bathroom,x0+.25,top,zc);
-const spout=lying(cyl(bathroom,x0+.09,top+.24,zc,.011,.17,anthracite),'z');spout.position.y=top+.24;cyl(bathroom,x0+.168,top+.19,zc,.011,.05,anthracite);
-const rose=lying(cyl(bathroom,x0+.012,top+.24,zc-.11,.03,.012,anthracite),'z');rose.position.y=top+.24;box(bathroom,x0+.03,top+.21,zc-.11,.012,.06,.012,anthracite);
 box(bathroom,x0+.008,top+.40,zc,.008,1.0,width-.05,mirror);
 const lamp=lying(cyl(bathroom,x0+.012,2.39,zc,.045,.02,anthracite),'z');lamp.position.y=2.39;const globe=new THREE.Mesh(new THREE.SphereGeometry(.075,24,16),furnitureMaterials.opal);globe.position.set(x0+.095,2.39,zc);bathroom.add(globe);bindShade(globe,"bathroom mirror");}
 
@@ -1197,7 +1224,7 @@ function saveLayout(){queueDesignSave();invalidate();try{storeLayout();$('layout
 function setUndo(available){$('undo-layout').disabled=$('undo-top').disabled=!available;}
 function rememberLayout(snapshot=layoutSnapshot()){snapshot.pax??={...paxStyle};snapshot.table??=diningTable.userData.extending.extended;layoutHistory.push(snapshot);if(layoutHistory.length>30)layoutHistory.shift();setUndo(true);}
 function syncObjectFields(){if(!selectedFurniture)return;followGroup();const o=selectedFurniture;$('object-x').value=o.position.x.toFixed(2);$('object-z').value=o.position.z.toFixed(2);const deg=normalizedAngle(o.rotation.y);$('object-angle').value=Math.round(deg);$('object-angle-value').value=Math.round(deg)+'°';}
-const furniturePartLabels={lacquer:'Lacquer',timber:'Wood',glass:'Glass',wood:'Wood & frame',upholstery:'Upholstery / fabric',bedding:'Bedding / scatter cushions',frame:'Frame, base or pot',backrest:'Backrest',hair:'Hair',top:'Jumper',bottoms:'Jeans',shoes:'Shoes',skin:'Skin'};
+const furniturePartLabels={basin:'Basin',lacquer:'Lacquer',timber:'Wood',glass:'Glass',wood:'Wood & frame',upholstery:'Upholstery / fabric',bedding:'Bedding / scatter cushions',frame:'Frame, base or pot',backrest:'Backrest',hair:'Hair',top:'Jumper',bottoms:'Jeans',shoes:'Shoes',skin:'Skin'};
 function furnitureColourUI(rebuild=false){if(!selectedFurniture)return;const id=selectedFurniture.userData.furniture.id,parts=furnitureParts.get(id),menu=$('furniture-part'),names=Object.keys(parts);$('furniture-finishes').hidden=!names.length;if(!names.length)return;if(rebuild||!parts[menu.value]){menu.replaceChildren();for(const key of names){const option=document.createElement('option');option.value=key;option.textContent=furniturePartLabels[key]||key;menu.append(option);}menu.value=parts.upholstery?'upholstery':parts.top?'top':names[0];}
 const part=menu.value;$('furniture-colour').value=furnitureColours[id]?.[part]||'#'+parts[part][0].original.getHexString();$('furniture-colour-value').textContent=$('furniture-colour').value;$('furniture-colour-reset').disabled=!furnitureColours[id];}
 function setFurnitureColour(colour,remember=true){if(!selectedFurniture)return;const id=selectedFurniture.userData.furniture.id,part=$('furniture-part').value;if(!part)return;(furnitureColours[id]??={})[part]=colour;applyFurnitureColours(furnitureParts.get(id),furnitureColours[id]);if(remember)saveRecentColour(colour);furnitureColourUI();queueDesignSave();invalidate();}

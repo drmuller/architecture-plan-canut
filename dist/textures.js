@@ -59,6 +59,19 @@ return toTexture(canvas);}
 export function metalMap(colour){const size=512,canvas=makeCanvas(size),ctx=canvas.getContext('2d'),random=makeRandom(77);ctx.fillStyle=colour;ctx.fillRect(0,0,size,size);
 for(let i=0;i<1700;i++){ctx.fillStyle=i%2?`rgba(255,255,255,${.02+random()*.05})`:`rgba(30,38,46,${.02+random()*.05})`;ctx.fillRect(random()*size,0,.4+random()*.8,size);}
 return toTexture(canvas);}
+// Short, overlapping scratches follow the length of the counter. Wrap strokes
+// over both ends of the tile and let mipmaps soften them at distance.
+function brushRelief(){
+ const size=1024,ctx=makeCanvas(size).getContext('2d'),random=makeRandom(318);
+ ctx.fillStyle='#808080';ctx.fillRect(0,0,size,size);
+ for(let i=0;i<11000;i++){
+  const x=random()*size,y=random()*size,length=25+random()*260;
+  ctx.fillStyle=random()<.5?'rgba(255,255,255,.25)':'rgba(0,0,0,.25)';
+  ctx.fillRect(x,y,.8,length);
+  if(y+length>size)ctx.fillRect(x,y-size,.8,length);
+ }
+ return toTexture(ctx.canvas,false);
+}
 function speckleRelief(seed,count,maxSize,strength){const size=512,canvas=makeCanvas(size),ctx=canvas.getContext('2d'),random=makeRandom(seed);ctx.fillStyle='#808080';ctx.fillRect(0,0,size,size);
 blotches(ctx,size,random,40,60,['rgba(160,160,160,.20)','rgba(96,96,96,.20)']);
 for(let i=0;i<count;i++){const v=random()>.5?255:0,s=.8+random()*maxSize;ctx.fillStyle=`rgba(${v},${v},${v},${strength*(.4+random()*.6)})`;ctx.beginPath();ctx.arc(random()*size,random()*size,s,0,7);ctx.fill();}
@@ -74,10 +87,10 @@ return maps.get(key);
 }
 // Shared relief (bump) maps; one upload serves every surface of that kind.
 export function reliefMap(kind){
-if(!reliefs.has(kind))reliefs.set(kind,kind==='planks'?plankRelief():kind==='timber'?grainRelief(true):kind==='veneer'?grainRelief(false):kind==='stone'?speckleRelief(31,2600,1.6,.16):kind==='plaster'?speckleRelief(912,5200,1.3,.10):null);
+if(!reliefs.has(kind))reliefs.set(kind,kind==='brush'?brushRelief():kind==='planks'?plankRelief():kind==='timber'?grainRelief(true):kind==='veneer'?grainRelief(false):kind==='stone'?speckleRelief(31,2600,1.6,.16):kind==='plaster'?speckleRelief(912,5200,1.3,.10):null);
 return reliefs.get(kind);
 }
-export const RELIEF_DEPTH={planks:.6,timber:1.2,veneer:.3,stone:.12,plaster:.07};
+export const RELIEF_DEPTH={brush:.045,planks:.6,timber:1.2,veneer:.3,stone:.12,plaster:.07};
 // A soft gradient sky with a hazy horizon and a matching ground, as an equirectangular map.
 export function createSky(){const canvas=document.createElement('canvas');canvas.width=32;canvas.height=512;const ctx=canvas.getContext('2d'),texture=new THREE.CanvasTexture(canvas);texture.mapping=THREE.EquirectangularReflectionMapping;texture.colorSpace=THREE.SRGBColorSpace;
 const css=c=>`rgb(${c.map(v=>Math.round(Math.max(0,Math.min(1,v))*255)).join(',')})`;

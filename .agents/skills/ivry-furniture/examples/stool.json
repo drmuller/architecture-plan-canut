@@ -1,0 +1,11 @@
+{
+  "id":"ivry-ash-stool",
+  "name":"Ash stool",
+  "category":"Seats",
+  "variant":"Sage cushion, natural ash",
+  "source":"Original demonstration design",
+  "accuracy":"illustrative",
+  "dimensionBasis":"Design dimensions in the example script",
+  "dimensionsCm":{"width":40,"depth":40,"height":46},
+  "editable":{"timber":["Ash"],"upholstery":["Sage"]}
+}

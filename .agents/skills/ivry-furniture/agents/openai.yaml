@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ivry Furniture"
+  short_description: "Build scale-checked 3D furniture from a product link"
+  default_prompt: "Use $ivry-furniture to turn this product into an Ivry furniture package with a preview and verified dimensions."

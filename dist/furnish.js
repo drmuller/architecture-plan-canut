@@ -1,4 +1,4 @@
-import {insidePolygon} from './play-physics.js?v=8537b14b4534';
+import {insidePolygon} from './play-physics.js?v=ff00c5c06304';
 
 // Stable factory keys are also used by saved layouts and the design importer.
 export const library=[
@@ -31,10 +31,12 @@ export const library=[
  ['rug-living','Large rug','Decor','260×330'],['rug-bedroom','Small rug','Decor','150×220'],
  ['plant-office','Potted plant','Decor','138×117'],['oak-side','Side table','Tables','52×52'],
  ['oak-console','Console','Tables','120×36'],['cupboard-low','Low cabinet','Storage','135×42'],
- ['pax100','PAX 100','Storage','100×61','236 cm high']
+ ['pax100','PAX 100','Storage','100×61','236 cm high'],
+ ['ikea-angsjon','IKEA ÄNGSJÖN / BACKSJÖN','Storage','60×48','Wall-hung oak vanity · Rim 85 cm']
 ];
 export function registerLibrary(factories,builder){
  const extra={
+  'ikea-angsjon':()=>builder.angsjon(),
   'baby-stacker':builder.stacker,'baby-gym':builder.babyGym,'baby-teddies':builder.teddies,'baby-train':builder.toyTrain,
   'cot-mokee':builder.cot,'rug-birds':builder.birds,'chest-storklinta':builder.storklinta,
   // No single bed stands in the apartment any more; the library still offers one.

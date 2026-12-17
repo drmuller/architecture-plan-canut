@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import {boxProject,cloneProjected} from './surface-materials.js?v=8537b14b4534';
+import {boxProject,cloneProjected} from './surface-materials.js?v=ff00c5c06304';
 
 // Dimensions are metres. Bevels stay within the specified furniture envelope.
 export function softBoxGeometry(w,h,d,r=.03){
@@ -84,11 +84,78 @@ export function furnitureBuilder(materials){
  const back=soft(g,0,.65,-.20,.45,.17,.055,materials.wood,'wood',.026);back.rotation.x=-.12;
  for(const x of [-.17,.17])rod(g,[x,.20,-.15],[x,.20,.15],.009,.009);return g;
  }
+ // Sew the upper and lower fabric panels along a common perimeter. Sample
+ // more densely at the edges so the crease keeps its shape in close views.
+ function sewnPanels(g,name,mat,n,m,sample,welt=0){
+  const vertices=[],uv=[],indices=[],rim=[];
+  const stride=n+1,layer=stride*(m+1);
+  for(const side of [1,-1]){
+   const base=vertices.length/3;
+   for(let j=0;j<=m;j++)for(let i=0;i<=n;i++){
+    const u=-Math.cos(Math.PI*i/n),v=-Math.cos(Math.PI*j/m);
+    const [x,y,z,s,t]=sample(u,v,side);
+    vertices.push(x,y,z);uv.push(s,t);
+    if(i===n||j===m)continue;
+    const a=base+j*stride+i,b=a+stride;
+    if(side===1)indices.push(a,b,a+1,b,b+1,a+1);
+    else indices.push(a,a+1,b,b,a+1,b+1);
+   }
+  }
+  for(let i=0;i<n;i++)rim.push(i);
+  for(let j=0;j<m;j++)rim.push(j*stride+n);
+  for(let i=n;i>0;i--)rim.push(m*stride+i);
+  for(let j=m;j>0;j--)rim.push(j*stride);
+  rim.forEach((a,i)=>{
+   const b=rim[(i+1)%rim.length];
+   indices.push(a,b,a+layer,b,b+layer,a+layer);
+  });
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
+  geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+  geo.setIndex(indices);geo.computeVertexNormals();
+  const panel=mesh(g,geo,mat,[0,0,0],'bedding');panel.name=name;
+  if(welt){
+   const path=rim.map(i=>new THREE.Vector3().fromArray(vertices,3*i).lerp(new THREE.Vector3().fromArray(vertices,3*(i+layer)),.5));
+   const seam=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(path,true),rim.length,welt,6,true);
+   const thread=new THREE.MeshStandardMaterial({color:'#dbcdb7',roughness:1});
+   mesh(panel,seam,thread,[0,0,0],'bedding').name='Pillow piping';
+  }
+  return panel;
+ }
+ // Use continuous cloth coordinates instead of switching projection on a fold.
+ function drapedMaterial(material){
+  const copy=material.clone();
+  delete copy.userData.boxProject;
+  return copy;
+ }
+ function pillowCase(g,mat,x,head,width,depth,seed){
+  const pillow=sewnPanels(g,'Pillow',mat,44,40,(u,v,side)=>{
+   const a=1-u*u,b=1-v*v,fill=Math.pow(a*b,.48);
+   // Tension gathers unevenly at the ends of each stitched edge.
+   const gather=(s,t)=>{
+    const wave=17*s+3*Math.sin(4*s+seed)+6*t+seed;
+    const strength=(.25+.75*s*s)*Math.exp(-4*(1-Math.abs(t)));
+    return strength*(Math.sin(wave)+.38*Math.cos(2.4*wave));
+   };
+   const crease=gather(u,v)+gather(v,-u);
+   const px=width*.5*u*(1-.055*v**12-.033*b)+.006*b*Math.sin(6*v+seed);
+   const pz=depth*.5*v*(1-.055*u**12-.026*a)+.006*a*Math.cos(5*u+seed);
+   const crown=.102+.011*Math.sin(4*u+seed)*Math.cos(3*v)-.011*Math.exp(-10*(u*u+v*v));
+   const seam=.074-.045*v+.009*u*v+.007*Math.sin(5*u+seed+v*3)+.003*crease;
+   const top=seam+.003+fill*(crown+.025*crease);
+   // Compress the underside against the fitted sheet.
+   const bottom=Math.max(-.002,seam-.003-.136*fill);
+   return [px,side>0?top:bottom,pz,width*u/2+.002*crease+.004*Math.sin(4*v+seed+u)+seed*.012,depth*v/2];
+  },.0028);
+  pillow.position.set(x,.62,head+depth/2+.057);
+  pillow.rotation.y=.041*Math.sin(seed);
+ }
  function bed(w,d){const g=new THREE.Group();for(const x of [-w/2+.1,w/2-.1])for(const z of [-d/2+.12,d/2-.12])rod(g,[x,.02,z],[x,.20,z],.027,.025);
  soft(g,0,.16,0,w,.22,d,materials.wood,'wood',.025);soft(g,0,.38,0,w-.03,.24,d-.03,materials.linen,'bedding',.07);
  soft(g,0,.20,-d/2,w+.04,.78,.07,materials.wood,'wood',.025);
  soft(g,0,.62,.18,w-.04,.10,d-.52,materials.linen,'bedding',.065);
- const count=w>1.2?2:1;for(let i=0;i<count;i++){const pillow=soft(g,(i-(count-1)/2)*w/count,.64,-d/2+.32,w/count-.14,.13,.43,materials.linen,'bedding',.06);pillow.rotation.y=(i%2?.025:-.025);}
+ const count=w>1.2?2:1,cotton=drapedMaterial(materials.linen||materials.wood);
+ for(let i=0;i<count;i++)pillowCase(g,cotton,(i-(count-1)/2)*w/count,-d/2,Math.min(.65,w/count-.08),.5,i?4:1);
  soft(g,0,.725,d/2-.36,w-.08,.025,.56,materials.blanket,'upholstery',.012);
  for(let i=0;i<8;i++)soft(g,0,.748,d/2-.60+i*.06,w-.11,.003,.008,materials.blanket,'upholstery',.001);return g;
  }
@@ -550,6 +617,59 @@ export function furnitureBuilder(materials){
  }
 
  // IKEA STORKLINTA chest of six drawers in oak effect: 140 x 50 x 75 cm, two columns of three.
+ // IKEA 296.294.44. The native placement leaves 162 mm clear below the cabinet.
+ function angsjon(clearance=.162){
+  const root=new THREE.Group(),g=new THREE.Group();
+  root.add(g);g.position.y=clearance;
+  function oak(grain){
+   const mat=boxProject(materials.wood.clone(),{space:'local',grain});
+   mat.name='Oak '+grain;mat.color.set('#cfac79');return mat;
+  }
+  const front=oak('x'),side=oak('y');
+  const white=new THREE.MeshStandardMaterial({name:'White basin',color:'#faf9f5',roughness:.22});
+  const dark=new THREE.MeshStandardMaterial({name:'Recess',color:'#463521'});
+  const chrome=new THREE.MeshStandardMaterial({name:'Chrome',color:'#c6c8c9',roughness:.22,metalness:.8});
+  for(const x of [-.291,.291])soft(g,x,0,-.001,.018,.628,.473,side,'timber',.001);
+  soft(g,0,0,-.001,.564,.018,.473,front,'timber',.001);
+  soft(g,0,.018,.208,.564,.61,.01,dark,null,.001);
+  soft(g,0,.018,-.229,.564,.61,.016,side,'timber',.001);
+  for(const y of [.021,.324]){
+   soft(g,0,y,.228,.558,.273,.016,front,'timber',.002);
+   soft(g,0,y+.273,.221,.558,.025,.014,front,'timber',.002);
+  }
+  // Sweep rounded rectangles from the outer skirt across the tap deck and down
+  // into the bowl. Each corner has nine samples, including both tangents.
+  const positions=[],indices=[],stride=36;
+  function ring(w,d,y,z,r){
+   const start=positions.length/3;
+   for(let j=0;j<stride;j++){
+    const corner=Math.floor(j/9),a=(corner+j%9/8)*Math.PI/2;
+    positions.push((corner===0||corner===3?1:-1)*(w/2-r)+r*Math.cos(a),y,
+     z+(corner<2?1:-1)*(d/2-r)+r*Math.sin(a));
+    const i=start+j,k=start+(j+1)%stride;
+    if(start)indices.push(i-stride,i,k,k,k-stride,i-stride);
+   }
+  }
+  ring(.602,.475,.628,0,.005);
+  ring(.602,.475,.686,0,.005);
+  ring(.598,.471,.688,0,.005);
+  ring(.556,.342,.688,.046,.048);
+  ring(.55,.336,.685,.046,.046);
+  ring(.50,.28,.59,.046,.066);
+  ring(.46,.24,.571,.046,.082);
+  ring(.40,.20,.565,.046,.09);
+  ring(.068,.068,.559,.01,.033);
+  const bowl=new THREE.BufferGeometry();
+  bowl.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+  bowl.setIndex(indices);bowl.computeVertexNormals();
+  mesh(g,bowl,white,[0,0,0],'basin');
+  rod(g,[0,.557,.01],[0,.562,.01],.036,.035,chrome,null);
+  rod(g,[0,.687,-.177],[0,.68801,-.177],.017,.017,dark,null);
+  rod(g,[0,.65,-.116],[0,.65,-.107],.014,.014,chrome,null);
+  rod(g,[0,.65,-.11],[0,.65,-.106],.011,.011,dark,null);
+  return root;
+ }
+
  function storklinta(){
   const g=new THREE.Group(),oak=boxProject(materials.wood.clone(),{space:'local',grain:'x'}),shadow=new THREE.MeshStandardMaterial({color:'#4a3c2c',roughness:.9});
   oak.color.set('#d9bf93');
@@ -710,13 +830,31 @@ export function furnitureBuilder(materials){
   for(const x of [-w/2+.1,w/2-.1])for(const z of [-d/2+.12,d/2-.12])rod(g,[x,.02,z],[x,.20,z],.027,.025);
   soft(g,0,.16,0,w,.22,d,materials.wood,'wood',.025);soft(g,0,.20,-d/2,w+.04,.78,.07,materials.wood,'wood',.025);
   soft(g,0,.38,0,w-.03,.24,d-.03,cloth,'bedding',.07);
-  const top=.62,start=-d/2+.50,length=d/2-start;
-  soft(g,0,top,start+length/2,w+.03,.10,length+.02,cloth,'bedding',.05);
-  for(const side of [-1,1])soft(g,side*(w/2+.022),.41,start+length/2+.01,.03,.28,length,cloth,'bedding',.012);
-  soft(g,0,.41,d/2+.022,w+.07,.28,.03,cloth,'bedding',.012);
-  // The top of the duvet turned back below the pillows.
-  soft(g,0,top+.085,start+.07,w+.035,.035,.16,cloth,'bedding',.016);
-  for(let i=0;i<2;i++){const pillow=soft(g,(i-.5)*w/2,.62,-d/2+.36,.62,.15,.46,cloth,'bedding',.065);pillow.rotation.x=-.28;pillow.rotation.y=(i?.03:-.03);pillow.position.y+=.06;}
+  const cotton=drapedMaterial(cloth);
+  for(const i of [-1,1])pillowCase(g,cotton,i*.37,-d/2,.65,.63,i<0?1:4);
+  // Bend a single continuous duvet over both sides and the foot. The
+  // radial bend at the corners keeps the extra cloth in a soft point.
+  const start=-d/2+.659,foot=d/2+.24;
+  function drape(u,v,side,fold){
+   const x=u*(w/2+.20),z=fold?start+.084*(v+1):start+(v+1)*(foot-start)/2;
+   const dx=Math.max(0,Math.abs(x)-w/2+.08),dz=Math.max(0,z-d/2+.08);
+   const length=Math.hypot(dx,dz),radius=.115;
+   const angle=Math.min(Math.PI/2,length/radius);
+   const roll=radius*(1-Math.cos(angle))+Math.max(0,length-radius*Math.PI/2);
+   const across=length?dx/length:0,along=length?dz/length:0;
+   const ripple=.006*Math.sin(13*x+5*z)+.004*Math.sin(24*z-6*x)+.003*Math.cos(23*x+11*z);
+   const wrinkles=.007*Math.sin(29*x+5*z+2*Math.cos(8*x))*Math.exp(-5*(z-start))
+    +.008*Math.sin(32*z+9*x)*Math.abs(u)**5;
+   const rise=Math.pow((1-u*u)*(1-v*v),.34);
+   const loft=fold ? .012+.022*rise+side*(.004+.025*rise) : side*(.004+.033*rise);
+   const bulge=loft+ripple+wrinkles;
+   const tuck=length-(radius+bulge)*Math.sin(angle);
+   const hem=.015*Math.sin(7*x)+.009*Math.sin(11*x+1);
+   return [x-Math.sign(x)*across*tuck,.669-roll+bulge*Math.cos(angle),
+    z-along*tuck+hem*Math.exp(-4*(z-start)),x+.007*Math.sin(6*z+8*x),z];
+  }
+  sewnPanels(g,'Duvet',cotton,64,52,(u,v,side)=>drape(u,v,side,false));
+  sewnPanels(g,'Turned hem',cotton,64,12,(u,v,side)=>drape(u,v,side,true));
   return g;
  }
  // The Socialite Family "Classica" chair: 47.5 x 52 x 84 cm, seat 46 cm, a cantilevered
@@ -807,7 +945,7 @@ export function furnitureBuilder(materials){
  }
  // The print as a piece: its centre 1.45 m above the floor, its back at the origin.
  function kusamaPrint(height=1.45){const g=new THREE.Group(),print=kusama();print.position.y=height;g.add(print);return g;}
- return {stacker,teddies,babyGym,toyTrain,stripedBed,classica,kusama,kusamaPrint,auron,wallDesk,proDisplay,macbook,drawerUnit,lantern,wallLamp,curtain,cot,birds,storklinta,carmo,togo,beads,lacquerWardrobe,woodWardrobe,sofa,loungeSofa,foldingArmchair,tableLamp,sideTableWithLamp,chair,armDiningChair,bed,table,extendingTable,glassCoffeeTable,wardrobe,stool,rug,plant,floorLamp,pendant,vase,books,bowl};
+ return {angsjon,stacker,teddies,babyGym,toyTrain,stripedBed,classica,kusama,kusamaPrint,auron,wallDesk,proDisplay,macbook,drawerUnit,lantern,wallLamp,curtain,cot,birds,storklinta,carmo,togo,beads,lacquerWardrobe,woodWardrobe,sofa,loungeSofa,foldingArmchair,tableLamp,sideTableWithLamp,chair,armDiningChair,bed,table,extendingTable,glassCoffeeTable,wardrobe,stool,rug,plant,floorLamp,pendant,vase,books,bowl};
 }
 // Each editable part gets private material instances; adjacent chairs never share tint.
 export function isolateFurnitureMaterials(object){const clones=new Map(),parts={};object.traverse(mesh=>{const part=mesh.userData.furniturePart;if(!mesh.isMesh||!part)return;const key=part+':'+mesh.material.uuid;if(!clones.has(key)){const m=cloneProjected(mesh.material);

@@ -1,4 +1,4 @@
-import {validatePax} from './pax.js?v=8537b14b4534';
+import {validatePax} from './pax.js?v=ff00c5c06304';
 // Versioned, portable design format. Imported files are validated before changing the model.
 export const DESIGN_FORMAT='ivry-design';
 export const MAX_DESIGN_BYTES=8*1024*1024;
@@ -33,7 +33,7 @@ for(const id of ids){const d=spec.furnitureDefaults?.[id];if(!d)bad('The furnitu
 const ceilings={box:number(input.ceilings.box,2.4,3.4,'box ceiling'),main:number(input.ceilings.main,3.5,4.5,'main ceiling')};
 const result={format:DESIGN_FORMAT,version:1,units:'metres',materials,textures,furniture,ceilings};
 if(input.pax!==undefined)result.pax=validatePax(input.pax);
-if(input.furnitureColours!==undefined){if(!record(input.furnitureColours))bad('Invalid furniture colours');const colours={};for(const [id,parts] of Object.entries(input.furnitureColours)){if(!(spec.furnitureIds.includes(id)||copies.has(id))||!record(parts))bad('Unknown furniture colour target');colours[id]={};for(const [part,colour] of Object.entries(parts)){if(!['wood','upholstery','bedding','frame','backrest','timber','glass','lacquer','hair','skin','top','bottoms','shoes'].includes(part)||typeof colour!=='string'||!/^#[0-9a-f]{6}$/i.test(colour))bad('Invalid furniture colour');colours[id][part]=colour;}}result.furnitureColours=colours;}
+if(input.furnitureColours!==undefined){if(!record(input.furnitureColours))bad('Invalid furniture colours');const colours={};for(const [id,parts] of Object.entries(input.furnitureColours)){if(!(spec.furnitureIds.includes(id)||copies.has(id))||!record(parts))bad('Unknown furniture colour target');colours[id]={};for(const [part,colour] of Object.entries(parts)){if(!['wood','upholstery','bedding','frame','backrest','timber','basin','glass','lacquer','hair','skin','top','bottoms','shoes'].includes(part)||typeof colour!=='string'||!/^#[0-9a-f]{6}$/i.test(colour))bad('Invalid furniture colour');colours[id][part]=colour;}}result.furnitureColours=colours;}
 // The scale figure's pose is optional; older designs show her standing.
 if(input.figure!==undefined){if(!record(input.figure)||!['stand','sit'].includes(input.figure.pose))bad('Invalid figure pose');result.figure={pose:input.figure.pose};}
 // The dining table extends; designs that do not say are shown extended.
