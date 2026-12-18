@@ -68461,6 +68461,7 @@ if(!opening||opening.sill)for(const side of out?[room]:[-1,1]){
 }
 const parts=g.children.map(mesh=>{const height=mesh.geometry.parameters.height,bottom=mesh.position.y-height/2,top=bottom+height;return{mesh,height,bottom,top,followsCeiling:Math.abs(top-h)<.00001};});
 walls.push({g,a,b,out,h,lowBox,parts,cutHeight:h});return g;}
+function wallLabel(label){return label.replace(/\b(Hall|Exterior|north|south|west|east|floor)\b/g,part=>({Hall:'Couloir',Exterior:'Extérieur',north:'nord',south:'sud',west:'ouest',east:'est',floor:'sol'})[part]);}
 function roomAt(x,z){
 if(z>=Z(710)){if(x<X(420.5))return 'Chambre 1';if(x<X(669.5))return 'Chambre 2';if(x<X(927.5))return 'Bureau';return 'Séjour';}
 // The outer masonry extends past the inside corners of the wet rooms.
@@ -69339,7 +69340,6 @@ wallGroups['corridor-doors']=wallGroups['hall-front']='Hall';
 const surfaceNames={floor:'Parquet',joinery:'Menuiseries',beams:'Solives',mainbeam:'Poutre principale',countertop:'Plans de travail',stone:'Sol de la cuisine',ceiling:'Plafonds'};
 function surfaceName(key){const label=wallGroups[key]||surfaceMeta[key]?.label||surfaceNames[key]||key;
  return wallLabel(label);}
-function wallLabel(label){return label.replace(/\b(Hall|Exterior|north|south|west|east|floor)\b/g,part=>({Hall:'Couloir',Exterior:'Extérieur',north:'nord',south:'sud',west:'ouest',east:'est',floor:'sol'})[part]);}
 function surfaceUI(){
  const active=selectedSurfaces.size||focusedSurface;
  const s=state[currentSurface];

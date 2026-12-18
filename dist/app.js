@@ -1,27 +1,27 @@
-import {setupInventory} from './inventory.js?v=4d5e7ad1b1d1';
-import {planLabel,setupElectrical,electricalMounts,createLighting} from './electrical.js?v=4d5e7ad1b1d1';
-import {dressBookcase} from './shelf-details.js?v=4d5e7ad1b1d1';
-import {stepPaxDoor,paxBuilder,paxFrames,paxFinishes,paxDoors,narrowFronts,defaultPax,quarterFront} from './pax.js?v=4d5e7ad1b1d1';
-import {library,registerLibrary,fitsFloor,measureFloor} from './furnish.js?v=4d5e7ad1b1d1';
-import {createCity} from './city.js?v=4d5e7ad1b1d1';
-import {cityMaterials} from './building-intro.js?v=4d5e7ad1b1d1';
-import {softBoxGeometry,livingPresets,livingArrangement,diningChairPlaces,tidyDiningLayout,createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=4d5e7ad1b1d1';
-import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=4d5e7ad1b1d1';
-import {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,reachInside,distanceToSegment,wallSightBoxes,sightLevel,needsClearance,limitBoom,turnPlayCamera,gameStick,walkVector,actionScore} from './play-physics.js?v=4d5e7ad1b1d1';
-import {createScannedPerson} from './scanned-person.js?v=4d5e7ad1b1d1';
+import {setupInventory} from './inventory.js?v=2b991af16ba0';
+import {planLabel,setupElectrical,electricalMounts,createLighting} from './electrical.js?v=2b991af16ba0';
+import {dressBookcase} from './shelf-details.js?v=2b991af16ba0';
+import {stepPaxDoor,paxBuilder,paxFrames,paxFinishes,paxDoors,narrowFronts,defaultPax,quarterFront} from './pax.js?v=2b991af16ba0';
+import {library,registerLibrary,fitsFloor,measureFloor} from './furnish.js?v=2b991af16ba0';
+import {createCity} from './city.js?v=2b991af16ba0';
+import {cityMaterials} from './building-intro.js?v=2b991af16ba0';
+import {softBoxGeometry,livingPresets,livingArrangement,diningChairPlaces,tidyDiningLayout,createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=2b991af16ba0';
+import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=2b991af16ba0';
+import {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,reachInside,distanceToSegment,wallSightBoxes,sightLevel,needsClearance,limitBoom,turnPlayCamera,gameStick,walkVector,actionScore} from './play-physics.js?v=2b991af16ba0';
+import {createScannedPerson} from './scanned-person.js?v=2b991af16ba0';
 import {GLTFLoader} from './vendor/addons/GLTFLoader.js';
-import {paintTargets,nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=4d5e7ad1b1d1';
-import {configureTiles,boxProject} from './surface-materials.js?v=4d5e7ad1b1d1';
-import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=4d5e7ad1b1d1';
-import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=4d5e7ad1b1d1';
-import {createPipeline,createContactShadows} from './render-pipeline.js?v=4d5e7ad1b1d1';
-import {daylightFor,formatTime,compassPoint} from './daylight.js?v=4d5e7ad1b1d1';
-import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=4d5e7ad1b1d1';
-import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=4d5e7ad1b1d1';
-import {roomPose,cameraMotion,createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=4d5e7ad1b1d1';
-import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=4d5e7ad1b1d1';
-import {TOUR_SHOTS,tourFrame,tourCaptionAlpha} from './tour.js?v=4d5e7ad1b1d1';
-import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=4d5e7ad1b1d1';
+import {paintTargets,nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=2b991af16ba0';
+import {configureTiles,boxProject} from './surface-materials.js?v=2b991af16ba0';
+import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=2b991af16ba0';
+import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=2b991af16ba0';
+import {createPipeline,createContactShadows} from './render-pipeline.js?v=2b991af16ba0';
+import {daylightFor,formatTime,compassPoint} from './daylight.js?v=2b991af16ba0';
+import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=2b991af16ba0';
+import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=2b991af16ba0';
+import {roomPose,cameraMotion,createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=2b991af16ba0';
+import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=2b991af16ba0';
+import {TOUR_SHOTS,tourFrame,tourCaptionAlpha} from './tour.js?v=2b991af16ba0';
+import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=2b991af16ba0';
 import * as THREE from 'three';
 import {OrbitControls} from './vendor/OrbitControls.js';
 const $=id=>document.getElementById(id), wrap=$('canvas-wrap'),query=new URLSearchParams(location.search);
@@ -209,6 +209,7 @@ if(!opening||opening.sill)for(const side of out?[room]:[-1,1]){
 }
 const parts=g.children.map(mesh=>{const height=mesh.geometry.parameters.height,bottom=mesh.position.y-height/2,top=bottom+height;return{mesh,height,bottom,top,followsCeiling:Math.abs(top-h)<.00001};});
 walls.push({g,a,b,out,h,lowBox,parts,cutHeight:h});return g;}
+function wallLabel(label){return label.replace(/\b(Hall|Exterior|north|south|west|east|floor)\b/g,part=>({Hall:'Couloir',Exterior:'Extérieur',north:'nord',south:'sud',west:'ouest',east:'est',floor:'sol'})[part]);}
 function roomAt(x,z){
 if(z>=Z(710)){if(x<X(420.5))return 'Chambre 1';if(x<X(669.5))return 'Chambre 2';if(x<X(927.5))return 'Bureau';return 'Séjour';}
 // The outer masonry extends past the inside corners of the wet rooms.
@@ -1087,7 +1088,6 @@ wallGroups['corridor-doors']=wallGroups['hall-front']='Hall';
 const surfaceNames={floor:'Parquet',joinery:'Menuiseries',beams:'Solives',mainbeam:'Poutre principale',countertop:'Plans de travail',stone:'Sol de la cuisine',ceiling:'Plafonds'};
 function surfaceName(key){const label=wallGroups[key]||surfaceMeta[key]?.label||surfaceNames[key]||key;
  return wallLabel(label);}
-function wallLabel(label){return label.replace(/\b(Hall|Exterior|north|south|west|east|floor)\b/g,part=>({Hall:'Couloir',Exterior:'Extérieur',north:'nord',south:'sud',west:'ouest',east:'est',floor:'sol'})[part]);}
 function surfaceUI(){
  const active=selectedSurfaces.size||focusedSurface;
  const s=state[currentSurface];

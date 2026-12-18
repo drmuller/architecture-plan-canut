@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import {softBoxGeometry} from './furniture-models.js?v=4d5e7ad1b1d1';
+import {softBoxGeometry} from './furniture-models.js?v=2b991af16ba0';
 
 // A young woman with long brown hair, 1.65 m tall, as a scale figure. Dimensions are
 // metres; she faces +z and stands on y = 0. Everything is built from lofted rings so the
