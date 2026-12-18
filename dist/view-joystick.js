@@ -80,3 +80,14 @@ draw(quaternion);return stick.active||dirty;
 }
 };
 }
+
+// A diagonal key combination should cover the same distance as a single key.
+export function cameraMotion(keys,heading,height,dt,plan=false){
+ const down=(...names)=>Number(names.some(name=>keys.has(name)));
+ const right=down('d','arrowright')-down('a','arrowleft');
+ const forward=down('w','arrowup')-down('s','arrowdown');
+ const distance=dt*Math.min(9,Math.max(.7,height*.63))*(keys.has('shift')?2:1)/Math.max(1,Math.hypot(right,forward));
+ const c=Math.cos(heading),s=Math.sin(heading);
+ return {x:(right*c-forward*s)*distance,z:(-right*s-forward*c)*distance,
+  yaw:plan?0:(down('e')-down('q'))*dt*Math.PI/2};
+}

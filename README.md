@@ -24,7 +24,7 @@ The optional introduction opens on the neighbourhood: terraces of canut building
 
 ### Explore and edit
 
-The apartment opens in **Camera**. Drag to orbit and scroll or pinch to zoom. Select Camera again for room presets. **Play** puts you behind a person. **Plan** gives a top-down view that you can pan and zoom. Choose **Original plan** to see the architect’s drawing.
+The apartment opens in **Camera**. Drag to pan. Right or middle drag orbits and tilts. On touch, drag with two fingers to orbit and pinch to zoom. Scroll toward the pointer or double-click to focus. WASD pans smoothly, Shift speeds up, Q/E turn, and F frames a selected piece. The turn buttons rotate 45° at a time. Home fits the apartment. Select Camera again for room presets. **Play** puts you behind a person. **Plan** gives a top-down view that you can pan and zoom. Choose **Layers** for the interactive architectural drawings.
 
 Choose **Furnish** to open the editor. Choose **Done** to return to browsing.
 
@@ -33,11 +33,11 @@ Choose **Furnish** to open the editor. Choose **Done** to return to browsing.
 - **Bedroom 2** includes a padded play gym, two teddy bears, a train and stacking rings. Move each set separately or add copies from Decor.
 - **Furniture → IKEA PAX** lets you edit each wardrobe separately, including library copies. Select a wardrobe in the room or use the dropdown. The office has three 50 cm doors and a left-facing [oak PAX side unit](https://www.ikea.com/fr/fr/p/pax-element-complementaire-lateral-motif-chene-70603851/) (58 × 20 × 236 cm). The complete run is 170 cm wide. It has nine shelves filled with books only. The shelves move with the wardrobe and retain their oak finish. Use **Apply this style to all wardrobes** to match them. Choose a [frame finish](https://www.ikea.com/fr/fr/cat/pax-caissons-pour-portes-battantes-19106/) and a [hinged door and colour](https://www.ikea.com/fr/fr/cat/pax-portes-battantes-19112/). The 25 cm door matches when available and otherwise defaults to an ÅHEIM mirror. You can override it separately. The narrow recess and washing-machine enclosure use matching custom fronts. Finishes are visual approximations. Verify installation clearances and wet-room suitability separately.
 - **Ruler** measures between two points on the floor in Plan or Camera. Hold Shift to align the second point with an apartment axis. Tap again to start over or press Esc to clear.
-- **Paint** lets you choose a swatch or custom colour and tap walls. **Hall · walls & doors** paints the corridor, its trimmed corner, interior corridor doors and front door together. The yellow entry and its bathroom door remain separate. Use **Undo paint** to reverse the last brush stroke.
+- **Paint** lets you choose a colour, texture or uploaded image and tap surfaces. You can also select a surface first. Esc stops painting. **Hall · walls & doors** paints the corridor, its trimmed corner, interior corridor doors and front door together. The yellow entry and its bathroom door remain separate. Use **Undo paint** to reverse the last brush stroke.
 - **Daylight** keeps the live Lyon sun, time slider, date, seasons and orientation. **More** includes display options, ceiling height and the original drawing.
 - **Restore all furniture** loads the December 15 layout, including both living room sofas. Saved layouts take priority on startup. Undo restores the previous arrangement.
 
-- **Drag the selected piece** to move it across the floor. Drag the round handle around it to turn it (5° steps; hold Shift for free rotation). **Press and hold** any piece to grab it without selecting it first. Other drags orbit in Camera or pan in Plan.
+- **Drag the selected piece** to move it across the floor. Drag the round handle around it to turn it (5° steps; hold Shift for free rotation). **Press and hold on touch** over a piece to grab it without selecting it first. Other drags pan by default.
 - Arrow keys nudge 10 cm (Shift: 1 cm), R turns 15°, Ctrl/⌘+Z undoes, Esc deselects. Furniture movement is freeform; compare the floor plan when checking clearances.
 - **Double-click** a point to fly there. Room labels are buttons too.
 
@@ -49,9 +49,11 @@ The ball at the bottom right is a thumbstick: push it and the view keeps orbitin
 
 The project plan in Furnish → More follows DET 00.3. Façade widths are 2.915, 2.735, 2.680 and 5.125 m separated by three 10 cm partitions. The ten room labels sum to 90.55 m². This is a drawing total, not a surveyed area.
 
-**Electrical** beside Plan opens sheet 20.1. Select an outlet or switch and choose **View in 3D**. A green ring briefly marks the location, including points behind cabinets. The 3D plates follow the room faces, with adjustments for door frames and window openings. O35 is provisionally at 2.10 m, O36 and O37 at 0.30 m. Filter by room and type, then select a point to locate it. The list records 53 power symbols, 18 lighting controls, ceiling and wall points, fan positions, blind supplies, the boiler feed and ETEL. C12 is the corridor push-button. C13 and C14 dim that same lighting group. Heights are nominal. Click a switch in Camera view or use the nearby action in Play. In Electrical, select Controls to operate a circuit directly. Dimmers cycle through 100%, 60%, 25% and off. Manual changes last until you restore automatic lighting or reload. The two bathroom rockers operate separately. C16 controls the floor and table lamps, and the two Patraix pendants represent dining and lounge lighting. These assignments are illustrative. Doors start closed. Click a door in Camera view or interact with it in Play.
+**Layers** beside Plan opens the architect’s vector drawings. Toggle Before (00.1) and After (00.3) together to compare partitions using the opacity slider. Electrical (20.1) and Plumbing (10.1) overlay either drawing. Filter water, waste, heating and ventilation independently. Drag, pinch or scroll to navigate. Fit plan recentres the drawing. The simplified linework and labels show design intent and omit sheet notes and hatching. Regenerate with `python scripts/plan-layers.py path/to/IVRY_DET_Ind1-1.pdf` using PyMuPDF.
 
-The model retains the earlier kitchen appearance with oak base units 64 cm deep with a blue-grey linoleum worktop on a birch-ply edge, a 4 cm upstand and 5 × 5 cm white tiles up to sand-coloured wall cupboards, an undermount sink with a swan-neck tap, the induction hob with the oven under it, and a 91 × 184 cm peninsula against the window wall, 1 m in front of the run. DET 40.1 specifies stainless steel and a raised oven instead. Choosing Brushed stainless steel in Worktops gives both counters a 5 mm bevelled cap with directional highlights. Confirm the final appliance layout before fabrication. The 64 cm deep tall cupboard facing the kitchen has three columns of handleless doors with full-height round oak pulls; the bookcase facing the living room has open shelves every 40 cm over four doors. The worktop and wall cupboard finishes can be changed under Finishes (Worktops, Kitchen · wall cupboards, Kitchen · splashback).
+**Electrical** adds interactive symbols to the plan. Select an outlet or switch and choose **View in 3D**. A green ring briefly marks the location, including points behind cabinets. The 3D plates follow the room faces, with adjustments for door frames and window openings. O35 is provisionally at 2.10 m, O36 and O37 at 0.30 m. Filter by room and type, then select a point to locate it. The list records 53 power symbols, 18 lighting controls, ceiling and wall points, fan positions, blind supplies, the boiler feed and ETEL. C12 is the corridor push-button. C13 and C14 dim that same lighting group. Heights are nominal. Click a switch in Camera view or use the nearby action in Play. In Electrical, select Controls to operate a circuit directly. Dimmers cycle through 100%, 60%, 25% and off. Manual changes last until you restore automatic lighting or reload. The two bathroom rockers operate separately. C16 controls the floor and table lamps, and the two Patraix pendants represent dining and lounge lighting. These assignments are illustrative. Doors start closed. Click a door in Camera view or interact with it in Play.
+
+The model retains the earlier kitchen appearance with oak base units 64 cm deep with a blue-grey linoleum worktop on a birch-ply edge, a 4 cm upstand and 5 × 5 cm white tiles up to sand-coloured wall cupboards, an undermount sink with a swan-neck tap, the induction hob with the oven under it, and a 91 × 184 cm peninsula against the window wall, 1 m in front of the run. DET 40.1 specifies stainless steel and a raised oven instead. Choosing Brushed stainless steel in Worktops gives both counters a 5 mm bevelled cap with directional highlights. Confirm the final appliance layout before fabrication. The 64 cm deep tall cupboard facing the kitchen has three columns of handleless doors with full-height round oak pulls; the bookcase facing the living room has open shelves every 40 cm over four doors. Use Paint to change the worktop, wall cupboard and splashback finishes directly.
 
 ### Bathrooms and WC (architect's plan and views)
 
@@ -63,7 +65,7 @@ Positions come from the plan's written dimensions; colours and details from the 
 - **Shower room (SDE, off bedroom 1):** 0.98 m wide at the door, 1.20 m in front of the basin, 1.56 m in the shower. The 85.5 cm shower sits behind a 10 cm tiled wing wall with its entrance beside it, on a tray raised 10 cm; mixer and head on the wing wall. The vanity is 22 cm deep along the wall and runs back into a 58 cm recess under the basin (door, two drawers, door; dark linoleum top; terracotta tiles 30 cm up; mirror and light bar in the recess). A tall cupboard with a matching custom front fills the 44 cm recess. Towel ladder on the south wall. Cream tiles to 2.10 m, white above; terracotta floor.
 - **Bedroom 1:** open to the shower room above a 2.36 m wall. Against it stands the 175 cm PAX wardrobe (50, 50, 50 and 25 cm doors, 58 cm frame depth) between a 25 cm filler and a 7 cm end wall; the 82.5 cm gap beside it is the way in. An oak ledge runs along the wall behind the bed.
 
-Every tile colour can be changed under Paint → Materials & textures. Finishes still at an earlier default take these colours; ones you chose are kept.
+Every tile colour can be changed under Paint. Finishes still at an earlier default take these colours; ones you chose are kept.
 
 ### The person
 
@@ -178,7 +180,7 @@ npm run build
 
 ## Individual wall and bathroom colours
 
-Click a wall face in the model, or pick a named one under **Paint → Materials & textures → Surface**. Dragging still orbits the camera. Opposite sides of partitions and room sections of long walls have separate finishes. The kitchen wood cladding also has its own finish.
+Click a wall face under **Paint**. Dragging still moves the camera. Opposite sides of partitions and room sections of long walls have separate finishes. The kitchen wood cladding also has its own finish.
 
 The SDB bathroom and SDE shower room have separate floor and wall palettes, including the shower recess returns and the ML cupboard return. Tiles are 50 × 50 mm with 2 mm grout; their world-space grid stays the same size during cutaways and ceiling-height changes. Custom colours leave the grout neutral.
 
@@ -232,7 +234,7 @@ Three counter stools stand on the living-room side of the kitchen peninsula, who
 - **Camera** in the top bar lists the camera presets and a close 3/4 view of each room; Home returns to the overview.
 - **Panning** (right-drag, two fingers, or WASD/arrow keys) slides across the floor. It stops at the apartment's edges, so the model can't be lost. Q/E turn the view.
 - **Display** holds the wall cutaway and ceiling modes and the toggles for furniture, the person, room labels, dimension guides and ceiling zones.
-- **Reset all finishes** is under Paint → Materials & textures and asks for confirmation before resetting colours.
+- **Reset all finishes** is under Paint and asks for confirmation before resetting colours.
 
 
 ## Source layout and tests

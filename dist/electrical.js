@@ -1,3 +1,4 @@
+import {planLayers} from './plan-layers.js?v=23c52bd785ed';
 // DET 20.1. Symbol centres use drawing coordinates, not site measurements.
 // [id, room, category, symbol, x, y, nominal height cm, note]
 export const electricalPoints=[
@@ -110,6 +111,76 @@ export function setupElectrical(onLocate,{lighting,operate,reset}){
  const get=id=>document.getElementById(id);
  const dialog=get('electrical'),board=get('circuit-map'),list=get('circuit-list');
  const room=get('circuit-room'),kind=get('circuit-kind'),view=get('circuit-view');
+ const svg=get('drawing-layers');
+ const networks={cold:['Cold water','#1464cc'],hot:['Hot water','#d22834'],waste:['Waste water','#8834a6'],soil:['Soil pipe','#008463'],heating:['Heating','#bf8300'],air:['Ventilation','#e66b10']};
+ const routes=new Map();
+ function addPath(key,color,width){
+  const path=document.createElementNS(svg.namespaceURI,'path');
+  path.setAttribute('d',planLayers[key]);path.setAttribute('stroke',color);path.setAttribute('stroke-width',width);
+  svg.append(path);routes.set(key,path);
+ }
+ addPath('after','#283833',.72);
+ addPath('before','#ae5228',.8);
+ addPath('wires','#c23e56',.85);
+ for(const [key,[name,color]] of Object.entries(networks)){
+  addPath(key,color,1.55);
+  const label=document.createElement('label'),input=document.createElement('input');
+  input.type='checkbox';input.id='route-'+key;input.checked=true;
+  label.style.setProperty('--route',color);label.append(input,name);get('networks').append(label);
+ }
+ const labels=document.createElementNS(svg.namespaceURI,'g');
+ labels.setAttribute('fill','#23362f');labels.setAttribute('stroke','none');svg.append(labels);
+ function toggleLayers(){
+  const before=get('layer-before').checked,after=get('layer-after').checked;
+  const wires=get('layer-wires').checked,water=get('layer-water').checked;
+  get('electric-tools').hidden=!wires;
+  get('networks').hidden=!water;
+  get('blend-label').hidden=!(before&&after);
+  board.classList.toggle('show-points',wires);
+  const dim=(water||wires) ? .6 : 1;
+  routes.get('before').style.opacity=before?dim*(after?get('blend').value/100:1):0;
+  routes.get('after').style.opacity=after?dim:0;
+  routes.get('wires').style.opacity=wires?1:0;
+  for(const key of Object.keys(networks))routes.get(key).style.opacity=water&&get('route-'+key).checked?1:0;
+  const text=get('layer-labels').checked?(after?'labels4':before?'labels2':''):'';
+  if(labels.dataset.sheet!==text){labels.innerHTML=planLayers[text]||'';labels.dataset.sheet=text;}
+ }
+ get('layers').oninput=toggleLayers;
+ get('networks').oninput=toggleLayers;
+ // Anchor zoom at the cursor or the midpoint of the two fingers.
+ let fitted=true;
+ function scaleAt(factor,x=view.clientWidth/2,y=view.clientHeight/2){
+  fitted=false;
+  const width=board.offsetWidth;
+  const next=Math.min(view.clientWidth*10,Math.max(Math.min(view.clientWidth,view.clientHeight*1370/890),width*factor));
+  const left=view.scrollLeft+x,top=view.scrollTop+y;
+  board.style.width=next+'px';
+  view.scrollTo(left*next/width-x,top*next/width-y);
+ }
+ get('map-minus').onclick=()=>scaleAt(.72);
+ get('map-plus').onclick=()=>scaleAt(1.4);
+ view.addEventListener('wheel',event=>{
+  event.preventDefault();
+  const r=view.getBoundingClientRect();
+  scaleAt(Math.exp(-Math.max(-180,Math.min(180,event.deltaY))*.002),event.clientX-r.left,event.clientY-r.top);
+ },{passive:false});
+ const touches=new Map();
+ function gesture(){
+  const [a,b=a]=touches.values(),rect=view.getBoundingClientRect();
+  return {x:(a.clientX+b.clientX)/2-rect.left,y:(a.clientY+b.clientY)/2-rect.top,
+   span:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)};
+ }
+ view.onpointerdown=e=>{
+  if(e.button!==0||e.target.closest('button'))return;
+  view.setPointerCapture(e.pointerId);touches.set(e.pointerId,e);
+ };
+ view.onpointermove=e=>{
+  if(!touches.has(e.pointerId))return;
+  const from=gesture();touches.set(e.pointerId,e);const to=gesture();
+  if(from.span&&to.span)scaleAt(to.span/from.span,from.x,from.y);
+  view.scrollBy(from.x-to.x,from.y-to.y);
+ };
+ view.onlostpointercapture=view.onpointerup=view.onpointercancel=e=>touches.delete(e.pointerId);
  const groups=['Outlet','Control','Light','Fan','Service'];
  const rooms=[...new Set(electricalPoints.map(row=>row[1]))].sort();
  for(const x of rooms)room.add(new Option(x,x));
@@ -139,6 +210,7 @@ export function setupElectrical(onLocate,{lighting,operate,reset}){
   for(const [key,dot] of dots)dot.classList.toggle('chosen',key===id);
   list.value=id;
   if(focus){
+   fitted=false;
    board.style.width=Math.max(view.clientWidth,2450)+'px';
    view.scrollTo(board.offsetWidth*(x-75)/1370-view.clientWidth/2,board.offsetHeight*(y-190)/890-view.clientHeight/2);
   }
@@ -151,12 +223,14 @@ export function setupElectrical(onLocate,{lighting,operate,reset}){
   dot.className=type;
   dot.style.left=(x-75)/13.7+'%';
   dot.style.top=(y-190)/8.9+'%';
-  dot.onclick=()=>select(row,true);
+  dot.onclick=()=>{
+   get('electric-tools').open=true;
+   select(row,true);
+  };
   board.append(dot);dots.set(id,dot);
  }
  function refresh(){
   list.replaceChildren();
-  board.style.width='100%';
   const matches=[];
   for(const row of electricalPoints){
    const [id,zone,type,label]=row;
@@ -170,10 +244,21 @@ export function setupElectrical(onLocate,{lighting,operate,reset}){
  list.onchange=()=>select(electricalPoints.find(p=>p[0]===list.value),true);
  kind.onchange=()=>{if(kind.value==='corridor')room.value='';refresh();};
  room.onchange=refresh;
- get('circuit-fit').onclick=()=>board.style.width='100%';
- get('circuit-find').onclick=()=>select(chosen,true);
- get('open-circuit').onclick=()=>{dialog.showModal();refresh();};
- get('main-circuit').onclick=get('open-circuit').onclick;
+ function fit(){
+  fitted=true;
+  board.style.width=Math.floor(Math.min(view.clientWidth,view.clientHeight*1370/890))+'px';
+  view.scrollTo(0,0);
+ }
+ new ResizeObserver(()=>{if(dialog.open&&fitted)fit();}).observe(view);
+ get('circuit-fit').onclick=fit;
+ get('circuit-find').onclick=()=>{if(chosen)select(chosen,true);};
+ function openLayers(electrical){
+  if(electrical)get('layer-wires').checked=true;
+  get('electric-tools').open=electrical||!window.matchMedia('(max-width:650px)').matches;
+  dialog.showModal();toggleLayers();refresh();fit();
+ }
+ get('open-circuit').onclick=()=>openLayers(true);
+ get('main-circuit').onclick=get('drawing-shortcut').onclick=get('enlarge-plan').onclick=()=>openLayers(false);
  get('circuit-3d').onclick=()=>{dialog.close();onLocate(chosen[0]);};
  get('close-circuit').onclick=()=>dialog.close();
 }

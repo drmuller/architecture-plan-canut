@@ -85,7 +85,14 @@ button.room-label:hover{background:#fff;color:var(--green);box-shadow:0 3px 14px
 .joystick{width:116px;height:116px;border-radius:50%;touch-action:none;cursor:grab;filter:drop-shadow(0 6px 14px rgba(31,46,27,.18))}
 .joystick.active{cursor:grabbing}
 .joystick canvas{width:116px;height:116px}
-.zoom{display:flex;flex-direction:column;overflow:hidden;border-radius:10px;background:#fff;box-shadow:0 4px 18px rgba(31,46,27,.14)}
+.camera-guide{font-size:12px;line-height:1.55;padding:4px 12px 10px;color:#516254}
+.camera-cluster .zoom{display:grid;grid-template-columns:repeat(3,40px)}
+.camera-cluster .zoom button{border:0}
+.camera-cluster .zoom #drag-tool[aria-pressed=true]{background:#e5eee4;color:#315d42}
+#camera-home path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.plan-view .zoom .camera-turn,.walkthrough .zoom .camera-turn,.walkthrough #camera-home,.walkthrough #drag-tool{display:none}
+.walkthrough .camera-cluster .zoom{grid-template-columns:repeat(2,40px)}
+.zoom{overflow:hidden;border-radius:10px;background:#fff;box-shadow:0 4px 18px rgba(31,46,27,.14)}
 .zoom button{width:40px;height:38px;display:grid;place-items:center;border:0;border-bottom:1px solid var(--line);background:none;font-size:20px;line-height:1}
 .zoom button:last-child{border:0}
 .zoom button:hover{background:#f1f4ee}
@@ -219,8 +226,7 @@ body.playing .float-bar,body.playing #labels,body.playing #handles{display:none}
 .height-card b{font-size:24px;font-weight:500}
 .height-card i{font-style:normal;color:#8c9a80}
 .height-card p{margin:0;font-size:12.5px;color:var(--muted)}
-.plan-thumb img{width:100%;border-radius:8px}
-.plan-thumb button{padding:8px 0;border:0;background:none;color:var(--green)}
+
 .metric-row{padding:14px 0;border-bottom:1px solid var(--line)}
 .metric-row b{font-size:26px;font-weight:500}
 .metric-row small{font-size:13px}
@@ -382,7 +388,7 @@ body.playing #toast{top:64px}
 #products button[hidden]{display:none}
 #products button:hover,#products button[aria-pressed=true],#paint-hall:hover{border-color:var(--green);box-shadow:0 2px 6px #19322518}
 #products button:after{content:'+';position:absolute;top:7px;right:7px;line-height:21px;width:21px;border-radius:50%;text-align:center;background:#fffd;color:var(--green);font-size:18px}
-#products i{width:100%;aspect-ratio:1.5;background:url(furniture.webp) no-repeat;background-size:400% 1000%}
+#products i{width:100%;aspect-ratio:1.5}
 #products strong,#products small{padding:0 10px;font-size:13px}
 #products small{font-size:12px;color:#626c62}
 #sunlight .menu-form{width:auto;padding:14px 0}
@@ -509,7 +515,7 @@ body.presenting #viewport>*:not(#canvas-wrap):not(#presentation),body.presenting
 .circuit-tools select,.circuit-tools button{border:1px solid var(--line);border-radius:8px;max-width:100%;padding:8px;background:var(--field);color:inherit;font:inherit}
 #circuit-view{overflow:auto;max-height:58vh;overscroll-behavior:contain;border:1px solid var(--line);border-radius:8px}
 #circuit-map{position:relative;aspect-ratio:1370/890}
-#circuit-map img{width:100%;height:100%;max-width:none;max-height:none}
+#electric-tools summary{font-size:13px;font-weight:600;cursor:pointer;color:var(--green)}
 #circuit-map button{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:1px solid white;padding:0;width:clamp(7px,.73vw,11px);height:auto;aspect-ratio:1;background:#12658d}
 #circuit-map .Control{background:#bd4816}
 #circuit-map .Service,#circuit-map .Fan{background:#874fa7}
@@ -537,5 +543,88 @@ body.presenting #viewport>*:not(#canvas-wrap):not(#presentation),body.presenting
 #layout-library #living-presets button:first-child{background:var(--green-soft)}
 #living-presets svg{stroke:none;width:60px;height:60px;flex-shrink:0}
 #living-presets strong{display:block;color:var(--green);font-size:14px;margin-bottom:2px}
-
-#products [data-product="ikea-angsjon"] i{background:url(data:image/webp;base64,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) center/contain no-repeat;background-position:center!important}
+/* Generated furniture previews */
+#products i{background:url(furniture.webp?v=b8cd95004f44) no-repeat;background-size:400% 1100%}
+#products [data-product="sofa-auron"] i{background-position:0.000000% 0.000000%}
+#products [data-product="chair-classica"] i{background-position:33.333333% 0.000000%}
+#products [data-product="print-kusama"] i{background-position:66.666667% 0.000000%}
+#products [data-product="desk-wall"] i{background-position:100.000000% 0.000000%}
+#products [data-product="display-pro"] i{background-position:0.000000% 10.000000%}
+#products [data-product="macbook-pro"] i{background-position:33.333333% 10.000000%}
+#products [data-product="drawer-unit"] i{background-position:66.666667% 10.000000%}
+#products [data-product="cot-mokee"] i{background-position:100.000000% 10.000000%}
+#products [data-product="rug-birds"] i{background-position:0.000000% 20.000000%}
+#products [data-product="chest-storklinta"] i{background-position:33.333333% 20.000000%}
+#products [data-product="baby-stacker"] i{background-position:66.666667% 20.000000%}
+#products [data-product="baby-gym"] i{background-position:100.000000% 20.000000%}
+#products [data-product="baby-teddies"] i{background-position:0.000000% 30.000000%}
+#products [data-product="baby-train"] i{background-position:33.333333% 30.000000%}
+#products [data-product="sofa-carmo"] i{background-position:66.666667% 30.000000%}
+#products [data-product="sofa-togo"] i{background-position:100.000000% 30.000000%}
+#products [data-product="rug-beads"] i{background-position:0.000000% 40.000000%}
+#products [data-product="sofa-living"] i{background-position:33.333333% 40.000000%}
+#products [data-product="armchair-south"] i{background-position:66.666667% 40.000000%}
+#products [data-product="desk"] i{background-position:100.000000% 40.000000%}
+#products [data-product="plant-living"] i{background-position:0.000000% 50.000000%}
+#products [data-product="bed-1"] i{background-position:33.333333% 50.000000%}
+#products [data-product="cupboard-entry"] i{background-position:66.666667% 50.000000%}
+#products [data-product="chair-west-0"] i{background-position:100.000000% 50.000000%}
+#products [data-product="oak-table"] i{background-position:0.000000% 60.000000%}
+#products [data-product="coffee-table"] i{background-position:33.333333% 60.000000%}
+#products [data-product="side-table-lamp"] i{background-position:66.666667% 60.000000%}
+#products [data-product="sofa-two"] i{background-position:100.000000% 60.000000%}
+#products [data-product="armchair-north"] i{background-position:0.000000% 70.000000%}
+#products [data-product="chair-desk"] i{background-position:33.333333% 70.000000%}
+#products [data-product="stool-0"] i{background-position:66.666667% 70.000000%}
+#products [data-product="bed-2"] i{background-position:100.000000% 70.000000%}
+#products [data-product="wardrobe-1"] i{background-position:0.000000% 80.000000%}
+#products [data-product="wardrobe-2"] i{background-position:33.333333% 80.000000%}
+#products [data-product="lamp-living"] i{background-position:66.666667% 80.000000%}
+#products [data-product="rug-living"] i{background-position:100.000000% 80.000000%}
+#products [data-product="rug-bedroom"] i{background-position:0.000000% 90.000000%}
+#products [data-product="plant-office"] i{background-position:33.333333% 90.000000%}
+#products [data-product="oak-side"] i{background-position:66.666667% 90.000000%}
+#products [data-product="oak-console"] i{background-position:100.000000% 90.000000%}
+#products [data-product="cupboard-low"] i{background-position:0.000000% 100.000000%}
+#products [data-product="pax100"] i{background-position:33.333333% 100.000000%}
+#products [data-product="ikea-angsjon"] i{background-position:66.666667% 100.000000%}
+/* End furniture previews */
+.paint-modes{display:flex;padding:4px;background:var(--green-soft);border-radius:12px;margin:12px 0}
+.paint-modes button{flex:1;padding:9px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-weight:600}
+.paint-modes [aria-pressed=true]{background:white;color:var(--green);box-shadow:0 1px 5px #1a33201a}
+#paint-controls label[hidden]{display:none}
+#paint-controls{justify-content:space-between}
+#paint-tip{min-height:2.7em;overflow-wrap:anywhere}
+.upload-brush{display:block;position:relative;text-align:center;border:1px dashed var(--green);padding:11px;color:var(--green);border-radius:10px;margin:10px 0 16px}
+.upload-brush input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.upload-brush:focus-within{outline:2px solid var(--green)}
+#swatches .swatch i{overflow:hidden}
+#swatches canvas{width:100%;height:100%}
+#finish-options{margin:14px 0}
+#electrical[open]{display:flex;flex-direction:column;height:92dvh;overflow:auto;gap:8px}
+#close-circuit{position:absolute;top:10px;right:12px}
+#circuit-view{flex:1 0 220px;max-height:none;touch-action:none;cursor:grab;background:#f5f6f2}
+#circuit-view:active{cursor:grabbing}
+#circuit-map{margin:auto;background:white}
+#drawing-layers{display:block;width:100%;height:auto;fill:none;stroke:none}
+#circuit-map:not(.show-points) button{display:none}
+#layers,#networks{gap:6px}
+#layers label,#networks label{display:flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:8px;cursor:pointer;padding:7px 9px}
+#layers input,#networks input{margin:0;accent-color:var(--route,var(--green))}
+#layers label:has(:checked),#networks label:has(:checked){background:var(--green-soft)}
+#layers label:first-child{--route:#ae5228}
+#layers label:nth-child(3){--route:#c23e56}
+#blend{width:80px}
+#electric-tools .circuit-tools{margin-top:4px}
+#electrical p{margin:2px 0}
+#electrical [hidden]{display:none}
+@media(max-width:650px){#electrical[open]{padding:12px;max-width:98vw}#layers label,#networks label{padding:5px;font-size:12px}#electrical p{font-size:11px}}
+#layers input[type=checkbox]:checked,#networks input:checked{background:var(--route,var(--green))}
+#layers label:nth-child(4){--route:#1464cc}
+#electrical .circuit-tools select{max-width:100%}
+@media(max-width:650px){
+ #electrical .circuit-tools input[type=checkbox]{width:24px;height:16px}
+ #electrical .circuit-tools input[type=checkbox]::after{width:12px;height:12px;top:2px;left:2px}
+ #electrical .circuit-tools input[type=checkbox]:checked::after{transform:translateX(8px)}
+ #electrical .circuit-tools select,#electrical .circuit-tools button{font-size:12px;padding:5px}
+}

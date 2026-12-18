@@ -81,3 +81,11 @@ test('ÄNGSJÖN matches IKEA assembled dimensions and mounts at an 85 cm rim',()
   assert.ok(Math.abs(box.min.y-offset)<.00001);
  }
 });
+
+test('Every catalogue id has one distinct thumbnail, independent of list order',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const css=await readFile(new URL('../dist/style.css',import.meta.url),'utf8');
+ const cards=[...css.matchAll(/#products \[data-product="([^"]+)"\] i\{background-position:([^}]+)\}/g)];
+ assert.deepEqual(cards.map(match=>match[1]).sort(),library.map(([id])=>id).sort());
+ assert.equal(new Set(cards.map(match=>match[2])).size,library.length);
+});
