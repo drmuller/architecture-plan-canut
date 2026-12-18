@@ -1,4 +1,4 @@
-import {priceReference} from './prices.js?v=2b991af16ba0';
+import {priceReference} from './prices.js?v=e14237757a0f';
 
 // Store money as integer cents. A blank price is unknown, distinct from free.
 export function priceCents(text){

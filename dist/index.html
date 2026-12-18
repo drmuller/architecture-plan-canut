@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Ivry — Atelier Canut</title><meta name="description" content="Explorez et personnalisez un appartement canut lyonnais en 3D."><link rel="stylesheet" href="style.css?v=2b991af16ba0"><script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script></head><body class="panel-hidden">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Ivry — Atelier Canut</title><meta name="description" content="Explorez et personnalisez un appartement canut lyonnais en 3D."><link rel="stylesheet" href="style.css?v=e14237757a0f"><script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script></head><body class="panel-hidden">
 <svg hidden aria-hidden="true"><defs>
 <symbol id="i-views" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/></symbol>
 <symbol id="i-present" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12.5" rx="2"/><path d="m10.2 8 4.6 2.75-4.6 2.75z"/><path d="M12 17v3M8.5 20.5h7"/></symbol><symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="1.8"/><path d="m9 21 2.2-6-2.4-2.6.9-4.9 3.6-.9 2.2 3.4 3 1.2"/><path d="m11.2 15 3 2.2.8 3.8"/><path d="M9.7 7.5 6.5 9.8l-.7 3"/></symbol>
@@ -44,7 +44,7 @@
 <svg id="tape" hidden aria-hidden="true"><line/><circle r="5"/><circle r="5"/></svg>
 <output id="length-label" hidden></output>
 <div id="toast" role="status"></div></section>
-<aside id="inspector"><button id="sheet-handle" class="sheet-handle" aria-label="Ouvrir ou fermer le panneau"><i></i></button><div class="tabs" role="tablist"><button data-tab="layout" role="tab"><svg><use href="#i-chair"/></svg><span>Meubles</span></button><button data-tab="materials" role="tab"><svg><use href="#i-palette"/></svg><span>Peinture</span></button><button data-tab="sunlight" role="tab"><svg><use href="#i-sun"/></svg><span>Lumière</span></button><button data-tab="space" role="tab"><svg><use href="#i-panel"/></svg><span>Plus</span></button></div>
+<aside id="inspector"><button id="sheet-handle" class="sheet-handle" aria-label="Replier le panneau"><i></i></button><div class="tabs" role="tablist"><button data-tab="layout" role="tab"><svg><use href="#i-chair"/></svg><span>Meubles</span></button><button data-tab="materials" role="tab"><svg><use href="#i-palette"/></svg><span>Peinture</span></button><button data-tab="sunlight" role="tab"><svg><use href="#i-sun"/></svg><span>Lumière</span></button><button data-tab="space" role="tab"><svg><use href="#i-panel"/></svg><span>Plus</span></button></div>
 <div class="panels">
 <div id="materials" class="tab-panel"><div class="shelf-head"><h2>Peinture</h2><button class="small" id="undo-paint" disabled>↶ Annuler</button></div>
 <div class="paint-modes" role="group" aria-label="Type de finition">
@@ -101,7 +101,15 @@
 <div id="plan"><h2>Le plan</h2><button class="wide" id="enlarge-plan">Comparer les calques du plan</button><button class="wide" id="open-circuit">Prises et interrupteurs · 20.1</button><div class="metric-row"><div><b>90,55 <small>m²</small></b><span>Somme des surfaces indiquées</span></div></div><table><caption>Cotes principales du plan</caption><tr><th>Largeur de la chambre 1</th><td>2,915 m</td></tr><tr><th>Largeur de la chambre 2</th><td>2,735 m</td></tr><tr><th>Largeur du bureau</th><td>2,68 m</td></tr><tr><th>Largeur du séjour côté fenêtres</th><td>5,125 m</td></tr><tr><th>Cloisons</th><td>10 cm</td></tr><tr><th>Profondeur du plan de travail</th><td>64 cm</td></tr><tr><th>Îlot adossé</th><td>184 × 91 cm</td></tr><tr><th>Entrée / salle de bains</th><td>2,38 / 2,48 m</td></tr><tr><th>Menuiseries</th><td>2,55 m</td></tr><tr><th>Chambres, bureau, WC, couloir et salle d’eau</th><td>≈ 3,38 m</td></tr><tr><th>Séjour / cuisine sous solives</th><td>3,88 m</td></tr></table><details open><summary>À propos de la modélisation</summary><p>Données extérieures © IGN, BD TOPO, BD ORTHO, LiDAR HD et RGE ALTI, Licence Ouverte 2.0. Détails de façade indicatifs.</p><p>ASEPT DET ind. 1, 4 décembre 2026. La planche 00.3 indique les largeurs et surfaces. La planche 30.4 et les coupes 40.2–3 distinguent les plafonds finis du haut des placards. Ce tableau reprend les hauteurs du projet.</p><p>Fenêtres modélisées d’après une photo, de 0,90 à 2,90 m environ, à deux vantaux avec impostes et vitrages latéraux sur les plus larges. En cuisine, la fenêtre commence au-dessus du plan de travail. Section de poutre (30 × 52 cm), entraxe des solives, mobilier, personnage, éclairage et plancher à 4 m sont indicatifs. Hauteur libre estimée sous poutre de 3,48 m. Vérifiez les cotes sur place.</p></details></div></div>
 </div><div class="appbar-actions"><button class="icon-button" id="undo-top" disabled title="Annuler la dernière modification du mobilier (Ctrl+Z)" aria-label="Annuler la dernière modification du mobilier"><svg><use href="#i-undo"/></svg></button><button class="icon-button" id="export" title="Enregistrer cette vue au format PNG" aria-label="Enregistrer cette vue au format PNG"><svg><use href="#i-camera"/></svg></button><button id="save-share" class="primary">Projets</button></div></aside></main>
 <dialog id="electrical" aria-labelledby="circuit-heading">
-<button id="close-circuit">× Fermer</button>
+<div id="circuit-view"><div id="circuit-map"><svg id="drawing-layers" role="img" aria-label="Plan de l’architecte avec calques des réseaux" viewBox="48.3871 122.5806 883.871 574.1935"></svg></div></div>
+<div class="circuit-tools map-controls">
+<button id="map-minus" aria-label="Réduire le plan">−</button><button id="map-plus" aria-label="Agrandir le plan">+</button><button id="circuit-fit">Cadrer</button>
+</div>
+<div class="circuit-tools map-actions">
+<button id="toggle-layers" aria-controls="plan-sidebar" aria-expanded="true">Calques</button>
+<button id="close-circuit">Fermer</button>
+</div>
+<aside id="plan-sidebar" aria-labelledby="circuit-heading">
 <h2 id="circuit-heading">Calques du plan</h2>
 <div class="circuit-tools" id="layers">
 <label><input type="checkbox" id="layer-before">Avant</label>
@@ -110,7 +118,7 @@
 <label><input type="checkbox" id="layer-water">Plomberie</label>
 <label><input type="checkbox" id="layer-labels" checked>Légendes</label>
 <label id="blend-label" hidden>Opacité de l’existant <input id="blend" type="range" min="5" max="100" value="65"></label>
-<button id="map-minus" aria-label="Réduire le plan">−</button><button id="map-plus" aria-label="Agrandir le plan">+</button><button id="circuit-fit">Cadrer</button>
+
 </div>
 <div class="circuit-tools" id="networks" hidden></div>
 <details id="electric-tools" hidden><summary>Points électriques et commandes</summary>
@@ -122,8 +130,9 @@
 <span id="circuit-count"></span></div>
 <div class="circuit-tools"><span id="circuit-actions"></span><button id="circuit-auto">Rétablir l’éclairage automatique</button></div>
 <p id="circuit-info" role="status"></p>
-</details><div id="circuit-view"><div id="circuit-map"><svg id="drawing-layers" role="img" aria-label="Plan de l’architecte avec calques des réseaux" viewBox="48.3871 122.5806 883.871 574.1935"></svg></div></div>
+</details>
 <p>DET 00.1 / 00.3 · Réseaux 10.1 · Électricité 20.1. Glissez pour déplacer, utilisez la molette ou pincez pour zoomer. Vérifiez les tracés et hauteurs sur place.</p>
+</aside>
 </dialog>
 <dialog id="inventory" aria-labelledby="inventory-title">
  <div class="row"><h2 id="inventory-title">Inventaire du mobilier</h2><button id="inventory-cancel" class="small">Annuler</button></div>
@@ -172,4 +181,4 @@
 <div class="save-buttons"><button id="save-shared" class="wide" disabled>Enregistrer le projet partagé</button><button id="load-shared" class="wide" disabled>Charger la dernière version partagée</button></div>
 </details>
 </dialog>
-<script src="shared-config.js"></script><script type="module" src="app.js?v=2b991af16ba0"></script><script type="module" src="shared-sync.js?v=2b991af16ba0"></script></body></html>
+<script src="shared-config.js"></script><script type="module" src="app.js?v=e14237757a0f"></script><script type="module" src="shared-sync.js?v=e14237757a0f"></script></body></html>

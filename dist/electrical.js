@@ -1,4 +1,4 @@
-import {planLayers} from './plan-layers.js?v=2b991af16ba0';
+import {planLayers} from './plan-layers.js?v=e14237757a0f';
 // DET 20.1. Symbol centres use drawing coordinates, not site measurements.
 // [id, room, category, symbol, x, y, nominal height cm, note]
 export const electricalPoints=[
@@ -271,7 +271,8 @@ export function setupElectrical(onLocate,{lighting,operate,reset}){
   fitted=false;
   const width=board.offsetWidth;
   const next=Math.min(view.clientWidth*10,Math.max(Math.min(view.clientWidth,view.clientHeight*1370/890),width*factor));
-  const left=view.scrollLeft+x,top=view.scrollTop+y;
+  const bounds=board.getBoundingClientRect(),frame=view.getBoundingClientRect();
+  const left=frame.left+x-bounds.left,top=frame.top+y-bounds.top;
   board.style.width=next+'px';
   view.scrollTo(left*next/width-x,top*next/width-y);
  }
@@ -343,7 +344,9 @@ export function setupElectrical(onLocate,{lighting,operate,reset}){
   dot.style.top=(y-190)/8.9+'%';
   dot.onclick=()=>{
    get('electric-tools').open=true;
-   select(row,true);
+   select(row,false);
+   showSidebar(true);
+   get('electric-tools').scrollIntoView({block:'nearest'});
   };
   board.append(dot);dots.set(id,dot);
  }
@@ -359,7 +362,7 @@ export function setupElectrical(onLocate,{lighting,operate,reset}){
   get('circuit-count').textContent=matches.length+' points';
   select(matches.includes(chosen)?chosen:matches[0],false);
  }
- list.onchange=()=>select(electricalPoints.find(p=>p[0]===list.value),true);
+ list.onchange=()=>select(electricalPoints.find(p=>p[0]===list.value),false);
  kind.onchange=()=>{if(kind.value==='corridor')room.value='';refresh();};
  room.onchange=refresh;
  function fit(){
@@ -369,8 +372,18 @@ export function setupElectrical(onLocate,{lighting,operate,reset}){
  }
  new ResizeObserver(()=>{if(dialog.open&&fitted)fit();}).observe(view);
  get('circuit-fit').onclick=fit;
- get('circuit-find').onclick=()=>{if(chosen)select(chosen,true);};
+ get('circuit-find').onclick=()=>{if(chosen){select(chosen,true);if(compact.matches)showSidebar(false);}};
+ const compact=matchMedia('(max-width:850px)');
+ const sidebar=get('plan-sidebar'),toggle=get('toggle-layers');
+ function showSidebar(open){
+  sidebar.hidden=!open;
+  toggle.setAttribute('aria-expanded',String(open));
+ }
+ toggle.onclick=()=>showSidebar(sidebar.hidden);
+ compact.onchange=()=>showSidebar(!compact.matches);
  function openLayers(electrical){
+  showSidebar(!compact.matches||electrical);
+  sidebar.scrollTop=0;
   if(electrical)get('layer-wires').checked=true;
   get('electric-tools').open=electrical||!window.matchMedia('(max-width:650px)').matches;
   dialog.showModal();toggleLayers();refresh();fit();

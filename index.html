@@ -64,13 +64,13 @@ input[type=range]{width:100%;height:22px;margin:0;accent-color:var(--green);curs
 .menu-details .menu-label{margin-top:8px}
 
 /* Viewport and everything floating over the model. */
-main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 352px;position:relative}
-body.panel-hidden main{grid-template-columns:minmax(0,1fr) 0}
+main{position:absolute;inset:0;overflow:clip;--drawer:352px}
+
 body.panel-hidden #inspector{display:none}
 /* Play uses the whole window: the panel steps aside. */
-body.playing main{grid-template-columns:minmax(0,1fr) 0}
+
 body.playing #inspector{display:none!important}
-#viewport{position:relative;overflow:hidden;background:#e9ebe4;min-width:0}
+#viewport{position:absolute;inset:0;overflow:hidden;background:#e9ebe4;min-width:0}
 #canvas-wrap{position:absolute;inset:0}
 canvas{display:block;width:100%;height:100%;touch-action:none}
 #labels,#handles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
@@ -128,8 +128,14 @@ body.intro-playing .toolbar,body.intro-playing .appbar-actions,body.intro-playin
 body.intro-playing .camera-cluster,body.intro-playing .float-bar,body.intro-playing #labels,body.intro-playing #handles,body.intro-playing #panel-toggle{visibility:hidden}
 
 /* Side panel. */
-#inspector{display:flex;flex-direction:column;min-height:0;background:#fff;border-left:1px solid var(--line)}
-.sheet-handle{display:none}
+#inspector{position:absolute;inset:var(--bar) 0 0 auto;width:var(--drawer);z-index:20;box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:0;background:#fff;border-left:1px solid var(--line)}
+#inspector:not(.open){width:56px;bottom:auto;border-radius:12px 0 0 12px}
+#inspector:not(.open) .panels,#inspector:not(.open) .appbar-actions,#inspector:not(.open) .sheet-handle{display:none}
+#inspector:not(.open) .tabs{grid-template-columns:1fr;max-height:calc(100dvh - var(--bar));overflow:auto}
+#inspector:not(.open) .tabs button{font-size:11px;padding:0}
+.sheet-handle{position:absolute;right:100%;top:10px;width:40px;height:44px;display:grid;place-items:center;background:white;border:1px solid var(--line);border-radius:12px 0 0 12px}
+.sheet-handle i{width:10px;height:10px;border:solid var(--green);border-width:2px 2px 0 0;transform:rotate(45deg)}
+
 .tabs{flex:none;display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
 .tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:58px;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);font-size:12px;font-weight:500}
 .tabs button:hover{color:var(--ink)}
@@ -273,9 +279,9 @@ dialog>button:first-child{float:right;margin-bottom:10px;padding:8px 14px;border
 .walk-flash.jumping{animation:walk-jump .26s ease-out}
 @keyframes walk-jump{from{opacity:.75}to{opacity:0}}
 
-@media(min-width:1500px){main{grid-template-columns:minmax(0,1fr) 380px}}
+@media(min-width:1500px){main{--drawer:380px}}
 @media(max-width:1180px){.tool>span{display:none}.tool{padding:0 9px}.tool .chevron{margin-left:-2px}}
-/* Phones and narrow windows: the model fills the screen and the panel becomes a bottom sheet. */
+/* Phones and narrow windows: the model fills the screen and the panel folds into a right rail. */
 @media(max-width:850px){
 #move-stick{bottom:calc(var(--sheet) + 30px);left:12px}#play-action{bottom:calc(var(--sheet) + 172px)}
 :root{--bar:52px}
@@ -285,13 +291,7 @@ dialog>button:first-child{float:right;margin-bottom:10px;padding:8px 14px;border
 .menu{position:fixed;top:calc(var(--bar) + 6px);left:8px;right:8px;width:auto;min-width:0}
 .primary{padding:0 12px;font-size:13px}
 #undo-top{display:none}
-/* The closed sheet lies below the fold; clipping keeps the page itself from ever scrolling to it. */
-main{display:block;overflow:hidden;overflow:clip}
-#viewport{position:absolute;inset:0}
-#inspector{position:absolute;z-index:20;left:0;right:0;bottom:0;height:min(64%,560px);border:0;border-radius:18px 18px 0 0;box-shadow:0 -6px 30px rgba(31,46,27,.18);transform:translateY(calc(100% - var(--sheet) - 14px));transition:transform .26s cubic-bezier(.3,.8,.3,1)}
-#inspector.open{transform:none}
-.sheet-handle{display:grid;place-items:center;flex:none;width:100%;height:14px;padding:0;border:0;background:none}
-.sheet-handle i{width:40px;height:4px;border-radius:2px;background:#cfd5cb}
+main{--drawer:min(352px,calc(100vw - 48px))}
 .tabs button{height:var(--sheet)}
 .tabs{border-bottom-color:transparent}
 #inspector.open .tabs{border-bottom-color:var(--line)}
@@ -429,9 +429,19 @@ body.panel-hidden #build-tools,body:not(.panel-hidden) #drawing-shortcut{display
  #paint-controls{justify-content:space-between}
  #materials .shelf-head{margin-bottom:4px}
 }
-/* Frame the apartment in the visible area above the mobile sheet. */
+body:not(.panel-hidden) main:has(#inspector:not(.open)) .camera-cluster{right:62px;bottom:8px}
+/* Only the controls move when the editor opens. */
+.appbar{position:absolute;inset:0 0 auto;background:#fffffff2}
+#views-menu{position:fixed;inset:calc(var(--bar) + 8px) 8px auto auto;width:min(336px,96vw)}
+#build-tools,.plan-view #drawing-shortcut,#play-switch,#play-pov{top:calc(var(--bar) + 10px)}
+body #toast,body.playing #toast{top:calc(var(--bar) + 62px)}
+@media(min-width:851px){
+ main:has(#inspector.open) .camera-cluster{right:calc(var(--drawer) + 14px)}
+ main:has(#inspector.open) .float-bar.docked{right:calc(var(--drawer) + 52px)}
+ .float-bar.docked{top:calc(var(--bar) + 66px)}
+}
 @media(max-width:850px){
- body:not(.panel-hidden) main:has(#inspector.open) #viewport{bottom:min(64%,560px)}
+
  main:has(#inspector.open) .camera-cluster{display:none}
  main:has(#inspector.open) #toast{top:auto;bottom:8px;font-size:12px;padding:6px 10px}
  main:has(#inspector.open) .float-bar{display:none}
@@ -506,13 +516,13 @@ body.presenting #viewport>*:not(#canvas-wrap):not(#presentation),body.presenting
 #presentation-stop svg{width:16px;height:16px}
 @media (max-width:640px){#presentation-caption{left:12px;right:12px;bottom:12px;max-width:none}}
 
-#electrical{width:min(1120px,96vw);padding:18px}
+
 #electrical h2{margin:0;font-size:19px}
 #electrical p{font-size:13px;margin:9px 0}
 #circuit-info{color:var(--green);font-weight:600;min-height:1.6em}
 .circuit-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
 .circuit-tools select,.circuit-tools button{border:1px solid var(--line);border-radius:8px;max-width:100%;padding:8px;background:var(--field);color:inherit;font:inherit}
-#circuit-view{overflow:auto;max-height:58vh;overscroll-behavior:contain;border:1px solid var(--line);border-radius:8px}
+
 #circuit-map{position:relative;aspect-ratio:1370/890}
 #electric-tools summary{font-size:13px;font-weight:600;cursor:pointer;color:var(--green)}
 #circuit-map button{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:1px solid white;padding:0;width:clamp(7px,.73vw,11px);height:auto;aspect-ratio:1;background:#12658d}
@@ -522,7 +532,7 @@ body.presenting #viewport>*:not(#canvas-wrap):not(#presentation),body.presenting
 #circuit-map .chosen{outline:2px solid #163b30;outline-offset:3px;z-index:1;background:#46db96;box-shadow:0 0 0 9px #35cc8c40}
 .circuit-tools select{width:auto;min-width:0}
 #circuit-list{flex:1 1 200px}
-#circuit-view{max-height:54vh}
+
 #circuit-map{max-width:none}
 @media(max-width:1020px){
  .toolbar #main-circuit span{display:none}
@@ -603,11 +613,39 @@ body.presenting #viewport>*:not(#canvas-wrap):not(#presentation),body.presenting
 #swatches .swatch i{overflow:hidden}
 #swatches canvas{width:100%;height:100%}
 #finish-options{margin:14px 0}
-#electrical[open]{display:flex;flex-direction:column;height:92dvh;overflow:auto;gap:8px}
-#close-circuit{position:absolute;top:10px;right:12px}
-#circuit-view{flex:1 0 220px;max-height:none;touch-action:none;cursor:grab;background:#f5f6f2}
+/* Keep a stable drawing area regardless of how many controls are expanded. */
+#electrical[open]{--rail:clamp(300px,26vw,368px);width:100%;height:100dvh;max-width:none;max-height:none;inset:0;margin:0;padding:0;border-radius:0;overflow:hidden;background:var(--paper)}
+#circuit-view{position:absolute;inset:0 var(--rail) 0 0;display:flex;overflow:auto;overscroll-behavior:contain;touch-action:none;cursor:grab}
+#plan-sidebar{position:absolute;inset:0 0 0 auto;width:var(--rail);background:white;overflow:auto;overscroll-behavior:contain;padding:12px 18px 24px;border-top:64px solid white;border-left:1px solid var(--line)}
+#plan-sidebar>*+*{margin-top:16px}
+#plan-sidebar>p{margin-top:20px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted)}
+.map-actions,.map-controls{position:absolute;z-index:2;display:flex;padding:5px;border-radius:12px;background:white;box-shadow:var(--shadow)}
+.map-actions{right:12px;top:12px}
+.map-controls{left:12px;bottom:12px}
+.map-controls button,.map-actions button{min-width:40px;height:38px;padding:0 12px;font-weight:600}
+#toggle-layers{display:none}
+#toggle-layers[aria-expanded=true],#circuit-3d:enabled{color:white;background:var(--green)}
+#plan-sidebar .circuit-tools select{width:100%;flex:auto}
+#plan-sidebar :is(#layers,#networks){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#blend-label{grid-column:1/-1}
+#electric-tools{border-top:1px solid var(--line);padding-top:14px}
+#electric-tools summary{padding:6px 0}
+#circuit-actions{display:grid;gap:6px;width:100%}
+#circuit-actions:empty{display:none}
+#electrical #circuit-info{margin-top:12px}
+@media(min-width:851px){
+ .map-actions{right:0;top:0;width:var(--rail);padding:12px 18px;justify-content:space-between;box-shadow:none;border-bottom:1px solid var(--line);border-radius:0}
+ .map-actions::before{content:"IVRY";font-weight:700;letter-spacing:.14em;color:var(--green)}
+}
+@media(max-width:850px){
+ #electrical[open]{--rail:min(330px,calc(100vw - 50px))}
+ #circuit-view{right:0}
+ #toggle-layers{display:block}
+ #plan-sidebar{box-shadow:var(--shadow);z-index:1}
+ #electrical:has(#plan-sidebar:not([hidden])) .map-controls{display:none}
+}
 #circuit-view:active{cursor:grabbing}
-#circuit-map{margin:auto;background:white}
+#circuit-map{margin:auto;flex:none;background:white}
 #drawing-layers{display:block;width:100%;height:auto;fill:none;stroke:none}
 #circuit-map:not(.show-points) button{display:none}
 #layers,#networks{gap:6px}
@@ -620,7 +658,7 @@ body.presenting #viewport>*:not(#canvas-wrap):not(#presentation),body.presenting
 #electric-tools .circuit-tools{margin-top:4px}
 #electrical p{margin:2px 0}
 #electrical [hidden]{display:none}
-@media(max-width:650px){#electrical[open]{padding:12px;max-width:98vw}#layers label,#networks label{padding:5px;font-size:12px}#electrical p{font-size:11px}}
+@media(max-width:650px){#layers label,#networks label{padding:5px;font-size:12px}#electrical p{font-size:11px}}
 #layers input[type=checkbox]:checked,#networks input:checked{background:var(--route,var(--green))}
 #layers label:nth-child(4){--route:#1464cc}
 #electrical .circuit-tools select{max-width:100%}
@@ -706,7 +744,7 @@ body.presenting #viewport>*:not(#canvas-wrap):not(#presentation),body.presenting
 <svg id="tape" hidden aria-hidden="true"><line/><circle r="5"/><circle r="5"/></svg>
 <output id="length-label" hidden></output>
 <div id="toast" role="status"></div></section>
-<aside id="inspector"><button id="sheet-handle" class="sheet-handle" aria-label="Ouvrir ou fermer le panneau"><i></i></button><div class="tabs" role="tablist"><button data-tab="layout" role="tab"><svg><use href="#i-chair"/></svg><span>Meubles</span></button><button data-tab="materials" role="tab"><svg><use href="#i-palette"/></svg><span>Peinture</span></button><button data-tab="sunlight" role="tab"><svg><use href="#i-sun"/></svg><span>Lumière</span></button><button data-tab="space" role="tab"><svg><use href="#i-panel"/></svg><span>Plus</span></button></div>
+<aside id="inspector"><button id="sheet-handle" class="sheet-handle" aria-label="Replier le panneau"><i></i></button><div class="tabs" role="tablist"><button data-tab="layout" role="tab"><svg><use href="#i-chair"/></svg><span>Meubles</span></button><button data-tab="materials" role="tab"><svg><use href="#i-palette"/></svg><span>Peinture</span></button><button data-tab="sunlight" role="tab"><svg><use href="#i-sun"/></svg><span>Lumière</span></button><button data-tab="space" role="tab"><svg><use href="#i-panel"/></svg><span>Plus</span></button></div>
 <div class="panels">
 <div id="materials" class="tab-panel"><div class="shelf-head"><h2>Peinture</h2><button class="small" id="undo-paint" disabled>↶ Annuler</button></div>
 <div class="paint-modes" role="group" aria-label="Type de finition">
@@ -763,7 +801,15 @@ body.presenting #viewport>*:not(#canvas-wrap):not(#presentation),body.presenting
 <div id="plan"><h2>Le plan</h2><button class="wide" id="enlarge-plan">Comparer les calques du plan</button><button class="wide" id="open-circuit">Prises et interrupteurs · 20.1</button><div class="metric-row"><div><b>90,55 <small>m²</small></b><span>Somme des surfaces indiquées</span></div></div><table><caption>Cotes principales du plan</caption><tr><th>Largeur de la chambre 1</th><td>2,915 m</td></tr><tr><th>Largeur de la chambre 2</th><td>2,735 m</td></tr><tr><th>Largeur du bureau</th><td>2,68 m</td></tr><tr><th>Largeur du séjour côté fenêtres</th><td>5,125 m</td></tr><tr><th>Cloisons</th><td>10 cm</td></tr><tr><th>Profondeur du plan de travail</th><td>64 cm</td></tr><tr><th>Îlot adossé</th><td>184 × 91 cm</td></tr><tr><th>Entrée / salle de bains</th><td>2,38 / 2,48 m</td></tr><tr><th>Menuiseries</th><td>2,55 m</td></tr><tr><th>Chambres, bureau, WC, couloir et salle d’eau</th><td>≈ 3,38 m</td></tr><tr><th>Séjour / cuisine sous solives</th><td>3,88 m</td></tr></table><details open><summary>À propos de la modélisation</summary><p>Données extérieures © IGN, BD TOPO, BD ORTHO, LiDAR HD et RGE ALTI, Licence Ouverte 2.0. Détails de façade indicatifs.</p><p>ASEPT DET ind. 1, 4 décembre 2026. La planche 00.3 indique les largeurs et surfaces. La planche 30.4 et les coupes 40.2–3 distinguent les plafonds finis du haut des placards. Ce tableau reprend les hauteurs du projet.</p><p>Fenêtres modélisées d’après une photo, de 0,90 à 2,90 m environ, à deux vantaux avec impostes et vitrages latéraux sur les plus larges. En cuisine, la fenêtre commence au-dessus du plan de travail. Section de poutre (30 × 52 cm), entraxe des solives, mobilier, personnage, éclairage et plancher à 4 m sont indicatifs. Hauteur libre estimée sous poutre de 3,48 m. Vérifiez les cotes sur place.</p></details></div></div>
 </div><div class="appbar-actions"><button class="icon-button" id="undo-top" disabled title="Annuler la dernière modification du mobilier (Ctrl+Z)" aria-label="Annuler la dernière modification du mobilier"><svg><use href="#i-undo"/></svg></button><button class="icon-button" id="export" title="Enregistrer cette vue au format PNG" aria-label="Enregistrer cette vue au format PNG"><svg><use href="#i-camera"/></svg></button><button id="save-share" class="primary">Projets</button></div></aside></main>
 <dialog id="electrical" aria-labelledby="circuit-heading">
-<button id="close-circuit">× Fermer</button>
+<div id="circuit-view"><div id="circuit-map"><svg id="drawing-layers" role="img" aria-label="Plan de l’architecte avec calques des réseaux" viewBox="48.3871 122.5806 883.871 574.1935"></svg></div></div>
+<div class="circuit-tools map-controls">
+<button id="map-minus" aria-label="Réduire le plan">−</button><button id="map-plus" aria-label="Agrandir le plan">+</button><button id="circuit-fit">Cadrer</button>
+</div>
+<div class="circuit-tools map-actions">
+<button id="toggle-layers" aria-controls="plan-sidebar" aria-expanded="true">Calques</button>
+<button id="close-circuit">Fermer</button>
+</div>
+<aside id="plan-sidebar" aria-labelledby="circuit-heading">
 <h2 id="circuit-heading">Calques du plan</h2>
 <div class="circuit-tools" id="layers">
 <label><input type="checkbox" id="layer-before">Avant</label>
@@ -772,7 +818,7 @@ body.presenting #viewport>*:not(#canvas-wrap):not(#presentation),body.presenting
 <label><input type="checkbox" id="layer-water">Plomberie</label>
 <label><input type="checkbox" id="layer-labels" checked>Légendes</label>
 <label id="blend-label" hidden>Opacité de l’existant <input id="blend" type="range" min="5" max="100" value="65"></label>
-<button id="map-minus" aria-label="Réduire le plan">−</button><button id="map-plus" aria-label="Agrandir le plan">+</button><button id="circuit-fit">Cadrer</button>
+
 </div>
 <div class="circuit-tools" id="networks" hidden></div>
 <details id="electric-tools" hidden><summary>Points électriques et commandes</summary>
@@ -784,8 +830,9 @@ body.presenting #viewport>*:not(#canvas-wrap):not(#presentation),body.presenting
 <span id="circuit-count"></span></div>
 <div class="circuit-tools"><span id="circuit-actions"></span><button id="circuit-auto">Rétablir l’éclairage automatique</button></div>
 <p id="circuit-info" role="status"></p>
-</details><div id="circuit-view"><div id="circuit-map"><svg id="drawing-layers" role="img" aria-label="Plan de l’architecte avec calques des réseaux" viewBox="48.3871 122.5806 883.871 574.1935"></svg></div></div>
+</details>
 <p>DET 00.1 / 00.3 · Réseaux 10.1 · Électricité 20.1. Glissez pour déplacer, utilisez la molette ou pincez pour zoomer. Vérifiez les tracés et hauteurs sur place.</p>
+</aside>
 </dialog>
 <dialog id="inventory" aria-labelledby="inventory-title">
  <div class="row"><h2 id="inventory-title">Inventaire du mobilier</h2><button id="inventory-cancel" class="small">Annuler</button></div>
@@ -64784,7 +64831,8 @@ function setupElectrical(onLocate,{lighting,operate,reset}){
   fitted=false;
   const width=board.offsetWidth;
   const next=Math.min(view.clientWidth*10,Math.max(Math.min(view.clientWidth,view.clientHeight*1370/890),width*factor));
-  const left=view.scrollLeft+x,top=view.scrollTop+y;
+  const bounds=board.getBoundingClientRect(),frame=view.getBoundingClientRect();
+  const left=frame.left+x-bounds.left,top=frame.top+y-bounds.top;
   board.style.width=next+'px';
   view.scrollTo(left*next/width-x,top*next/width-y);
  }
@@ -64856,7 +64904,9 @@ function setupElectrical(onLocate,{lighting,operate,reset}){
   dot.style.top=(y-190)/8.9+'%';
   dot.onclick=()=>{
    get('electric-tools').open=true;
-   select(row,true);
+   select(row,false);
+   showSidebar(true);
+   get('electric-tools').scrollIntoView({block:'nearest'});
   };
   board.append(dot);dots.set(id,dot);
  }
@@ -64872,7 +64922,7 @@ function setupElectrical(onLocate,{lighting,operate,reset}){
   get('circuit-count').textContent=matches.length+' points';
   select(matches.includes(chosen)?chosen:matches[0],false);
  }
- list.onchange=()=>select(electricalPoints.find(p=>p[0]===list.value),true);
+ list.onchange=()=>select(electricalPoints.find(p=>p[0]===list.value),false);
  kind.onchange=()=>{if(kind.value==='corridor')room.value='';refresh();};
  room.onchange=refresh;
  function fit(){
@@ -64882,8 +64932,18 @@ function setupElectrical(onLocate,{lighting,operate,reset}){
  }
  new ResizeObserver(()=>{if(dialog.open&&fitted)fit();}).observe(view);
  get('circuit-fit').onclick=fit;
- get('circuit-find').onclick=()=>{if(chosen)select(chosen,true);};
+ get('circuit-find').onclick=()=>{if(chosen){select(chosen,true);if(compact.matches)showSidebar(false);}};
+ const compact=matchMedia('(max-width:850px)');
+ const sidebar=get('plan-sidebar'),toggle=get('toggle-layers');
+ function showSidebar(open){
+  sidebar.hidden=!open;
+  toggle.setAttribute('aria-expanded',String(open));
+ }
+ toggle.onclick=()=>showSidebar(sidebar.hidden);
+ compact.onchange=()=>showSidebar(!compact.matches);
  function openLayers(electrical){
+  showSidebar(!compact.matches||electrical);
+  sidebar.scrollTop=0;
   if(electrical)get('layer-wires').checked=true;
   get('electric-tools').open=electrical||!window.matchMedia('(max-width:650px)').matches;
   dialog.showModal();toggleLayers();refresh();fit();
