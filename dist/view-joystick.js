@@ -92,6 +92,14 @@ export function cameraMotion(keys,heading,height,dt,plan=false){
   yaw:plan?0:(down('e')-down('q'))*dt*Math.PI/2};
 }
 
+// A partition is in front of the room when its plane separates the eye
+// from the focus point. Use the same test for doorways and their walls.
+export function roomForeground(eye,focus,a,b){
+ const dx=b[0]-a[0],dz=b[1]-a[1];
+ const side=p=>dx*(p.z-a[1])-dz*(p.x-a[0]);
+ return side(eye)*side(focus)<0;
+}
+
 // Fit all eight corners, including the near edge which perspective enlarges.
 // Angle is measured from the south side of the plan toward the east.
 export function roomPose([x,z,width,depth,angle,elevation],aspect,fov=40){

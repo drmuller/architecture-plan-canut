@@ -65,13 +65,13 @@ input[type=range]{width:100%;height:22px;margin:0;accent-color:var(--green);curs
 .menu-details .menu-label{margin-top:8px}
 
 /* Viewport and everything floating over the model. */
-main{position:absolute;inset:0;overflow:clip;--drawer:352px}
-
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 352px;position:relative}
+body.panel-hidden main{grid-template-columns:minmax(0,1fr) 0}
 body.panel-hidden #inspector{display:none}
 /* Play uses the whole window: the panel steps aside. */
-
+body.playing main{grid-template-columns:minmax(0,1fr) 0}
 body.playing #inspector{display:none!important}
-#viewport{position:absolute;inset:0;overflow:hidden;background:#e9ebe4;min-width:0}
+#viewport{position:relative;overflow:hidden;background:#e9ebe4;min-width:0}
 #canvas-wrap{position:absolute;inset:0}
 canvas{display:block;width:100%;height:100%;touch-action:none}
 #labels,#handles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
@@ -129,14 +129,8 @@ body.intro-playing .toolbar,body.intro-playing .appbar-actions,body.intro-playin
 body.intro-playing .camera-cluster,body.intro-playing .float-bar,body.intro-playing #labels,body.intro-playing #handles,body.intro-playing #panel-toggle{visibility:hidden}
 
 /* Side panel. */
-#inspector{position:absolute;inset:var(--bar) 0 0 auto;width:var(--drawer);z-index:20;box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:0;background:#fff;border-left:1px solid var(--line)}
-#inspector:not(.open){width:56px;bottom:auto;border-radius:12px 0 0 12px}
-#inspector:not(.open) .panels,#inspector:not(.open) .appbar-actions,#inspector:not(.open) .sheet-handle{display:none}
-#inspector:not(.open) .tabs{grid-template-columns:1fr;max-height:calc(100dvh - var(--bar));overflow:auto}
-#inspector:not(.open) .tabs button{font-size:11px;padding:0}
-.sheet-handle{position:absolute;right:100%;top:10px;width:40px;height:44px;display:grid;place-items:center;background:white;border:1px solid var(--line);border-radius:12px 0 0 12px}
-.sheet-handle i{width:10px;height:10px;border:solid var(--green);border-width:2px 2px 0 0;transform:rotate(45deg)}
-
+#inspector{display:flex;flex-direction:column;min-height:0;background:#fff;border-left:1px solid var(--line)}
+.sheet-handle{display:none}
 .tabs{flex:none;display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
 .tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:58px;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);font-size:12px;font-weight:500}
 .tabs button:hover{color:var(--ink)}
@@ -280,9 +274,9 @@ dialog>button:first-child{float:right;margin-bottom:10px;padding:8px 14px;border
 .walk-flash.jumping{animation:walk-jump .26s ease-out}
 @keyframes walk-jump{from{opacity:.75}to{opacity:0}}
 
-@media(min-width:1500px){main{--drawer:380px}}
+@media(min-width:1500px){main{grid-template-columns:minmax(0,1fr) 380px}}
 @media(max-width:1180px){.tool>span{display:none}.tool{padding:0 9px}.tool .chevron{margin-left:-2px}}
-/* Phones and narrow windows: the model fills the screen and the panel folds into a right rail. */
+/* Phones and narrow windows: the model fills the screen and the panel becomes a bottom sheet. */
 @media(max-width:850px){
 #move-stick{bottom:calc(var(--sheet) + 30px);left:12px}#play-action{bottom:calc(var(--sheet) + 172px)}
 :root{--bar:52px}
@@ -292,7 +286,13 @@ dialog>button:first-child{float:right;margin-bottom:10px;padding:8px 14px;border
 .menu{position:fixed;top:calc(var(--bar) + 6px);left:8px;right:8px;width:auto;min-width:0}
 .primary{padding:0 12px;font-size:13px}
 #undo-top{display:none}
-main{--drawer:min(352px,calc(100vw - 48px))}
+/* The closed sheet lies below the fold; clipping keeps the page itself from ever scrolling to it. */
+main{display:block;overflow:hidden;overflow:clip}
+#viewport{position:absolute;inset:0}
+#inspector{position:absolute;z-index:20;left:0;right:0;bottom:0;height:min(64%,560px);border:0;border-radius:18px 18px 0 0;box-shadow:0 -6px 30px rgba(31,46,27,.18);transform:translateY(calc(100% - var(--sheet) - 14px));transition:transform .26s cubic-bezier(.3,.8,.3,1)}
+#inspector.open{transform:none}
+.sheet-handle{display:grid;place-items:center;flex:none;width:100%;height:14px;padding:0;border:0;background:none}
+.sheet-handle i{width:40px;height:4px;border-radius:2px;background:#cfd5cb}
 .tabs button{height:var(--sheet)}
 .tabs{border-bottom-color:transparent}
 #inspector.open .tabs{border-bottom-color:var(--line)}
@@ -430,19 +430,9 @@ body.panel-hidden #build-tools,body:not(.panel-hidden) #drawing-shortcut{display
  #paint-controls{justify-content:space-between}
  #materials .shelf-head{margin-bottom:4px}
 }
-body:not(.panel-hidden) main:has(#inspector:not(.open)) .camera-cluster{right:62px;bottom:8px}
-/* Only the controls move when the editor opens. */
-.appbar{position:absolute;inset:0 0 auto;background:#fffffff2}
-#views-menu{position:fixed;inset:calc(var(--bar) + 8px) 8px auto auto;width:min(336px,96vw)}
-#build-tools,.plan-view #drawing-shortcut,#play-switch,#play-pov{top:calc(var(--bar) + 10px)}
-body #toast,body.playing #toast{top:calc(var(--bar) + 62px)}
-@media(min-width:851px){
- main:has(#inspector.open) .camera-cluster{right:calc(var(--drawer) + 14px)}
- main:has(#inspector.open) .float-bar.docked{right:calc(var(--drawer) + 52px)}
- .float-bar.docked{top:calc(var(--bar) + 66px)}
-}
+/* Frame the apartment in the visible area above the mobile sheet. */
 @media(max-width:850px){
-
+ body:not(.panel-hidden,.plan-view) main:has(#inspector.open) #viewport{bottom:min(64%,560px)}
  main:has(#inspector.open) .camera-cluster{display:none}
  main:has(#inspector.open) #toast{top:auto;bottom:8px;font-size:12px;padding:6px 10px}
  main:has(#inspector.open) .float-bar{display:none}
@@ -554,53 +544,54 @@ body.presenting #viewport>*:not(#canvas-wrap):not(#presentation),body.presenting
 #living-presets svg{stroke:none;width:60px;height:60px;flex-shrink:0}
 #living-presets strong{display:block;color:var(--green);font-size:14px;margin-bottom:2px}
 /* Generated furniture previews */
-#products i{background:url(furniture.webp?v=54b2f9d3382e) no-repeat;background-size:400% 1200%}
-#products [data-product="tikamoon-magda"] i{background-position:0.000000% 0.000000%}
-#products [data-product="vintage-sideboard"] i{background-position:33.333333% 0.000000%}
-#products [data-product="chair-viola"] i{background-position:66.666667% 0.000000%}
-#products [data-product="sofa-auron"] i{background-position:100.000000% 0.000000%}
-#products [data-product="chair-classica"] i{background-position:0.000000% 9.090909%}
-#products [data-product="print-kusama"] i{background-position:33.333333% 9.090909%}
-#products [data-product="desk-wall"] i{background-position:66.666667% 9.090909%}
-#products [data-product="display-pro"] i{background-position:100.000000% 9.090909%}
-#products [data-product="macbook-pro"] i{background-position:0.000000% 18.181818%}
-#products [data-product="drawer-unit"] i{background-position:33.333333% 18.181818%}
-#products [data-product="cot-mokee"] i{background-position:66.666667% 18.181818%}
-#products [data-product="rug-birds"] i{background-position:100.000000% 18.181818%}
-#products [data-product="chest-storklinta"] i{background-position:0.000000% 27.272727%}
-#products [data-product="baby-stacker"] i{background-position:33.333333% 27.272727%}
-#products [data-product="baby-gym"] i{background-position:66.666667% 27.272727%}
-#products [data-product="baby-teddies"] i{background-position:100.000000% 27.272727%}
-#products [data-product="baby-train"] i{background-position:0.000000% 36.363636%}
-#products [data-product="sofa-carmo"] i{background-position:33.333333% 36.363636%}
-#products [data-product="sofa-togo"] i{background-position:66.666667% 36.363636%}
-#products [data-product="rug-beads"] i{background-position:100.000000% 36.363636%}
-#products [data-product="sofa-living"] i{background-position:0.000000% 45.454545%}
-#products [data-product="armchair-south"] i{background-position:33.333333% 45.454545%}
-#products [data-product="desk"] i{background-position:66.666667% 45.454545%}
-#products [data-product="plant-living"] i{background-position:100.000000% 45.454545%}
-#products [data-product="bed-1"] i{background-position:0.000000% 54.545455%}
-#products [data-product="cupboard-entry"] i{background-position:33.333333% 54.545455%}
-#products [data-product="chair-west-0"] i{background-position:66.666667% 54.545455%}
-#products [data-product="oak-table"] i{background-position:100.000000% 54.545455%}
-#products [data-product="coffee-table"] i{background-position:0.000000% 63.636364%}
-#products [data-product="side-table-lamp"] i{background-position:33.333333% 63.636364%}
-#products [data-product="sofa-two"] i{background-position:66.666667% 63.636364%}
-#products [data-product="armchair-north"] i{background-position:100.000000% 63.636364%}
-#products [data-product="chair-desk"] i{background-position:0.000000% 72.727273%}
-#products [data-product="stool-0"] i{background-position:33.333333% 72.727273%}
-#products [data-product="bed-2"] i{background-position:66.666667% 72.727273%}
-#products [data-product="wardrobe-1"] i{background-position:100.000000% 72.727273%}
-#products [data-product="wardrobe-2"] i{background-position:0.000000% 81.818182%}
-#products [data-product="lamp-living"] i{background-position:33.333333% 81.818182%}
-#products [data-product="rug-living"] i{background-position:66.666667% 81.818182%}
-#products [data-product="rug-bedroom"] i{background-position:100.000000% 81.818182%}
-#products [data-product="plant-office"] i{background-position:0.000000% 90.909091%}
-#products [data-product="oak-side"] i{background-position:33.333333% 90.909091%}
-#products [data-product="oak-console"] i{background-position:66.666667% 90.909091%}
-#products [data-product="cupboard-low"] i{background-position:100.000000% 90.909091%}
-#products [data-product="pax100"] i{background-position:0.000000% 100.000000%}
-#products [data-product="ikea-angsjon"] i{background-position:33.333333% 100.000000%}
+#products i{background:url(furniture.webp?v=7791854c8c7c) no-repeat;background-size:400% 1200%}
+#products [data-product="projector"] i{background-position:0.000000% 0.000000%}
+#products [data-product="tikamoon-magda"] i{background-position:33.333333% 0.000000%}
+#products [data-product="vintage-sideboard"] i{background-position:66.666667% 0.000000%}
+#products [data-product="chair-viola"] i{background-position:100.000000% 0.000000%}
+#products [data-product="sofa-auron"] i{background-position:0.000000% 9.090909%}
+#products [data-product="chair-classica"] i{background-position:33.333333% 9.090909%}
+#products [data-product="print-kusama"] i{background-position:66.666667% 9.090909%}
+#products [data-product="desk-wall"] i{background-position:100.000000% 9.090909%}
+#products [data-product="display-pro"] i{background-position:0.000000% 18.181818%}
+#products [data-product="macbook-pro"] i{background-position:33.333333% 18.181818%}
+#products [data-product="drawer-unit"] i{background-position:66.666667% 18.181818%}
+#products [data-product="cot-mokee"] i{background-position:100.000000% 18.181818%}
+#products [data-product="rug-birds"] i{background-position:0.000000% 27.272727%}
+#products [data-product="chest-storklinta"] i{background-position:33.333333% 27.272727%}
+#products [data-product="baby-stacker"] i{background-position:66.666667% 27.272727%}
+#products [data-product="baby-gym"] i{background-position:100.000000% 27.272727%}
+#products [data-product="baby-teddies"] i{background-position:0.000000% 36.363636%}
+#products [data-product="baby-train"] i{background-position:33.333333% 36.363636%}
+#products [data-product="sofa-carmo"] i{background-position:66.666667% 36.363636%}
+#products [data-product="sofa-togo"] i{background-position:100.000000% 36.363636%}
+#products [data-product="rug-beads"] i{background-position:0.000000% 45.454545%}
+#products [data-product="sofa-living"] i{background-position:33.333333% 45.454545%}
+#products [data-product="armchair-south"] i{background-position:66.666667% 45.454545%}
+#products [data-product="desk"] i{background-position:100.000000% 45.454545%}
+#products [data-product="plant-living"] i{background-position:0.000000% 54.545455%}
+#products [data-product="bed-1"] i{background-position:33.333333% 54.545455%}
+#products [data-product="cupboard-entry"] i{background-position:66.666667% 54.545455%}
+#products [data-product="chair-west-0"] i{background-position:100.000000% 54.545455%}
+#products [data-product="oak-table"] i{background-position:0.000000% 63.636364%}
+#products [data-product="coffee-table"] i{background-position:33.333333% 63.636364%}
+#products [data-product="side-table-lamp"] i{background-position:66.666667% 63.636364%}
+#products [data-product="sofa-two"] i{background-position:100.000000% 63.636364%}
+#products [data-product="armchair-north"] i{background-position:0.000000% 72.727273%}
+#products [data-product="chair-desk"] i{background-position:33.333333% 72.727273%}
+#products [data-product="stool-0"] i{background-position:66.666667% 72.727273%}
+#products [data-product="bed-2"] i{background-position:100.000000% 72.727273%}
+#products [data-product="wardrobe-1"] i{background-position:0.000000% 81.818182%}
+#products [data-product="wardrobe-2"] i{background-position:33.333333% 81.818182%}
+#products [data-product="lamp-living"] i{background-position:66.666667% 81.818182%}
+#products [data-product="rug-living"] i{background-position:100.000000% 81.818182%}
+#products [data-product="rug-bedroom"] i{background-position:0.000000% 90.909091%}
+#products [data-product="plant-office"] i{background-position:33.333333% 90.909091%}
+#products [data-product="oak-side"] i{background-position:66.666667% 90.909091%}
+#products [data-product="oak-console"] i{background-position:100.000000% 90.909091%}
+#products [data-product="cupboard-low"] i{background-position:0.000000% 100.000000%}
+#products [data-product="pax100"] i{background-position:33.333333% 100.000000%}
+#products [data-product="ikea-angsjon"] i{background-position:66.666667% 100.000000%}
 /* End furniture previews */
 .paint-modes{display:flex;padding:4px;background:var(--green-soft);border-radius:12px;margin:12px 0}
 .paint-modes button{flex:1;padding:9px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-weight:600}
@@ -700,3 +691,23 @@ body.presenting #viewport>*:not(#canvas-wrap):not(#presentation),body.presenting
 }
 .inventory-line a{display:block;color:var(--green);font-size:12px;margin-top:3px;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
 .inventory-line>span{min-width:0}
+
+/* Full-page editor only in the floor plan. The 3D camera keeps its own viewport. */
+.plan-view main{position:absolute;inset:0;overflow:clip;--drawer:min(352px,calc(100vw - 48px))}
+.plan-view .appbar{position:absolute;inset:0 0 auto;background:#fffffff2}
+.plan-view #viewport{position:absolute;inset:0}
+.plan-view #build-tools,.plan-view #drawing-shortcut{top:calc(var(--bar) + 10px)}
+.plan-view #toast{top:calc(var(--bar) + 62px)}
+.plan-view #inspector{position:absolute;inset:var(--bar) 0 0 auto;width:var(--drawer);height:auto;transform:none;transition:none;z-index:20;border-radius:0;box-shadow:var(--shadow)}
+.plan-view:not(.panel-hidden) main:has(#inspector:not(.open)) .camera-cluster{right:62px;bottom:8px}
+.plan-view #inspector:not(.open){width:56px;bottom:auto;border-radius:12px 0 0 12px}
+.plan-view #inspector:not(.open) .panels,.plan-view #inspector:not(.open) .appbar-actions,.plan-view #inspector:not(.open) .sheet-handle{display:none}
+.plan-view #inspector:not(.open) .tabs{grid-template-columns:1fr;max-height:calc(100dvh - var(--bar));overflow:auto}
+.plan-view #inspector:not(.open) .tabs button{font-size:11px;padding:0}
+.plan-view .sheet-handle{position:absolute;right:100%;top:10px;width:40px;height:44px;display:grid;place-items:center;background:white;border:1px solid var(--line);border-radius:12px 0 0 12px}
+.plan-view .sheet-handle i{width:10px;height:10px;background:none;border-radius:0;border:solid var(--green);border-width:2px 2px 0 0;transform:rotate(45deg)}
+@media(min-width:851px){
+ .plan-view main:has(#inspector.open) .camera-cluster{right:calc(var(--drawer) + 14px)}
+ .plan-view main:has(#inspector.open) .float-bar.docked{right:calc(var(--drawer) + 52px)}
+ .plan-view .float-bar.docked{top:calc(var(--bar) + 66px)}
+}

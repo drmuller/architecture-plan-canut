@@ -1,7 +1,8 @@
-import {insidePolygon} from './play-physics.js?v=e14237757a0f';
+import {insidePolygon} from './play-physics.js?v=61d27ebca0ad';
 
 // Stable factory keys are also used by saved layouts and the design importer.
 export const library=[
+ ['projector','Vidéoprojecteur portable','Decor','9.5×9.5','H 20,49 cm · Tête pivotante'],
  ['tikamoon-magda',"Tikamoon Magda 50's",'Storage','200×42','H 81 · Acajou massif · Détails approximatifs'],
  ['vintage-sideboard','Enfilade vintage','Storage','240×45','H 75 · Dimensions estimées · Bois miel'],
  ['chair-viola','The Masie Viola','Seats','46×48','Lot de 4 · Vert nori · Assise 42 cm'],
@@ -39,6 +40,7 @@ export const library=[
 ];
 export function registerLibrary(factories,builder){
  const extra={
+  projector:builder.projector,
   'tikamoon-magda':builder.magda,
   'vintage-sideboard':builder.vintageSideboard,
   'chair-viola':builder.viola,

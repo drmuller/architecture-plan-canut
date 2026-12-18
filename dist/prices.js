@@ -4,6 +4,7 @@ function offer(ids,cents,description,url,estimated=false){
  for(const id of ids.split(' '))prices.set(id,{cents,description,url,estimated});
 }
 
+offer("projector", 49900, "XGIMI · MoGo 4", "https://fr.xgimi.com/products/mogo-4", true);
 offer("tikamoon-magda", 179900, "Tikamoon · Magda", "https://www.tikamoon.com/art-buffet-en-acajou-magda-50s-200-cm-2212.htm");
 offer("chair-viola", 9249, "The Masie · 369,95 € les 4", "https://www.themasie.com/fr/acheter-lot-de-4-chaises/225832-pack-4-chaises-de-salle-a-manger-en-metal-et-tissu-viola.html?id_c=790439");
 offer("sofa-auron sofa-office", 159900, "Convertible Center · AURON", "https://www.convertiblecenter.fr/products/auron-canape-convertible-4-places-velours-bouclette?variant=54878698373500");

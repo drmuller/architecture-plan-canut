@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import {boxProject,cloneProjected} from './surface-materials.js?v=e14237757a0f';
+import {boxProject,cloneProjected} from './surface-materials.js?v=61d27ebca0ad';
 
 // Dimensions are metres. Bevels stay within the specified furniture envelope.
 export function softBoxGeometry(w,h,d,r=.03){
@@ -1074,7 +1074,41 @@ export function furnitureBuilder(materials){
  }
  // The print as a piece: its centre 1.45 m above the floor, its back at the origin.
  function kusamaPrint(height=1.45){const g=new THREE.Group(),print=kusama();print.position.y=height;g.add(print);return g;}
- return {magda,vintageSideboard,viola,angsjon,stacker,teddies,babyGym,toyTrain,stripedBed,classica,kusama,kusamaPrint,auron,wallDesk,proDisplay,macbook,drawerUnit,lantern,wallLamp,curtain,cot,birds,storklinta,carmo,togo,beads,lacquerWardrobe,woodWardrobe,sofa,loungeSofa,foldingArmchair,tableLamp,sideTableWithLamp,chair,armDiningChair,bed,table,extendingTable,glassCoffeeTable,wardrobe,stool,rug,plant,floorLamp,pendant,vase,books,bowl};
+ // Portable projector, in metres. The lens faces local +Z.
+ function projector(){
+  const g=new THREE.Group(),head=new THREE.Group();
+  const finish=(color,roughness=.45,metalness=.1)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+  const shell=finish(0xe5ddd7),rim=finish(0xbeb3a8,.32,.55),grille=finish(0x867f79),black=finish(0x201e22),glass=finish(0x192139,.09,.55);
+  const drum=(parent,y,radius,h,material)=>mesh(parent,new THREE.CylinderGeometry(radius,radius,h,48),material,[0,y,0]);
+  drum(g,.022,.044,.042,grille);
+  for(const y of [.002,.043])drum(g,y,.045,.004,shell);
+  drum(g,.045,.041,.001,rim);
+  // A single mesh for the fine speaker ribs.
+  const ribs=new THREE.InstancedMesh(new THREE.BoxGeometry(.0009,.036,.0007),shell,144);
+  for(let i=0;i<144;i++){
+   const a=i*Math.PI/72;
+   ribs.setMatrixAt(i,new THREE.Matrix4().makeRotationY(a).setPosition(.044*Math.sin(a),.022,.044*Math.cos(a)));
+  }
+  g.add(ribs);
+  soft(g,-.0435,.002,0,.008,.134,.025,shell,null,.002);
+  const power=drum(g,.015,.003,.001,rim);power.position.x=-.047;power.rotation.z=Math.PI/2;
+  soft(g,-.047,.005,0,.001,.002,.008,black,null,.0005);
+  const cord=new THREE.CatmullRomCurve3([[-.046,.107,-.01],[-.046,.095,-.027],[-.046,.038,-.029],[-.046,.026,-.035],[-.046,.038,-.04],[-.046,.098,-.035],[-.046,.11,-.01]].map(v=>new THREE.Vector3(...v)));
+  mesh(g,new THREE.TubeGeometry(cord,24,.0013,6,false),grille,[0,0,0]);
+  soft(g,-.045,.04,-.034,.005,.012,.016,finish(0xe57551),null,.002);
+  g.add(head);
+  head.position.set(.004,.125,0);
+  drum(head,0,.0435,.154,shell);
+  drum(head,.077,.042,.002,rim);
+  drum(head,.0785,.040,.002,black);
+  drum(head,.0795,.0395,.0008,shell);
+  const lens=drum(head,.080,.016,.001,glass);
+  lens.position.set(.011,.080,-.012);lens.name='projector-lens';
+  const sensor=drum(head,.080,.003,.001,black);sensor.position.x=-.021;sensor.position.z=-.014;
+  for(let i=0;i<6;i++)soft(head,0,.0799,.007+i*.0045,.063-i*.005,.0006,.0023,black,null,.0003);
+  return g;
+ }
+ return {projector,magda,vintageSideboard,viola,angsjon,stacker,teddies,babyGym,toyTrain,stripedBed,classica,kusama,kusamaPrint,auron,wallDesk,proDisplay,macbook,drawerUnit,lantern,wallLamp,curtain,cot,birds,storklinta,carmo,togo,beads,lacquerWardrobe,woodWardrobe,sofa,loungeSofa,foldingArmchair,tableLamp,sideTableWithLamp,chair,armDiningChair,bed,table,extendingTable,glassCoffeeTable,wardrobe,stool,rug,plant,floorLamp,pendant,vase,books,bowl};
 }
 // Each editable part gets private material instances; adjacent chairs never share tint.
 export function isolateFurnitureMaterials(object){const clones=new Map(),parts={};object.traverse(mesh=>{const part=mesh.userData.furniturePart;if(!mesh.isMesh||!part)return;const key=part+':'+mesh.material.uuid;if(!clones.has(key)){const m=cloneProjected(mesh.material);

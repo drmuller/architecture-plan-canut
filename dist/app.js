@@ -1,27 +1,28 @@
-import {setupInventory} from './inventory.js?v=e14237757a0f';
-import {planLabel,setupElectrical,electricalMounts,createLighting} from './electrical.js?v=e14237757a0f';
-import {dressBookcase} from './shelf-details.js?v=e14237757a0f';
-import {stepPaxDoor,paxBuilder,paxFrames,paxFinishes,paxDoors,narrowFronts,defaultPax,quarterFront} from './pax.js?v=e14237757a0f';
-import {library,registerLibrary,fitsFloor,measureFloor} from './furnish.js?v=e14237757a0f';
-import {createCity} from './city.js?v=e14237757a0f';
-import {cityMaterials} from './building-intro.js?v=e14237757a0f';
-import {softBoxGeometry,livingPresets,livingArrangement,diningChairPlaces,tidyDiningLayout,createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=e14237757a0f';
-import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=e14237757a0f';
-import {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,reachInside,distanceToSegment,wallSightBoxes,sightLevel,needsClearance,limitBoom,turnPlayCamera,gameStick,walkVector,actionScore} from './play-physics.js?v=e14237757a0f';
-import {createScannedPerson} from './scanned-person.js?v=e14237757a0f';
+import {projectionTarget} from './projector.js?v=61d27ebca0ad';
+import {setupInventory} from './inventory.js?v=61d27ebca0ad';
+import {planLabel,setupElectrical,electricalMounts,createLighting} from './electrical.js?v=61d27ebca0ad';
+import {dressBookcase} from './shelf-details.js?v=61d27ebca0ad';
+import {stepPaxDoor,paxBuilder,paxFrames,paxFinishes,paxDoors,narrowFronts,defaultPax,quarterFront} from './pax.js?v=61d27ebca0ad';
+import {library,registerLibrary,fitsFloor,measureFloor} from './furnish.js?v=61d27ebca0ad';
+import {createCity} from './city.js?v=61d27ebca0ad';
+import {cityMaterials} from './building-intro.js?v=61d27ebca0ad';
+import {softBoxGeometry,livingPresets,livingArrangement,diningChairPlaces,tidyDiningLayout,createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=61d27ebca0ad';
+import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=61d27ebca0ad';
+import {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,reachInside,distanceToSegment,wallSightBoxes,sightLevel,needsClearance,limitBoom,turnPlayCamera,gameStick,walkVector,actionScore} from './play-physics.js?v=61d27ebca0ad';
+import {createScannedPerson} from './scanned-person.js?v=61d27ebca0ad';
 import {GLTFLoader} from './vendor/addons/GLTFLoader.js';
-import {paintTargets,nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=e14237757a0f';
-import {configureTiles,boxProject} from './surface-materials.js?v=e14237757a0f';
-import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=e14237757a0f';
-import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=e14237757a0f';
-import {createPipeline,createContactShadows} from './render-pipeline.js?v=e14237757a0f';
-import {daylightFor,formatTime,compassPoint} from './daylight.js?v=e14237757a0f';
-import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=e14237757a0f';
-import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=e14237757a0f';
-import {roomPose,cameraMotion,createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=e14237757a0f';
-import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=e14237757a0f';
-import {TOUR_SHOTS,tourFrame,tourCaptionAlpha} from './tour.js?v=e14237757a0f';
-import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=e14237757a0f';
+import {paintTargets,nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=61d27ebca0ad';
+import {configureTiles,boxProject} from './surface-materials.js?v=61d27ebca0ad';
+import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=61d27ebca0ad';
+import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=61d27ebca0ad';
+import {createPipeline,createContactShadows} from './render-pipeline.js?v=61d27ebca0ad';
+import {daylightFor,formatTime,compassPoint} from './daylight.js?v=61d27ebca0ad';
+import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=61d27ebca0ad';
+import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=61d27ebca0ad';
+import {roomForeground,roomPose,cameraMotion,createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=61d27ebca0ad';
+import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=61d27ebca0ad';
+import {TOUR_SHOTS,tourFrame,tourCaptionAlpha} from './tour.js?v=61d27ebca0ad';
+import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=61d27ebca0ad';
 import * as THREE from 'three';
 import {OrbitControls} from './vendor/OrbitControls.js';
 const $=id=>document.getElementById(id), wrap=$('canvas-wrap'),query=new URLSearchParams(location.search);
@@ -208,7 +209,7 @@ if(!opening||opening.sill)for(const side of out?[room]:[-1,1]){
 }
 }
 const parts=g.children.map(mesh=>{const height=mesh.geometry.parameters.height,bottom=mesh.position.y-height/2,top=bottom+height;return{mesh,height,bottom,top,followsCeiling:Math.abs(top-h)<.00001};});
-walls.push({g,a,b,out,h,lowBox,parts,cutHeight:h});return g;}
+walls.push({g,a,b,out,h,lowBox,parts,thick,openings,cutHeight:h});return g;}
 function wallLabel(label){return label.replace(/\b(Hall|Exterior|north|south|west|east|floor)\b/g,part=>({Hall:'Couloir',Exterior:'Extérieur',north:'nord',south:'sud',west:'ouest',east:'est',floor:'sol'})[part]);}
 function roomAt(x,z){
 if(z>=Z(710)){if(x<X(420.5))return 'Chambre 1';if(x<X(669.5))return 'Chambre 2';if(x<X(927.5))return 'Bureau';return 'Séjour';}
@@ -875,7 +876,7 @@ const viewFit=()=>{const rect=wrap.getBoundingClientRect();return Math.max(1,1.2
 function presetPose(name){if(roomViews.has(name))return frameRoom(name);const source=presets[name],fit=name==='inside'||name==='plan'||name==='skyline'?1:viewFit();return {p:source.p.map((v,i)=>source.t[i]+(v-source.t[i])*fit),t:[...source.t]};}
 function markView(name){
  const plan=name==='plan';
- $('room-menu').open=roomViews.has(name);
+
  controls.enableRotate=!plan;
  if(plan){
    controls.mouseButtons.MIDDLE=controls.mouseButtons.LEFT=controls.mouseButtons.RIGHT=THREE.MOUSE.PAN;
@@ -970,8 +971,11 @@ const staged=intro?.stage,snap=staged&&staged.approach<.3;if(staged)mode=staged.
 aboveRooms=camera.position.y>mainH+(aboveRooms ? .05 : .45);
 const roomCut=roomViews.has(activeView)&&!roaming()&&!staged&&camera.position.y>2.65;
 if(!play.active){
- const showDoors=!roomCut||mode!=='auto'||editingTab('materials');
- for(const door of doorLeaves)if(door.visible!==showDoors){door.visible=showDoors;changed=true;}
+ for(const door of doorLeaves){
+  const show=editingTab('materials')||!roomCut||mode==='full'||
+   (mode==='auto'&&!roomForeground(camera.position,controls.target,...door.userData.opening));
+  if(door.visible!==show){door.visible=show;changed=true;}
+ }
 }
 const elevated=aboveRooms;const cam2=[camera.position.x,camera.position.z],tar2=[controls.target.x,controls.target.z];
 for(const w of walls){let scale=1;const h=wallHeight(w);if(play.active)scale=play.occluders?.has(w)?.035:1;else if(mode==='off')scale=w.isFurniture?1:.001;else if(mode==='low')scale=.035;else if(mode==='auto'){const mx=(w.a[0]+w.b[0])/2,mz=(w.a[1]+w.b[1])/2;const front=w.front=w.out&&((camera.position.x-mx)*w.out[0]+(camera.position.z-mz)*w.out[1]>(w.front ? .1 : .55));
@@ -984,7 +988,16 @@ if(camera.position.y<h+2&&segmentCross(cam2,tar2,w.a,w.b)){
  }
  obstruct=sightLevel(w.sightBoxes,camera.position,controls.target,controls.target)>0;
 }
-if(elevated&&!w.out&&!w.lowBox)scale=.29;if((front&&elevated)||obstruct)scale=.035;if((activeView==='plan'&&elevated)||roomCut)scale=.035;}
+if(elevated&&!w.out&&!w.lowBox)scale=.29;if((front&&elevated)||obstruct)scale=.035;if(activeView==='plan'&&elevated)scale=.035;
+if(roomCut)scale=(obstruct||roomForeground(camera.position,controls.target,w.a,w.b)) ? .035 : 1;}
+// Keep a lit projection surface upright while viewing its front.
+if(mode==='auto'&&activeView!=='plan'&&furn.visible&&projections.size){
+ for(const [root,screen] of projections){
+  if(screen.parent!==w.g)continue;
+  const hit=projectionTarget(root.position,root.rotation.y,walls);
+  if(hit?.wall===w&&w.g.worldToLocal(camera.position.clone()).z*hit.side>0)scale=1;
+ }
+}
 const target=scale*h;if(w.cutHeight!==target||w.shownHeight!==h){const rate=target<w.cutHeight?(play.active?24:12):7;
 w.cutHeight+=(target-w.cutHeight)*(1-Math.exp(-rate*dt));if(snap||(play.active&&play.pov)||Math.abs(target-w.cutHeight)<.003)w.cutHeight=target;w.shownHeight=h;applyWallCut(w,h,w.cutHeight);changed=true;}
 const visible=w.isFurniture||mode!=='off';if(w.g.visible!==visible){w.g.visible=visible;changed=true;}}
@@ -1015,7 +1028,7 @@ new ResizeObserver(resize).observe(wrap);pipeline.setQuality(view.quality);resiz
 // motion, easing walls, edits, or the settle pass that restores full quality.
 const cameraState=new Float64Array(9);let lastFrame=performance.now(),lastDrawn=0,lastChange=0,settled=false,occlusionWhileMoving=true,slowFrames=0;
 function cameraMoved(){const c=camera,next=[c.position.x,c.position.y,c.position.z,c.quaternion.x,c.quaternion.y,c.quaternion.z,c.quaternion.w,c.zoom,c.fov||0];let moved=false;for(let i=0;i<9;i++){if(Math.abs(next[i]-cameraState[i])>1e-6)moved=true;cameraState[i]=next[i];}return moved;}
-function drawNow(full=true){windowView();contactShadows(movableObjects,people,localBounds);showLabels();updateHandles();drawTape();const distance=roaming()?4:camera.position.distanceTo(controls.target);pipeline.render(camera,{ao:full||occlusionWhileMoving,shadows:shadowsDirty,reach:THREE.MathUtils.clamp(distance*.035,.26,.75)});shadowsDirty=false;lastDrawn=performance.now();}
+function drawNow(full=true){updateProjections();windowView();contactShadows(movableObjects,people,localBounds);showLabels();updateHandles();drawTape();const distance=roaming()?4:camera.position.distanceTo(controls.target);pipeline.render(camera,{ao:full||occlusionWhileMoving,shadows:shadowsDirty,reach:THREE.MathUtils.clamp(distance*.035,.26,.75)});shadowsDirty=false;lastDrawn=performance.now();}
 let filming=false;
 function frame(t){requestAnimationFrame(frame);if(filming)return;const dt=Math.min(.1,(t-lastFrame)/1000);lastFrame=t;
 if(transition){let p=THREE.MathUtils.clamp((t-transition.start)/550,0,1);p=1-Math.pow(1-p,3);camera.position.lerpVectors(transition.from,transition.to,p);controls.target.lerpVectors(transition.ft,transition.tt,p);if(p>=1)transition=null}
@@ -1294,7 +1307,7 @@ const copyCount=()=>movableObjects.filter(o=>o.userData.furniture.of).length;
 function spawnCopy(of,id,x,z,angle){const base=furnitureFactories.get(of);if(!base||copyCount()>=MAX_FURNITURE_COPIES)return null;const object=placeFurniture(base.make(),furn,x,z,angle);
 if(object.userData.pax&&paxStyle.byId?.[id])pax.populate(object,wardrobeStyle(id));
 object.userData.furniture={id,label:base.label+' · copie '+id.slice(of.length+1),of,original:{x,z,angle}};furnitureParts.set(id,isolateFurnitureMaterials(object));syncFurnitureWood();movableObjects.push(object);return object;}
-function dropCopy(object){if(selectedFurniture===object)selectFurniture(null);furn.remove(object);object.traverse(mesh=>mesh.geometry?.dispose());movableObjects.splice(movableObjects.indexOf(object),1);furnitureParts.delete(object.userData.furniture.id);}
+function dropCopy(object){stopProjection(object);slides.get(object)?.dispose();if(selectedFurniture===object)selectFurniture(null);furn.remove(object);object.traverse(mesh=>mesh.geometry?.dispose());movableObjects.splice(movableObjects.indexOf(object),1);furnitureParts.delete(object.userData.furniture.id);}
 // Bring the model to a saved layout: drop copies it does not list, build the ones it
 // does, and restore each piece's place and whether it is shown.
 function restoreSnapshot(snapshot,migrate=true){const wanted=new Map(snapshot.filter(item=>item&&typeof item.id==='string').map(item=>[item.id,item]));
@@ -1428,7 +1441,99 @@ if(object===sophia){$('person-visible').checked=false;$('person-visible').onchan
 rememberLayout();selectFurniture(null);if(of)dropCopy(object);else{object.userData.furniture.removed=true;object.visible=false;}
 renderObjectList();saveLayout();toast(label+' supprimé · '+(of?'Annulez pour le rétablir':'Annulez ou consultez les meubles retirés'));}
 function putBack(object){rememberLayout();object.userData.furniture.removed=false;object.visible=true;renderObjectList();selectFurniture(object);saveLayout();}
-function syncSelectionBar(){$('selection-bar').hidden=!selectedFurniture;if(!selectedFurniture)return;const members=groupMembers(selectedFurniture);$('selection-bar-name').textContent=selectedFurniture.userData.furniture.label+(members.length?' · groupe de '+(members.length+1):'');$('bar-ungroup').hidden=!members.length;}
+const projections=new Map();
+const slides=new WeakMap();
+$('projector-image').onclick=()=>$('projector-file').click();
+$('projector-file').onchange=event=>{
+ const file=event.target.files[0];
+ event.target.value='';
+ if(file)loadSlide(selectedFurniture,file);
+};
+document.addEventListener('paste',event=>{
+ if(selectedFurniture?.userData.furniture.of!=='projector'||event.target.closest('input,textarea,[contenteditable],dialog'))return;
+ const file=Array.from(event.clipboardData?.files||[]).find(f=>['image/jpeg','image/png','image/webp'].includes(f.type));
+ if(file){event.preventDefault();loadSlide(selectedFurniture,file);}
+});
+async function loadSlide(root,file){
+ if(root?.userData.furniture.of!=='projector')return;
+ const url=URL.createObjectURL(file);
+ try{
+  const texture=await new THREE.TextureLoader().loadAsync(url);
+  if(!root.parent){texture.dispose();return;}
+  texture.colorSpace=THREE.SRGBColorSpace;
+  slides.get(root)?.dispose();
+  slides.set(root,texture);
+  const screen=projections.get(root);
+  if(screen)screen.material.map=texture;
+  else toggleProjector(root);
+  invalidate(false);
+  toast('Image chargée pour cette session.');
+ }catch{toast('Image illisible. Choisissez un fichier JPG, PNG ou WebP.');}
+ finally{URL.revokeObjectURL(url);}
+}
+let slideTexture;
+function projectorLabel(root){
+ return projections.has(root)?'Éteindre le projecteur':'Allumer le projecteur';
+}
+function stopProjection(root){
+ const screen=projections.get(root);
+ if(!screen)return;
+ screen.removeFromParent();
+ screen.geometry.dispose();
+ screen.material.dispose();
+ projections.delete(root);
+ const lens=root.getObjectByName('projector-lens');
+ lens.material.emissive.set(0);
+ lens.parent.rotation.set(0,0,0);
+}
+function toggleProjector(root){
+ if(projections.has(root))stopProjection(root);
+ else{
+  if(!slideTexture){
+   slideTexture=new THREE.TextureLoader().load('campfire.webp',()=>invalidate(false));
+   slideTexture.colorSpace=THREE.SRGBColorSpace;
+  }
+  const screen=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({
+   map:slides.get(root)||slideTexture,toneMapped:false,transparent:true,opacity:.94,depthWrite:false
+  }));
+  screen.raycast=()=>{};
+  projections.set(root,screen);
+  root.getObjectByName('projector-lens').material.emissive.set(0xcfe8ff);
+  updateProjections();
+  if(!screen.visible)toast('Orientez le projecteur vers un mur plein et visible en 3D.');
+ }
+ syncSelectionBar();
+ invalidate(false);
+}
+function updateProjections(){
+ for(const [root,screen] of projections){
+  if(root.userData.furniture.removed||!root.parent){stopProjection(root);continue;}
+  const hit=projectionTarget(root.position,root.rotation.y,walls);
+  screen.visible=false;
+  if(!hit)continue;
+  const {wall,side,center,width}=hit;
+  const height=wallHeight(wall)/2;
+  const head=root.getObjectByName('projector-lens').parent;
+
+  if(screen.parent!==wall.g)wall.g.add(screen);
+  screen.position.set(center,height,side*(wall.thick/2+.006));
+  screen.rotation.y=side>0?0:Math.PI;
+  const aim=root.worldToLocal(screen.getWorldPosition(new THREE.Vector3())).sub(head.position);
+  head.rotation.set(Math.atan2(Math.hypot(aim.x,aim.z),aim.y),Math.atan2(aim.x,aim.z),0,'YXZ');
+  const image=screen.material.map.image;
+  const ratio=image?.width/image?.height||16/9;
+  const size=Math.min(width,(height*2-.25)*ratio);
+  screen.scale.set(size,size/ratio,1);
+  screen.visible=furn.visible&&wall.g.visible&&wall.cutHeight>=height+screen.scale.y/2&&activeView!=='plan';
+ }
+}
+$('bar-projector').onclick=()=>toggleProjector(selectedFurniture);
+function syncSelectionBar(){
+ const power=$('bar-projector');
+ power.hidden=selectedFurniture?.userData.furniture.of!=='projector';
+ $('projector-image').hidden=power.hidden;
+ if(!power.hidden)power.textContent=projectorLabel(selectedFurniture);
+ $('selection-bar').hidden=!selectedFurniture;if(!selectedFurniture)return;const members=groupMembers(selectedFurniture);$('selection-bar-name').textContent=selectedFurniture.userData.furniture.label+(members.length?' · groupe de '+(members.length+1):'');$('bar-ungroup').hidden=!members.length;}
 // ---------- Groups: pieces that move and turn together. Moving or turning any member
 // carries the others with it, rigidly, about the piece being handled.
 function groupMembers(object){const g=object?.userData.furniture.group;return g?movableObjects.filter(o=>o!==object&&o.userData.furniture.group===g&&!o.userData.furniture.removed):[];}
@@ -2028,7 +2133,9 @@ function stepAnimations(dt){let busy=false;
 const doorLeaves=[];
 const satin=new THREE.MeshStandardMaterial({color:'#b9bfc3',roughness:.38,metalness:.85});
 function hingedDoor({x,z,width,height=2.08,direction,swing,label,open=false,material=white,panelled=false}){
-const pivot=new THREE.Group();pivot.position.set(x,0,z);furn.add(pivot);doorLeaves.push(pivot);box(pivot,width/2,.01,0,width-.012,height,.04,material);
+const pivot=new THREE.Group();pivot.position.set(x,0,z);furn.add(pivot);// The opening stays aligned with its wall even when the leaf swings.
+pivot.userData.opening=[[x,z],[x+width*Math.cos(direction),z-width*Math.sin(direction)]];
+doorLeaves.push(pivot);box(pivot,width/2,.01,0,width-.012,height,.04,material);
 // Old panelled door: stiles and rails stand proud of two tall panels and a transom panel.
 if(panelled)for(const side of[-1,1]){const zf=side*.024,w=width-.012,strip=(cx,y0,sx,sy)=>box(pivot,cx,y0,zf,sx,sy,.012,material);
 strip(.006+.055,.01,.11,height);strip(.006+w-.055,.01,.11,height);strip(width/2,.01,w,.22);strip(width/2,height-.11,w,.12);strip(width/2,height*.66,w,.07);strip(width/2,height*.71,w,.07);strip(width/2,.23,.07,height*.66-.23);}
@@ -2129,6 +2236,11 @@ function playPrompt(){
  }
  for(const item of interactables){
   if(!item.usable||item.usable())consider(item.at(),item.reach,item.label(),item.act,item.leaf);
+ }
+ for(const root of movableObjects){
+  const item=root.userData.furniture;
+  if(item.of==='projector'&&!item.removed)
+   consider(root.position.clone().setY(.16),1.8,projectorLabel(root),()=>toggleProjector(root));
  }
  // Look up current leaves here so restyling and copying cannot leave stale handles.
  for(const root of [...fixedPax,...movableObjects]){
@@ -2496,8 +2608,10 @@ window.addEventListener('keydown',e=>{if(presentation.active&&e.key==='Escape'&&
 
 // ---------- Shell: menus, segmented choices, side panel and contextual tips.
 function closeMenus(){let closed=false;document.querySelectorAll('.menu').forEach(menu=>{if(!menu.hidden){menu.hidden=true;closed=true;}});document.querySelectorAll('[data-menu]').forEach(b=>b.setAttribute('aria-expanded','false'));return closed;}
-document.querySelectorAll('[data-menu]').forEach(button=>{const menu=$(button.dataset.menu);button.onclick=()=>{if(button.id==='views-button'&&(play.active||activeView==='plan')){setView('overview');closeMenus();return;}
-const open=menu.hidden;closeMenus();if(open){menu.hidden=false;button.setAttribute('aria-expanded','true');}};});
+document.querySelectorAll('[data-menu]').forEach(button=>{const menu=$(button.dataset.menu);button.onclick=()=>{
+const open=menu.hidden;closeMenus();if(open){
+ if(button.id==='views-button')$('room-menu').open=true;
+ menu.hidden=false;menu.scrollTop=0;button.setAttribute('aria-expanded','true');}};});
 document.addEventListener('pointerdown',event=>{if(!event.target.closest('.menu-anchor'))closeMenus();},true);
 document.querySelectorAll('select[data-segmented]').forEach(select=>{const group=document.createElement('div');group.className='segmented';group.setAttribute('role','radiogroup');group.setAttribute('aria-label',document.querySelector(`label[for="${select.id}"]`)?.textContent||select.id);
 for(const option of select.options){const b=document.createElement('button');b.type='button';b.textContent=option.textContent;b.dataset.value=option.value;b.setAttribute('role','radio');b.onclick=()=>{select.value=option.value;select.dispatchEvent(new Event('change',{bubbles:true}));};group.append(b);}

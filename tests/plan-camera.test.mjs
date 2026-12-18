@@ -37,3 +37,13 @@ test('Room framing fits floor and furniture corners on tall and wide screens',as
   }
  }
 });
+
+test('Room cutaway keeps the back wall and follows the camera around the room',async()=>{
+ const {roomForeground}=await import('../dist/view-joystick.js');
+ const eye={x:2,z:8},focus={x:2,z:2};
+ assert.ok(roomForeground(eye,focus,[0,4],[4,4]));
+ assert.ok(roomForeground(eye,focus,[3,4],[2,4]),'doorway with reversed endpoints');
+ assert.ok(!roomForeground(eye,focus,[0,0],[4,0]));
+ assert.ok(!roomForeground(eye,focus,[4,0],[4,4]));
+ assert.ok(roomForeground({x:8,z:2},focus,[4,0],[4,4]));
+});
