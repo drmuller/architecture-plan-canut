@@ -25,6 +25,7 @@ render = """
  const camera=new THREE.OrthographicCamera(-1,1,1,-1,.01,50);
  library.forEach(([id],i)=>{
   const model=furnitureFactories.get(id).make();
+  if(id==='turntable')model.getObjectByName('dust-cover').rotation.x=-1.24;
   studio.add(model);
   const bounds=new THREE.Box3().setFromObject(model,true);
   const center=bounds.getCenter(new THREE.Vector3());

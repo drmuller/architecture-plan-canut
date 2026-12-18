@@ -16,7 +16,7 @@ test('Placement respects rotated furniture and the apartment outline',()=>{
  assert.ok(fitsFloor(box,.6,1.5,Math.PI/2,room));
 });
 test('Library products have stable ids and new models match their footprint labels',()=>{
- assert.equal(new Set(library.map(([id])=>id)).size,47);
+ assert.equal(new Set(library.map(([id])=>id)).size,48);
  const factories=new Map();
  registerLibrary(factories,furnitureBuilder({wood:new THREE.MeshStandardMaterial()}));
  for(const [id,factory] of factories){
@@ -120,4 +120,12 @@ test('Tikamoon Magda 2212 fits its envelope with all four feet on the floor',()=
   assert.ok(Math.abs(box(leg).min.y)<.00001);
   assert.ok(Math.abs(box(leg).max.y-.33)<.00001);
  }
+});
+
+test('Argon turntable has a 42 × 36 cm base and a hinged cover',()=>{
+ const deck=furnitureBuilder({}).turntable();
+ const size=new THREE.Box3().setFromObject(deck).getSize(new THREE.Vector3());
+ assert.ok(size.distanceTo(new THREE.Vector3(.42,.125,.36))<.0001);
+ deck.getObjectByName('dust-cover').rotation.x=-1.24;
+ assert.ok(new THREE.Box3().setFromObject(deck).max.y>.37);
 });

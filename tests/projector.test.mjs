@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {projectionTarget} from '../dist/projector.js';
+import {projectionTarget,tabletopSupport} from '../dist/projector.js';
 
 test('Projector centres on the nearest solid bay and tracks rotation',()=>{
  const front={a:[0,5],b:[7,5],thick:.1,h:4,openings:[{at:4,width:1}]};
@@ -18,4 +18,25 @@ test('Projector centres on the nearest solid bay and tracks rotation',()=>{
  assert.equal(turned.side,1);
  assert.equal(projectionTarget({x:4.5,z:1},0,walls),null);
  assert.equal(projectionTarget(origin,Math.PI,walls),null);
+});
+
+test('Projector placement uses the top under the pointer, not the floor behind it',()=>{
+ const table={position:{x:1,z:2},rotation:{y:0},userData:{furniture:{id:'oak-table~1',of:'oak-table'}}};
+ const bounds=()=>({min:{x:-.8,z:-.4},max:{x:.8,z:.4,y:.75}});
+ const ray={origin:{x:1,y:2,z:3.25},direction:{x:0,y:-1,z:-1}};
+ const floor={x:1,z:1.25};
+ assert.equal(tabletopSupport([table],bounds,floor),null);
+ assert.deepEqual(tabletopSupport([table],bounds,floor,ray),{root:table,height:.75,x:1,z:2});
+ assert.equal(tabletopSupport([table],bounds,{x:1,z:2.39}),null);
+ table.rotation.y=Math.PI/2;
+ assert.equal(tabletopSupport([table],bounds,{x:1,z:2.39}).height,.75);
+ table.userData.furniture.removed=true;
+ assert.equal(tabletopSupport([table],bounds,floor,ray),null);
+});
+
+test('The highest available support wins and its decorations do not determine height',()=>{
+ const desk={position:{x:0,z:0},rotation:{y:0},userData:{furniture:{id:'desk-wall'},projectorTop:.73}};
+ const drawer={...desk,userData:{furniture:{id:'drawer-unit'}}};
+ const bounds=o=>({min:{x:-.15,z:-.25},max:{x:.15,z:.25,y:o===desk?1.3:.58}});
+ assert.equal(tabletopSupport([drawer,desk],bounds,{x:0,z:0}).height,.73);
 });
