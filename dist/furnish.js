@@ -1,4 +1,4 @@
-import {insidePolygon} from './play-physics.js?v=27a900699e20';
+import {insidePolygon} from './play-physics.js?v=4cb8b4ac6b8a';
 
 // Stable factory keys are also used by saved layouts and the design importer.
 export const library=[
@@ -21,6 +21,7 @@ export const library=[
  ['baby-gym','Tapis d’éveil','Decor','82×82','Tapis rembourré et jouets suspendus'],
  ['baby-teddies','Duo d’ours en peluche','Decor','60×35','H 47 · Brun et miel'],
  ['baby-train','Train en bois','Decor','43×11','Trois wagons'],
+ ['sofa-carmo-chaise','BoConcept Carmo · Méridienne droite','Seats','288×170','H 71 · Assise 42 cm · Droite vue de face'],
  ['sofa-carmo','BoConcept Carmo','Seats','232×91','H 71 · Assise 42 cm'],
  ['sofa-togo','Ligne Roset Togo','Seats','131×102','H 70 · Assise 38 cm'],
  ['rug-beads','Benuta Beads','Decor','160×230','Épaisseur 11 à 20 mm'],
@@ -57,7 +58,7 @@ export function registerLibrary(factories,builder){
   'sofa-two':()=>builder.sofa(1.65),'chair-desk':builder.chair,
   'sofa-auron':builder.auron,'chair-classica':builder.classica,'print-kusama':()=>builder.kusamaPrint(),
   'desk-wall':()=>builder.wallDesk(),'display-pro':()=>builder.proDisplay(),'macbook-pro':()=>builder.macbook(),'drawer-unit':builder.drawerUnit,
-  'sofa-carmo':builder.carmo,'sofa-togo':builder.togo,'rug-beads':builder.beads,
+  'sofa-carmo':builder.carmo,'sofa-carmo-chaise':()=>builder.carmo(true),'sofa-togo':builder.togo,'rug-beads':builder.beads,
   'oak-table':()=>builder.table(1.6,.85,.7),
   'oak-side':()=>builder.table(.52,.52,.45),
   'oak-console':()=>builder.table(1.2,.36,.78),

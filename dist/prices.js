@@ -13,6 +13,8 @@ offer("chair-classica desk-chair", 42000, "The Socialite Family · Classica", "h
 offer("cot-mokee", 29900, "Mokee · Mini Cachemire", "https://mokee.fr/products/mini-lit-bebe-60-x-120-cachemire");
 offer("chest-storklinta", 16900, "IKEA · STORKLINTA", "https://www.ikea.com/fr/fr/p/storklinta-commode-6-tiroirs-motif-chene-30627547/");
 offer("sofa-carmo", 237900, "BoConcept · Carmo", "https://www.boconcept.com/fr-fr/p/carmo/4123002-10:416_sofaleg_1-14:3165/");
+// Budget estimate based on upholstered footprint relative to the straight Carmo.
+offer("sofa-carmo-chaise", 377000, "BoConcept · Carmo méridienne (estimation)", "https://www.boconcept.com/fr-fr/p/carmo/4123002-10:416_sofaleg_1-14:3165/", true);
 offer("rug-beads", 59900, "Benuta · Beads 160 × 230", "https://www.benuta.fr/tapis-de-laine-beads-beige-60005959-21101.html?selected_size=11026");
 offer("ikea-angsjon", 32000, "IKEA · ÄNGSJÖN / BACKSJÖN", "https://www.ikea.com/fr/fr/p/aengsjoen-backsjoen-meuble-lavabo-avec-tiroirs-vasque-motif-chene-s29629444/");
 offer("light-patraix-0 light-patraix-1", 8498, "Sklum · 169,95 € la paire", "https://www.sklum.com/fr/acheter-suspension/210491-lot-de-2-plafonniers-en-lin-patraix.html");

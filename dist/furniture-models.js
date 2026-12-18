@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import {boxProject,cloneProjected} from './surface-materials.js?v=27a900699e20';
+import {boxProject,cloneProjected} from './surface-materials.js?v=4cb8b4ac6b8a';
 
 // Dimensions are metres. Bevels stay within the specified furniture envelope.
 export function softBoxGeometry(w,h,d,r=.03){
@@ -353,18 +353,24 @@ export function furnitureBuilder(materials){
  function bowl(){const g=new THREE.Group(),profile=[[0,0],[.07,0],[.15,.07],[.16,.085],[.145,.085],[.065,.02],[0,.02]].map(([x,y])=>new THREE.Vector2(x,y));mesh(g,new THREE.LatheGeometry(profile,28),materials.ceramic||materials.linen,[0,0,0],null);
  const fruit=materials.seam.clone();fruit.color.set('#d99a3f');fruit.roughness=.6;for(const [x,z] of [[-.05,.01],[.045,.03],[0,-.05]])mesh(g,new THREE.SphereGeometry(.04,14,10),fruit,[x,.06,z],null);return g;}
  // Carmo 412030023165. The left arm and three backs share the 71 cm top line.
- function carmo(){
+ function carmo(chaise=false){
   const g=new THREE.Group(),fabric=cloneProjected(materials.cloth||materials.wood);
-  fabric.color.set('#737457');
+  fabric.color.set(chaise?'#484749':'#737457');
   const foot=new THREE.MeshStandardMaterial({color:'#302f2b',roughness:.48});
   const pipe=fabric.clone();pipe.color.multiplyScalar(.72);
-  for(const x of [-1.08,-.24,.44,1.08])for(const z of [-.38,.38])
+  const feet=chaise?[-1.36,-.42,.45,.61,1.36]:[-1.08,-.24,.44,1.08];
+  for(const x of feet)for(const z of chaise?[-.775,x>.53?.775:-.015]:[-.38,.38])
    mesh(g,new THREE.CylinderGeometry(.032,.025,.05,16),foot,[x,.025,z]);
-  soft(g,-1.05,.05,0,.22,.66,.91,fabric,'upholstery',.05);
-  for(let i=0;i<3;i++){
-   const x=-.59+i*.70+(i===2 ? .001 : 0);
-   soft(g,x,.05,.118,.698,.37,.674,fabric,'upholstery',.055);
-   soft(g,x,.05,-.335,.698,.66,.24,fabric,'upholstery',.052);
+  const armZ=chaise?-.395:0;
+  soft(g,chaise?-1.33:-1.05,.05,armZ,.22,.66,.91,fabric,'upholstery',.05);
+  // The right arm rests on the long cushion and ends at the normal seat front.
+  if(chaise)soft(g,1.33,.42,-.275,.22,.29,.67,fabric,'upholstery',.05);
+  const modules=chaise?[[-.7825,.873,.06],[.0925,.873,.06],[.985,.91,.85]]:
+   [[-.59,.698,.455],[.11,.698,.455],[.811,.698,.455]];
+  for(const [x,width,front] of modules){
+   const rear=armZ-.219;
+   soft(g,x,.05,(rear+front)/2,width,.37,front-rear,fabric,'upholstery',.055);
+   soft(g,x,.05,armZ-.335,width,.66,.24,fabric,'upholstery',.052);
    // Cord along the rounded front edges of the three cushions.
    const outline=new THREE.Shape();
    outline.moveTo(-.29,.366);outline.lineTo(.29,.366);
@@ -372,8 +378,8 @@ export function furnitureBuilder(materials){
    outline.quadraticCurveTo(.345,.001,.29,.001);outline.lineTo(-.29,.001);
    outline.quadraticCurveTo(-.345,.001,-.345,.06);outline.lineTo(-.345,.31);
    outline.quadraticCurveTo(-.345,.366,-.29,.366);
-   const path=new THREE.CatmullRomCurve3(outline.getSpacedPoints(72).slice(0,-1).map(p=>new THREE.Vector3(p.x,p.y,0)),true);
-   mesh(g,new THREE.TubeGeometry(path,96,.003,6,true),pipe,[x,.05,.42],'upholstery');
+   const path=new THREE.CatmullRomCurve3(outline.getSpacedPoints(72).slice(0,-1).map(p=>new THREE.Vector3(p.x*width/.698,p.y,0)),true);
+   mesh(g,new THREE.TubeGeometry(path,96,.003,6,true),pipe,[x,.05,front-.035],'upholstery');
   }
   return g;
  }

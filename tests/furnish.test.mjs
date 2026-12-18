@@ -16,7 +16,7 @@ test('Placement respects rotated furniture and the apartment outline',()=>{
  assert.ok(fitsFloor(box,.6,1.5,Math.PI/2,room));
 });
 test('Library products have stable ids and new models match their footprint labels',()=>{
- assert.equal(new Set(library.map(([id])=>id)).size,48);
+ assert.equal(new Set(library.map(([id])=>id)).size,49);
  const factories=new Map();
  registerLibrary(factories,furnitureBuilder({wood:new THREE.MeshStandardMaterial()}));
  for(const [id,factory] of factories){
@@ -40,12 +40,18 @@ test('Product envelopes, floor contact, Carmo arm and feet, and seat heights in 
  const factories=new Map();
  registerLibrary(factories,furnitureBuilder({wood:new THREE.MeshStandardMaterial()}));
  const near=(a,b)=>assert.ok(Math.abs(a-b)<.0001,a+' vs '+b);
- for(const [id,w,d,h] of [['sofa-carmo',2.32,.91,.71],['sofa-togo',1.31,1.02,.70],['rug-beads',1.60,2.30,.015],['cot-mokee',.64,1.25,.84],['rug-birds',1.00,1.30,.01],['chest-storklinta',1.40,.50,.75],['desk-wall',2.68,.60,.73],['drawer-unit',.30,.50,.58]]){
+ for(const [id,w,d,h] of [['sofa-carmo-chaise',2.88,1.70,.71],['sofa-carmo',2.32,.91,.71],['sofa-togo',1.31,1.02,.70],['rug-beads',1.60,2.30,.015],['cot-mokee',.64,1.25,.84],['rug-birds',1.00,1.30,.01],['chest-storklinta',1.40,.50,.75],['desk-wall',2.68,.60,.73],['drawer-unit',.30,.50,.58]]){
   const piece=factories.get(id).make(),box=new THREE.Box3().setFromObject(piece);
   near(box.min.x,-w/2);near(box.max.x,w/2);
   near(box.min.z,-d/2);near(box.max.z,d/2);
   near(box.min.y,0);near(box.max.y,h);
   const heightAt=(x,z)=>new THREE.Raycaster(new THREE.Vector3(x,1,z),new THREE.Vector3(0,-1,0)).intersectObject(piece)[0].point.y;
+  if(id==='sofa-carmo-chaise'){
+   near(heightAt(.98,.72),.42);
+   near(heightAt(1.33,-.25),.71);
+   near(heightAt(-.78,-.25),.42);
+   assert.equal(new THREE.Raycaster(new THREE.Vector3(-.78,1,.72),new THREE.Vector3(0,-1,0)).intersectObject(piece).length,0);
+  }
   if(id==='sofa-carmo'){
    near(heightAt(-1.05,.1),.71);
    for(const x of [-.59,.11,.81])near(heightAt(x,.1),.42);

@@ -1,4 +1,4 @@
-// Intersect the horizontal optical axis with the nearest wall centreline.
+// Intersect the horizontal optical axis with the nearest wall face.
 // Use the solid bay containing the hit so the image never spans a window or door.
 export function projectionTarget(position,angle,walls){
  const dx=Math.sin(angle),dz=Math.cos(angle);
@@ -8,14 +8,16 @@ export function projectionTarget(position,angle,walls){
   const [x,z]=wall.a,ux=wall.b[0]-x,uz=wall.b[1]-z;
   const det=dx*uz-dz*ux;
   if(Math.abs(det)<1e-8)continue;
-  const t=((x-position.x)*uz-(z-position.z)*ux)/det;
-  const u=((x-position.x)*dz-(z-position.z)*dx)/det;
+  const length=Math.hypot(ux,uz),side=Math.sign(det),offset=side*(wall.thick/2+.006);
+  const ax=x-offset*uz/length-position.x,az=z+offset*ux/length-position.z;
+  const t=(ax*uz-az*ux)/det;
+  const u=(ax*dz-az*dx)/det;
   if(t<=0||t>=distance||u<0||u>1)continue;
   distance=t;
-  hit={wall,u,length:Math.hypot(ux,uz),side:Math.sign(det)};
+  hit={wall,u,length,side,offset};
  }
  if(!hit)return null;
- const {wall,u,length,side}=hit;
+ const {wall,u,length,side,offset}=hit;
  let left=0,right=length;
  for(const opening of wall.openings){
   const end=opening.at+opening.width;
@@ -23,9 +25,10 @@ export function projectionTarget(position,angle,walls){
   else if(opening.at>=u*length)right=Math.min(right,opening.at);
   else return null;
  }
- const width=Math.min(right-left-.12,distance/1.2,2.54);
+ const center=u*length;
+ const width=Math.min(2*(Math.min(center-left,right-center)-.06),distance/1.2,2.54);
  if(width<.2)return null;
- return {wall,side,center:(left+right)/2,width,distance};
+ return {wall,side,offset,center,width,distance};
 }
 
 // Tabletop heights are derived from the furniture, so saved layouts need only

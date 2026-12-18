@@ -1,28 +1,28 @@
-import {projectionTarget,tabletopSupport} from './projector.js?v=27a900699e20';
-import {setupInventory} from './inventory.js?v=27a900699e20';
-import {planLabel,setupElectrical,electricalMounts,createLighting} from './electrical.js?v=27a900699e20';
-import {dressBookcase} from './shelf-details.js?v=27a900699e20';
-import {stepPaxDoor,paxBuilder,paxFrames,paxFinishes,paxDoors,narrowFronts,defaultPax,quarterFront} from './pax.js?v=27a900699e20';
-import {library,registerLibrary,fitsFloor,measureFloor} from './furnish.js?v=27a900699e20';
-import {createCity} from './city.js?v=27a900699e20';
-import {cityMaterials} from './building-intro.js?v=27a900699e20';
-import {softBoxGeometry,livingPresets,livingArrangement,diningChairPlaces,tidyDiningLayout,createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=27a900699e20';
-import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=27a900699e20';
-import {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,reachInside,distanceToSegment,wallSightBoxes,sightLevel,needsClearance,limitBoom,turnPlayCamera,gameStick,walkVector,actionScore} from './play-physics.js?v=27a900699e20';
-import {createScannedPerson} from './scanned-person.js?v=27a900699e20';
+import {projectionTarget,tabletopSupport} from './projector.js?v=4cb8b4ac6b8a';
+import {setupInventory} from './inventory.js?v=4cb8b4ac6b8a';
+import {planLabel,setupElectrical,electricalMounts,createLighting} from './electrical.js?v=4cb8b4ac6b8a';
+import {dressBookcase} from './shelf-details.js?v=4cb8b4ac6b8a';
+import {stepPaxDoor,paxBuilder,paxFrames,paxFinishes,paxDoors,narrowFronts,defaultPax,quarterFront} from './pax.js?v=4cb8b4ac6b8a';
+import {library,registerLibrary,fitsFloor,measureFloor} from './furnish.js?v=4cb8b4ac6b8a';
+import {createCity} from './city.js?v=4cb8b4ac6b8a';
+import {cityMaterials} from './building-intro.js?v=4cb8b4ac6b8a';
+import {softBoxGeometry,livingPresets,livingArrangement,diningChairPlaces,tidyDiningLayout,createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=4cb8b4ac6b8a';
+import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=4cb8b4ac6b8a';
+import {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,reachInside,distanceToSegment,wallSightBoxes,sightLevel,needsClearance,limitBoom,turnPlayCamera,gameStick,walkVector,actionScore} from './play-physics.js?v=4cb8b4ac6b8a';
+import {createScannedPerson} from './scanned-person.js?v=4cb8b4ac6b8a';
 import {GLTFLoader} from './vendor/addons/GLTFLoader.js';
-import {paintTargets,nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=27a900699e20';
-import {configureTiles,boxProject} from './surface-materials.js?v=27a900699e20';
-import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=27a900699e20';
-import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=27a900699e20';
-import {createPipeline,createContactShadows} from './render-pipeline.js?v=27a900699e20';
-import {daylightFor,formatTime,compassPoint} from './daylight.js?v=27a900699e20';
-import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=27a900699e20';
-import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=27a900699e20';
-import {roomForeground,roomPose,cameraMotion,createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=27a900699e20';
-import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=27a900699e20';
-import {TOUR_SHOTS,tourFrame,tourCaptionAlpha} from './tour.js?v=27a900699e20';
-import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=27a900699e20';
+import {paintTargets,nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=4cb8b4ac6b8a';
+import {configureTiles,boxProject} from './surface-materials.js?v=4cb8b4ac6b8a';
+import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=4cb8b4ac6b8a';
+import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=4cb8b4ac6b8a';
+import {createPipeline,createContactShadows} from './render-pipeline.js?v=4cb8b4ac6b8a';
+import {daylightFor,formatTime,compassPoint} from './daylight.js?v=4cb8b4ac6b8a';
+import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=4cb8b4ac6b8a';
+import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=4cb8b4ac6b8a';
+import {roomForeground,roomPose,cameraMotion,createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=4cb8b4ac6b8a';
+import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=4cb8b4ac6b8a';
+import {TOUR_SHOTS,tourFrame,tourCaptionAlpha} from './tour.js?v=4cb8b4ac6b8a';
+import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=4cb8b4ac6b8a';
 import * as THREE from 'three';
 import {OrbitControls} from './vendor/OrbitControls.js';
 const $=id=>document.getElementById(id), wrap=$('canvas-wrap'),query=new URLSearchParams(location.search);
@@ -998,7 +998,7 @@ if(roomCut)scale=(obstruct||roomForeground(camera.position,controls.target,w.a,w
 if(mode==='auto'&&activeView!=='plan'&&furn.visible&&projections.size){
  for(const [root,screen] of projections){
   if(screen.parent!==w.g)continue;
-  const hit=projectionTarget(root.position,root.rotation.y,walls);
+  const hit=projectorTarget(root);
   if(hit?.wall===w&&w.g.worldToLocal(camera.position.clone()).z*hit.side>0)scale=1;
  }
 }
@@ -1529,10 +1529,16 @@ function toggleProjector(root){
  syncSelectionBar();
  invalidate(false);
 }
+function projectorTarget(root){
+ const lens=root.getObjectByName('projector-lens');
+ // The head tilts around X, so the lens keeps this lateral offset.
+ const origin=root.localToWorld(new THREE.Vector3(lens.parent.position.x+lens.position.x,0,0));
+ return projectionTarget(origin,root.rotation.y,walls);
+}
 function updateProjections(){
  for(const [root,screen] of projections){
   if(root.userData.furniture.removed||!root.parent){stopProjection(root);continue;}
-  const hit=projectionTarget(root.position,root.rotation.y,walls);
+  const hit=projectorTarget(root);
   screen.visible=false;
   if(!hit)continue;
   const {wall,side,center,width}=hit;
@@ -1540,12 +1546,11 @@ function updateProjections(){
   const head=root.getObjectByName('projector-lens').parent;
 
   if(screen.parent!==wall.g)wall.g.add(screen);
-  screen.position.set(center,height,side*(wall.thick/2+.006));
+  screen.position.set(center,height,hit.offset);
   screen.rotation.y=side>0?0:Math.PI;
   const aim=root.worldToLocal(screen.getWorldPosition(new THREE.Vector3())).sub(head.position);
-  // The swivel is fixed to the side arm. Digital keystone correction keeps
-  // the picture centred even when the mechanical tilt reaches its limit.
-  head.rotation.x=THREE.MathUtils.clamp(Math.atan2(aim.z,aim.y),.52,1.02);
+  const lensOffset=root.getObjectByName('projector-lens').position.z;
+  head.rotation.x=Math.atan2(aim.z,aim.y)-Math.asin(lensOffset/Math.hypot(aim.y,aim.z));
   const image=screen.material.map.image;
   const ratio=image?.width/image?.height||16/9;
   const size=Math.min(width,(height*2-.25)*ratio);
@@ -2244,7 +2249,7 @@ interactables.push({label:()=>(oven.open?'Fermer':'Ouvrir')+' le four',at:()=>ne
 interactables.push({label:()=>($('laundry-open').checked?'Fermer':'Ouvrir')+' le placard du lave-linge',at:()=>new THREE.Vector3(sdbRoom.ml+.4,1,(sdbRoom.lining+sdbRoom.partition)/2),reach:1.0,act:()=>{$('laundry-open').checked=!$('laundry-open').checked;$('laundry-open').onchange();play.dirty=true;invalidate();}});
 interactables.push({label:()=>diningTable.userData.extending.extended?'Réduire la table à 120 cm':'Étendre la table à 240 cm',at:()=>diningTable.position.clone().setY(.8),reach:1.5,usable:()=>!diningTable.userData.furniture.removed,act:()=>{setTableLength(!diningTable.userData.extending.extended);play.dirty=true;}});
 // Seats: height of the cushion, how far in front of the piece's origin to sit, and the places along it.
-const SEATS=[[/^sofa-carmo/,.42,.12,[-.59,.11,.81]],[/^sofa-togo/,.38,.14,[-.30,.30]],[/^chair-(west|east)/,.48,.03,[0]],[/^desk-chair/,.49,.02,[0]],[/^stool/,.67,.01,[0]],[/^sofa-living/,.40,.12,[-.62,0,.62]],[/^sofa-office/,.51,.08,[-.36,.36]],[/^armchair-north/,.51,.08,[0]],[/^armchair-south/,.46,.12,[0]],[/^bed-1/,.62,.72,[-.4,.4]],[/^bed-2/,.62,.72,[0]]];
+const SEATS=[[/^sofa-carmo-chaise/,.42,-.275,[-.7825,.0925,.875]],[/^sofa-carmo/,.42,.12,[-.59,.11,.81]],[/^sofa-togo/,.38,.14,[-.30,.30]],[/^chair-(west|east)/,.48,.03,[0]],[/^desk-chair/,.49,.02,[0]],[/^stool/,.67,.01,[0]],[/^sofa-living/,.40,.12,[-.62,0,.62]],[/^sofa-office/,.51,.08,[-.36,.36]],[/^armchair-north/,.51,.08,[0]],[/^armchair-south/,.46,.12,[0]],[/^bed-1/,.62,.72,[-.4,.4]],[/^bed-2/,.62,.72,[0]]];
 function seatsNear(position){const found=[];for(const object of movableObjects){const f=object.userData.furniture;if(f.removed||people.includes(object))continue;const spec=SEATS.find(([pattern])=>pattern.test(f.of||f.id));if(!spec)continue;const [,height,forward,places]=spec,c=Math.cos(object.rotation.y),s=Math.sin(object.rotation.y);
 for(const dx of places){const x=object.position.x+dx*c+forward*s,z=object.position.z-dx*s+forward*c,distance=Math.hypot(x-position.x,z-position.z),taken=people.some(other=>other!==person&&other.visible&&Math.hypot(other.position.x-x,other.position.z-z)<.35);if(distance<1.05&&!taken)found.push({distance,x,z,height,angle:object.rotation.y,label:f.label.replace(/^.*· /,'')});}}
 const wcSeat={x:X(827)+.595,z:.35+.3,height:.42,angle:0,label:'les WC'};wcSeat.distance=Math.hypot(wcSeat.x-position.x,wcSeat.z-position.z);if(wcSeat.distance<.95)found.push(wcSeat);

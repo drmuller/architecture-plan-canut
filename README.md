@@ -163,12 +163,16 @@ Three.js, OrbitControls and the add-ons in `dist/vendor/addons` (r170: EffectCom
 
 GitHub Pages serves the application. Supabase stores one shared apartment design. Everyone who can access the page can read and save it; there is no sign-in or editor restriction. Shared saves are explicit. Visitors check for new revisions every 10 seconds while the page is visible. A newer shared revision never silently overwrites an unsaved local draft: load the latest version or explicitly replace it. Export a draft before replacing it if you want a separate copy.
 
-Setup:
+### Supabase setup
 
-1. Run `supabase/schema.sql` in the project's Supabase SQL Editor.
-2. Set the project origin and **publishable** key in `dist/shared-config.js`. A legacy anon key is also supported. Never use a secret or service-role key.
-3. Run `npm test` and `npm run build`, then publish the updated root `index.html` to GitHub Pages.
-4. Open **Designs**, save the first shared design, and check it from another browser.
+The checked-in configuration already targets a hosted project. Run `npm run supabase:check` with Node 20+ to read just its revision and timestamp. This check never downloads the design or writes data. Named furniture layouts remain local.
+
+For a new shared project, use a dedicated Supabase project with the Data API enabled. **Anyone with the public key can read and overwrite the shared design.** Use this schema only for public collaboration.
+
+1. Run [schema.sql](supabase/schema.sql) in the Supabase SQL Editor. Run [verify.sql](supabase/verify.sql) as a single script to test permissions, saving and stale revision rejection in a rolled-back transaction.
+2. Copy the project URL and publishable key from Connect. Set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` in your shell and run `npm run supabase:configure`. This replaces `dist/shared-config.js` for the standard hosted Supabase domain. Never supply a service-role key or database password.
+3. Run `npm run supabase:check`, `npm test` and `npm run build`. Publish the rebuilt root `index.html` to GitHub Pages.
+4. Save via **Projet partagé → Enregistrer le projet partagé** and check the revision in another browser.
 
 The SQL keeps previous shared revisions in `app_private.ivry_history`, accessible to the project administrator. Writes use an atomic revision check. Local drafts remain available when the connection fails. This is shared snapshot editing, not simultaneous per-object merging.
 
