@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import {boxProject,cloneProjected} from './surface-materials.js?v=23c52bd785ed';
+import {boxProject,cloneProjected} from './surface-materials.js?v=d1d182e6a72c';
 
 // Dimensions are metres. Bevels stay within the specified furniture envelope.
 export function softBoxGeometry(w,h,d,r=.03){
@@ -616,7 +616,104 @@ export function furnitureBuilder(materials){
   return g;
  }
 
- // IKEA STORKLINTA chest of six drawers in oak effect: 140 x 50 x 75 cm, two columns of three.
+ // Tikamoon 2212. Overall size and leg height from the specification.
+ // The closed front arrangement and recessed pulls are illustrative.
+ function magda(){
+  const g=new THREE.Group();
+  function mahogany(name,grain,colour){
+   const mat=boxProject(materials.wood.clone(),{space:'local',grain});
+   mat.name=name;mat.color.set(colour);mat.roughness=.34;
+   return mat;
+  }
+  const along=mahogany('Mahogany long','x','#a35b36');
+  const vertical=mahogany('Mahogany upright','y','#aa623c');
+  const base=mahogany('Mahogany legs','y','#814127');
+  const recess=new THREE.MeshStandardMaterial({name:'Shadow',color:'#31190f',roughness:.8});
+  const panel=(x,y,z,w,h,d,m)=>soft(g,x,y,z,w,h,d,m,'timber',.003);
+  panel(0,.786,0,2,.024,.42,along);
+  panel(0,.33,0,2,.024,.42,along);
+  mesh(g,new THREE.BoxGeometry(1.95,.432,.37),recess,[0,.57,-.022]);
+  for(const s of [-1,1]){
+   panel(s*.987,.354,0,.026,.432,.42,vertical);
+   panel(s*.268,.354,-.005,.018,.432,.4,vertical);
+   panel(s*.625,.358,.185,.692,.424,.022,vertical);
+   // Finger recesses at the outside edges of the sliding panels.
+   soft(g,s*.929,.507,.196,.018,.124,.002,recess,null,.001);
+   panel(0,.297,s*.119,1.56,.033,.039,along);
+   for(const side of [-1,1]){
+    const leg=rod(g,[s*.886,.003,side*.174],[s*.762,.33,side*.119],.014,.028,base,'frame');
+    const p=leg.geometry.attributes.position;
+    // Cut the inclined feet and tops parallel to the floor.
+    leg.updateMatrix();
+    const v=new THREE.Vector3();
+    for(let i=0;i<p.count;i++){
+     v.fromBufferAttribute(p,i).applyMatrix4(leg.matrix);
+     v.y=v.y<.16?0:.33;
+     p.setXYZ(i,v.x,v.y,v.z);
+    }
+    leg.position.set(0,0,0);leg.quaternion.identity();leg.updateMatrix();
+    leg.geometry.computeVertexNormals();
+   }
+  }
+  for(let row=0;row<4;row++){
+   const y=.357+row*.108;
+   panel(0,y,.19,.512,.101,.024,along);
+   soft(g,0,y+.069,.202,.123,.014,.002,recess,null,.001);
+   panel(0,y+.081,.203,.13,.01,.012,along);
+  }
+  return g;
+ }
+
+
+ // Front elevation traced proportionally from the supplied sideboard photograph.
+ function vintageSideboard(){
+  const g=new THREE.Group();
+  function veneer(name,grain,color){
+   const material=boxProject(materials.wood.clone(),{space:'local',grain});
+   material.name=name;material.color.set(color);material.roughness=.43;
+   return material;
+  }
+  const upright=veneer('Honey veneer','y','#ce8847');
+  const horizontal=veneer('Cross grain','x','#c98140');
+  const legs=veneer('Tapered base','y','#99562e');
+  const shadow=new THREE.MeshStandardMaterial({name:'Drawer gaps',color:'#412515'});
+  const pulls=new THREE.MeshStandardMaterial({name:'Warm brass',color:'#e4ae61',metalness:.65,roughness:.36});
+  const lock=new THREE.MeshStandardMaterial({name:'Key plates',color:'#493724',metalness:.65,roughness:.4});
+  const panel=(x,y,z,w,h,d,m)=>soft(g,x,y,z,w,h,d,m,'timber',.003);
+  panel(0,.29,-.004,2.356,.027,.442,horizontal);
+  panel(0,.718,-.003,2.356,.023,.444,horizontal);
+  mesh(g,new THREE.BoxGeometry(2.356,.401,.373),shadow,[0,.5175,-.0385]);
+  for(const sign of [-1,1]){
+   panel(sign*1.189,.28,0,.022,.47,.45,upright);
+   panel(sign*.297,.317,.183,.018,.401,.065,upright);
+   for(const x of [.523,.96])panel(sign*x,.32,.196,.431,.394,.021,upright);
+   mesh(g,new THREE.BoxGeometry(.012,.021,.005),lock,[sign*.771,.56,.208]);
+   panel(0,.253,sign*.15,1.81,.037,.036,horizontal);
+   panel(sign*.93,.25,0,.042,.04,.32,horizontal);
+   for(const z of [-.15,.15]){
+    const leg=soft(g,sign*.93,0,z,.054,.29,.054,legs,'timber',.004);
+    const p=leg.geometry.attributes.position;
+    for(let i=0;i<p.count;i++){
+     const taper=.75+p.getY(i)/.58;
+     p.setXYZ(i,p.getX(i)*taper,p.getY(i),p.getZ(i)*taper);
+    }
+    leg.geometry.computeVertexNormals();
+   }
+  }
+  // Trapezoidal pulls sit in the recessed drawer bay, behind the door fronts.
+  const profile=new THREE.Shape();
+  profile.moveTo(-.036,0);
+  for(const [x,y] of [[-.028,.026],[.028,.026],[.036,0],[.027,0],[.021,.017],[-.021,.017],[-.027,0]])profile.lineTo(x,y);
+  profile.closePath();
+  const grip=new THREE.ExtrudeGeometry(profile,{depth:.014,bevelSize:.001,bevelThickness:.001,bevelSegments:2});
+  for(let i=0;i<3;i++){
+   const y=.321+i*.133;
+   panel(0,y,.169,.571,.127,.022,horizontal);
+   for(const x of [-.16,.16])mesh(g,grip,pulls,[x,y+.009,.18],'frame');
+  }
+  return g;
+ }
+
  // IKEA 296.294.44. The native placement leaves 162 mm clear below the cabinet.
  function angsjon(clearance=.162){
   const root=new THREE.Group(),g=new THREE.Group();
@@ -670,6 +767,7 @@ export function furnitureBuilder(materials){
   return root;
  }
 
+ // IKEA STORKLINTA chest of six drawers in oak effect: 140 x 50 x 75 cm, two columns of three.
  function storklinta(){
   const g=new THREE.Group(),oak=boxProject(materials.wood.clone(),{space:'local',grain:'x'}),shadow=new THREE.MeshStandardMaterial({color:'#4a3c2c',roughness:.9});
   oak.color.set('#d9bf93');
@@ -887,6 +985,37 @@ export function furnitureBuilder(materials){
   path.add(new THREE.LineCurve3(from,v[v.length-1]));
   return new THREE.TubeGeometry(path,320,tube,14,false);
  }
+ // The Masie Viola 225832-790439. One continuous 25 mm cantilever frame.
+ function viola(){
+  const g=new THREE.Group();
+  const cloth=materials.linen?cloneProjected(materials.linen):new THREE.MeshStandardMaterial({roughness:.92});
+  cloth.name='Nori';cloth.color.set('#887843');
+  const steel=new THREE.MeshStandardMaterial({name:'Polished steel',color:'#d8dadc',roughness:.18,metalness:.94});
+  const foot=new THREE.MeshStandardMaterial({name:'Rubber',color:'#272421',roughness:.85});
+  const rail=sign=>[[.201,.685,-.207],[.201,.378,-.164],[.2175,.378,.2275],[.2175,.018,.2275],[.2175,.018,-.2275]].map(([x,y,z])=>[x*sign,y,z]);
+  mesh(g,bentTube([...rail(-1),...rail(1).reverse()],[.063,.055,.048,.045,.045,.048,.055,.063],.0125),steel,[0,0,0],'frame');
+  for(const x of [-.216,.216])for(const z of [-.174,.178])
+   soft(g,x,0,z,.028,.012,.043,foot,null,.004);
+  // Round the corners in plan independently from the thin rolled edges.
+  function pad(w,h,d,r,seat){
+   const geo=softBoxGeometry(w,h,d,.012),pos=geo.attributes.position;
+   const a=w/2-r,b=(seat?d:h)/2-r;
+   for(let i=0;i<pos.count;i++){
+    const x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i),v=seat?z:y;
+    const dx=Math.max(0,Math.abs(x)-a),dv=Math.max(0,Math.abs(v)-b);
+    const k=1-1/Math.max(1,Math.hypot(dx,dv)/r);
+    const u=x-Math.sign(x)*dx*k,t=v-Math.sign(v)*dv*k;
+    if(seat)pos.setXYZ(i,u,y-.012*(x/.225)**2,t);
+    else pos.setXYZ(i,u,t,z+.026*(x/.22)**2);
+   }
+   geo.computeVertexNormals();
+   return geo;
+  }
+  mesh(g,pad(.45,.05,.435,.048,true),cloth,[0,.395,.009],'upholstery');
+  const back=mesh(g,pad(.44,.237,.044,.032,false),cloth,[0,.63125,-.2],'upholstery');
+  back.rotation.x=-.14;
+  return g;
+ }
  function classica(){
   const g=new THREE.Group(),cloth=velvet(),glide=new THREE.MeshStandardMaterial({color:'#1b1b1b',roughness:.7}),t=.0125,y0=.008+t;
   const side=(sx,list)=>list.map(([x,y,z])=>[sx*x,y,z]);
@@ -945,7 +1074,7 @@ export function furnitureBuilder(materials){
  }
  // The print as a piece: its centre 1.45 m above the floor, its back at the origin.
  function kusamaPrint(height=1.45){const g=new THREE.Group(),print=kusama();print.position.y=height;g.add(print);return g;}
- return {angsjon,stacker,teddies,babyGym,toyTrain,stripedBed,classica,kusama,kusamaPrint,auron,wallDesk,proDisplay,macbook,drawerUnit,lantern,wallLamp,curtain,cot,birds,storklinta,carmo,togo,beads,lacquerWardrobe,woodWardrobe,sofa,loungeSofa,foldingArmchair,tableLamp,sideTableWithLamp,chair,armDiningChair,bed,table,extendingTable,glassCoffeeTable,wardrobe,stool,rug,plant,floorLamp,pendant,vase,books,bowl};
+ return {magda,vintageSideboard,viola,angsjon,stacker,teddies,babyGym,toyTrain,stripedBed,classica,kusama,kusamaPrint,auron,wallDesk,proDisplay,macbook,drawerUnit,lantern,wallLamp,curtain,cot,birds,storklinta,carmo,togo,beads,lacquerWardrobe,woodWardrobe,sofa,loungeSofa,foldingArmchair,tableLamp,sideTableWithLamp,chair,armDiningChair,bed,table,extendingTable,glassCoffeeTable,wardrobe,stool,rug,plant,floorLamp,pendant,vase,books,bowl};
 }
 // Each editable part gets private material instances; adjacent chairs never share tint.
 export function isolateFurnitureMaterials(object){const clones=new Map(),parts={};object.traverse(mesh=>{const part=mesh.userData.furniturePart;if(!mesh.isMesh||!part)return;const key=part+':'+mesh.material.uuid;if(!clones.has(key)){const m=cloneProjected(mesh.material);
@@ -1001,7 +1130,7 @@ export function livingArrangement(preset,current){
  const quarter=Math.PI/2,items=new Map(current.map(item=>[item.id,item]));
  function place(id,x,z,angle=0,group=null){
   const copy=id.split('~');
-  items.set(id,{id,x,z,angle,group,...(copy.length>1?{of:copy[0]}:{})});
+  items.set(id,{id,x,z,angle,group,...(items.get(id)?.purchase?{purchase:items.get(id).purchase}:{}),...(copy.length>1?{of:copy[0]}:{})});
  }
  place('dining-table',x,z,quarter,'dining');
  for(const [id,p] of Object.entries(diningChairPlaces(x,z,quarter,extended))){

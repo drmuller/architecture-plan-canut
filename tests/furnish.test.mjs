@@ -16,7 +16,7 @@ test('Placement respects rotated furniture and the apartment outline',()=>{
  assert.ok(fitsFloor(box,.6,1.5,Math.PI/2,room));
 });
 test('Library products have stable ids and new models match their footprint labels',()=>{
- assert.equal(new Set(library.map(([id])=>id)).size,43);
+ assert.equal(new Set(library.map(([id])=>id)).size,46);
  const factories=new Map();
  registerLibrary(factories,furnitureBuilder({wood:new THREE.MeshStandardMaterial()}));
  for(const [id,factory] of factories){
@@ -88,4 +88,36 @@ test('Every catalogue id has one distinct thumbnail, independent of list order',
  const cards=[...css.matchAll(/#products \[data-product="([^"]+)"\] i\{background-position:([^}]+)\}/g)];
  assert.deepEqual(cards.map(match=>match[1]).sort(),library.map(([id])=>id).sort());
  assert.equal(new Set(cards.map(match=>match[2])).size,library.length);
+});
+
+test('Viola has a 42 cm seat, independent fabric and frame, and floor glides',()=>{
+ const chair=furnitureBuilder({}).viola();
+ const bounds=object=>new THREE.Box3().setFromObject(object,true);
+ const box=bounds(chair);
+ assert.ok(Math.abs(box.min.y)<.0001);
+ assert.ok(box.getSize(new THREE.Vector3()).distanceTo(new THREE.Vector3(.46,.75,.48))<.001);
+ const fabric=chair.children.filter(o=>o.userData.furniturePart==='upholstery');
+ assert.equal(fabric.length,2);
+ assert.ok(Math.abs(bounds(fabric[0]).max.y-.42)<.001);
+ assert.notEqual(chair.children.find(o=>o.userData.furniturePart==='frame').material,fabric[0].material);
+});
+
+test('Vintage sideboard rests on the floor and has six independent pull meshes',()=>{
+ const unit=furnitureBuilder({wood:new THREE.MeshStandardMaterial()}).vintageSideboard();
+ const bounds=new THREE.Box3().setFromObject(unit,true);
+ assert.ok(Math.abs(bounds.min.y)<.00001);
+ assert.ok(bounds.getSize(new THREE.Vector3()).distanceTo(new THREE.Vector3(2.4,.75,.45))<.00001);
+ assert.equal(unit.children.filter(o=>o.userData.furniturePart==='frame').length,6);
+});
+
+test('Tikamoon Magda 2212 fits its envelope with all four feet on the floor',()=>{
+ const unit=furnitureBuilder({wood:new THREE.MeshStandardMaterial()}).magda();
+ const box=o=>new THREE.Box3().setFromObject(o,true);
+ assert.ok(box(unit).getSize(new THREE.Vector3()).distanceTo(new THREE.Vector3(2,.81,.42))<.00001);
+ const legs=unit.children.filter(o=>o.userData.furniturePart==='frame');
+ assert.equal(legs.length,4);
+ for(const leg of legs){
+  assert.ok(Math.abs(box(leg).min.y)<.00001);
+  assert.ok(Math.abs(box(leg).max.y-.33)<.00001);
+ }
 });

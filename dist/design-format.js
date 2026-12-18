@@ -1,4 +1,4 @@
-import {validatePax} from './pax.js?v=23c52bd785ed';
+import {validatePax} from './pax.js?v=d1d182e6a72c';
 // Versioned, portable design format. Imported files are validated before changing the model.
 export const DESIGN_FORMAT='ivry-design';
 export const MAX_DESIGN_BYTES=8*1024*1024;
@@ -20,6 +20,11 @@ const ids=new Set(spec.furnitureIds);if(!Array.isArray(input.furniture))bad('The
 const bases=new Set(spec.copyBases||[]),retired=new Set(spec.retiredFurnitureIds||[]),copies=new Set(),furniture=[];
 for(const item of input.furniture){if(!record(item)||typeof item.id!=='string')bad('Unknown or duplicate furniture item');if(retired.has(item.id))continue;
 const place={id:item.id,x:number(item.x,-2,16,'furniture X'),z:number(item.z,-2,11,'furniture Y'),angle:number(item.angle,-100*Math.PI,100*Math.PI,'rotation')};
+if(item.purchase!==undefined){
+ const p=item.purchase;
+ if(!record(p)||typeof p.owned!=='boolean'||(p.cents!==null&&(!Number.isSafeInteger(p.cents)||p.cents<0||p.cents>999999999)))bad('Invalid furniture ownership or price');
+ place.purchase={owned:p.owned,cents:p.cents};
+}
 // Pieces sharing a group name move together; null means the piece was taken out of its group.
 // People keep their pose: standing, or seated at a seat height.
 if(item.pose!==undefined){if(item.pose!=='sit'&&item.pose!=='stand')bad('Invalid furniture pose');place.pose=item.pose;}if(item.seat!==undefined)place.seat=number(item.seat,.2,1.2,'seat height');

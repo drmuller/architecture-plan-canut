@@ -1,7 +1,10 @@
-import {insidePolygon} from './play-physics.js?v=23c52bd785ed';
+import {insidePolygon} from './play-physics.js?v=d1d182e6a72c';
 
 // Stable factory keys are also used by saved layouts and the design importer.
 export const library=[
+ ['tikamoon-magda',"Tikamoon Magda 50's",'Storage','200×42','H 81 · Solid mahogany · Approx. details'],
+ ['vintage-sideboard','Vintage sideboard','Storage','240×45','H 75 · Estimated · Honey wood'],
+ ['chair-viola','The Masie Viola','Seats','46×48','Set of 4 · Nori green · Seat 42 cm'],
  ['sofa-auron','AURON sofa bed','Seats','194×98','H 76 · Kaki bouclé · bed 140×190'],
  ['chair-classica','Classica chair','Seats','47×53','H 84 · seat 46 · leopard velvet'],
  ['print-kusama','Kusama pumpkin print','Decor','2×33','A3 · oak frame · hangs on a wall'],
@@ -36,6 +39,9 @@ export const library=[
 ];
 export function registerLibrary(factories,builder){
  const extra={
+  'tikamoon-magda':builder.magda,
+  'vintage-sideboard':builder.vintageSideboard,
+  'chair-viola':builder.viola,
   'ikea-angsjon':()=>builder.angsjon(),
   'baby-stacker':builder.stacker,'baby-gym':builder.babyGym,'baby-teddies':builder.teddies,'baby-train':builder.toyTrain,
   'cot-mokee':builder.cot,'rug-birds':builder.birds,'chest-storklinta':builder.storklinta,

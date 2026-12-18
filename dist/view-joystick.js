@@ -91,3 +91,21 @@ export function cameraMotion(keys,heading,height,dt,plan=false){
  return {x:(right*c-forward*s)*distance,z:(-right*s-forward*c)*distance,
   yaw:plan?0:(down('e')-down('q'))*dt*Math.PI/2};
 }
+
+// Fit all eight corners, including the near edge which perspective enlarges.
+// Angle is measured from the south side of the plan toward the east.
+export function roomPose([x,z,width,depth,angle,elevation],aspect,fov=40){
+ const radians=THREE.MathUtils.degToRad;
+ const eye=new THREE.Vector3().setFromSphericalCoords(1,radians(90-elevation),radians(angle));
+ const right=new THREE.Vector3().crossVectors(new THREE.Vector3(0,1,0),eye).normalize();
+ const up=new THREE.Vector3().crossVectors(eye,right);
+ const tan=Math.tan(radians(fov/2));
+ let distance=0;
+ for(const dx of [-width/2,width/2])for(const dz of [-depth/2,depth/2])for(const dy of [-.78,.78]){
+  const corner=new THREE.Vector3(dx,dy,dz);
+  const extent=Math.max(Math.abs(corner.dot(right))/aspect,Math.abs(corner.dot(up)));
+  distance=Math.max(distance,corner.dot(eye)+1.12*extent/tan);
+ }
+ const target=new THREE.Vector3(x,.78,z);
+ return {p:eye.multiplyScalar(distance).add(target).toArray(),t:target.toArray()};
+}
