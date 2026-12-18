@@ -27,5 +27,5 @@ assert.ok(step<9,'no jump between frames: '+step.toFixed(2));
 // On a narrow screen the whole path is pulled back with the overview.
 const narrow={position:overview.position.map((v,i)=>overview.target[i]+(v-overview.target[i])*2.5),target:overview.target};
 assert.ok(distance(introCamera(4,narrow,2.5))>distance(introCamera(4,overview))*2);assert.ok(near(distance(introCamera(INTRO_SECONDS,narrow,2.5)),distance(narrow),1e-9));
-assert.match(introCaption(0),/Croix-Rousse/);assert.match(introCaption(4),/First floor/);assert.match(introCaption(INTRO_SECONDS),/apartment/i);
+assert.match(introCaption(0),/Croix-Rousse/);assert.match(introCaption(4),/Premier étage/);assert.match(introCaption(INTRO_SECONDS),/appartement/i);
 console.log('PASS: intro stages in order, apartment highlighted on the whole building, smooth camera from the neighbourhood to the overview');

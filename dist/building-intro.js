@@ -1,6 +1,6 @@
 import * as THREE from './vendor/three.module.js';
-import {boxProject,cloneProjected} from './surface-materials.js?v=d1d182e6a72c';
-import {casementBars} from './window-pattern.js?v=d1d182e6a72c';
+import {boxProject,cloneProjected} from './surface-materials.js?v=4d5e7ad1b1d1';
+import {casementBars} from './window-pattern.js?v=4d5e7ad1b1d1';
 
 // The apartment in its building: a corner block on the slopes of the Croix-Rousse,
 // first floor (one storey above the street), long façade to the south and one window round the corner to the east.
@@ -19,7 +19,7 @@ sink:span(t,5,8.2),// the neighbourhood folds away
 clear:span(t,6.9,8.6),// everything but the apartment leaves
 settle:span(t,8.6,INTRO_SECONDS),// the camera eases into the usual overview
 done:seconds>=INTRO_SECONDS};}
-export function introCaption(seconds){return seconds<3?'A corner building on the slopes of the Croix-Rousse':seconds<5.2?'First floor · five tall windows on the street, one round the corner':seconds<8.6?'Lifting the building away…':'The apartment';}
+export function introCaption(seconds){return seconds<3?'Un immeuble d’angle sur les pentes de la Croix-Rousse':seconds<5.2?'Premier étage · cinq grandes fenêtres sur rue et une sur le côté':seconds<8.6?'Ouverture de l’immeuble…':'L’appartement';}
 // Camera path as orbit coordinates around a moving target, splined through key poses.
 export function introCamera(seconds,overview,fit=1){
 const offset=overview.position.map((v,i)=>v-overview.target[i]),radius=Math.hypot(...offset),theta=Math.atan2(offset[0],offset[2]),phi=Math.acos(offset[1]/radius);
@@ -72,7 +72,7 @@ const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new T
 }
 
 export function createBuildingIntro({south,east}){
-const group=new THREE.Group(),hero=new THREE.Group(),town=new THREE.Group(),land=new THREE.Group();group.name='Building and neighbourhood';group.add(land,town,hero);
+const group=new THREE.Group(),hero=new THREE.Group(),town=new THREE.Group(),land=new THREE.Group();group.name='Immeuble et quartier';group.add(land,town,hero);
 const random=makeRandom(20261126),cast=mesh=>{mesh.castShadow=mesh.receiveShadow=true;return mesh;},heroMaterials=[],glowing=[];
 const standard=options=>new THREE.MeshStandardMaterial({roughness:.92,...options});
 const heroMaterial=options=>{const m=standard(options);heroMaterials.push(m);return m;};

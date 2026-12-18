@@ -1,8 +1,10 @@
+import {priceReference} from './prices.js?v=4d5e7ad1b1d1';
+
 // Store money as integer cents. A blank price is unknown, distinct from free.
 export function priceCents(text){
  const value=text.trim().replace(',','.');
  if(!value)return null;
- if(!/^\d{1,7}(\.\d{1,2})?$/.test(value))throw new Error('Enter a price from 0 to 9,999,999.99 with at most two decimals.');
+ if(!/^\d{1,7}(\.\d{1,2})?$/.test(value))throw new Error('Saisissez un prix entre 0 et 9 999 999,99 avec deux décimales maximum.');
  const [euros,cents='']=value.split('.');
  return Number(euros)*100+Number(cents.padEnd(2,'0'));
 }
@@ -36,7 +38,7 @@ export function setupInventory(getItems,commit){
   get('inventory-value').textContent=euros(totals.total);
   get('inventory-cost').textContent=euros(totals.remaining);
   get('inventory-note').textContent=totals.missing?
-   totals.missing+' unpriced · '+totals.missingToBuy+' still to buy. Totals include entered prices only.':'All items priced.';
+   totals.missing+' sans prix · '+totals.missingToBuy+' à acheter sans prix. Seuls les prix renseignés sont comptés.':'Tous les prix sont renseignés.';
   const query=search.value.trim().toLowerCase();
   let visible=0;
   for(const row of rows){
@@ -49,14 +51,25 @@ export function setupInventory(getItems,commit){
  function makeRow(item){
   const element=get('inventory-row').content.firstElementChild.cloneNode(true);
   const label=item.label,owned=element.querySelector('input[type=checkbox]'),price=element.querySelector('input[type=text]');
-  const row={element,label,id:item.id,owned:item.purchase?.owned??false,cents:item.purchase?.cents??null};
+  const reference=priceReference(item);
+  const row={element,label,id:item.id,owned:item.purchase?.owned??false,cents:item.purchase?item.purchase.cents:reference?.cents??null};
   element.dataset.item=item.id;
-  element.querySelector('span').textContent=label;
-  owned.setAttribute('aria-label','Already own '+label);
+  const title=element.querySelector('span');
+  title.textContent=label;
+  if(reference){
+   const source=document.createElement('a');
+   source.href=reference.url;
+   source.target='_blank';
+   source.rel='noopener noreferrer';
+   source.textContent=(reference.estimated?'Estimation · ':'')+reference.description;
+   source.title='Prix de référence · '+euros(reference.cents);
+   title.append(source);
+  }
+  owned.setAttribute('aria-label','Déjà en ma possession · '+label);
   owned.checked=row.owned;
   owned.onchange=()=>{row.owned=owned.checked;refresh();};
-  price.setAttribute('aria-label','Price in euros for '+label);
-  price.value=row.cents===null?'':(row.cents/100).toFixed(2);
+  price.setAttribute('aria-label','Prix en euros · '+label);
+  price.value=row.cents===null?'':(row.cents/100).toFixed(2).replace('.',',');
   price.oninput=()=>{
    try{row.cents=priceCents(price.value);price.setCustomValidity('');}
    catch(error){row.cents=null;price.setCustomValidity(error.message);}
@@ -66,7 +79,7 @@ export function setupInventory(getItems,commit){
  }
  get('inventory-open').onclick=()=>{
   search.value='';get('inventory-needed').checked=false;
-  rows=getItems().sort((a,b)=>a.label.localeCompare(b.label,undefined,{numeric:true})).map(makeRow);
+  rows=getItems().sort((a,b)=>a.label.localeCompare(b.label,'fr-FR',{numeric:true})).map(makeRow);
   list.replaceChildren(...rows.map(row=>row.element));
   refresh();dialog.showModal();list.scrollTop=0;
  };
@@ -74,7 +87,7 @@ export function setupInventory(getItems,commit){
  get('inventory-needed').onchange=refresh;
  get('inventory-cancel').onclick=()=>dialog.close();
  get('inventory-save').onclick=()=>{
-  commit(new Map(rows.map(({id,owned,cents})=>[id,owned||cents!==null?{owned,cents}:undefined])));
+  commit(new Map(rows.map(({id,owned,cents})=>[id,{owned,cents}])));
   dialog.close();
  };
  dialog.onclose=()=>{rows=[];list.replaceChildren();};

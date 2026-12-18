@@ -1,15 +1,15 @@
-import {officeAccessories} from './shelf-details.js?v=d1d182e6a72c';
+import {officeAccessories} from './shelf-details.js?v=4d5e7ad1b1d1';
 import * as THREE from './vendor/three.module.js';
 
 // IKEA France, 236 cm high PAX frames and 229 cm hinged fronts.
 // Swatches approximate the catalogue finishes under neutral lighting.
 export const paxFinishes={
- white:['White','#f4f3ef'],oak:['White-stained oak','#d5bf9e'],taupe:['Grey-beige','#a49c90'],
- graphite:['Dark grey','#474947'],grey:['Grey','#919694'],sage:['Grey-green','#819080'],
- cream:['Off-white','#ece6d9'],sand:['Light beige','#dfd1bd'],blue:['Blue','#495a72'],
- red:['Red-brown','#844c3f'],silver:['Mirror','#bed0d6'],walnut:['Walnut veneer','#72503a'],
- natural:['Oak veneer','#b68d5e'],brown:['Brown oak','#74543b'],dark:['Dark oak','#4b392e'],
- mist:['Light grey','#c4c5c5']
+ white:['Blanc','#f4f3ef'],oak:['Chêne blanchi','#d5bf9e'],taupe:['Gris beige','#a49c90'],
+ graphite:['Gris foncé','#474947'],grey:['Gris','#919694'],sage:['Vert gris','#819080'],
+ cream:['Blanc cassé','#ece6d9'],sand:['Beige clair','#dfd1bd'],blue:['Bleu','#495a72'],
+ red:['Brun rouge','#844c3f'],silver:['Miroir','#bed0d6'],walnut:['Placage noyer','#72503a'],
+ natural:['Placage chêne','#b68d5e'],brown:['Chêne brun','#74543b'],dark:['Chêne foncé','#4b392e'],
+ mist:['Gris clair','#c4c5c5']
 };
 export const paxFrames=['white','oak','taupe','graphite'];
 // Number of recessed fields, followed by surface treatment.
@@ -22,8 +22,8 @@ export const paxDoors={
  GULLABERG:[['white','grey'],3],
  REINSVOLL:[['taupe','sage'],0,'grip'],
  STORKLINTA:[['natural','dark'],0],
- 'TONSTAD glass':[['natural','brown'],1,'glass'],
- 'TYSSEDAL glass':[['white'],2,'glass'],
+ 'Verre TONSTAD':[['natural','brown'],1,'glass'],
+ 'Verre TYSSEDAL':[['white'],2,'glass'],
  TONSTAD:[['cream','natural','brown'],1],
  TYSSEDAL:[['white','taupe'],2],
  VIKANES:[['white','red'],0,'grip'],

@@ -22,23 +22,23 @@ export function createWalkthrough({camera,canvas,viewport,architecture,furniture
  const markerLayer=document.createElement('div');markerLayer.className='walk-markers';markerLayer.hidden=true;viewport.append(markerLayer);
  const panel=document.createElement('div');panel.className='walk-panel';panel.hidden=true;
  const location=document.createElement('span');location.className='walk-location';location.setAttribute('role','status');
- const label=document.createElement('label');label.textContent='Jump to ';const menu=document.createElement('select');menu.setAttribute('aria-label','Walkthrough destination');label.append(menu);
+ const label=document.createElement('label');label.textContent='Aller à ';const menu=document.createElement('select');menu.setAttribute('aria-label','Destination de la visite');label.append(menu);
  const exitButton=document.createElement('button');exitButton.innerHTML='Exit<span> walkthrough</span>';exitButton.onclick=()=>exit();
- const hint=document.createElement('small');hint.textContent='Click a floor dot to move · Drag or use the ball to look · Arrow keys turn · Esc exits';
+ const hint=document.createElement('small');hint.textContent='Cliquez au sol pour avancer · Glissez pour regarder · Flèches pour tourner · Échap pour sortir';
  panel.append(location,label,exitButton,hint);viewport.append(panel);
  // The panel wraps on narrow screens; bars stacked above it follow its real height.
  if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>viewport.style.setProperty('--walk-h',panel.offsetHeight+'px')).observe(panel);
  const flash=document.createElement('div');flash.className='walk-flash';viewport.append(flash);
- const entries=points.map(point=>{const button=document.createElement('button');button.className='walk-point'+(point.route?' walk-route-point':'');button.dataset.walkId=point.id;button.setAttribute('aria-label',point.route?'Move along '+point.label+' · point '+point.step:'Walk to '+point.label);button.title=point.label;const ring=document.createElement('span');ring.setAttribute('aria-hidden','true');const text=document.createElement('small');text.textContent=point.label;button.append(ring,text);button.onclick=e=>{if(e.detail===0)jump(point.id);};markerLayer.append(button);let option=null;if(!point.route){option=document.createElement('option');option.value=point.id;option.textContent=point.label;menu.append(option);}return {...point,button,option,position:new THREE.Vector3(point.x,.035,point.z)};});
+ const entries=points.map(point=>{const button=document.createElement('button');button.className='walk-point'+(point.route?' walk-route-point':'');button.dataset.walkId=point.id;button.setAttribute('aria-label',point.route?'Suivre '+point.label+' · point '+point.step:'Aller à '+point.label);button.title=point.label;const ring=document.createElement('span');ring.setAttribute('aria-hidden','true');const text=document.createElement('small');text.textContent=point.label;button.append(ring,text);button.onclick=e=>{if(e.detail===0)jump(point.id);};markerLayer.append(button);let option=null;if(!point.route){option=document.createElement('option');option.value=point.id;option.textContent=point.label;menu.append(option);}return {...point,button,option,position:new THREE.Vector3(point.x,.035,point.z)};});
  const visible=object=>{for(let p=object;p;p=p.parent)if(!p.visible)return false;return true;};
  function obstacles(){const result=[];architecture.updateWorldMatrix(true,true);furniture.updateWorldMatrix(true,true);for(const root of [architecture,furniture])root.traverse(mesh=>{if(!mesh.isMesh||!visible(mesh))return;bounds.setFromObject(mesh);if(bounds.max.y>=.16&&bounds.min.y<=eyeHeight+.15)result.push(bounds.clone());});return result;}
  function occupied(point,boxes=obstacles()){return boxes.some(b=>point.x>b.min.x-.10&&point.x<b.max.x+.10&&point.z>b.min.z-.10&&point.z<b.max.z+.10);}
  function orient(){const d=walkDirection(yaw,pitch);camera.lookAt(camera.position.x+d.x,camera.position.y+d.y,camera.position.z+d.z);camera.updateMatrixWorld();}
- function jump(id,{first=false}={}){const point=entries.find(p=>p.id===id);if(!point)return false;if(occupied(point)){notify('This point is occupied by furniture. Choose another spot.');menu.value=current?.destination||current?.id||'';return false;}
-  current=point;camera.position.set(point.x,eyeHeight,point.z);orient();location.textContent='Walkthrough · '+point.label;menu.value=point.destination||point.id;lastMarkers=0;
+ function jump(id,{first=false}={}){const point=entries.find(p=>p.id===id);if(!point)return false;if(occupied(point)){notify('Un meuble occupe cet emplacement. Choisissez un autre point.');menu.value=current?.destination||current?.id||'';return false;}
+  current=point;camera.position.set(point.x,eyeHeight,point.z);orient();location.textContent='Visite · '+point.label;menu.value=point.destination||point.id;lastMarkers=0;
   if(!first&&!matchMedia('(prefers-reduced-motion: reduce)').matches){flash.classList.remove('jumping');void flash.offsetWidth;flash.classList.add('jumping');}return true;
  }
- function start(){if(active)return;const point=entries.find(p=>!occupied(p));if(!point){notify('Move furniture to clear a walkthrough point.');return;}
+ function start(){if(active)return;const point=entries.find(p=>!occupied(p));if(!point){notify('Déplacez un meuble pour libérer un point de visite.');return;}
   active=true;onEnter();yaw=0;pitch=-.22;camera.fov=74;camera.zoom=1;camera.updateProjectionMatrix();markerLayer.hidden=false;panel.hidden=false;viewport.classList.add('walkthrough');canvas.tabIndex=0;canvas.focus({preventScroll:true});jump(point.id,{first:true});
  }
  function exit(restore=true){if(!active)return;active=false;cancelGesture();markerLayer.hidden=true;panel.hidden=true;viewport.classList.remove('walkthrough');flash.classList.remove('jumping');onExit(restore);}

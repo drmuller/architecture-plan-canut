@@ -1,4 +1,4 @@
-import {planLayers} from './plan-layers.js?v=d1d182e6a72c';
+import {planLayers} from './plan-layers.js?v=4d5e7ad1b1d1';
 // DET 20.1. Symbol centres use drawing coordinates, not site measurements.
 // [id, room, category, symbol, x, y, nominal height cm, note]
 export const electricalPoints=[
@@ -107,12 +107,130 @@ export const electricalPoints=[
 
 // The drawing remains visible behind the markers, including the circuit paths.
 // The list is also a keyboard/touch alternative for tightly grouped symbols.
+const planLabels={
+ "left reading light": "liseuse gauche",
+ "right reading light": "liseuse droite",
+ "plug-in lamps": "lampes sur prise",
+ "bedroom light": "éclairage de la chambre",
+ "second bedroom": "chambre 2",
+ "bathroom spot": "spot de la salle de bains",
+ "shower spots": "spots de la douche",
+ "shower mirror": "miroir de la salle d’eau",
+ "bathroom mirror": "miroir de la salle de bains",
+ "office": "bureau",
+ "corridor": "couloir",
+ "lounge": "salon",
+ "kitchen": "cuisine",
+ "dining": "coin repas",
+ "Hall": "Couloir",
+ "Living": "Séjour",
+ "Double switch": "Interrupteur double",
+ "Outlet": "Prise",
+ "Control": "Commande",
+ "Light": "Éclairage",
+ "Fan": "Ventilateur",
+ "Service": "Équipement",
+ "High 16A": "Prise haute 16 A",
+ "Headboard wall, behind lining. Check access.": "Mur de la tête de lit derrière le doublage. Vérifier l’accès.",
+ "16A": "16 A",
+ "Headboard, upper pair. USB-C noted for group.": "Tête de lit, paire haute. USB-C indiqué.",
+ "Headboard, lower pair. USB-C noted for group.": "Tête de lit, paire basse. USB-C indiqué.",
+ "Window return and partition corner": "Retour de fenêtre et angle de cloison",
+ "Bedroom 1 partition": "Cloison chambre 1",
+ "Office partition": "Cloison du bureau",
+ "Window return beside radiator": "Retour de fenêtre près du radiateur",
+ "Beside office door": "Près de la porte du bureau",
+ "Living partition, sofa and desk": "Cloison du séjour, canapé et bureau",
+ "Window wall at desk": "Mur de la fenêtre au bureau",
+ "Inside bookcase. Check shelf clearance.": "Dans la bibliothèque. Vérifier le dégagement.",
+ "Office partition near switches": "Cloison du bureau près des interrupteurs",
+ "Office partition near window": "Cloison du bureau près de la fenêtre",
+ "Dining wall": "Mur du coin repas",
+ "Window return and central pier": "Retour de fenêtre et trumeau central",
+ "Controlled 16A": "Prise commandée 16 A",
+ "C mark, right socket on central pier": "Repère C, prise droite du trumeau central",
+ "Outer window corner": "Angle extérieur de la fenêtre",
+ "Counter, left triple": "Plan de travail, bloc triple à gauche",
+ "Behind kitchen run beside sink. Verify appliance.": "Derrière les meubles près de l’évier. Vérifier l’appareil.",
+ "Hood 16A": "Hotte 16 A",
+ "Confirm": "À confirmer",
+ "Square symbol and HOTTE label. Verify vertical position.": "Symbole carré et mention HOTTE. Vérifier la hauteur.",
+ "32A": "32 A",
+ "Cooking zone": "Zone de cuisson",
+ "20A": "20 A",
+ "Cooking zone. Verify oven location.": "Zone de cuisson. Vérifier l’emplacement du four.",
+ "Counter, right pair": "Plan de travail, paire de droite",
+ "Peninsula at window wall": "Îlot près de la fenêtre",
+ "Tall unit bank. Check appliance cut-outs.": "Colonnes. Vérifier les découpes.",
+ "Below ETEL symbol": "Sous le symbole ETEL",
+ "Opposite office door": "Face à la porte du bureau",
+ "Beside WC and inside closet return": "Près des WC et dans le retour du placard",
+ "Laundry enclosure, WC side": "Buanderie côté WC",
+ "Basin near door. Verify wet-zone clearance.": "Vasque près de la porte. Vérifier les distances de sécurité.",
+ "Basin right. Verify wet-zone clearance.": "À droite de la vasque. Vérifier les distances de sécurité.",
+ "Bedside": "Chevet",
+ "Upper reading light": "Liseuse haute",
+ "Lower reading light": "Liseuse basse",
+ "Two-way": "Va-et-vient",
+ "Window-wall light paired with C05": "Applique côté fenêtre associée à C05",
+ "Two shower spots paired with C07": "Deux spots de douche associés à C07",
+ "Window-wall light paired with C03": "Applique côté fenêtre associée à C03",
+ "Basin light or mirror box. Verify termination.": "Éclairage de vasque ou boîtier du miroir. Vérifier le raccordement.",
+ "Two spots paired with C04": "Deux spots associés à C04",
+ "Door switch": "Interrupteur près de la porte",
+ "Wall light on wardrobe return": "Applique sur le retour de l’armoire",
+ "Wall light on bedroom partition": "Applique sur la cloison de la chambre",
+ "WC ceiling light": "Plafonnier des WC",
+ "IP65 spot and basin wall light. Verify separate switching.": "Spot IP65 et applique de vasque. Vérifier les commandes séparées.",
+ "T · push-button": "T · bouton poussoir",
+ "Corridor group, same lights as C13 and C14": "Couloir, mêmes lampes que C13 et C14",
+ "T · dimmer": "T · variateur",
+ "Corridor group, shared by C12, C13 and C14": "Couloir, commande commune à C12, C13 et C14",
+ "Living switch": "Interrupteur du séjour",
+ "Lounge ceiling point": "Plafonnier du salon",
+ "Controlled socket on window pier": "Prise commandée sur le trumeau",
+ "Dimmer": "Variateur",
+ "Peninsula ceiling point": "Plafonnier de l’îlot",
+ "Dining switch": "Interrupteur du coin repas",
+ "Dining ceiling point": "Plafonnier du coin repas",
+ "Reading lights": "Liseuses",
+ "Drawing point or note. Verify mounting and circuit.": "Repère du plan. Vérifier la fixation et le circuit.",
+ "Window wall": "Mur de la fenêtre",
+ "Wall light": "Applique",
+ "Ceiling": "Plafond",
+ "IP65 spot": "Spot IP65",
+ "Basin wall": "Mur de la vasque",
+ "Spot": "Spot",
+ "LED note": "Repère LED",
+ "Peninsula": "Îlot",
+ "Dining": "Coin repas",
+ "Lounge": "Salon",
+ "Ceiling fan": "Ventilateur de plafond",
+ "60 × 60 cm OSB reinforcement. Control unspecified.": "Renfort OSB de 60 × 60 cm. Commande non précisée.",
+ "BSO feed": "Alimentation BSO",
+ "External blind supply. Confirm control.": "Alimentation du brise-soleil. Confirmer la commande.",
+ "ETEL": "ETEL",
+ "Electrical equipment space, preserve access.": "Espace technique électrique à laisser accessible.",
+ "Boiler feed": "Alimentation chaudière",
+ "Power label only.": "Repère d’alimentation uniquement.",
+ "Bedroom 1": "Chambre 1",
+ "Bedroom 2": "Chambre 2",
+ "Office": "Bureau",
+ "Living room": "Séjour",
+ "Shower room": "Salle d’eau",
+ "WC": "WC",
+ "Bathroom": "Salle de bains",
+ "Kitchen": "Cuisine",
+ "Entry": "Entrée"
+};
+export function planLabel(value){return planLabels[value]??value;}
+
 export function setupElectrical(onLocate,{lighting,operate,reset}){
  const get=id=>document.getElementById(id);
  const dialog=get('electrical'),board=get('circuit-map'),list=get('circuit-list');
  const room=get('circuit-room'),kind=get('circuit-kind'),view=get('circuit-view');
  const svg=get('drawing-layers');
- const networks={cold:['Cold water','#1464cc'],hot:['Hot water','#d22834'],waste:['Waste water','#8834a6'],soil:['Soil pipe','#008463'],heating:['Heating','#bf8300'],air:['Ventilation','#e66b10']};
+ const networks={cold:['Eau froide','#1464cc'],hot:['Eau chaude','#d22834'],waste:['Eaux usées','#8834a6'],soil:['Eaux-vannes','#008463'],heating:['Chauffage','#bf8300'],air:['Ventilation','#e66b10']};
  const routes=new Map();
  function addPath(key,color,width){
   const path=document.createElementNS(svg.namespaceURI,'path');
@@ -183,8 +301,8 @@ export function setupElectrical(onLocate,{lighting,operate,reset}){
  view.onlostpointercapture=view.onpointerup=view.onpointercancel=e=>touches.delete(e.pointerId);
  const groups=['Outlet','Control','Light','Fan','Service'];
  const rooms=[...new Set(electricalPoints.map(row=>row[1]))].sort();
- for(const x of rooms)room.add(new Option(x,x));
- for(const x of groups.slice(2))kind.add(new Option(x+'s',x));
+ for(const x of rooms)room.add(new Option(planLabel(x),x));
+ for(const x of groups.slice(2))kind.add(new Option(planLabel(x)+'s',x));
  const dots=new Map();
  let chosen;
  function showActions(){
@@ -194,8 +312,8 @@ export function setupElectrical(onLocate,{lighting,operate,reset}){
   const id=chosen[0];
   lighting.options(id).forEach(([name,next],index)=>{
    const button=document.createElement('button');
-   const percent=level=>level?Math.round(level*100)+'%':'off';
-   button.textContent=name+' · '+percent(lighting.level(name))+' → '+percent(next);
+   const percent=level=>level?Math.round(level*100)+'%':'éteint';
+   button.textContent=planLabel(name)+' · '+percent(lighting.level(name))+' → '+percent(next);
    button.onclick=()=>{operate(id,index);showActions();controls.children[index].focus();};
    controls.append(button);
   });
@@ -204,9 +322,9 @@ export function setupElectrical(onLocate,{lighting,operate,reset}){
  function select(point,focus){
   chosen=point;showActions();
   get('circuit-3d').disabled=!point||!['Outlet','Control'].includes(point[2]);
-  if(!point){get('circuit-info').textContent='No matching symbols in this room.';return;}
+  if(!point){get('circuit-info').textContent='Aucun symbole correspondant dans cette pièce.';return;}
   const [id,zone,type,label,x,y,height,note]=point;
-  get('circuit-info').textContent=[id,zone,label,height==='Confirm'?'Height to verify':height?height+' cm above floor':'',note].filter(Boolean).join(' · ');
+  get('circuit-info').textContent=[id,planLabel(zone),planLabel(label),height==='Confirm'?'Hauteur à vérifier':height?height+' cm au-dessus du sol':'',planLabel(note)].filter(Boolean).join(' · ');
   for(const [key,dot] of dots)dot.classList.toggle('chosen',key===id);
   list.value=id;
   if(focus){
@@ -218,7 +336,7 @@ export function setupElectrical(onLocate,{lighting,operate,reset}){
  for(const row of electricalPoints){
   const [id,zone,type,label,x,y]=row;
   const dot=document.createElement('button');
-  dot.title=id+' · '+zone+' · '+label;
+  dot.title=id+' · '+planLabel(zone)+' · '+planLabel(label);
   dot.setAttribute('aria-label',dot.title);
   dot.className=type;
   dot.style.left=(x-75)/13.7+'%';
@@ -236,7 +354,7 @@ export function setupElectrical(onLocate,{lighting,operate,reset}){
    const [id,zone,type,label]=row;
    const show=(!room.value||room.value===zone)&&(!kind.value||kind.value===type||(kind.value==='corridor'&&label.startsWith('T · ')));
    dots.get(id).hidden=!show;
-   if(show){matches.push(row);list.add(new Option(id+' · '+zone+' · '+label,id));}
+   if(show){matches.push(row);list.add(new Option(id+' · '+planLabel(zone)+' · '+planLabel(label),id));}
   }
   get('circuit-count').textContent=matches.length+' points';
   select(matches.includes(chosen)?chosen:matches[0],false);

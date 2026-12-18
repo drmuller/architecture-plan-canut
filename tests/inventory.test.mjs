@@ -35,3 +35,23 @@ test('Living presets retain ownership and prices when repositioning furniture',(
   assert.deepEqual(next.furniture.find(row=>row.id==='dining-table').purchase,purchase);
  }
 });
+
+import {priceReference} from '../dist/prices.js';
+import {library} from '../dist/furnish.js';
+
+test('French price references cover catalog copies and original apartment fixtures',()=>{
+ for(const id of [...library.map(([id])=>id),'sdb-vanity','wardrobe-office','sofa-office','desk-chair','dining-table','light-rania-1','light-patraix-1','stool-2','chair-east-2']){
+  const ref=priceReference({id});
+  assert.ok(Number.isSafeInteger(ref?.cents)&&ref.cents>0,id);
+  assert.match(ref.url,/^https:\/\//);
+  assert.deepEqual(priceReference({id:id+'~1',of:id}),ref);
+ }
+ assert.equal(priceReference({id:'unknown'}),null);
+});
+
+test('Unit allocations preserve retailer pack prices down to the cent',()=>{
+ const total=ids=>ids.reduce((sum,id)=>sum+priceReference({id}).cents,0);
+ assert.equal(total([1,2,3,4].map(n=>'chair-viola~'+n)),36995);
+ assert.equal(total(['light-patraix-0','light-patraix-1']),16995);
+ assert.equal(total(['light-rania-0','light-rania-1']),29200);
+});

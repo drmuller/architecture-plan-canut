@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import {boxProject,cloneProjected} from './surface-materials.js?v=d1d182e6a72c';
+import {boxProject,cloneProjected} from './surface-materials.js?v=4d5e7ad1b1d1';
 
 // Dimensions are metres. Bevels stay within the specified furniture envelope.
 export function softBoxGeometry(w,h,d,r=.03){
@@ -1120,9 +1120,9 @@ export function tidyDiningLayout(items,extended=false){
 
 // Metres in the apartment's X/Z frame. The table runs along local Z.
 export const livingPresets=[
- {name:'Everyday',note:'Recommended · 4 seats by the kitchen, sofas facing each other.',table:[12.12,4.64]},
- {name:'Dinner for six',note:'Extended table · 6 seats, with a shorter route for serving.',table:[11.65,4.64],extended:true},
- {name:'Window dining',note:'4 seats by the windows, with an L-shaped lounge.',table:[10.18,6.91],window:true}
+ {name:'Au quotidien',note:'Recommandé · 4 places près de la cuisine, canapés face à face.',table:[12.12,4.64]},
+ {name:'Dîner à six',note:'Table dépliée · 6 places et un trajet plus court pour servir.',table:[11.65,4.64],extended:true},
+ {name:'Repas près des fenêtres',note:'4 places près des fenêtres et salon en L.',table:[10.18,6.91],window:true}
 ];
 
 export function livingArrangement(preset,current){

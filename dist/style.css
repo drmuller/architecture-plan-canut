@@ -660,3 +660,5 @@ body.presenting #viewport>*:not(#canvas-wrap):not(#presentation),body.presenting
  .inventory-line{grid-template-columns:minmax(0,1fr) 48px 83px;gap:7px;font-size:12px}
  .inventory-line input[type=text],#inventory-search{font-size:16px;padding:6px}
 }
+.inventory-line a{display:block;color:var(--green);font-size:12px;margin-top:3px;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+.inventory-line>span{min-width:0}

@@ -22,7 +22,7 @@ return {E:[c,0,s],W:[-c,0,-s],S:[-s,0,c],N:[s,0,-c],top:[0,1,0]};}
 
 export function createViewJoystick({mount,onStick,onSnap,onStart=()=>{},onEnd=()=>{}}){
 const SIZE=116,CENTRE=SIZE/2,BALL=40,TRAVEL=11,REACH=46;
-const root=document.createElement('div');root.className='joystick';root.tabIndex=0;root.setAttribute('role','application');root.setAttribute('aria-label','Camera joystick. Drag to orbit, or use the arrow keys. Tap a compass point to look from that side.');root.title='Drag to orbit · Tap N, E, S, W or ▲ to snap the view';
+const root=document.createElement('div');root.className='joystick';root.tabIndex=0;root.setAttribute('role','application');root.setAttribute('aria-label','Glissez pour tourner ou utilisez les flèches. Touchez un point cardinal pour orienter la vue.');root.title='Glissez pour tourner · Touchez N, E, S, O ou ▲ pour orienter la vue';
 const canvas=document.createElement('canvas');canvas.setAttribute('aria-hidden','true');root.append(canvas);mount.append(root);
 const ctx=canvas.getContext('2d');let ratio=0;
 const stick={x:0,y:0,px:0,py:0,active:false,pointer:null,startX:0,startY:0,travelled:0};
@@ -53,7 +53,7 @@ const directions=compassDirections(rotation);
 markers=Object.entries(directions).map(([name,direction])=>{const p=project(direction);return {name,x:bx+p.x*BALL*.8,y:by+p.y*BALL*.8,depth:p.depth};}).sort((a,b)=>a.depth-b.depth);
 ctx.textAlign='center';ctx.textBaseline='middle';
 for(const marker of markers){const front=marker.depth>-.08,r=front?9.5:6;ctx.globalAlpha=front?1:.38;ctx.beginPath();ctx.arc(marker.x,marker.y,r,0,7);ctx.fillStyle=marker.name==='N'?north:marker.name==='top'?accent:'#ffffff';ctx.fill();ctx.strokeStyle='rgba(47,58,51,.3)';ctx.lineWidth=1;ctx.stroke();
-if(front){ctx.fillStyle=marker.name==='N'||marker.name==='top'?'#ffffff':ink;ctx.font='700 10px system-ui,sans-serif';ctx.fillText(marker.name==='top'?'▲':marker.name,marker.x,marker.y+.5);}}
+if(front){ctx.fillStyle=marker.name==='N'||marker.name==='top'?'#ffffff':ink;ctx.font='700 10px system-ui,sans-serif';ctx.fillText(marker.name==='top'?'▲':marker.name==='W'?'O':marker.name,marker.x,marker.y+.5);}}
 ctx.globalAlpha=1;
 }
 function release(){if(!stick.active)return;stick.active=false;stick.x=stick.y=0;if(stick.pointer!==null&&root.hasPointerCapture(stick.pointer))root.releasePointerCapture(stick.pointer);stick.pointer=null;root.classList.remove('active');onEnd();}
