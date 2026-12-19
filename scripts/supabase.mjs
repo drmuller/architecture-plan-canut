@@ -11,11 +11,12 @@ export function publicConfig(url,publishableKey){
 
 export async function check(config,request=fetch){
  const {url,publishableKey}=publicConfig(config.url,config.publishableKey);
- const response=await request(url+'/rest/v1/ivry_design?id=eq.ivry&select=revision,updated_at',{
+ const response=await request(url+'/rest/v1/ivry_publications?is_default=eq.true&select=revision,published_at',{
   headers:{apikey:publishableKey},signal:AbortSignal.timeout(10000),redirect:'error'
  });
  if(!response.ok)throw Error('Supabase HTTP '+response.status+' — vérifiez la clé, la Data API et le schéma.');
  const rows=await response.json();
+ if(Array.isArray(rows)&&!rows.length)return 0;
  if(rows.length!==1||!Number.isInteger(rows[0]?.revision))throw Error('Projet ivry absent ou inaccessible. Vérifiez le schéma et les droits de lecture.');
  return rows[0].revision;
 }

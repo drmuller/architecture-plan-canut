@@ -713,3 +713,21 @@ body.presenting #viewport>*:not(#canvas-wrap):not(#presentation),body.presenting
  .plan-view main:has(#inspector.open) .float-bar.docked{right:calc(var(--drawer) + 52px)}
  .plan-view .float-bar.docked{top:calc(var(--bar) + 66px)}
 }
+
+/* Visitor mode is the initial state, including offline and failed sign-ins. */
+body:not(.admin-mode) :is(#private-projects,#inspector,#panel-toggle,#selection-bar,#surface-bar,#handles,#build-tools){display:none!important}
+#cloud{display:grid;gap:12px;margin:12px 0}
+#cloud-status{color:var(--green);font-size:14px;line-height:1.55;margin:0}
+#cloud-list{display:grid;gap:8px}
+#cloud article{background:#f4f6ef;border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#cloud article.current{border-color:var(--green)}
+#cloud strong,#cloud small,#cloud article details{width:100%;overflow-wrap:anywhere}
+#cloud small{color:#536356;margin-bottom:4px}
+#cloud button,#cloud input{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:9px;padding:9px 11px;background:white;color:var(--green);margin:2px 0;max-width:100%}
+#cloud button:hover{background:#e4ecdf}
+#cloud button.primary,#cloud-new,#cloud-form button{background:var(--green);color:white}
+#cloud summary{cursor:pointer;font-size:13px;padding:9px 0}
+#cloud-form{display:flex;flex-wrap:wrap;gap:6px}
+#cloud-form input{flex:1;min-width:140px}
+#cloud-admin{border-bottom:1px solid var(--line);padding-bottom:12px}
+#cloud [hidden]{display:none!important}

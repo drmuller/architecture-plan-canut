@@ -2,7 +2,7 @@
 
 Interactive 3D reconstruction of a Lyon canut apartment, reviewed against ASEPT DET ind. 1 of 4 December 2026.
 
-Open `index.html` directly, or visit the GitHub Pages URL after enabling **Settings → Pages → Deploy from a branch → main → / (root)**. The root page embeds its scripts, styles, and cropped plan, so Pages needs no build step.
+Open `index.html` for the public view. Use HTTPS for admin sign-in. See [the release guide](RELEASE.md) for Supabase, migration and GitHub Pages setup. Editing instructions below require the administrator account.
 
 The editable source is in `dist/`. To run it locally:
 
@@ -161,20 +161,9 @@ Three.js, OrbitControls and the add-ons in `dist/vendor/addons` (r170: EffectCom
 
 **Save locally** keeps one separate snapshot in this browser. **Load local save** restores that snapshot. Autosave updates only the draft. **Reload default design** restores the original apartment and retains your daylight preferences. After loading, importing or restoring defaults, **Undo replacement** brings back the previous draft until you reload or replace it again. Use **Export JSON** to keep multiple versions or move a design between devices.
 
-GitHub Pages serves the application. Supabase stores one shared apartment design. Everyone who can access the page can read and save it; there is no sign-in or editor restriction. Shared saves are explicit. Visitors check for new revisions every 10 seconds while the page is visible. A newer shared revision never silently overwrites an unsaved local draft: load the latest version or explicitly replace it. Export a draft before replacing it if you want a separate copy.
+### Published layouts and private editing
 
-### Supabase setup
-
-The checked-in configuration already targets a hosted project. Run `npm run supabase:check` with Node 20+ to read just its revision and timestamp. This check never downloads the design or writes data. Named furniture layouts remain local.
-
-For a new shared project, use a dedicated Supabase project with the Data API enabled. **Anyone with the public key can read and overwrite the shared design.** Use this schema only for public collaboration.
-
-1. Run [schema.sql](supabase/schema.sql) in the Supabase SQL Editor. Run [verify.sql](supabase/verify.sql) as a single script to test permissions, saving and stale revision rejection in a rolled-back transaction.
-2. Copy the project URL and publishable key from Connect. Set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` in your shell and run `npm run supabase:configure`. This replaces `dist/shared-config.js` for the standard hosted Supabase domain. Never supply a service-role key or database password.
-3. Run `npm run supabase:check`, `npm test` and `npm run build`. Publish the rebuilt root `index.html` to GitHub Pages.
-4. Save via **Projet partagé → Enregistrer le projet partagé** and check the revision in another browser.
-
-The SQL keeps previous shared revisions in `app_private.ivry_history`, accessible to the project administrator. Writes use an atomic revision check. Local drafts remain available when the connection fails. This is shared snapshot editing, not simultaneous per-object merging.
+Visitors see the published default or the bundled 19 December design. The Projets dialog lists public layouts. Sign in with an approved Supabase account to unlock editing, private layouts and history. Saving a cloud draft never publishes it. See [RELEASE.md](RELEASE.md) before deploying, especially when upgrading the former anonymous shared project.
 
 Rebuild the standalone page after editing any source in `dist/`:
 
@@ -189,7 +178,7 @@ Click a wall face under **Paint**. Dragging still moves the camera. Opposite sid
 
 The SDB bathroom and SDE shower room have separate floor and wall palettes, including the shower recess returns and the ML cupboard return. Tiles are 50 × 50 mm with 2 mm grout; their world-space grid stays the same size during cutaways and ceiling-height changes. Custom colours leave the grout neutral.
 
-Colours are included in automatic local recovery, JSON export/import and **Designs → Shared design → Save shared design**. Older designs inherit their previous plaster finish on the new wall faces. Repeated uploaded textures use validated references to avoid inflating exports. The update needs no Supabase schema changes.
+Colours are included in automatic local recovery, JSON export/import and **Projets → Enregistrer maintenant**. Older designs inherit their previous plaster finish on the new wall faces. Repeated uploaded textures use validated references to avoid inflating exports. The update needs no Supabase schema changes.
 
 
 ## Reuse colours and select multiple walls
@@ -282,7 +271,7 @@ The office radiator stands under the office window. An oak top (268 × 60 cm, 73
 
 ### Default arrangement
 
-The apartment opens in the owners' arrangement of 15 December 2026, and **Default furniture** returns to it. The living room has the Carmo sofa facing the windows wall with the Togo in the corner, the Beads rug and the glass coffee table; the dining table is turned along the partition with four chairs, under the two Patraix pendants. A second Beads rug lies beside the first, the Togo is in brown, and the floor lamp is put away with the other pieces. The hall, its doors and the front door are painted a warmer red (#993c24). The lounge sofa, both armchairs, the large rug and the two end chairs are put away (they stay under **In my home → Removed**). The wardrobes open in their chosen finishes: taupe in bedroom 1, oak fronts in bedroom 2, the shower room and the recess, and an oak frame with oak fronts in the office. The side table by the lamp is sage green.
+New sessions start with the owners’ 19 December 2026 export in `dist/home-design.js`, including the Carmo chaise, Togo, both Beads rugs, Magda sideboard, turntable and two projectors. Reset furniture restores the layout. Reset the full project to restore finishes and wardrobe choices too. Existing saved drafts take priority.
 
 ### Additional furniture references
 

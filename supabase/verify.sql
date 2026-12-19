@@ -1,24 +1,18 @@
--- Run as a single script in the SQL Editor after schema.sql.
--- Exercise the browser role and roll back both the design and history.
+-- Run together in the SQL Editor. No account or real data needed.
 begin;
-set local role anon;
-do $$
-declare
-  previous integer;
-  saved integer;
-  sample jsonb := '{"format":"ivry-design","version":1}';
-begin
-  if has_table_privilege(current_user,'public.ivry_design','INSERT,UPDATE,DELETE,TRUNCATE')
-     or has_schema_privilege(current_user,'app_private','USAGE') then
-    raise exception 'Unexpected direct write or history privileges';
-  end if;
-  select revision into strict previous from public.ivry_design where id='ivry';
-  select revision into strict saved from public.ivry_save_design(previous,sample);
-  if saved <> previous+1 then raise exception 'Invalid revision'; end if;
-  begin
-    perform public.ivry_save_design(previous,sample);
-    raise exception 'Stale save accepted';
-  exception when sqlstate '40001' then null;
-  end;
+do $$ begin
+ if has_function_privilege('anon','public.ivry_admin(text,uuid,int,text,jsonb)','execute')
+ or has_table_privilege('anon','public.ivry_publications','INSERT,UPDATE,DELETE,TRUNCATE')
+ or has_table_privilege('authenticated','public.ivry_publications','INSERT,UPDATE,DELETE,TRUNCATE')
+ or has_schema_privilege('authenticated','app_private','usage')
+ or not has_table_privilege('anon','public.ivry_publications','select') then
+  raise exception 'Unexpected permissions';
+ end if;
+end $$;
+set local role authenticated;
+do $$ begin
+ perform public.ivry_admin('list');
+ raise exception 'Unlisted user accepted';
+exception when insufficient_privilege then null;
 end $$;
 rollback;
