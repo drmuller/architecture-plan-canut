@@ -1,4 +1,4 @@
-import {planLayers} from './plan-layers.js?v=c7c84d45c393';
+import {planLayers} from './plan-layers.js?v=c515787553ab';
 // DET 20.1. Symbol centres use drawing coordinates, not site measurements.
 // [id, room, category, symbol, x, y, nominal height cm, note]
 export const electricalPoints=[

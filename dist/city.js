@@ -1,6 +1,6 @@
-import {createPartDieu} from './part-dieu.js?v=c7c84d45c393';
+import {createPartDieu} from './part-dieu.js?v=c515787553ab';
 import * as THREE from './vendor/three.module.js';
-import {LYON} from './lyon-data.js?v=c7c84d45c393';
+import {LYON} from './lyon-data.js?v=c515787553ab';
 
 // +Z faces the street. Panorama columns run from +Z towards +X.
 const scale=8192/(2*Math.PI);
@@ -96,11 +96,13 @@ export function createCity(materials,invalidate){
   map:texture(LYON.aerial),side:THREE.DoubleSide,roughness:1
  }));
  ground.castShadow=ground.receiveShadow=true;
- group.add(ground);
+ const neighbourhood=new THREE.Group();
+ group.add(neighbourhood);
+ neighbourhood.add(ground);
  for(const [i,material] of materials.entries()){
   const mesh=new THREE.Mesh(facades(i===1),material);
   mesh.castShadow=mesh.receiveShadow=true;
-  group.add(mesh);
+  neighbourhood.add(mesh);
  }
  const sky=new THREE.Mesh(panorama(),new THREE.MeshBasicMaterial({
   map:texture(LYON.skyline),side:THREE.DoubleSide,alphaTest:.35,fog:false
@@ -115,7 +117,10 @@ export function createCity(materials,invalidate){
   blending:THREE.AdditiveBlending,fog:false
  }));
  group.add(lights);
- function update(camera,light){
+ function update(camera,light,sink=0){
+  // Lower the streets with the adjoining blocks while the apartment opens.
+  neighbourhood.position.y=-55*sink;
+  neighbourhood.scale.y=1-.99*sink;
   sky.position.copy(camera.position);
   lights.position.copy(camera.position);lights.scale.setScalar(.999);
   lights.visible=light.lamps>.01;

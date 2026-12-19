@@ -1,6 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import {boxProject,cloneProjected} from './surface-materials.js?v=c7c84d45c393';
-import {casementBars} from './window-pattern.js?v=c7c84d45c393';
+import {casementBars} from './window-pattern.js?v=c515787553ab';
 
 // The apartment in its building: a corner block on the slopes of the Croix-Rousse,
 // first floor (one storey above the street), long façade to the south and one window round the corner to the east.
@@ -72,7 +71,7 @@ const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new T
 }
 
 export function createBuildingIntro({south,east}){
-const group=new THREE.Group(),hero=new THREE.Group(),town=new THREE.Group(),land=new THREE.Group();group.name='Immeuble et quartier';group.add(land,town,hero);
+const group=new THREE.Group(),hero=new THREE.Group();group.name='Immeuble';group.add(hero);
 const random=makeRandom(20261126),cast=mesh=>{mesh.castShadow=mesh.receiveShadow=true;return mesh;},heroMaterials=[],glowing=[];
 const standard=options=>new THREE.MeshStandardMaterial({roughness:.92,...options});
 const heroMaterial=options=>{const m=standard(options);heroMaterials.push(m);return m;};
@@ -118,55 +117,6 @@ frame(S-.3,4.15,g=>{const z=S/2;g.position.set(edge(z)+.12,1.98,z);g.rotation.y=
 for(const w of south){const pane=new THREE.Mesh(new THREE.PlaneGeometry(w.width,w.height),wash);pane.position.set(w.at+w.width/2,w.sill+w.height/2,S+.09);highlight.add(pane);}
 {const z=S-(east.at+east.width/2),pane=new THREE.Mesh(new THREE.PlaneGeometry(east.width,east.height),wash);pane.position.set(edge(z)+.09,east.sill+east.height/2,z);pane.rotation.y=eastAngle;highlight.add(pane);}
 
-// ----- The neighbourhood: terraces of old canut buildings, two towers and the Rhône.
-const bayPair=canvasPair(2.7,STOREY);paintWall(bayPair,'#ffffff');paintWindow(bayPair,.75,.42,1.2,3,{rail:true});const bay=finish(bayPair);
-const litBay=canvasPair(2.7*4,STOREY*3);for(let i=0;i<12;i++)if(random()>.7){litBay.lit.fillStyle='#ffd9a2';litBay.lit.fillRect((i%4*2.7+.8)*PPM,litBay.day.height-(Math.floor(i/4)*STOREY+3.35)*PPM,1.1*PPM,2.85*PPM);}
-const bayGlow=finish(litBay).glow;for(const [texture,rx,ry] of [[bay.map,2.7,STOREY],[bayGlow,10.8,STOREY*3]]){texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.repeat.set(1/rx,1/ry);}
-const terrace=lit(boxProject(standard({map:bay.map}),{space:'local'}),bayGlow);
-const towerPair=canvasPair(3,2.8);towerPair.paint.fillStyle='#f4f4f0';towerPair.paint.fillRect(0,0,144,135);towerPair.paint.fillStyle='#7c8a92';towerPair.paint.fillRect(18,38,44,52);towerPair.paint.fillRect(86,38,40,52);towerPair.paint.fillStyle='#deded8';towerPair.paint.fillRect(0,100,144,6);
-const towerMap=finish(towerPair).map;towerMap.wrapS=towerMap.wrapT=THREE.RepeatWrapping;towerMap.repeat.set(1/3,1/2.8);const tower=boxProject(standard({map:towerMap,roughness:.8}),{space:'local'});
-const tones=['#f3efe5','#ebe4d2','#f0dcd2','#eedfb4','#e3dfd6','#f6f3ea'].map(colour=>{const m=cloneProjected(terrace);m.color.set(colour);m.emissive=terrace.emissive;glowing.push(m);return m;});
-const townTiles=standard({map:tileMap,roughness:.95}),flat=standard({color:'#a9a8a2'}),pieces=[];
-// One building: walls, roof and a delay that makes the town fold away outwards.
-function block(x0,x1,z0,z1,height,{material=tones[Math.floor(random()*tones.length)],roof='hip',extras=null}={}){
-const piece=new THREE.Group(),w=x1-x0,d=z1-z0,body=cast(new THREE.Mesh(new THREE.BoxGeometry(w,height,d),material));body.geometry.translate(0,height/2,0);piece.position.set((x0+x1)/2,STREET,(z0+z1)/2);piece.add(body);
-if(roof==='hip'){const top=cast(new THREE.Mesh(hipRoof(-w/2-.4,w/2+.4,-d/2-.4,d/2+.4,Math.min(w,d)*.21),townTiles));top.position.y=height;piece.add(top);}
-else{const cap=cast(new THREE.Mesh(new THREE.BoxGeometry(w+.3,.5,d+.3),flat));cap.position.y=height+.25;piece.add(cap);}
-if(extras)extras(piece,w,d,height);piece.userData.delay=Math.min(.55,Math.hypot(piece.position.x-7,piece.position.z-3)/260);town.add(piece);pieces.push(piece);return piece;
-}
-// Along the street to the west, the modern infill behind, and the block opposite.
-block(-13.4,W-.02,-3.6,S,21.5,{material:tones[1]});block(-27.5,-13.4,-4.2,S,20.6,{material:tones[0]});block(-43,-27.5,-4.2,S,21.5,{material:tones[4]});
-const planted=standard({color:'#587f4c',roughness:1});
-block(-1.5,edge(N)+.3,N-17,N-.05,16.2,{material:standard({color:'#dfe0dc',roughness:.7}),roof:'flat',extras:(piece,w,d,h)=>{for(const [x,z,sx,sz] of [[-3,2,6,4],[4,-3,5,3.5],[-1,-5.5,8,1.6]]){const bed=cast(new THREE.Mesh(new THREE.BoxGeometry(sx,1.1,sz),planted));bed.position.set(x,h+1,z);piece.add(bed);}}});
-block(-1.5,15.6,N-36,N-19,20.4);
-for(const [x0,x1,h] of [[-41,-24,19.5],[-24,-8,21.5],[-8,9.5,18.6]])block(x0,x1,S+9.2,S+21.5,h);
-// The two white towers across the side street.
-const chimneys=(piece,w,d,h)=>{for(let i=0;i<5;i++){const c=cast(new THREE.Mesh(new THREE.BoxGeometry(1.2,2.4,1.2),flat));c.position.set(-w/2+2+i*(w-4)/4,h+1.7,(i%2?.25:-.25)*d);piece.add(c);}};
-block(33,52,-13,19,52,{material:tower,roof:'flat',extras:chimneys});block(74,96,-104,-44,46.4,{material:tower,roof:'flat',extras:chimneys});
-// Streets of terraces filling the slopes, with gaps where cross streets run.
-const reserved=[[-46,58,-52,32],[26,110,-112,24]],clear=(x0,x1,z0,z1)=>!reserved.some(([a,b,c,d])=>x0<b&&x1>a&&z0<d&&z1>c);
-for(const [z0,z1,from,to] of [[-66,-54,-190,14],[-104,-92,-190,40],[-142,-130,-190,60],[-180,-168,-170,70],[-4.2,S,-190,-47],[S+9.2,S+21.5,-190,-45],[44,56,-190,22],[72,84,-190,40],[100,112,-190,58],[128,140,-180,70],[156,168,-160,80],[40,52,64,118],[70,82,74,126],[-150,-138,100,126]]){
-let x=from;while(x<to-9){const width=9+random()*7,height=14.5+Math.round(random()*2)*STOREY*.5+random()*3,lane=((x+width/2+52)%64+64)%64,street=lane<5||lane>59;if(!street&&random()>.07&&clear(x,x+width,z0,z1))block(x,x+width-.05,z0+random()*1.2,z1,height);x+=width;}}
-// Trees on the slope down to the river and in the courtyards.
-const crowns=[];const grove=(cx,cz,rx,rz,count)=>{for(let i=0;i<count;i++){const a=random()*Math.PI*2,r=Math.sqrt(random());crowns.push([cx+Math.cos(a)*r*rx,cz+Math.sin(a)*r*rz,3.2+random()*3.4]);}};
-grove(98,10,22,60,46);grove(126,-70,16,70,30);grove(30,44,10,9,9);grove(-20,-28,9,7,7);grove(140,90,18,50,22);grove(20,-52,6,5,5);
-const trees=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,1),standard({color:'#ffffff',roughness:1,flatShading:true}),crowns.length),placement=new THREE.Object3D(),leaf=new THREE.Color();
-crowns.forEach(([x,z,size],i)=>{placement.position.set(x,size*.75,z);placement.scale.set(size,size*(.8+random()*.5),size);placement.rotation.y=random()*6;placement.updateMatrix();trees.setMatrixAt(i,placement.matrix);trees.setColorAt(i,leaf.setHSL(.27+random()*.07,.34+random()*.14,.24+random()*.1,THREE.SRGBColorSpace));});
-trees.castShadow=trees.receiveShadow=true;const wood=new THREE.Group();wood.position.y=STREET;wood.add(trees);wood.userData.delay=.3;town.add(wood);pieces.push(wood);
-// Parked cars give the street its scale.
-const cars=new THREE.Group();cars.position.y=STREET;cars.userData.delay=.05;town.add(cars);pieces.push(cars);
-for(const [x,z,turn] of [[-30,10.6,0],[-22,10.6,0],[-9,10.7,0],[2,16.3,0],[-16,16.3,0],[-36,16.3,0],[17.4,-4,1],[17.4,-12,1],[17.5,-27,1],[22.3,-18,1],[22.3,-36,1],[28,24,.7]]){const car=cast(new THREE.Mesh(new THREE.BoxGeometry(4.2,1.35,1.8),standard({color:['#d9d9d6','#2f3438','#a8322c','#3c5f86','#f1f1ee','#787d80'][Math.floor(random()*6)],roughness:.35,metalness:.3})));car.position.set(x,.72,z);car.rotation.y=turn*Math.PI/2;cars.add(car);}
-
-// ----- The ground: pavements, the two streets, a building site and the river.
-const fading=[],ground=options=>{const m=standard({transparent:false,...options});fading.push(m);return m;},flatOn=(mesh,y)=>{mesh.rotation.x=-Math.PI/2;mesh.position.y=STREET+y;mesh.receiveShadow=true;land.add(mesh);return mesh;};
-flatOn(new THREE.Mesh(new THREE.CircleGeometry(900,64),ground({color:'#bdb9ae'})),-.02);
-const asphalt=ground({color:'#87888a'}),strip=(x,z,length,width,turn=0,material=asphalt,y=.02)=>{const road=flatOn(new THREE.Mesh(new THREE.PlaneGeometry(length,width),material),y);road.position.x=x;road.position.z=z;road.rotation.z=turn;return road;};
-strip(-82,S+4.6,216,6.2);strip(19.8,-45,6.2,116,0);strip(19.8,S+4.6,13,12);strip(52,43,96,6.4,-.86);strip(-52,0,6,420);strip(-116,0,6,420);for(const z of [-48,-86,-124,-162,38,64,92,120,148])strip(-60,z,260,5.4);
-const paint=ground({color:'#f2f1ec'});for(let i=0;i<6;i++){strip(14.2+i*.0,S+2.2+i*.95,3.4,.5,0,paint,.04);strip(17.2+i*.95,S+9.4,.5,3.2,0,paint,.04);}
-strip(52,-34,54,46,0,ground({color:'#cdc3a9'}),.03);
-flatOn(new THREE.Mesh(new THREE.PlaneGeometry(92,1400),ground({color:'#46a79f',roughness:.16,metalness:.25})),.05).position.x=212;
-for(let z=-420;z<420;z+=17+random()*8)block(268,268+10+random()*6,z,z+15,16+random()*7);
-
 // Everything is driven from one stage object; see introStage().
 const up=(module,level,stage)=>{module.position.y=STREET+level*STOREY+(level-SITE.level)*(5.4*stage.split+44*stage.clear*stage.clear);};
 function apply(stage,seconds=0,night=0){
@@ -178,8 +128,6 @@ const blend=(material,opacity)=>{if(material.transparent!==opacity<1){material.t
 for(const material of heroMaterials)blend(material,fade);
 decals.visible=stage.split<.98&&fade>0;blend(blindMaterial,Math.min(fade,1-stage.split));
 const glow=stage.glow*(.72+.28*Math.sin(seconds*5.2));highlight.visible=glow>.01;marker.opacity=glow;wash.opacity=glow*.5;
-for(const piece of pieces){const gone=ease((stage.sink*1.55-piece.userData.delay)/.6);piece.scale.y=Math.max(.0001,1-gone);piece.visible=gone<.96;}
-const earth=1-span(stage.clear,.15,.95);land.visible=earth>0;for(const material of fading)blend(material,earth);
 for(const material of glowing)material.emissiveIntensity=night*1.1;
 }
 function dispose(){group.traverse(object=>{object.geometry?.dispose();for(const material of object.material?[].concat(object.material):[]){material.map?.dispose();material.emissiveMap?.dispose();material.dispose();}});}

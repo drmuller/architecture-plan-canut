@@ -67588,11 +67588,13 @@ function createCity(materials,invalidate){
   map:texture(LYON.aerial),side:THREE.DoubleSide,roughness:1
  }));
  ground.castShadow=ground.receiveShadow=true;
- group.add(ground);
+ const neighbourhood=new THREE.Group();
+ group.add(neighbourhood);
+ neighbourhood.add(ground);
  for(const [i,material] of materials.entries()){
   const mesh=new THREE.Mesh(facades(i===1),material);
   mesh.castShadow=mesh.receiveShadow=true;
-  group.add(mesh);
+  neighbourhood.add(mesh);
  }
  const sky=new THREE.Mesh(panorama(),new THREE.MeshBasicMaterial({
   map:texture(LYON.skyline),side:THREE.DoubleSide,alphaTest:.35,fog:false
@@ -67607,7 +67609,10 @@ function createCity(materials,invalidate){
   blending:THREE.AdditiveBlending,fog:false
  }));
  group.add(lights);
- function update(camera,light){
+ function update(camera,light,sink=0){
+  // Lower the streets with the adjoining blocks while the apartment opens.
+  neighbourhood.position.y=-55*sink;
+  neighbourhood.scale.y=1-.99*sink;
   sky.position.copy(camera.position);
   lights.position.copy(camera.position);lights.scale.setScalar(.999);
   lights.visible=light.lamps>.01;
@@ -67692,7 +67697,7 @@ const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new T
 }
 
 function createBuildingIntro({south,east}){
-const group=new THREE.Group(),hero=new THREE.Group(),town=new THREE.Group(),land=new THREE.Group();group.name='Immeuble et quartier';group.add(land,town,hero);
+const group=new THREE.Group(),hero=new THREE.Group();group.name='Immeuble';group.add(hero);
 const random=makeRandom(20261126),cast=mesh=>{mesh.castShadow=mesh.receiveShadow=true;return mesh;},heroMaterials=[],glowing=[];
 const standard=options=>new THREE.MeshStandardMaterial({roughness:.92,...options});
 const heroMaterial=options=>{const m=standard(options);heroMaterials.push(m);return m;};
@@ -67738,55 +67743,6 @@ frame(S-.3,4.15,g=>{const z=S/2;g.position.set(edge(z)+.12,1.98,z);g.rotation.y=
 for(const w of south){const pane=new THREE.Mesh(new THREE.PlaneGeometry(w.width,w.height),wash);pane.position.set(w.at+w.width/2,w.sill+w.height/2,S+.09);highlight.add(pane);}
 {const z=S-(east.at+east.width/2),pane=new THREE.Mesh(new THREE.PlaneGeometry(east.width,east.height),wash);pane.position.set(edge(z)+.09,east.sill+east.height/2,z);pane.rotation.y=eastAngle;highlight.add(pane);}
 
-// ----- The neighbourhood: terraces of old canut buildings, two towers and the Rhône.
-const bayPair=canvasPair(2.7,STOREY);paintWall(bayPair,'#ffffff');paintWindow(bayPair,.75,.42,1.2,3,{rail:true});const bay=finish(bayPair);
-const litBay=canvasPair(2.7*4,STOREY*3);for(let i=0;i<12;i++)if(random()>.7){litBay.lit.fillStyle='#ffd9a2';litBay.lit.fillRect((i%4*2.7+.8)*PPM,litBay.day.height-(Math.floor(i/4)*STOREY+3.35)*PPM,1.1*PPM,2.85*PPM);}
-const bayGlow=finish(litBay).glow;for(const [texture,rx,ry] of [[bay.map,2.7,STOREY],[bayGlow,10.8,STOREY*3]]){texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.repeat.set(1/rx,1/ry);}
-const terrace=lit(boxProject(standard({map:bay.map}),{space:'local'}),bayGlow);
-const towerPair=canvasPair(3,2.8);towerPair.paint.fillStyle='#f4f4f0';towerPair.paint.fillRect(0,0,144,135);towerPair.paint.fillStyle='#7c8a92';towerPair.paint.fillRect(18,38,44,52);towerPair.paint.fillRect(86,38,40,52);towerPair.paint.fillStyle='#deded8';towerPair.paint.fillRect(0,100,144,6);
-const towerMap=finish(towerPair).map;towerMap.wrapS=towerMap.wrapT=THREE.RepeatWrapping;towerMap.repeat.set(1/3,1/2.8);const tower=boxProject(standard({map:towerMap,roughness:.8}),{space:'local'});
-const tones=['#f3efe5','#ebe4d2','#f0dcd2','#eedfb4','#e3dfd6','#f6f3ea'].map(colour=>{const m=cloneProjected(terrace);m.color.set(colour);m.emissive=terrace.emissive;glowing.push(m);return m;});
-const townTiles=standard({map:tileMap,roughness:.95}),flat=standard({color:'#a9a8a2'}),pieces=[];
-// One building: walls, roof and a delay that makes the town fold away outwards.
-function block(x0,x1,z0,z1,height,{material=tones[Math.floor(random()*tones.length)],roof='hip',extras=null}={}){
-const piece=new THREE.Group(),w=x1-x0,d=z1-z0,body=cast(new THREE.Mesh(new THREE.BoxGeometry(w,height,d),material));body.geometry.translate(0,height/2,0);piece.position.set((x0+x1)/2,STREET,(z0+z1)/2);piece.add(body);
-if(roof==='hip'){const top=cast(new THREE.Mesh(hipRoof(-w/2-.4,w/2+.4,-d/2-.4,d/2+.4,Math.min(w,d)*.21),townTiles));top.position.y=height;piece.add(top);}
-else{const cap=cast(new THREE.Mesh(new THREE.BoxGeometry(w+.3,.5,d+.3),flat));cap.position.y=height+.25;piece.add(cap);}
-if(extras)extras(piece,w,d,height);piece.userData.delay=Math.min(.55,Math.hypot(piece.position.x-7,piece.position.z-3)/260);town.add(piece);pieces.push(piece);return piece;
-}
-// Along the street to the west, the modern infill behind, and the block opposite.
-block(-13.4,W-.02,-3.6,S,21.5,{material:tones[1]});block(-27.5,-13.4,-4.2,S,20.6,{material:tones[0]});block(-43,-27.5,-4.2,S,21.5,{material:tones[4]});
-const planted=standard({color:'#587f4c',roughness:1});
-block(-1.5,edge(N)+.3,N-17,N-.05,16.2,{material:standard({color:'#dfe0dc',roughness:.7}),roof:'flat',extras:(piece,w,d,h)=>{for(const [x,z,sx,sz] of [[-3,2,6,4],[4,-3,5,3.5],[-1,-5.5,8,1.6]]){const bed=cast(new THREE.Mesh(new THREE.BoxGeometry(sx,1.1,sz),planted));bed.position.set(x,h+1,z);piece.add(bed);}}});
-block(-1.5,15.6,N-36,N-19,20.4);
-for(const [x0,x1,h] of [[-41,-24,19.5],[-24,-8,21.5],[-8,9.5,18.6]])block(x0,x1,S+9.2,S+21.5,h);
-// The two white towers across the side street.
-const chimneys=(piece,w,d,h)=>{for(let i=0;i<5;i++){const c=cast(new THREE.Mesh(new THREE.BoxGeometry(1.2,2.4,1.2),flat));c.position.set(-w/2+2+i*(w-4)/4,h+1.7,(i%2?.25:-.25)*d);piece.add(c);}};
-block(33,52,-13,19,52,{material:tower,roof:'flat',extras:chimneys});block(74,96,-104,-44,46.4,{material:tower,roof:'flat',extras:chimneys});
-// Streets of terraces filling the slopes, with gaps where cross streets run.
-const reserved=[[-46,58,-52,32],[26,110,-112,24]],clear=(x0,x1,z0,z1)=>!reserved.some(([a,b,c,d])=>x0<b&&x1>a&&z0<d&&z1>c);
-for(const [z0,z1,from,to] of [[-66,-54,-190,14],[-104,-92,-190,40],[-142,-130,-190,60],[-180,-168,-170,70],[-4.2,S,-190,-47],[S+9.2,S+21.5,-190,-45],[44,56,-190,22],[72,84,-190,40],[100,112,-190,58],[128,140,-180,70],[156,168,-160,80],[40,52,64,118],[70,82,74,126],[-150,-138,100,126]]){
-let x=from;while(x<to-9){const width=9+random()*7,height=14.5+Math.round(random()*2)*STOREY*.5+random()*3,lane=((x+width/2+52)%64+64)%64,street=lane<5||lane>59;if(!street&&random()>.07&&clear(x,x+width,z0,z1))block(x,x+width-.05,z0+random()*1.2,z1,height);x+=width;}}
-// Trees on the slope down to the river and in the courtyards.
-const crowns=[];const grove=(cx,cz,rx,rz,count)=>{for(let i=0;i<count;i++){const a=random()*Math.PI*2,r=Math.sqrt(random());crowns.push([cx+Math.cos(a)*r*rx,cz+Math.sin(a)*r*rz,3.2+random()*3.4]);}};
-grove(98,10,22,60,46);grove(126,-70,16,70,30);grove(30,44,10,9,9);grove(-20,-28,9,7,7);grove(140,90,18,50,22);grove(20,-52,6,5,5);
-const trees=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,1),standard({color:'#ffffff',roughness:1,flatShading:true}),crowns.length),placement=new THREE.Object3D(),leaf=new THREE.Color();
-crowns.forEach(([x,z,size],i)=>{placement.position.set(x,size*.75,z);placement.scale.set(size,size*(.8+random()*.5),size);placement.rotation.y=random()*6;placement.updateMatrix();trees.setMatrixAt(i,placement.matrix);trees.setColorAt(i,leaf.setHSL(.27+random()*.07,.34+random()*.14,.24+random()*.1,THREE.SRGBColorSpace));});
-trees.castShadow=trees.receiveShadow=true;const wood=new THREE.Group();wood.position.y=STREET;wood.add(trees);wood.userData.delay=.3;town.add(wood);pieces.push(wood);
-// Parked cars give the street its scale.
-const cars=new THREE.Group();cars.position.y=STREET;cars.userData.delay=.05;town.add(cars);pieces.push(cars);
-for(const [x,z,turn] of [[-30,10.6,0],[-22,10.6,0],[-9,10.7,0],[2,16.3,0],[-16,16.3,0],[-36,16.3,0],[17.4,-4,1],[17.4,-12,1],[17.5,-27,1],[22.3,-18,1],[22.3,-36,1],[28,24,.7]]){const car=cast(new THREE.Mesh(new THREE.BoxGeometry(4.2,1.35,1.8),standard({color:['#d9d9d6','#2f3438','#a8322c','#3c5f86','#f1f1ee','#787d80'][Math.floor(random()*6)],roughness:.35,metalness:.3})));car.position.set(x,.72,z);car.rotation.y=turn*Math.PI/2;cars.add(car);}
-
-// ----- The ground: pavements, the two streets, a building site and the river.
-const fading=[],ground=options=>{const m=standard({transparent:false,...options});fading.push(m);return m;},flatOn=(mesh,y)=>{mesh.rotation.x=-Math.PI/2;mesh.position.y=STREET+y;mesh.receiveShadow=true;land.add(mesh);return mesh;};
-flatOn(new THREE.Mesh(new THREE.CircleGeometry(900,64),ground({color:'#bdb9ae'})),-.02);
-const asphalt=ground({color:'#87888a'}),strip=(x,z,length,width,turn=0,material=asphalt,y=.02)=>{const road=flatOn(new THREE.Mesh(new THREE.PlaneGeometry(length,width),material),y);road.position.x=x;road.position.z=z;road.rotation.z=turn;return road;};
-strip(-82,S+4.6,216,6.2);strip(19.8,-45,6.2,116,0);strip(19.8,S+4.6,13,12);strip(52,43,96,6.4,-.86);strip(-52,0,6,420);strip(-116,0,6,420);for(const z of [-48,-86,-124,-162,38,64,92,120,148])strip(-60,z,260,5.4);
-const paint=ground({color:'#f2f1ec'});for(let i=0;i<6;i++){strip(14.2+i*.0,S+2.2+i*.95,3.4,.5,0,paint,.04);strip(17.2+i*.95,S+9.4,.5,3.2,0,paint,.04);}
-strip(52,-34,54,46,0,ground({color:'#cdc3a9'}),.03);
-flatOn(new THREE.Mesh(new THREE.PlaneGeometry(92,1400),ground({color:'#46a79f',roughness:.16,metalness:.25})),.05).position.x=212;
-for(let z=-420;z<420;z+=17+random()*8)block(268,268+10+random()*6,z,z+15,16+random()*7);
-
 // Everything is driven from one stage object; see introStage().
 const up=(module,level,stage)=>{module.position.y=STREET+level*STOREY+(level-SITE.level)*(5.4*stage.split+44*stage.clear*stage.clear);};
 function apply(stage,seconds=0,night=0){
@@ -67798,8 +67754,6 @@ const blend=(material,opacity)=>{if(material.transparent!==opacity<1){material.t
 for(const material of heroMaterials)blend(material,fade);
 decals.visible=stage.split<.98&&fade>0;blend(blindMaterial,Math.min(fade,1-stage.split));
 const glow=stage.glow*(.72+.28*Math.sin(seconds*5.2));highlight.visible=glow>.01;marker.opacity=glow;wash.opacity=glow*.5;
-for(const piece of pieces){const gone=ease((stage.sink*1.55-piece.userData.delay)/.6);piece.scale.y=Math.max(.0001,1-gone);piece.visible=gone<.96;}
-const earth=1-span(stage.clear,.15,.95);land.visible=earth>0;for(const material of fading)blend(material,earth);
 for(const material of glowing)material.emissiveIntensity=night*1.1;
 }
 function dispose(){group.traverse(object=>{object.geometry?.dispose();for(const material of object.material?[].concat(object.material):[]){material.map?.dispose();material.emissiveMap?.dispose();material.dispose();}});}
@@ -70175,7 +70129,7 @@ function measureFloor(a,b){
 }
 
 return {library,registerLibrary,fitsFloor,measureFloor};})();
-const {TOUR_DATE,TOUR_SHOTS,tourFrame,tourCaptionAlpha}=(()=>{// The guided visit of the apartment, shot by shot. The Present button plays it live in the
+const {TOUR_DATE,TOUR_SHOTS,tourFrame,tourCaptionAlpha,planTourPeople}=(()=>{// The guided visit of the apartment, shot by shot. The Present button plays it live in the
 // app; scripts/tour-video.cjs films the same shots into an MP4.
 // Cameras and people are in metres, x from the west wall, z from the north wall, y up;
 // times of day are minutes after midnight in Lyon.
@@ -70195,10 +70149,6 @@ const TOUR_SHOTS=[
   orbit:{centre:[7.2,.6,4.8],radius:[16,13.5],height:[12.5,9.5],angle:[26,62]},
   title:'90 m² au premier étage',text:'Deux chambres, un bureau, deux salles d’eau et un séjour de 5 m de large exposé au sud',
   people:[still(SOPHIA,10.75,6.7,25),still(NATHAN,12.2,4.4,200)]},
- {id:'entry',seconds:6,fov:64,walls:'full',ceiling:'full',minutes:DAY,
-  camera:[[8.45,1.62,4.28],[7.3,1.6,4.28]],target:[[4.0,1.35,4.3],[3.0,1.3,4.3]],
-  title:'Le couloir',text:'Un couloir rouge dessert toutes les pièces, avec une armoire toute hauteur près de la porte',
-  people:[walk(NATHAN,[[5.9,4.3],[3.6,4.3]],1.2),away(SOPHIA)]},
  {id:'living',seconds:9,fov:64,walls:'full',ceiling:'full',minutes:DAY,
   camera:[[9.3,1.65,4.5],[10.1,1.6,5.1]],target:[[12.4,1.35,7.4],[12.9,1.3,7.9]],
   title:'Séjour',text:'4 m sous solives apparentes, deux grandes fenêtres sur rue et un coin salon spacieux',
@@ -70207,9 +70157,13 @@ const TOUR_SHOTS=[
   camera:[[13.3,1.6,8.0],[12.6,1.6,8.2]],target:[[10.2,1.3,4.2],[9.8,1.3,4.0]],
   title:'Coin repas et bibliothèque',text:'Une table extensible pour quatre à huit personnes devant une bibliothèque en chêne qui masque l’entrée',
   people:[still(SOPHIA,10.6,5.6,200),walk(NATHAN,[[12.4,4.2],[11.2,5.3]],1)]},
+ {id:'skyline',seconds:5,fov:15,walls:'full',ceiling:'full',minutes:DAY,
+  camera:[[8.84,1.62,8.48],[8.84,1.62,8.48]],target:[[10.42,1.62,10.48],[10.54,1.62,10.48]],
+  title:'Vue du séjour',text:'Les tours de la Part-Dieu au sud-est de la Croix-Rousse',
+  people:[away(SOPHIA),away(NATHAN)]},
  {id:'kitchen',seconds:7,fov:62,walls:'full',ceiling:'full',minutes:DAY,
   camera:[[11.5,1.62,5.0],[11.9,1.58,4.4]],target:[[13.2,1.15,1.4],[13.3,1.1,1.0]],
-  title:'Cuisine',text:'Meubles en chêne, plan de travail en linoléum et îlot avec trois tabourets, ouverts sur le séjour',
+  title:'Cuisine',text:'Meubles en chêne, plan de travail en inox brossé et îlot avec trois tabourets, ouverts sur le séjour',
   people:[still(NATHAN,12.3,1.75,20),still(SOPHIA,11.5,2.3,100)]},
  {id:'office',seconds:6,fov:64,walls:'full',ceiling:'full',minutes:DAY,
   camera:[[6.2,1.62,5.2],[6.5,1.58,5.7]],target:[[7.3,1.1,8.3],[7.5,1.05,8.4]],
@@ -70237,7 +70191,7 @@ const TOUR_SHOTS=[
   people:[still(SOPHIA,10.55,6.0,150),walk(NATHAN,[[10.9,4.4],[10.7,5.3]],1.5)]},
  {id:'closing',seconds:7,fov:40,walls:'auto',ceiling:'auto',minutes:DUSK,
   orbit:{centre:[7.2,.6,4.8],radius:[13,18],height:[9,13],angle:[58,82]},
-  title:'Atelier Canut',text:'90,65 m² · premier étage · Croix-Rousse, Lyon',
+  title:'Atelier Canut',text:'90,55 m² · premier étage · Croix-Rousse, Lyon',
   people:[still(SOPHIA,10.55,6.0,150),still(NATHAN,10.7,5.3,350)]}
 ];
 
@@ -70249,7 +70203,7 @@ function personAt(p,seconds){
  for(let i=0;i<=last;i++){
   const [ax,az]=p.path[i],[bx,bz]=p.path[i+1],length=Math.hypot(bx-ax,bz-az),angle=Math.atan2(bx-ax,bz-az);
   if(left<length||i===last){const t=Math.min(1,left/length),moving=left<length&&seconds>p.delay?1:0;
-   if(!moving)walked=p.path.slice(1).reduce((sum,q,j)=>sum+Math.hypot(q[0]-p.path[j][0],q[1]-p.path[j][1]),0);
+   if(!moving&&seconds>p.delay)walked=p.path.slice(1).reduce((sum,q,j)=>sum+Math.hypot(q[0]-p.path[j][0],q[1]-p.path[j][1]),0);
    return {id:p.id,x:mix(ax,bx,t),z:mix(az,bz,t),angle,moving,phase:walked*4.3,walked};}
   left-=length;
  }
@@ -70262,12 +70216,55 @@ function tourFrame(shot,seconds,t=seconds/shot.seconds){
  if(shot.orbit){const o=shot.orbit,a=mix(o.angle[0],o.angle[1],k)*Math.PI/180,r=mix(o.radius[0],o.radius[1],k);
   camera=[o.centre[0]+Math.sin(a)*r,mix(o.height[0],o.height[1],k),o.centre[2]+Math.cos(a)*r];target=o.centre;}
  else{camera=mix3(shot.camera[0],shot.camera[1],k);target=mix3(shot.target[0],shot.target[1],k);}
- return {camera,target,fov:shot.fov,walls:shot.walls,ceiling:shot.ceiling,minutes:shot.minutes,date:TOUR_DATE,time:seconds,people:(shot.people||[]).map(p=>personAt(p,seconds))};
+ return {shotId:shot.id,camera,target,fov:shot.fov,walls:shot.walls,ceiling:shot.ceiling,minutes:shot.minutes,date:TOUR_DATE,time:seconds,people:(shot.people||[]).map(p=>personAt(p,seconds))};
 }
 // Caption opacity: in over the first 0.6 s, out over the last 0.5 s.
 function tourCaptionAlpha(seconds,duration){return Math.max(0,Math.min(1,seconds/.6,(duration-seconds)/.5));}
 
-return {TOUR_DATE,TOUR_SHOTS,tourFrame,tourCaptionAlpha};})();
+// Reserve standing positions first. Each shot has at most one walker.
+// Search in the room only, once per shot, never in the animation loop.
+function planTourPeople(shot,blocked){
+ const kitchen=shot.id==='kitchen',spots=[],reserved=[];
+ const distance=([x,z],[u,v])=>Math.hypot(x-u,z-v);
+ const clear=(x,z)=>!blocked(x,z,.34)&&reserved.every(([u,v])=>Math.hypot(u-x,v-z)>.72);
+ for(let x=kitchen?11.4:8.95;x<=13.65;x+=.12){
+  for(let z=kitchen ? .55 : 3.4;z<=(kitchen?3.2:8.3);z+=.12){
+   if(clear(x,z))spots.push([x,z]);
+  }
+ }
+ const nearest=point=>spots.filter(([x,z])=>reserved.every(([u,v])=>Math.hypot(u-x,v-z)>.72))
+  .sort((a,b)=>distance(a,point)-distance(b,point));
+ const cast=shot.people.map(p=>{
+  if(!p.at)return p;
+  const spot=nearest(p.at)[0];
+  if(!spot)return away(p.id);
+  reserved.push(spot);
+  return still(p.id,...spot,p.at[2]);
+ });
+ return cast.map(p=>{
+  if(!p.path)return p;
+  const start=p.path[0],end=p.path.at(-1),starts=nearest(start),ends=nearest(end);
+  if(!starts.length)return away(p.id);
+  // Try nearby alternatives in order of deviation from the scripted route.
+  // Samples 6 cm apart leave at least 31 cm clearance between samples.
+  let best=Infinity,route;
+  for(const a of starts.slice(0,32)){
+   for(const b of ends.slice(0,48)){
+    const cost=distance(a,start)+distance(b,end);
+    if(cost>=best)break;
+    const length=distance(a,b);
+    if(length<.5||length>(shot.seconds-p.delay)*p.speed)continue;
+    const steps=Math.ceil(length/.06);
+    let i=1;
+    for(;i<steps;i++)if(!clear(mix(a[0],b[0],i/steps),mix(a[1],b[1],i/steps)))break;
+    if(i===steps){best=cost;route=[a,b];}
+   }
+  }
+  return route?{...p,path:route}:still(p.id,...starts[0],Math.atan2(end[0]-start[0],end[1]-start[1])*180/Math.PI);
+ });
+}
+
+return {TOUR_DATE,TOUR_SHOTS,tourFrame,tourCaptionAlpha,planTourPeople};})();
 (()=>{const $=id=>document.getElementById(id), wrap=$('canvas-wrap'),query=new URLSearchParams(location.search);
 const scene=new THREE.Scene(),overlay=new THREE.Scene();
 const perspective=new THREE.PerspectiveCamera(40,1,.04,180);const orthographic=new THREE.OrthographicCamera(-10,10,6.7,-6.7,.04,180);let camera=perspective;
@@ -71304,7 +71301,8 @@ new ResizeObserver(resize).observe(wrap);pipeline.setQuality(view.quality);resiz
 const cameraState=new Float64Array(9);let lastFrame=performance.now(),lastDrawn=0,lastChange=0,settled=false,occlusionWhileMoving=true,slowFrames=0;
 function cameraMoved(){const c=camera,next=[c.position.x,c.position.y,c.position.z,c.quaternion.x,c.quaternion.y,c.quaternion.z,c.quaternion.w,c.zoom,c.fov||0];let moved=false;for(let i=0;i<9;i++){if(Math.abs(next[i]-cameraState[i])>1e-6)moved=true;cameraState[i]=next[i];}return moved;}
 function drawNow(full=true){updateProjections();windowView();contactShadows(movableObjects,people,localBounds);showLabels();updateHandles();drawTape();const distance=roaming()?4:camera.position.distanceTo(controls.target);pipeline.render(camera,{ao:full||occlusionWhileMoving,shadows:shadowsDirty,reach:THREE.MathUtils.clamp(distance*.035,.26,.75)});shadowsDirty=false;lastDrawn=performance.now();}
-let filming=false;
+const presentation={active:false};
+let filming=false,tourCast=null;
 function frame(t){requestAnimationFrame(frame);if(filming)return;const dt=Math.min(.1,(t-lastFrame)/1000);lastFrame=t;
 if(transition){let p=THREE.MathUtils.clamp((t-transition.start)/550,0,1);p=1-Math.pow(1-p,3);camera.position.lerpVectors(transition.from,transition.to,p);controls.target.lerpVectors(transition.ft,transition.tt,p);if(p>=1)transition=null}
 if(spin){let p=THREE.MathUtils.clamp((t-spin.start)/(spin.duration||520),0,1);p=p*p*(3-2*p);const next=new THREE.Vector3().setFromSphericalCoords(spin.radius,spin.phi0+(spin.phi1-spin.phi0)*p,spin.theta0+(spin.theta1-spin.theta0)*p);camera.position.copy(controls.target).add(next);if(p>=1)spin=null;}
@@ -71566,7 +71564,17 @@ window.ivryModel={units:'metres',bedroomWidths:[2.915,2.735,2.68],livingWidth:5.
 film(shot){filming=true;transition=null;spin=null;if(shot.walls)$('wall-mode').value=shot.walls;if(shot.ceiling)$('ceiling-mode').value=shot.ceiling;
 if(Number.isFinite(shot.minutes)&&(view.live||view.minutes!==shot.minutes||(shot.date&&view.date!==shot.date))){view.live=false;view.minutes=shot.minutes;if(shot.date)view.date=shot.date;applyDaylight();}
 camera.fov=shot.fov||40;camera.updateProjectionMatrix();camera.position.fromArray(shot.camera);controls.target.fromArray(shot.target);camera.lookAt(controls.target);
-for(const p of shot.people||[]){const figure=people.find(o=>o.userData.furniture.id===p.id);if(!figure)continue;figure.visible=p.hidden!==true;figure.position.set(p.x,0,p.z);figure.rotation.y=p.angle;animateCharacter(figure,{time:shot.time||0,moving:p.moving||0,pace:0,phase:p.phase||0,walked:p.walked||0});figure.userData.bounds=null;}
+const source=TOUR_SHOTS.find(s=>s.id===shot.shotId);
+let cast=shot.people||[];
+if(source?.people?.some(p=>!p.hidden)){
+ if(tourCast?.id!==source.id){
+  updateCutaway(10);
+  const boxes=sceneFootprints().filter(b=>b.y1>.045&&b.y0<1.85&&b.x+b.r>8.5&&b.z+b.r>0&&b.z-b.r<9);
+  tourCast={...source,people:planTourPeople(source,(x,z,r)=>overlap(x,z,r,boxes)>0)};
+ }
+ cast=tourFrame(tourCast,shot.time).people;
+}
+for(const p of cast){const figure=people.find(o=>o.userData.furniture.id===p.id);if(!figure)continue;figure.visible=p.hidden!==true;figure.position.set(p.x,0,p.z);figure.rotation.y=p.angle;animateCharacter(figure,{time:shot.time||0,moving:p.moving||0,pace:0,phase:p.phase||0,walked:p.walked||0});figure.userData.bounds=null;}
 updateCutaway(10);updateCutaway(10);shadowsDirty=true;drawNow(true);return true;}};
 
 // ---------- Furniture: click to select, drag the selected piece, turn it with the handle.
@@ -71577,7 +71585,11 @@ let objectListReady=false;
 // Move only unchanged fixtures from the pre-DET layout. Preserve removed flags and custom groups.
 const priorDet={'wardrobe-office':[7.8,5.15,0],'wardrobe-2':[4.36,5.229,0],'cupboard-entry':[9.475,3.08,Math.PI],'desk-wall':[7.17,Z(1049)-.30,0]};
 const formerPlaces={'wardrobe-2':{x:3.8,z:Z(740)},'bed-1':{x:1.14,z:(912-271)/89.7},'wardrobe-1':[{x:1,z:(740-271)/89.7},{x:X(335)/2,z:Z(710)+.05+.335}],'stool-0':{x:12.32,z:(460-271)/89.7+.70},'stool-1':{x:12.9,z:(460-271)/89.7+.70},'stool-2':{x:13.48,z:(460-271)/89.7+.70}};
-function layoutSnapshot(){return movableObjects.map(o=>{const f=o.userData.furniture;return {id:f.id,x:o.position.x,z:o.position.z,angle:o.rotation.y,group:f.group??null,...(people.includes(o)?{pose:o.userData.pose,...(Number.isFinite(o.userData.seat)?{seat:o.userData.seat}:{})}:{}),...(f.purchase?{purchase:{...f.purchase}}:{}),...(f.removed?{removed:true}:{}),...(f.of?{of:f.of}:{})};});}
+function layoutSnapshot(){return movableObjects.map(o=>{
+ const f=o.userData.furniture;
+ // A save during the visit must keep the original layout, even for offscreen actors.
+ const original=presentation.active?presentation.saved.people.find(q=>q.figure===o):null;
+ return {id:f.id,x:original?.x??o.position.x,z:original?.z??o.position.z,angle:original?.angle??o.rotation.y,group:f.group??null,...(people.includes(o)?{pose:o.userData.pose,...(Number.isFinite(o.userData.seat)?{seat:o.userData.seat}:{})}:{}),...(f.purchase?{purchase:{...f.purchase}}:{}),...(f.removed?{removed:true}:{}),...(f.of?{of:f.of}:{})};});}
 const copyCount=()=>movableObjects.filter(o=>o.userData.furniture.of).length;
 function spawnCopy(of,id,x,z,angle){const base=furnitureFactories.get(of);if(!base||copyCount()>=MAX_FURNITURE_COPIES)return null;const object=placeFurniture(base.make(),furn,x,z,angle);
 if(object.userData.pax&&paxStyle.byId?.[id])pax.populate(object,wardrobeStyle(id));
@@ -72526,13 +72538,15 @@ return found;}
 Object.assign(play,{yaw:0,pitch:.28,distance:2.9,keys:new Set(),stick:{x:0,y:0},speed:0,phase:0,sit:0,seat:null,boxes:{blocking:[],low:[]},dirty:true,look:null,prompt:null,camera:new THREE.Vector3()});
 const SKIP_SHAPES=new Set(['ShapeGeometry','TubeGeometry','TorusGeometry','PlaneGeometry']),playRay=new THREE.Raycaster();
 const shown=object=>{for(let p=object;p;p=p.parent)if(!p.visible&&!p.userData.cameraHidden)return false;return true;};
-function buildColliders(){scene.updateMatrixWorld(true);const boxes=[];
+function sceneFootprints(){scene.updateMatrixWorld(true);const boxes=[];
+for(const root of [architecture,furn])root.traverse(object=>{if(!object.isMesh||SKIP_SHAPES.has(object.geometry.type)||!shown(object))return;for(let p=object;p;p=p.parent)if(people.includes(p))return;boxes.push(footprintOf(object));});
+return boxes;}
+function buildColliders(){const boxes=sceneFootprints();
 // What the camera may hide when it stands between the lens and the person: furniture and door leaves.
 // Each wall and piece of built-in joinery as a box at full height, to test against the view.
 play.wallBoxes=walls.map(w=>({w,boxes:wallSightBoxes(w,wallHeight(w)),cut:w.lowBox?cutawayBoxes(w,wallHeight(w)):null}));
 play.barriers=play.wallBoxes.filter(({w})=>!w.isFurniture).flatMap(({boxes})=>boxes);
 play.screens=[...movableObjects,...doorLeaves].filter(object=>object!==person&&shown(object)).map(object=>{const box=new THREE.Box3();const was=object.visible;object.visible=true;box.setFromObject(object);object.visible=was;return {object,box};}).filter(({box})=>box.max.y>.9);
-for(const root of [architecture,furn])root.traverse(object=>{if(!object.isMesh||SKIP_SHAPES.has(object.geometry.type)||!shown(object))return;for(let p=object;p;p=p.parent)if(people.includes(p))return;boxes.push(footprintOf(object));});
 // Other people are solid too: an upright box the size of a body, or of a seated one.
 for(const other of people)if(other!==person&&effectivelyVisible(other)){const seated=other.userData.pose==='sit',c=Math.cos(other.rotation.y),s=Math.sin(other.rotation.y);boxes.push({x:other.position.x+(seated?s*.18:0),z:other.position.z+(seated?c*.18:0),hx:.2,hz:seated?.34:.16,cos:c,sin:-s,y0:0,y1:seated?1.3:1.8,r:.4});}
 const sorted=sortBoxes(boxes);sorted.low=sorted.low.filter(b=>Math.min(b.hx,b.hz)>.2);play.boxes=sorted;play.dirty=false;}
@@ -72826,20 +72840,27 @@ const turn=Math.atan2(Math.sin(theta-current.theta),Math.cos(theta-current.theta
 
 // ---------- Introduction: the neighbourhood, the building, then only the apartment.
 let building=null,intro=null,city=null;
-const introPose=seconds=>{const overview=presetPose('overview');return introCamera(seconds,{position:overview.p,target:overview.t},viewFit());};
+const introPose=seconds=>{const overview=presetPose('overview'),pose=introCamera(seconds,{position:overview.p,target:overview.t},viewFit());
+ // Keep the aerial approach inside the mapped neighbourhood.
+ const offset=pose.position.map((v,i)=>v-pose.target[i]),r=Math.hypot(...offset);
+ if(r>70)pose.position=offset.map((v,i)=>pose.target[i]+v*(70+45*(1-Math.exp(-(r-70)/45)))/r);
+ return pose;};
 function ensureBuilding(){
 if(!building){building=createBuildingIntro({south:facadeWindows.map(w=>({at:w.at,width:w.width,sill:w.sill,height:w.height})),east:{at:Z(1049)+.43-kitchenWindow.at-kitchenWindow.width,width:kitchenWindow.width,sill:kitchenWindow.sill,height:kitchenWindow.height}});scene.add(building.group);}
+}
+function ensureCity(){
+  if(!city){
+   city=createCity(cityMaterials(),invalidate);
+   scene.add(city.group);
+   shadowsDirty=true;
+  }
 }
 function windowView(){
  if(intro)return;
  const {x,y,z}=camera.position;
  const inside=camera.isPerspectiveCamera&&y<mainH&&x>=0&&x<eastFace(z)&&z>=0&&z<=Z(1049);
  if(inside){
-  if(!city){
-   city=createCity(cityMaterials(),invalidate);
-   scene.add(city.group);
-   shadowsDirty=true;
-  }
+  ensureCity();
   city.update(camera,daylight);
  }
  if(city&&city.group.visible!==inside){
@@ -72853,7 +72874,7 @@ function windowView(){
 function startIntro(){
 if(intro)return;setEditing(false);if(walkthrough?.active)walkthrough.exit(false);if(play.active)stopPlay(false);selectFurniture(null);clearSurfaceSelection();closeMenus();setView('overview',true);
 ensureBuilding();
-if(city)city.group.visible=false;
+ensureCity();
 pipeline.setInterior(false);
 building.group.visible=true;controls.enabled=false;transition=null;spin=null;perspective.near=1;perspective.far=1600;perspective.updateProjectionMatrix();pipeline.ground.visible=false;
 document.body.classList.add('intro-playing');$('intro').hidden=false;intro={start:performance.now(),stage:introStage(0)};stepIntro(intro.start);
@@ -72861,16 +72882,17 @@ document.body.classList.add('intro-playing');$('intro').hidden=false;intro={star
 function stepIntro(now){
 const seconds=intro.hold??(now-intro.start)/1000,stage=intro.stage=introStage(seconds),pose=introPose(seconds);
 camera.position.fromArray(pose.position);controls.target.fromArray(pose.target);camera.lookAt(controls.target);
+city.group.visible=stage.sink<1;city.update(camera,daylight,stage.sink);
 building.apply(stage,seconds,daylight.lamps);const lift=building.ceilingLift(stage);for(const g of [roof,joists,lamps])g.position.y=lift;
 // Haze softens the far streets; the shadow map tightens as the town folds away.
 scene.fog.density=.0021/viewFit()*(1-stage.approach*.75)*(1-stage.sink);pipeline.setScope(12.5+105*(1-stage.clear));pipeline.ground.visible=stage.clear>.92;
 $('intro-caption').textContent=introCaption(seconds);
 // Shadows stand still while only the camera travels; they follow once the building opens.
-if(stage.split>0||!intro.shadowed){shadowsDirty=true;intro.shadowed=true;}
+if(stage.sink>0||stage.split>0||!intro.shadowed){shadowsDirty=true;intro.shadowed=true;}
 if(stage.done)endIntro();
 }
 function endIntro(){
-if(!intro)return;intro=null;building.apply(introStage(INTRO_SECONDS));building.group.visible=false;for(const g of [roof,joists,lamps])g.position.y=0;
+if(!intro)return;intro=null;city.group.visible=false;building.apply(introStage(INTRO_SECONDS));building.group.visible=false;for(const g of [roof,joists,lamps])g.position.y=0;
 scene.fog.density=0;pipeline.setScope(12.5);pipeline.ground.visible=true;perspective.near=.04;perspective.far=180;perspective.updateProjectionMatrix();
 controls.enabled=true;document.body.classList.remove('intro-playing');$('intro').hidden=true;setView('overview',true);invalidate();
 }
@@ -72879,11 +72901,11 @@ window.addEventListener('keydown',e=>{if(intro&&e.key==='Escape'){e.preventDefau
 // ---------- Presentation: the guided visit of dist/tour.js, played live with captions.
 // The building shot runs the introduction itself; every other shot is drawn frame by frame
 // through the film hook. Stopping puts back the camera, hour, walls and people as they were.
-const presentation={active:false};
 function startPresentation(){
  if(presentation.active)return;if(intro)endIntro();setEditing(false);if(walkthrough?.active)walkthrough.exit(false);if(play.active)stopPlay(false);selectFurniture(null);clearSurfaceSelection();closeMenus();
- const saved={camera:camera.position.toArray(),target:controls.target.toArray(),fov:camera.fov,walls:$('wall-mode').value,ceiling:$('ceiling-mode').value,view:{live:view.live,date:view.date,minutes:view.minutes},
+ const saved={activeView,zoom:camera.zoom,camera:camera.position.toArray(),target:controls.target.toArray(),fov:camera.fov,walls:$('wall-mode').value,ceiling:$('ceiling-mode').value,view:{live:view.live,date:view.date,minutes:view.minutes},
   people:people.map(figure=>({figure,x:figure.position.x,z:figure.position.z,angle:figure.rotation.y,visible:figure.visible}))};
+ tourCast=null;for(const figure of people)figure.visible=false;
  Object.assign(presentation,{active:true,saved,index:-1,clock:0,last:null,inIntro:false});
  document.body.classList.add('presenting');$('presentation').hidden=false;$('present-start').setAttribute('aria-pressed','true');
  requestAnimationFrame(stepPresentation);
@@ -72911,7 +72933,7 @@ function stepPresentation(now){
 }
 function stopPresentation(){
  const p=presentation;if(!p.active)return;p.active=false;if(intro)endIntro();filming=false;
- const s=p.saved;$('wall-mode').value=s.walls;$('ceiling-mode').value=s.ceiling;
+ const s=p.saved;setView(s.activeView,true);camera.zoom=s.zoom;$('wall-mode').value=s.walls;$('ceiling-mode').value=s.ceiling;
  for(const q of s.people){q.figure.position.x=q.x;q.figure.position.z=q.z;q.figure.rotation.y=q.angle;q.figure.visible=q.visible;setCharacterPose(q.figure,q.figure.userData.pose||'stand',q.figure.userData.seat);q.figure.userData.bounds=null;}
  Object.assign(view,s.view);applyDaylight();
  camera.fov=s.fov;camera.updateProjectionMatrix();camera.position.fromArray(s.camera);controls.target.fromArray(s.target);controls.update();
