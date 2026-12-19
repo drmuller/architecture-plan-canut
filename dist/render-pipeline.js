@@ -1,11 +1,11 @@
-import {skylineLight} from './city.js?v=4303d91c566a';
+import {skylineLight} from './city.js?v=1b7801d3b21f';
 import * as THREE from 'three';
 import {RoomEnvironment} from './vendor/addons/RoomEnvironment.js';
 import {EffectComposer} from './vendor/addons/EffectComposer.js';
 import {Pass} from './vendor/addons/Pass.js';
 import {GTAOPass} from './vendor/addons/GTAOPass.js';
 import {OutputPass} from './vendor/addons/OutputPass.js';
-import {createSky} from './textures.js?v=4303d91c566a';
+import {createSky} from './textures.js?v=1b7801d3b21f';
 
 
 // Avoid unrolling a copy of the full BRDF for every fitting. Use Three's
@@ -233,4 +233,17 @@ function windowFill(roots,windows){
  return {strength,refresh(){
   for(const root of roots)root.traverse(({material})=>Array.isArray(material)?material.forEach(attach):attach(material));
  }};
+}
+
+// Three builds its camera list before visiting the shadow casters. Temporarily
+// restore physical geometry only for that second traversal, including on relight.
+export function installShadowGeometry(renderer,scene,restoreGeometry){
+ const map=renderer.shadowMap,render=map.render;
+ map.render=function(lights,world,camera){
+  if(world!==scene||!lights.length||!this.enabled||!(this.autoUpdate||this.needsUpdate))
+   return render.call(this,lights,world,camera);
+  const undo=restoreGeometry();
+  try{return render.call(this,lights,world,camera);}
+  finally{undo();}
+ };
 }

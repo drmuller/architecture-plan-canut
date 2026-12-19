@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from '../dist/vendor/three.module.js';
-import {wallSightBoxes,sightLevel,needsClearance,limitBoom,turnPlayCamera,gameStick,walkVector,actionScore} from '../dist/play-physics.js';
+import {wallSightBoxes,cutawayBoxes,sightLevel,needsClearance,limitBoom,turnPlayCamera,gameStick,walkVector,actionScore} from '../dist/play-physics.js';
 
 const point=(x,y,z)=>new THREE.Vector3(x,y,z);
 const lens=point(0,1.8,3),head=point(0,1.6,0),torso=point(0,1.2,0);
@@ -76,4 +76,26 @@ test('Actions respect reach, aim and partition walls',()=>{
  assert.equal(score(0,-.4),Infinity);
  assert.equal(score(0,2),Infinity);
  assert.equal(score(0,1,[new THREE.Box3(point(-1,0,.4),point(1,3,.5))]),Infinity);
+});
+
+test('Living bookcase stays up on grazing views but clears the centre',()=>{
+ const g=new THREE.Group();
+ g.add(solid(0,0,1.5,2.55).mesh);
+ const shelf={g,isFurniture:true,lowBox:true,bookcase:true};
+ const boxes=cutawayBoxes(shelf,2.55);
+ assert.equal(sightLevel(boxes,lens,head,torso),2);
+ for(const [x,y] of [[.7,1.5],[0,2.5]]){
+  const eye=point(x,y,3),target=point(x,y,0);
+  assert.equal(sightLevel(boxes,eye,target,target),0);
+  assert.equal(sightLevel(wallSightBoxes(shelf,2.55),eye,target,target),2);
+ }
+});
+
+test('The low box clears earlier at the top and sides without expanding collision bounds',()=>{
+ const wall={parts:[solid(0,0,2,2.48)],h:2.48,lowBox:true};
+ for(const [x,y] of [[1.1,1.5],[0,2.6]]){
+  const eye=point(x,y,3),target=point(x,y,0);
+  assert.equal(sightLevel(cutawayBoxes(wall,2.48),eye,target,target),2);
+  assert.equal(sightLevel(wallSightBoxes(wall,2.48),eye,target,target),0);
+ }
 });

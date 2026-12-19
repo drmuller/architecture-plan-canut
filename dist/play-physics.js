@@ -70,7 +70,7 @@ export function segmentsCross(a,b,c,d){const cross=(p,q,r)=>(q[0]-p[0])*(r[1]-p[
 
 // Work from the uncut solids so lowering a wall cannot clear its own sight test.
 // Leave openings empty and ignore trim, glazing and thin handles.
-export function wallSightBoxes(w,height){
+export function wallSightBoxes(w,height,includeSkin=false){
  // Cabinets are enclosed volumes even when the panels are only 18 mm thick.
  if(w.isFurniture){
   const bounds=new THREE.Box3().setFromObject(w.g);
@@ -83,7 +83,7 @@ export function wallSightBoxes(w,height){
   const {mesh}=part;
   if(mesh.material.transparent||mesh.geometry.type==='PlaneGeometry')continue;
   const {width,depth}=mesh.geometry.parameters;
-  if(mesh.geometry.type==='BoxGeometry'&&(Math.min(width,depth)<.045||part.height<.06))continue;
+  if(mesh.geometry.type==='BoxGeometry'&&((!includeSkin&&Math.min(width,depth)<.045)||part.height<.06))continue;
   const box=new THREE.Box3().setFromObject(mesh);
   const delta=height-w.h;
   box.min.y=part.bottom+(part.topAnchored?delta:0);
@@ -164,4 +164,20 @@ export function actionScore(origin,target,yaw,pitch,reach,barriers){
   if(ray.intersectBox(box,hit)&&hit.distanceTo(origin)<length-.04)return Infinity;
  }
  return 1-facing+.42*Math.abs(Math.atan2(origin.y-target.y,distance)-pitch)+.22*distance;
+}
+
+// Camera-only volumes. Keep the collision and interaction bounds unchanged.
+export function cutawayBoxes(w,height){
+ const boxes=wallSightBoxes(w,height,w.lowBox&&w.thick<.045);
+ if(!w.lowBox)return boxes;
+ if(w.bookcase){
+  // Ignore grazing the top or either end. Keep the full shelf depth.
+  for(const box of boxes){
+   box.min.x+=.12;box.max.x-=.12;box.max.y-=.14;
+  }
+ }else{
+  // Allow for the width of the focal area and the edge of the low ceiling.
+  for(const box of boxes)box.expandByVector(new THREE.Vector3(.16,.22,.16));
+ }
+ return boxes;
 }
