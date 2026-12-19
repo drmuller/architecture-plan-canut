@@ -1,4 +1,4 @@
-import {planLayers} from './plan-layers.js?v=d51008f0e013';
+import {planLayers} from './plan-layers.js?v=4303d91c566a';
 // DET 20.1. Symbol centres use drawing coordinates, not site measurements.
 // [id, room, category, symbol, x, y, nominal height cm, note]
 export const electricalPoints=[
@@ -389,7 +389,7 @@ export function setupElectrical(onLocate,{lighting,operate,reset}){
   dialog.showModal();toggleLayers();refresh();fit();
  }
  get('open-circuit').onclick=()=>openLayers(true);
- get('main-circuit').onclick=get('drawing-shortcut').onclick=get('enlarge-plan').onclick=()=>openLayers(false);
+ get('main-circuit').onclick=get('enlarge-plan').onclick=()=>openLayers(false);
  get('circuit-3d').onclick=()=>{dialog.close();onLocate(chosen[0]);};
  get('close-circuit').onclick=()=>dialog.close();
 }

@@ -28,14 +28,14 @@ export async function startSharedDesign(unlock){
  async function run(action){
   if(busy)return;
   busy=true;
-  $('cloud-list').inert=$('cloud-admin').inert=true;
+  $('cloud').inert=true;
   try{await action();}
   catch(e){
    if(e.code==='40001')blocked=true;
    status(errorMessage(e));
   }finally{
    busy=false;
-   $('cloud-list').inert=$('cloud-admin').inert=false;
+   $('cloud').inert=false;
   }
  }
  function button(parent,title,action,primary=false){
@@ -45,11 +45,15 @@ export async function startSharedDesign(unlock){
  }
  async function loadPublic(row){
   const {payload}=unwrap(await client.from('ivry_publications').select('payload').eq('id',row.id).single());
+  if(admin)return;
   await api.apply(payload,{markChanged:false});
-  status('Consultation · '+row.name);
+  $('active-name').textContent=row.name;
+  api.preview();
+  status(row.is_default?'Disposition par défaut':'Consultation publique');
  }
  async function publicList(){
   const rows=unwrap(await client.from('ivry_publications').select('id,name,is_default,published_at').order('published_at',{ascending:false}));
+  if(admin)return;
   list.replaceChildren();
   for(const row of rows){
    const card=node(list,'article','');
@@ -98,8 +102,18 @@ export async function startSharedDesign(unlock){
  function mayLeave(){
   return !dirty||confirm('Quitter ce brouillon sans enregistrer ses modifications dans le cloud ?');
  }
+ $('name-cancel').onclick=()=>$('name-dialog').close('cancel');
+ function askName(heading,name){
+  const modal=$('name-dialog'),field=$('cloud-name');
+  $('name-title').textContent=heading;
+  field.value=name.slice(0,60);
+  modal.returnValue='cancel';
+  modal.showModal();
+  field.select();
+  return new Promise(resolve=>modal.addEventListener('close',()=>resolve(modal.returnValue==='save'?field.value.trim():null),{once:true}));
+ }
  async function create(design,name='Ma disposition'){
-  const title=prompt('Nom de la nouvelle disposition',name)?.trim();
+  const title=await askName('Nouvelle disposition',name);
   if(!title)return;
   const row=await rpc('create',{title,design:api.validate(design)});
   await select(row,design);
@@ -110,11 +124,11 @@ export async function startSharedDesign(unlock){
   await select(row,design);
   $('save-dialog').close();
  }
- async function history(row,card){
-  const previous=card.querySelector('section');
+ async function history(row,more){
+  const previous=more.querySelector('section');
   if(previous){previous.remove();return;}
   const versions=await rpc('history',{target:row.id});
-  const box=node(card,'section','');
+  const box=node(more,'section','');
   for(const v of versions){
    button(box,'Restaurer v'+v.revision+' · '+when(v.saved_at),async()=>{
     if(!mayLeave()||!confirm('Restaurer cette version dans un nouveau brouillon de la même disposition ?'))return;
@@ -129,7 +143,7 @@ export async function startSharedDesign(unlock){
   if(current&&dirty)throw Error('Enregistrez vos modifications avant cette opération.');
   const args=key(row);
   if(op==='rename'){
-   args.title=prompt('Nouveau nom',row.name)?.trim();
+   args.title=await askName('Renommer la disposition',row.name);
    if(!args.title)return;
   }
   if(op==='delete'&&!confirm('Supprimer définitivement « '+row.name+' » et son historique ?'))return;
@@ -145,28 +159,35 @@ export async function startSharedDesign(unlock){
  async function refresh(rows){
   rows=rows||await rpc('list');
   list.replaceChildren();
-  button(list,'Actualiser la liste',()=>refresh());
+  $('active-name').textContent=active?.name||'Brouillon local';
+  $('cloud-copy').hidden=!active;
+  api.preview();
+  if(!rows.length)node(list,'p','Enregistrez votre première disposition pour la retrouver ici.');
   for(const row of rows){
    const card=node(list,'article','');
    if(row.id===active?.id)card.className='current';
    node(card,'strong',(row.is_default?'★ ':'')+row.name+(row.id===active?.id?' · En cours':''));
    node(card,'small','v'+row.revision+' · '+when(row.updated_at)+' · '+(row.published?'Publiée v'+row.published:'Privée'));
    button(card,'Ouvrir',()=>open(row),true);
-   if(row.published!==row.revision)button(card,'Publier',()=>update(row,'publish'));
+   const more=node(card,'details','');
+   node(more,'summary','Gérer');
+   if(row.published!==row.revision)button(more,'Publier',()=>update(row,'publish'));
    if(row.published&&!row.is_default){
-    button(card,'Définir par défaut',()=>update(row,'default'));
-    button(card,'Masquer',()=>update(row,'hide'));
+    button(more,'Définir par défaut',()=>update(row,'default'));
+    button(more,'Masquer',()=>update(row,'hide'));
    }
-   button(card,'Historique',()=>history(row,card));
-   button(card,'Renommer',()=>update(row,'rename'));
-   if(!row.is_default)button(card,'Supprimer',()=>update(row,'delete'));
+   button(more,'Historique',()=>history(row,more));
+   button(more,'Renommer',()=>update(row,'rename'));
+   if(!row.is_default)button(more,'Supprimer',()=>update(row,'delete'));
   }
  }
  async function enable(rows){
   const base=await unlock();
+  list.replaceChildren();
   admin=true;
   $('cloud-admin').hidden=false;
-  $('cloud-login').hidden=true;
+  $('login-open').hidden=true;
+  dialog.close();
   if(base?.url===config.url&&base.id){
    const row=rows.find(r=>r.id===base.id);
    if(row){
@@ -179,6 +200,7 @@ export async function startSharedDesign(unlock){
   status(blocked?'Version distante plus récente. Dupliquez ou rouvrez la disposition.':label()+' · Administrateur');
   if(dirty)schedule();
   await refresh(rows);
+  $('cloud-refresh').onclick=()=>run(()=>refresh());
   $('cloud-new').onclick=()=>run(()=>mayLeave()&&create(api.initial(),'Appartement initial'));
   $('cloud-copy').onclick=()=>run(()=>create(api.capture(),(active?.name||'Appartement')+' · copie'));
   $('cloud-save').onclick=()=>run(()=>save());
@@ -210,14 +232,36 @@ export async function startSharedDesign(unlock){
    if(admin&&(event==='SIGNED_OUT'||!session))location.reload();
   });
  }
- $('cloud-form').onsubmit=event=>{
-  event.preventDefault();
-  run(async()=>{
-   const email=event.target.querySelector('input').value.trim();
-   unwrap(await client.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:location.origin+location.pathname}}));
-   status('Consultez votre messagerie pour ouvrir le lien de connexion.');
-  });
- };
+ const dialog=$('cloud-login'),form=$('cloud-form'),message=$('login-message');
+ $('login-open').onclick=()=>dialog.showModal();
+ $('login-close').onclick=()=>dialog.close();
+ dialog.onclose=()=>{form.reset();message.textContent='';};
+ dialog.addEventListener('keydown',event=>event.stopPropagation());
+ async function login(link){
+  const email=$('login-email').value.trim();
+  if(form.inert||!$('login-email').reportValidity())return;
+  form.inert=true;
+  message.textContent=link?'Envoi en cours…':'Connexion en cours…';
+  try{
+   if(link){
+    unwrap(await client.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:location.origin+location.pathname}}));
+    message.textContent='Ouvrez le lien reçu dans ce même navigateur.';
+   }else{
+    unwrap(await client.auth.signInWithPassword({email,password:$('login-password').value}));
+    await enable(await rpc('list'));
+   }
+  }catch(error){
+   if(error.code==='42501')await client.auth.signOut({scope:'local'});
+   message.textContent=error.code==='invalid_credentials'?'E-mail ou mot de passe incorrect.':
+    error.code==='42501'?'Ce compte ne dispose pas des droits administrateur.':
+    'Connexion impossible. Réessayez dans quelques instants.';
+  }finally{
+   form.inert=false;
+   $('login-password').value='';
+  }
+ }
+ form.onsubmit=event=>{event.preventDefault();login(false);};
+ $('login-link').onclick=()=>login(true);
  await api.ready;
  const url=new URL(location.href);
  const code=url.searchParams.get('code');
@@ -233,7 +277,7 @@ export async function startSharedDesign(unlock){
   if(e.code==='42501')await client.auth.signOut({scope:'local'});
   status('Accès administrateur indisponible. '+errorMessage(e));
  }
- $('cloud-login').hidden=false;
+ $('login-open').hidden=false;
  try{await publicList();}
  catch{status('Projet initial · Connexion au catalogue indisponible.');}
 }

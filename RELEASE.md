@@ -25,7 +25,7 @@ Vérifier que `select count(*) from app_private.admins` renvoie 1. Pour révoque
 
 ## 3. Première publication
 
-Dans **Projets → Accès administrateur**, demander le lien et l’ouvrir dans le même profil de navigateur. Créer « Appartement initial » via **Nouvelle disposition** pour reprendre le projet du 19 décembre. Pour conserver plutôt le brouillon local, choisir **Dupliquer la vue actuelle** avant tout changement. **Publier**, puis **Définir par défaut**. Vérifier en navigation privée que la bonne disposition s’ouvre et que le panneau Meubler est absent.
+Ouvrir **Connexion** (icône clé sur mobile). Utiliser l’adresse e-mail et le mot de passe administrateur ou demander un lien et l’ouvrir dans le même profil de navigateur. Créer « Appartement initial » via **Nouvelle disposition** pour reprendre le projet du 19 décembre. Pour conserver plutôt le brouillon local, choisir **Dupliquer la vue actuelle** avant tout changement. **Publier**, puis **Définir par défaut**. Vérifier en navigation privée que la bonne disposition s’ouvre et que le panneau Meubler est absent.
 
 Importer les dispositions nommées depuis chaque navigateur et adresse de site utilisés auparavant via **Importer mes anciennes sauvegardes**. Ces anciennes dispositions ne contiennent que le mobilier et la table. Les finitions initiales complètent ces données. Les noms existants sont ignorés. Sur la base migrée, copier séparément l’ancien projet partagé. Pour transférer un JSON complet sans modifier une disposition existante, créer une nouvelle disposition avant l’import.
 

@@ -723,11 +723,109 @@ body:not(.admin-mode) :is(#private-projects,#inspector,#panel-toggle,#selection-
 #cloud article.current{border-color:var(--green)}
 #cloud strong,#cloud small,#cloud article details{width:100%;overflow-wrap:anywhere}
 #cloud small{color:#536356;margin-bottom:4px}
-#cloud button,#cloud input{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:9px;padding:9px 11px;background:white;color:var(--green);margin:2px 0;max-width:100%}
+#cloud button{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:9px;padding:9px 11px;background:white;color:var(--green);margin:2px 0;max-width:100%}
 #cloud button:hover{background:#e4ecdf}
-#cloud button.primary,#cloud-new,#cloud-form button{background:var(--green);color:white}
+#cloud button.primary,#cloud-new{background:var(--green);color:white}
 #cloud summary{cursor:pointer;font-size:13px;padding:9px 0}
-#cloud-form{display:flex;flex-wrap:wrap;gap:6px}
-#cloud-form input{flex:1;min-width:140px}
 #cloud-admin{border-bottom:1px solid var(--line);padding-bottom:12px}
 #cloud [hidden]{display:none!important}
+#login-open:not([hidden]){display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 12px;border:1px solid var(--edge);border-radius:12px;background:white;color:var(--green);font-weight:600}
+#login-open svg{width:20px;height:20px}
+#login-open:hover,#login-link:hover{background:var(--green-soft)}
+#cloud-login{width:min(390px,92vw);padding:26px;border-radius:20px}
+#login-title{margin:0;font-size:23px}
+#cloud-login p{margin:5px 0 21px;color:#58695f;font-size:14px}
+#cloud-form,#cloud-form label{display:grid;gap:12px}
+#cloud-form label{gap:6px;font-size:14px;font-weight:600}
+#cloud-form input,#cloud-form button{width:100%;min-width:0;padding:12px;border:1px solid var(--edge);border-radius:10px;font-size:16px}
+#cloud-form button{font-weight:600;font-size:14px}
+#cloud-form .primary{background:var(--green);color:white;margin-top:6px}
+#login-link{background:white;color:var(--green)}
+#login-message{font-size:14px;line-height:1.45}
+#login-message:empty{display:none}
+@media(max-width:850px){
+ #login-open span{display:none}
+ #login-open:not([hidden]){width:40px;padding:0}
+}
+#save-dialog{width:min(670px,94vw);padding:clamp(16px,4vw,30px);border-radius:22px}
+#save-dialog #design-heading{font-size:24px;letter-spacing:-.6px;clear:none;margin:0 0 20px}
+#active-design{display:flex;align-items:center;gap:20px;padding:16px;background:#eff3ea;border-radius:16px}
+#active-design>div:last-child{min-width:0;flex:1}
+#design-preview{width:26%;max-width:132px;border-radius:12px;background:white;padding:6px;box-shadow:0 3px 8px #2c382512}
+#design-preview svg{width:100%;display:block}
+#active-design small{font-weight:700;font-size:10px;letter-spacing:.15em}
+#active-name{display:block;font-size:20px;margin:4px 0}
+#cloud #cloud-admin{border:0;padding:8px 0 0}
+#cloud #gallery-tools{display:flex;gap:8px;align-items:center}
+#gallery-tools h3{margin:0 auto 0 0;font-size:16px}
+body:not(.admin-mode) #gallery-tools,#cloud-list:empty{display:none}
+#cloud-list{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));align-items:start;gap:12px}
+#cloud-list article{background:white;padding:15px;gap:6px}
+#cloud-list article.current{background:#f8faf5}
+#cloud-list article>button{flex:1}
+#cloud-list details:not([open]){width:auto;padding:0 12px}
+#cloud-list details button{margin:3px}
+#private-projects details,#visitor-sun{border-top:1px solid var(--line);padding:12px 0}
+#save-dialog summary{cursor:pointer;font-size:14px;font-weight:600}
+#cloud-out{padding:10px 0;color:var(--green)}
+#name-dialog{width:min(390px,92vw);padding:24px}
+#name-form input{width:100%;padding:12px;border:1px solid var(--edge);border-radius:10px;font-size:16px;margin:8px 0 16px}
+#name-form div{display:flex;justify-content:flex-end;gap:8px}
+#name-form button{padding:12px;border-radius:10px}
+@media(max-width:540px){
+ #active-design{gap:10px;padding:12px}
+ #active-name{font-size:17px}
+ #cloud #cloud-admin button{font-size:12px;padding:8px}
+ #open-designs{font-size:12px;padding:0 5px}
+}
+#design-preview svg{height:auto;aspect-ratio:1;stroke:none}
+#open-designs svg{display:none}
+@media(max-width:440px){
+ #open-designs span{display:none}
+ #open-designs svg{display:block}
+ #open-designs{width:38px;display:grid;place-items:center}
+ #gallery-tools h3{font-size:14px}
+}
+#cloud-out{float:right;border:0;background:transparent;font-size:13px;font-weight:600}#save-dialog #design-status{padding-top:10px;font-weight:400}
+
+/* Project drawer and independent daylight controls */
+.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+#save-dialog{
+ inset:0 0 0 auto;margin:0;width:min(450px,100vw);max-width:100%;
+ height:100dvh;max-height:100dvh;border-radius:20px 0 0 20px;
+ padding:0 22px max(24px,env(safe-area-inset-bottom));overscroll-behavior:contain;
+ box-shadow:-12px 0 48px #13281b21
+}
+#save-dialog::backdrop{background:#10241b38}
+#save-dialog #design-heading{position:sticky;top:0;background:white;z-index:1;padding:22px 0 18px;margin:0}
+#save-dialog #close-save{position:sticky;top:17px;z-index:2;border-radius:50%;width:36px;height:36px;padding:0}
+#project-plans{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#project-plans button{display:grid;grid-template-columns:auto 1fr;text-align:left;align-items:center;gap:3px 10px;background:#faf9f5;color:var(--ink);border:1px solid var(--edge);border-radius:14px;padding:15px 12px}
+#project-plans svg{grid-row:span 2;color:var(--green);width:24px;height:24px}
+#project-plans strong{font-size:15px}
+#project-plans small{color:var(--muted);font-size:12px}
+#project-plans button:is(:hover,.active){background:var(--green-soft);border-color:var(--green)}
+.layouts-heading{margin:24px 0 0;font-size:17px}
+#save-dialog #gallery-tools h3{font-size:14px}
+#sunlight{width:min(360px,calc(100vw - 16px));left:auto;right:0;padding:18px}
+#sunlight h2{margin:0;font-size:18px;display:flex;align-items:center;justify-content:space-between}
+#light-label{font-size:12px;font-weight:600;color:var(--green)}
+#sunlight .menu-form{padding-bottom:0}
+#light-button[aria-expanded=true]{background:var(--green-soft);color:var(--green)}
+@media(max-width:850px){
+ #sunlight{position:fixed;top:calc(var(--bar) + 6px);right:8px;left:auto}
+}
+@media(max-width:520px){
+ #save-dialog{padding-inline:15px;border-radius:0}
+ #project-plans button{padding:12px 9px;gap:4px 7px}
+ #project-plans small{font-size:11px}
+ #light-button span{display:none}
+ .toolbar #light-button svg{display:block;width:18px;height:18px}
+ #open-designs span{display:inline}
+ #open-designs svg{display:none}
+ #open-designs{width:auto;padding-inline:7px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #save-dialog[open]{animation:project-in .2s ease-out}
+ @keyframes project-in{from{transform:translateX(100%)}}
+}

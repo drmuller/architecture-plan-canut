@@ -1,30 +1,30 @@
-import {startSharedDesign} from './shared-sync.js?v=d51008f0e013';
-import {homeDesign} from './home-design.js?v=d51008f0e013';
-import {projectionTarget,tabletopSupport} from './projector.js?v=d51008f0e013';
-import {setupInventory} from './inventory.js?v=d51008f0e013';
-import {planLabel,setupElectrical,electricalMounts,createLighting} from './electrical.js?v=d51008f0e013';
-import {dressBookcase} from './shelf-details.js?v=d51008f0e013';
-import {stepPaxDoor,paxBuilder,paxFrames,paxFinishes,paxDoors,narrowFronts,defaultPax,quarterFront} from './pax.js?v=d51008f0e013';
-import {library,registerLibrary,fitsFloor,measureFloor} from './furnish.js?v=d51008f0e013';
-import {createCity} from './city.js?v=d51008f0e013';
-import {cityMaterials} from './building-intro.js?v=d51008f0e013';
-import {softBoxGeometry,livingPresets,livingArrangement,diningChairPlaces,tidyDiningLayout,createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=d51008f0e013';
-import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=d51008f0e013';
-import {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,reachInside,distanceToSegment,wallSightBoxes,sightLevel,needsClearance,limitBoom,turnPlayCamera,gameStick,walkVector,actionScore} from './play-physics.js?v=d51008f0e013';
-import {createScannedPerson} from './scanned-person.js?v=d51008f0e013';
+import {startSharedDesign} from './shared-sync.js?v=4303d91c566a';
+import {homeDesign} from './home-design.js?v=4303d91c566a';
+import {projectionTarget,tabletopSupport} from './projector.js?v=4303d91c566a';
+import {setupInventory} from './inventory.js?v=4303d91c566a';
+import {planLabel,setupElectrical,electricalMounts,createLighting} from './electrical.js?v=4303d91c566a';
+import {dressBookcase} from './shelf-details.js?v=4303d91c566a';
+import {stepPaxDoor,paxBuilder,paxFrames,paxFinishes,paxDoors,narrowFronts,defaultPax,quarterFront} from './pax.js?v=4303d91c566a';
+import {library,registerLibrary,fitsFloor,measureFloor} from './furnish.js?v=4303d91c566a';
+import {createCity} from './city.js?v=4303d91c566a';
+import {cityMaterials} from './building-intro.js?v=4303d91c566a';
+import {softBoxGeometry,livingPresets,livingArrangement,diningChairPlaces,tidyDiningLayout,createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=4303d91c566a';
+import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=4303d91c566a';
+import {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,reachInside,distanceToSegment,wallSightBoxes,sightLevel,needsClearance,limitBoom,turnPlayCamera,gameStick,walkVector,actionScore} from './play-physics.js?v=4303d91c566a';
+import {createScannedPerson} from './scanned-person.js?v=4303d91c566a';
 import {GLTFLoader} from './vendor/addons/GLTFLoader.js';
-import {paintTargets,nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=d51008f0e013';
-import {configureTiles,boxProject} from './surface-materials.js?v=d51008f0e013';
-import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=d51008f0e013';
-import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=d51008f0e013';
-import {createPipeline,createContactShadows} from './render-pipeline.js?v=d51008f0e013';
-import {daylightFor,formatTime,compassPoint} from './daylight.js?v=d51008f0e013';
-import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=d51008f0e013';
-import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=d51008f0e013';
-import {roomForeground,roomPose,cameraMotion,createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=d51008f0e013';
-import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=d51008f0e013';
-import {TOUR_SHOTS,tourFrame,tourCaptionAlpha} from './tour.js?v=d51008f0e013';
-import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=d51008f0e013';
+import {paintTargets,nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=4303d91c566a';
+import {configureTiles,boxProject} from './surface-materials.js?v=4303d91c566a';
+import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=4303d91c566a';
+import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=4303d91c566a';
+import {createPipeline,createContactShadows} from './render-pipeline.js?v=4303d91c566a';
+import {daylightFor,formatTime,compassPoint} from './daylight.js?v=4303d91c566a';
+import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=4303d91c566a';
+import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=4303d91c566a';
+import {roomForeground,roomPose,cameraMotion,createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=4303d91c566a';
+import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=4303d91c566a';
+import {TOUR_SHOTS,tourFrame,tourCaptionAlpha} from './tour.js?v=4303d91c566a';
+import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=4303d91c566a';
 import * as THREE from 'three';
 import {OrbitControls} from './vendor/OrbitControls.js';
 const $=id=>document.getElementById(id), wrap=$('canvas-wrap'),query=new URLSearchParams(location.search);
@@ -1829,7 +1829,7 @@ async function designStore(action,key,value){
 }
 function captureDesign(){const textures={},sources=new Map();for(const [key,texture]of Object.entries(customTextures)){if(!texture.userData.exportData)texture.userData.exportData=texture.image.toDataURL('image/webp',.86);const data=texture.userData.exportData;textures[key]=sources.has(data)?'@'+sources.get(data):data;if(!sources.has(data))sources.set(data,key);}return validateDesign({pax:paxStyle,format:DESIGN_FORMAT,version:1,units:'metres',materials:structuredClone(state),recentColours:[...recentColours],furnitureColours:structuredClone(Object.fromEntries(Object.entries(furnitureColours).filter(([id])=>furnitureParts.has(id)))),textures,furniture:layoutSnapshot(),ceilings:{box:boxH,main:mainH},...(sophia.userData.pose==='stand'?{}:{figure:{pose:sophia.userData.pose}}),diningTable:{extended:diningTable.userData.extending.extended}},designSpec);}
 function queueDesignSave(){if(!adminMode)return;if(applyingDesign)return;designEpoch++;if(!designReady)return;window.ivrySharing?.changed();clearTimeout(designSaveTimer);$('design-status').textContent='Création d’une copie de secours…';designSaveTimer=setTimeout(()=>saveCompleteDesign(false),650);}
-async function saveCompleteDesign(notify=true){if(!adminMode)return;clearTimeout(designSaveTimer);try{await designStore('readwrite','current',{design:captureDesign(),savedAt:new Date().toISOString(),sharedBase:window.ivrySharing?.base()||null});$('design-status').textContent='Brouillon enregistré à '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+'. Exportez un fichier pour conserver une copie.';if(notify)toast('Projet enregistré sur cet appareil');return true;}catch(error){$('design-status').textContent='Échec de l’enregistrement local · '+error.message+'. Exportez le projet pour conserver vos modifications.';if(notify)toast('Enregistrement local impossible. Exportez le projet.');return false;}}
+async function saveCompleteDesign(notify=true){if(!adminMode)return;clearTimeout(designSaveTimer);try{await designStore('readwrite','current',{design:captureDesign(),savedAt:new Date().toISOString(),sharedBase:window.ivrySharing?.base()||null});$('design-status').textContent='Copie locale · '+new Date().toLocaleTimeString('fr-FR', {hour:'2-digit',minute:'2-digit'});if(notify)toast('Projet enregistré sur cet appareil');return true;}catch(error){$('design-status').textContent='Échec de l’enregistrement local · '+error.message+'. Exportez le projet pour conserver vos modifications.';if(notify)toast('Enregistrement local impossible. Exportez le projet.');return false;}}
 function decodeDesignTexture(data){return new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>{if(image.width>4096||image.height>4096){reject(new Error('Une texture dépasse 4 096 pixels.'));return}const canvas=document.createElement('canvas');canvas.width=image.width;canvas.height=image.height;canvas.getContext('2d').drawImage(image,0,0);const texture=new THREE.CanvasTexture(canvas);texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=8;texture.userData.exportData=data;resolve(texture)};image.onerror=()=>reject(new Error('Une texture est illisible.'));image.src=data;});}
 async function applyCompleteDesign(input,{markChanged=true}={}){
 const design=validateDesign(input,designSpec),startEpoch=designEpoch,decoded=new Map();const entries=await Promise.all(Object.keys(design.textures).map(async key=>{const data=resolveDesignTexture(design.textures,key);if(!decoded.has(data))decoded.set(data,decodeDesignTexture(data));const source=await decoded.get(data);return[key,source.clone()];}));for(const promise of decoded.values())(await promise).dispose();
@@ -1842,6 +1842,12 @@ invalidate();if(markChanged)queueDesignSave();
 function downloadDesign(){try{const file={...captureDesign(),exportedAt:new Date().toISOString()};const blob=new Blob([JSON.stringify(file,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ivry-design-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('design-status').textContent='Projet exporté avec mobilier, finitions, textures et hauteurs sous plafond.';}catch(error){$('design-status').textContent='Échec de l’export · '+error.message;}}
 // The manual save is independent of the draft that autosave and shared sync update.
 const designDialog=$('save-dialog');
+$('project-plans').addEventListener('click',event=>{
+ if(event.target.closest('button'))designDialog.close();
+},true);
+designDialog.addEventListener('click',event=>{
+ if(event.target===designDialog&&event.clientX<designDialog.getBoundingClientRect().left)designDialog.close();
+});
 // One IndexedDB key per layout keeps saves independent across tabs.
 const layoutPrefix='layout:';
 const layoutName=$('layout-name'),layoutList=$('named-layouts');
@@ -1870,7 +1876,7 @@ function loadArrangement(record,preset=false){
  designDialog.close();
  toast('Chargement effectué · '+record.name+' · Annuler pour revenir en arrière');
 }
-function presetPreview(preset){
+function presetPreview(preset,layout){
  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
  svg.setAttribute('viewBox','8.53 3.25 5.55 5.55');
  svg.setAttribute('aria-hidden','true');
@@ -1887,9 +1893,14 @@ function presetPreview(preset){
   'coffee-table':[.555,1.105,'#afc6c3'],'dining-table':[.9,preset.extended?2.4:1.2,'#ac7948'],
   chair:[.49,.54,'#635042']
  };
- const {furniture}=livingArrangement(preset,[]);
+ const furniture=layout||livingArrangement(preset,[]).furniture;
  for(const [key,[w,d,fill]] of Object.entries(shapes))for(const item of furniture){
-  if(!item.removed&&item.id.startsWith(key))rect(item.x,item.z,w,d,item.angle,fill);
+  if(item.removed||!item.id.startsWith(key))continue;
+  if(item.id.startsWith('sofa-carmo-chaise')){
+   const offset=(x,z,w,d)=>rect(item.x+x*Math.cos(item.angle)+z*Math.sin(item.angle),item.z-x*Math.sin(item.angle)+z*Math.cos(item.angle),w,d,item.angle,fill);
+   offset(0,-.395,2.88,.91);
+   offset(.985,.435,.91,.83);
+  }else rect(item.x,item.z,w,d,item.angle,fill);
  }
  return svg;
 }
@@ -1953,17 +1964,18 @@ function showLocalSave(record){
  $('load-local').disabled=!record;
  $('local-stamp').textContent=record?'Enregistré dans ce navigateur · '+new Date(record.savedAt).toLocaleString('fr-FR'):'Aucune sauvegarde locale.';
 }
+function previewLivingRoom(){
+ $('design-preview').replaceChildren(presetPreview({extended:diningTable.userData.extending.extended},layoutSnapshot()));
+}
 async function openDesigns(){
+ previewLivingRoom();
+ $('file-tools').open=false;
  closeMenus();
  endTool();
  $('layout-message').textContent='';
  designDialog.showModal();
  designDialog.scrollTop=0;
- if(!adminMode){
-  $('visitor-sun').append($('sunlight'));
-  $('sunlight').hidden=false;
-  return;
- }
+ if(!adminMode)return;
  $('design-actions').disabled=true;
  try{
   await designRecovery;
@@ -2035,12 +2047,13 @@ $('design-file').onchange=()=>designAction(async()=>{
 });
 // Keep editor shortcuts from moving or deleting a selected piece behind the dialog.
 window.addEventListener('keydown',event=>{
- if($('inventory').open)event.stopImmediatePropagation();
+ if($('inventory').open||$('name-dialog').open)event.stopImmediatePropagation();
  else if(designDialog.open||$('electrical').open)event.stopPropagation();
 },true);
 window.addEventListener('beforeunload',()=>{if(designReady&&!applyingDesign)saveCompleteDesign(false);});
 window.ivryDesign={capture:captureDesign,apply:applyCompleteDesign,saveLocal:saveCompleteDesign,validate:input=>validateDesign(input,designSpec),fingerprint:designFingerprint,get epoch(){return designEpoch},get busy(){return !!furnitureDrag||applyingDesign||$('inventory').open||$('design-actions').disabled}};
 window.ivryDesign.initial=defaultDesign;
+window.ivryDesign.preview=previewLivingRoom;
 window.ivryDesign.localLayouts=async()=>{
  if(!adminMode)return [];
  const records=await designStore('list',IDBKeyRange.bound(layoutPrefix,layoutPrefix+'\uffff'));
@@ -2059,9 +2072,6 @@ async function unlockEditor(){
  }catch{/* Leave the original keys intact. */}
  if(saved?.design)await applyCompleteDesign(saved.design,{markChanged:false});
  else await applyCompleteDesign(defaultDesign(),{markChanged:false});
- $('visitor-sun').hidden=true;
- $('sunlight').hidden=true;
- $('space').before($('sunlight'));
  adminMode=true;
  document.body.classList.add('admin-mode');
  designReady=true;

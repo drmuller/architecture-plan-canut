@@ -1,4 +1,4 @@
-import {validatePax} from './pax.js?v=d51008f0e013';
+import {validatePax} from './pax.js?v=4303d91c566a';
 // Versioned, portable design format. Imported files are validated before changing the model.
 export const DESIGN_FORMAT='ivry-design';
 export const MAX_DESIGN_BYTES=8*1024*1024;

@@ -722,14 +722,112 @@ body:not(.admin-mode) :is(#private-projects,#inspector,#panel-toggle,#selection-
 #cloud article.current{border-color:var(--green)}
 #cloud strong,#cloud small,#cloud article details{width:100%;overflow-wrap:anywhere}
 #cloud small{color:#536356;margin-bottom:4px}
-#cloud button,#cloud input{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:9px;padding:9px 11px;background:white;color:var(--green);margin:2px 0;max-width:100%}
+#cloud button{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:9px;padding:9px 11px;background:white;color:var(--green);margin:2px 0;max-width:100%}
 #cloud button:hover{background:#e4ecdf}
-#cloud button.primary,#cloud-new,#cloud-form button{background:var(--green);color:white}
+#cloud button.primary,#cloud-new{background:var(--green);color:white}
 #cloud summary{cursor:pointer;font-size:13px;padding:9px 0}
-#cloud-form{display:flex;flex-wrap:wrap;gap:6px}
-#cloud-form input{flex:1;min-width:140px}
 #cloud-admin{border-bottom:1px solid var(--line);padding-bottom:12px}
-#cloud [hidden]{display:none!important}</style></head><body class="panel-hidden">
+#cloud [hidden]{display:none!important}
+#login-open:not([hidden]){display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 12px;border:1px solid var(--edge);border-radius:12px;background:white;color:var(--green);font-weight:600}
+#login-open svg{width:20px;height:20px}
+#login-open:hover,#login-link:hover{background:var(--green-soft)}
+#cloud-login{width:min(390px,92vw);padding:26px;border-radius:20px}
+#login-title{margin:0;font-size:23px}
+#cloud-login p{margin:5px 0 21px;color:#58695f;font-size:14px}
+#cloud-form,#cloud-form label{display:grid;gap:12px}
+#cloud-form label{gap:6px;font-size:14px;font-weight:600}
+#cloud-form input,#cloud-form button{width:100%;min-width:0;padding:12px;border:1px solid var(--edge);border-radius:10px;font-size:16px}
+#cloud-form button{font-weight:600;font-size:14px}
+#cloud-form .primary{background:var(--green);color:white;margin-top:6px}
+#login-link{background:white;color:var(--green)}
+#login-message{font-size:14px;line-height:1.45}
+#login-message:empty{display:none}
+@media(max-width:850px){
+ #login-open span{display:none}
+ #login-open:not([hidden]){width:40px;padding:0}
+}
+#save-dialog{width:min(670px,94vw);padding:clamp(16px,4vw,30px);border-radius:22px}
+#save-dialog #design-heading{font-size:24px;letter-spacing:-.6px;clear:none;margin:0 0 20px}
+#active-design{display:flex;align-items:center;gap:20px;padding:16px;background:#eff3ea;border-radius:16px}
+#active-design>div:last-child{min-width:0;flex:1}
+#design-preview{width:26%;max-width:132px;border-radius:12px;background:white;padding:6px;box-shadow:0 3px 8px #2c382512}
+#design-preview svg{width:100%;display:block}
+#active-design small{font-weight:700;font-size:10px;letter-spacing:.15em}
+#active-name{display:block;font-size:20px;margin:4px 0}
+#cloud #cloud-admin{border:0;padding:8px 0 0}
+#cloud #gallery-tools{display:flex;gap:8px;align-items:center}
+#gallery-tools h3{margin:0 auto 0 0;font-size:16px}
+body:not(.admin-mode) #gallery-tools,#cloud-list:empty{display:none}
+#cloud-list{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));align-items:start;gap:12px}
+#cloud-list article{background:white;padding:15px;gap:6px}
+#cloud-list article.current{background:#f8faf5}
+#cloud-list article>button{flex:1}
+#cloud-list details:not([open]){width:auto;padding:0 12px}
+#cloud-list details button{margin:3px}
+#private-projects details,#visitor-sun{border-top:1px solid var(--line);padding:12px 0}
+#save-dialog summary{cursor:pointer;font-size:14px;font-weight:600}
+#cloud-out{padding:10px 0;color:var(--green)}
+#name-dialog{width:min(390px,92vw);padding:24px}
+#name-form input{width:100%;padding:12px;border:1px solid var(--edge);border-radius:10px;font-size:16px;margin:8px 0 16px}
+#name-form div{display:flex;justify-content:flex-end;gap:8px}
+#name-form button{padding:12px;border-radius:10px}
+@media(max-width:540px){
+ #active-design{gap:10px;padding:12px}
+ #active-name{font-size:17px}
+ #cloud #cloud-admin button{font-size:12px;padding:8px}
+ #open-designs{font-size:12px;padding:0 5px}
+}
+#design-preview svg{height:auto;aspect-ratio:1;stroke:none}
+#open-designs svg{display:none}
+@media(max-width:440px){
+ #open-designs span{display:none}
+ #open-designs svg{display:block}
+ #open-designs{width:38px;display:grid;place-items:center}
+ #gallery-tools h3{font-size:14px}
+}
+#cloud-out{float:right;border:0;background:transparent;font-size:13px;font-weight:600}#save-dialog #design-status{padding-top:10px;font-weight:400}
+
+/* Project drawer and independent daylight controls */
+.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+#save-dialog{
+ inset:0 0 0 auto;margin:0;width:min(450px,100vw);max-width:100%;
+ height:100dvh;max-height:100dvh;border-radius:20px 0 0 20px;
+ padding:0 22px max(24px,env(safe-area-inset-bottom));overscroll-behavior:contain;
+ box-shadow:-12px 0 48px #13281b21
+}
+#save-dialog::backdrop{background:#10241b38}
+#save-dialog #design-heading{position:sticky;top:0;background:white;z-index:1;padding:22px 0 18px;margin:0}
+#save-dialog #close-save{position:sticky;top:17px;z-index:2;border-radius:50%;width:36px;height:36px;padding:0}
+#project-plans{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#project-plans button{display:grid;grid-template-columns:auto 1fr;text-align:left;align-items:center;gap:3px 10px;background:#faf9f5;color:var(--ink);border:1px solid var(--edge);border-radius:14px;padding:15px 12px}
+#project-plans svg{grid-row:span 2;color:var(--green);width:24px;height:24px}
+#project-plans strong{font-size:15px}
+#project-plans small{color:var(--muted);font-size:12px}
+#project-plans button:is(:hover,.active){background:var(--green-soft);border-color:var(--green)}
+.layouts-heading{margin:24px 0 0;font-size:17px}
+#save-dialog #gallery-tools h3{font-size:14px}
+#sunlight{width:min(360px,calc(100vw - 16px));left:auto;right:0;padding:18px}
+#sunlight h2{margin:0;font-size:18px;display:flex;align-items:center;justify-content:space-between}
+#light-label{font-size:12px;font-weight:600;color:var(--green)}
+#sunlight .menu-form{padding-bottom:0}
+#light-button[aria-expanded=true]{background:var(--green-soft);color:var(--green)}
+@media(max-width:850px){
+ #sunlight{position:fixed;top:calc(var(--bar) + 6px);right:8px;left:auto}
+}
+@media(max-width:520px){
+ #save-dialog{padding-inline:15px;border-radius:0}
+ #project-plans button{padding:12px 9px;gap:4px 7px}
+ #project-plans small{font-size:11px}
+ #light-button span{display:none}
+ .toolbar #light-button svg{display:block;width:18px;height:18px}
+ #open-designs span{display:inline}
+ #open-designs svg{display:none}
+ #open-designs{width:auto;padding-inline:7px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #save-dialog[open]{animation:project-in .2s ease-out}
+ @keyframes project-in{from{transform:translateX(100%)}}
+}</style></head><body class="panel-hidden">
 <svg hidden aria-hidden="true"><defs>
 <symbol id="i-views" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/></symbol>
 <symbol id="i-present" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12.5" rx="2"/><path d="m10.2 8 4.6 2.75-4.6 2.75z"/><path d="M12 17v3M8.5 20.5h7"/></symbol><symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="1.8"/><path d="m9 21 2.2-6-2.4-2.6.9-4.9 3.6-.9 2.2 3.4 3 1.2"/><path d="m11.2 15 3 2.2.8 3.8"/><path d="M9.7 7.5 6.5 9.8l-.7 3"/></symbol>
@@ -758,11 +856,10 @@ body:not(.admin-mode) :is(#private-projects,#inspector,#panel-toggle,#selection-
 <button class="tool" id="play-start" aria-pressed="false" title="Déplacement ZQSD ou flèches · Cliquez pour capturer la souris · E pour interagir · Échap pour libérer"><svg><use href="#i-person"/></svg><span>Jouer</span></button>
 <div class="menu-anchor"><button class="tool" id="views-button" data-menu="views-menu" aria-haspopup="true" aria-expanded="false"><svg><use href="#i-camera"/></svg><span id="views-label">Caméra</span><svg class="chevron"><use href="#i-chevron"/></svg></button>
 <div class="menu" id="views-menu" hidden><div class="menu-title">Caméra</div><details id="room-menu" open><summary>Vue par pièce</summary><div id="room-list"></div></details><div class="camera-guide">Glisser pour déplacer · Clic droit pour pivoter<br>Molette ou pincement pour zoomer · Double appui pour centrer<br>Flèches pour avancer · Q / E pour pivoter</div><button class="menu-item active" data-view="overview"><span>Vue d’ensemble</span><kbd>Début</kbd></button><button class="menu-item" data-view="living"><span>Pièce de vie</span></button><button class="menu-item" data-view="inside"><span>À hauteur des yeux</span></button><button class="menu-item" data-view="skyline"><span>Part-Dieu depuis le séjour</span></button><div class="menu-title">L’immeuble</div><button class="menu-item" id="intro-replay"><span>Voir l’introduction</span></button></div></div>
-<button class="tool" aria-label="Visite guidée" id="present-start" aria-pressed="false" title="Visite guidée pièce par pièce · Échap pour arrêter"><svg><use href="#i-present"/></svg><span>Visite guidée</span></button><button class="tool" id="walk-start" hidden aria-pressed="false" title="Visite à hauteur des yeux"><svg><use href="#i-walk"/></svg><span>Visiter</span></button><button class="tool" aria-label="Plan" data-view="plan" aria-pressed="false"><svg><use href="#i-plan"/></svg><span>Plan</span></button>
-<button class="tool" id="main-circuit" aria-label="Calques du plan" title="Calques du plan"><svg viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Calques</span></button>
+<button class="tool" aria-label="Visite guidée" id="present-start" aria-pressed="false" title="Visite guidée pièce par pièce · Échap pour arrêter"><svg><use href="#i-present"/></svg><span>Visite guidée</span></button><button class="tool" id="walk-start" hidden aria-pressed="false" title="Visite à hauteur des yeux"><svg><use href="#i-walk"/></svg><span>Visiter</span></button><div class="menu-anchor"><button class="tool" id="light-button" data-menu="sunlight" aria-controls="sunlight" aria-expanded="false" aria-label="Lumière"><svg><use href="#i-sun"/></svg><span>Lumière</span></button><div id="sunlight" class="menu" hidden><h2>Lumière <output id="light-label"></output></h2><div class="menu-form"><div class="chip-row" id="day-presets"><button id="day-now" title="Suivre la date et l’heure de Lyon">Maintenant</button><button data-moment="morning">Matin</button><button data-moment="midday">Midi</button><button data-moment="golden">Heure dorée</button><button data-moment="evening">Soir</button></div><label class="menu-label range-label" for="day-hour">Heure à Lyon <output id="day-hour-value">12:00</output></label><input id="day-hour" type="range" min="0" max="23.75" step="0.25" value="12"><label class="menu-label" for="day-date">Date</label><div class="date-row"><input id="day-date" type="date"><div class="chip-row" id="day-seasons"><button data-day="03-20" title="Équinoxe de printemps">Mars</button><button data-day="06-21" title="Solstice d’été">Juin</button><button data-day="09-22" title="Équinoxe d’automne">Sept.</button><button data-day="12-21" title="Solstice d’hiver">Déc.</button></div></div><p class="menu-note" id="sun-info"></p><details class="menu-details"><summary>Orientation</summary><label class="menu-label range-label" for="facade-bearing">Orientation des fenêtres <output id="facade-bearing-value">182° · S</output></label><input id="facade-bearing" type="range" min="0" max="359" step="1" value="182"><p class="menu-note">Estimation d’après le plan de l’IGN. Ajustez si nécessaire.</p></details><label class="menu-label" for="quality">Rendu</label><select id="quality" data-segmented><option value="high">Réaliste</option><option value="standard">Rapide</option></select><p class="menu-note" id="quality-note">Ombres de contact douces et lumière détaillée.</p></div></div></div>
 </nav>
-<div class="design-tools"><button id="open-designs" aria-haspopup="dialog">Projets</button><button id="panel-toggle" aria-pressed="false" aria-controls="inspector"><svg><use href="#i-chair"/></svg><span>Aménager</span></button></div></header>
-<main><section id="viewport" aria-label="Maquette interactive de l’appartement"><div id="canvas-wrap"></div><div id="labels"></div><div id="handles"><button id="rotate-handle" class="handle" hidden aria-label="Glisser pour pivoter le meuble sélectionné" title="Glisser pour pivoter · Maj pour la rotation libre"><svg><use href="#i-rotate-right"/></svg></button></div><button id="drawing-shortcut"><svg><use href="#i-plan"/></svg>Calques du plan</button><div id="loading">Chargement de l’appartement…</div><div id="intro" class="intro" hidden><div class="intro-card"><span class="intro-eyebrow">LYON · CROIX-ROUSSE</span><b id="intro-caption" role="status"></b></div><button id="intro-skip">Passer l’introduction</button></div>
+<div class="design-tools"><button id="login-open" hidden aria-label="Connexion" title="Connexion" aria-haspopup="dialog" aria-controls="cloud-login"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="12" r="5"/><path d="M12.5 12H22v4m-4-4v3"/></svg><span>Connexion</span></button><button id="open-designs" aria-label="Projet" title="Projet" aria-controls="save-dialog" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-views"/></svg><span>Projet</span></button><button id="panel-toggle" aria-pressed="false" aria-controls="inspector"><svg><use href="#i-chair"/></svg><span>Aménager</span></button></div></header>
+<main><section id="viewport" aria-label="Maquette interactive de l’appartement"><div id="canvas-wrap"></div><div id="labels"></div><div id="handles"><button id="rotate-handle" class="handle" hidden aria-label="Glisser pour pivoter le meuble sélectionné" title="Glisser pour pivoter · Maj pour la rotation libre"><svg><use href="#i-rotate-right"/></svg></button></div><div id="loading">Chargement de l’appartement…</div><div id="intro" class="intro" hidden><div class="intro-card"><span class="intro-eyebrow">LYON · CROIX-ROUSSE</span><b id="intro-caption" role="status"></b></div><button id="intro-skip">Passer l’introduction</button></div>
 <div id="presentation" hidden><div id="presentation-caption"><i></i><b></b><span></span></div><div id="presentation-bar"><span id="presentation-step"></span><button id="presentation-stop"><svg><use href="#i-close"/></svg><span>Arrêter</span></button></div></div><div id="play-hud" hidden><i id="play-target" hidden aria-hidden="true"></i><button id="play-pov" aria-pressed="false" aria-keyshortcuts="V" title="Voir à travers les yeux du personnage (V)"><svg><use href="#i-eye"/></svg>Vue subjective</button><div id="move-stick" aria-label="Visiter"><b></b></div><button id="play-action" hidden><kbd>E</kbd><span id="play-action-label"></span></button><button id="play-switch" hidden title="Changer de personnage (C)"><svg><use href="#i-person"/></svg><span id="play-switch-label">Changer de personnage</span></button></div><div class="camera-cluster"><div id="joystick-mount"></div><div class="zoom" role="group" aria-label="Outils de visualisation"><button class="camera-turn" id="camera-left" title="Pivoter de 45° à gauche" aria-label="Tourner de 45° à gauche"><svg><use href="#i-rotate-left"/></svg></button><button id="camera-home" title="Cadrer l’appartement (Début)" aria-label="Cadrer l’appartement"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button><button class="camera-turn" id="camera-right" title="Pivoter de 45° à droite" aria-label="Tourner de 45° à droite"><svg><use href="#i-rotate-right"/></svg></button><button id="drag-tool" aria-pressed="false" aria-label="Alterner entre rotation et déplacement de la vue"><svg><use href="#i-rotate-right"/></svg></button><button id="zoom-in" aria-label="Zoom avant">+</button><button id="zoom-out" aria-label="Zoom arrière">−</button></div></div>
 <div id="selection-bar" class="float-bar" role="toolbar" aria-label="Mobilier sélectionné" hidden><b id="selection-bar-name"></b><button id="bar-rotate-left" aria-label="Pivoter de 15° à gauche" title="Pivoter de 15° à gauche (Maj+R)"><svg><use href="#i-rotate-left"/></svg><span class="side-label">15°</span></button><button id="bar-rotate-right" aria-label="Pivoter de 15° à droite" title="Pivoter de 15° à droite (R)"><svg><use href="#i-rotate-right"/></svg><span class="side-label">15°</span></button><input id="projector-file" type="file" accept="image/jpeg,image/png,image/webp" hidden><button id="projector-image" title="Choisir une image ou la coller avec Ctrl+V ou ⌘V pour cette session" hidden>Choisir une image</button><button id="bar-cover" hidden>Ouvrir le capot</button><button id="bar-projector" hidden>Allumer le projecteur</button><button id="bar-pose" hidden title="Se lever ou s’asseoir"><svg><use href="#i-chair"/></svg><span id="bar-pose-label">S’asseoir</span></button><button id="bar-extend" hidden title="Passer de 120 à 240 cm ou inversement"><svg><use href="#i-ruler"/></svg><span id="bar-extend-label">Réduire à 120 cm</span></button><button id="bar-edit" title="Couleurs et position exacte"><svg><use href="#i-palette"/></svg><span>Modifier<span class="side-label"> couleurs et position</span></span></button><button id="bar-group" title="Grouper les meubles en les touchant pour les ajouter ou les retirer"><svg><use href="#i-group"/></svg><span id="bar-group-label">Grouper</span></button><button id="bar-ungroup" hidden title="Défaire ce groupe"><svg><use href="#i-close"/></svg><span>Dissocier</span></button><button id="bar-duplicate" aria-label="Dupliquer ce meuble" title="Dupliquer (Ctrl+D)"><svg><use href="#i-copy"/></svg><span class="side-label">Dupliquer</span></button><button id="bar-delete" aria-label="Supprimer ce meuble" title="Supprimer (Suppr)"><svg><use href="#i-trash"/></svg><span class="side-label">Supprimer</span></button><button id="bar-reset" aria-label="Remettre à sa place initiale" title="Remettre à sa place initiale"><svg><use href="#i-reset"/></svg><span class="side-label">Place initiale</span></button><button id="bar-close" aria-label="Désélectionner" title="Désélectionner (Échap)"><svg><use href="#i-close"/></svg><span class="side-label">Désélectionner</span></button></div>
 <div id="surface-bar" class="float-bar" role="toolbar" aria-label="Surfaces sélectionnées" hidden><b id="surface-bar-name"></b><div id="surface-bar-colours" class="quick-colours"></div><label class="quick-custom" title="Choisir une couleur"><input type="color" id="surface-bar-tint" value="#ffffff" aria-label="Couleur de la sélection"></label><button id="surface-bar-edit" title="Toutes les finitions"><svg><use href="#i-palette"/></svg><span>Finitions</span></button><button id="surface-bar-close" aria-label="Désélectionner" title="Désélectionner (Échap)"><svg><use href="#i-close"/></svg><span class="side-label">Désélectionner</span></button></div>
@@ -775,7 +872,7 @@ body:not(.admin-mode) :is(#private-projects,#inspector,#panel-toggle,#selection-
 <svg id="tape" hidden aria-hidden="true"><line/><circle r="5"/><circle r="5"/></svg>
 <output id="length-label" hidden></output>
 <div id="toast" role="status"></div></section>
-<aside id="inspector"><button id="sheet-handle" class="sheet-handle" aria-label="Ouvrir ou fermer le panneau"><i></i></button><div class="tabs" role="tablist"><button data-tab="layout" role="tab"><svg><use href="#i-chair"/></svg><span>Meubles</span></button><button data-tab="materials" role="tab"><svg><use href="#i-palette"/></svg><span>Peinture</span></button><button data-tab="sunlight" role="tab"><svg><use href="#i-sun"/></svg><span>Lumière</span></button><button data-tab="space" role="tab"><svg><use href="#i-panel"/></svg><span>Plus</span></button></div>
+<aside id="inspector"><button id="sheet-handle" class="sheet-handle" aria-label="Ouvrir ou fermer le panneau"><i></i></button><div class="tabs" role="tablist"><button data-tab="layout" role="tab"><svg><use href="#i-chair"/></svg><span>Meubles</span></button><button data-tab="materials" role="tab"><svg><use href="#i-palette"/></svg><span>Peinture</span></button><button data-tab="space" role="tab"><svg><use href="#i-panel"/></svg><span>Plus</span></button></div>
 <div class="panels">
 <div id="materials" class="tab-panel"><div class="shelf-head"><h2>Peinture</h2><button class="small" id="undo-paint" disabled>↶ Annuler</button></div>
 <div class="paint-modes" role="group" aria-label="Type de finition">
@@ -828,9 +925,9 @@ body:not(.admin-mode) :is(#private-projects,#inspector,#panel-toggle,#selection-
 <div id="object-controls" class="card" hidden><div class="row"><h3 id="object-name"></h3><button id="deselect-object" class="small">Désélectionner</button></div><div id="pose-row" hidden><label class="field-label" for="person-pose">Posture</label><select id="person-pose" data-segmented><option value="stand">Debout</option><option value="sit">Assis</option></select></div><div id="extend-row" hidden><label class="field-label" for="table-length">Longueur de la table</label><select id="table-length" data-segmented><option value="extended">Dépliée · 240 cm</option><option value="closed">Repliée · 120 cm</option></select></div><section class="furniture-finishes" id="furniture-finishes" aria-label="Couleur du meuble sélectionné"><label class="field-label" for="furniture-part">Colorer cet élément</label><select id="furniture-part"></select><div class="color-row"><label for="furniture-colour">Couleur <small id="furniture-colour-value"></small></label><input id="furniture-colour" type="color" value="#b6b1a4"></div><div id="furniture-swatches"></div><div id="furniture-recent-colours"></div><div class="object-actions"><button id="furniture-colour-save">Enregistrer la couleur</button><button id="furniture-colour-reset">Rétablir les couleurs</button></div></section><div class="position-fields"><label for="object-x">X · m<input id="object-x" type="number" step="0.05" min="-2" max="16"></label><label for="object-z">Y · m<input id="object-z" type="number" step="0.05" min="-2" max="11"></label></div><label class="range-label" for="object-angle">Rotation <output id="object-angle-value">0°</output></label><input id="object-angle" type="range" min="0" max="360" step="1" value="0"><div class="object-actions"><button id="rotate-left">↶ 15°</button><button id="rotate-right">↷ 15°</button><button id="flip-object">Pivoter de 180°</button></div><div class="nudge-pad" role="group" aria-label="Déplacer le meuble sélectionné"><button data-nudge="0,-1" aria-label="Vers la cuisine">↑</button><div><button data-nudge="-1,0" aria-label="À gauche">←</button><span>10 cm</span><button data-nudge="1,0" aria-label="À droite">→</button></div><button data-nudge="0,1" aria-label="Vers les fenêtres">↓</button></div><button id="reset-object" class="wide">Remettre à sa place initiale</button><div class="object-actions"><button id="duplicate-object" class="wide"><svg><use href="#i-copy"/></svg>Dupliquer</button><button id="delete-object" class="wide danger"><svg><use href="#i-trash"/></svg>Supprimer</button></div></div>
 <input id="object-search" type="search" placeholder="Rechercher un meuble…" aria-label="Rechercher un meuble"><div id="object-list" class="object-list"></div>
 </section><label class="switch-row"><span>Déplacer par pas de 5 cm</span><input type="checkbox" id="object-snap" checked></label><div class="object-actions"><button id="undo-layout" disabled>↶ Annuler</button><button id="reset-layout">Réinitialiser le mobilier</button></div><p class="hint">Flèches pour déplacer de 10 cm (Maj pour 1 cm). R pour pivoter de 15°. Échap pour désélectionner. Vérifiez les dégagements sur le plan.</p><p id="layout-save-status" class="palette-footer" role="status">Disposition enregistrée dans ce navigateur</p></div>
-<div id="sunlight" class="tab-panel" hidden><h2>Lumière <output id="light-label"></output></h2><div class="menu-form"><div class="chip-row" id="day-presets"><button id="day-now" title="Suivre la date et l’heure de Lyon">Maintenant</button><button data-moment="morning">Matin</button><button data-moment="midday">Midi</button><button data-moment="golden">Heure dorée</button><button data-moment="evening">Soir</button></div><label class="menu-label range-label" for="day-hour">Heure à Lyon <output id="day-hour-value">12:00</output></label><input id="day-hour" type="range" min="0" max="23.75" step="0.25" value="12"><label class="menu-label" for="day-date">Date</label><div class="date-row"><input id="day-date" type="date"><div class="chip-row" id="day-seasons"><button data-day="03-20" title="Équinoxe de printemps">Mars</button><button data-day="06-21" title="Solstice d’été">Juin</button><button data-day="09-22" title="Équinoxe d’automne">Sept.</button><button data-day="12-21" title="Solstice d’hiver">Déc.</button></div></div><p class="menu-note" id="sun-info"></p><details class="menu-details"><summary>Orientation</summary><label class="menu-label range-label" for="facade-bearing">Orientation des fenêtres <output id="facade-bearing-value">182° · S</output></label><input id="facade-bearing" type="range" min="0" max="359" step="1" value="182"><p class="menu-note">Estimation d’après le plan de l’IGN. Ajustez si nécessaire.</p></details><label class="menu-label" for="quality">Rendu</label><select id="quality" data-segmented><option value="high">Réaliste</option><option value="standard">Rapide</option></select><p class="menu-note" id="quality-note">Ombres de contact douces et lumière détaillée.</p></div></div><div id="space" class="tab-panel" hidden><h2>Espace</h2><details><summary>Affichage</summary><div class="menu-form"><label class="menu-label" for="wall-mode">Murs</label><select id="wall-mode" data-segmented><option value="auto">Auto</option><option value="low">Bas</option><option value="full">Entiers</option><option value="off">Masqués</option></select><p class="menu-note" id="status">Coupe automatique</p><label class="menu-label" for="ceiling-mode">Plafonds</label><select id="ceiling-mode" data-segmented><option value="auto">Auto</option><option value="structure">Poutres</option><option value="full">Tous</option><option value="off">Masqués</option></select><label class="switch-row"><span>Mobilier et équipements</span><input type="checkbox" id="furniture" checked></label><label class="switch-row"><span>Personnage</span><input type="checkbox" id="person-visible" checked></label><label class="switch-row"><span>Noms et surfaces des pièces</span><input type="checkbox" id="room-labels"></label><label class="switch-row"><span>Cotes</span><input type="checkbox" id="dimensions"></label><label class="switch-row"><span>Afficher les hauteurs sous plafond</span><input type="checkbox" id="zone-colors"></label></div></details><button class="wide" id="inspect-bathroom">Voir les WC et la salle de bains</button><label class="switch-row"><span>Ouvrir le placard du lave-linge</span><input type="checkbox" id="laundry-open"></label><label class="range-label" for="box-height">Plafond de la salle de bains <output id="box-height-value">2,48 m</output></label><input id="box-height" type="range" min="2.4" max="3.4" step="0.01" value="2.48"><label class="range-label" for="main-height">Hauteur du plancher bois <output id="main-height-value">4,00 m</output></label><input id="main-height" type="range" min="3.5" max="4.5" step="0.05" value="4"><button class="wide" id="restore-height">Rétablir les hauteurs du plan</button><div class="height-card"><span>LE VOLUME CANUT</span><div><b>2,48 m</b><i>→</i><b>4,00 m</b></div><p>Le plafond de l’entrée est 10 cm plus bas que celui de la salle de bains. Le plafond en plâtre est 61,5 cm sous le plancher bois.</p></div>
+<div id="space" class="tab-panel" hidden><h2>Espace</h2><details><summary>Affichage</summary><div class="menu-form"><label class="menu-label" for="wall-mode">Murs</label><select id="wall-mode" data-segmented><option value="auto">Auto</option><option value="low">Bas</option><option value="full">Entiers</option><option value="off">Masqués</option></select><p class="menu-note" id="status">Coupe automatique</p><label class="menu-label" for="ceiling-mode">Plafonds</label><select id="ceiling-mode" data-segmented><option value="auto">Auto</option><option value="structure">Poutres</option><option value="full">Tous</option><option value="off">Masqués</option></select><label class="switch-row"><span>Mobilier et équipements</span><input type="checkbox" id="furniture" checked></label><label class="switch-row"><span>Personnage</span><input type="checkbox" id="person-visible" checked></label><label class="switch-row"><span>Noms et surfaces des pièces</span><input type="checkbox" id="room-labels"></label><label class="switch-row"><span>Cotes</span><input type="checkbox" id="dimensions"></label><label class="switch-row"><span>Afficher les hauteurs sous plafond</span><input type="checkbox" id="zone-colors"></label></div></details><button class="wide" id="inspect-bathroom">Voir les WC et la salle de bains</button><label class="switch-row"><span>Ouvrir le placard du lave-linge</span><input type="checkbox" id="laundry-open"></label><label class="range-label" for="box-height">Plafond de la salle de bains <output id="box-height-value">2,48 m</output></label><input id="box-height" type="range" min="2.4" max="3.4" step="0.01" value="2.48"><label class="range-label" for="main-height">Hauteur du plancher bois <output id="main-height-value">4,00 m</output></label><input id="main-height" type="range" min="3.5" max="4.5" step="0.05" value="4"><button class="wide" id="restore-height">Rétablir les hauteurs du plan</button><div class="height-card"><span>LE VOLUME CANUT</span><div><b>2,48 m</b><i>→</i><b>4,00 m</b></div><p>Le plafond de l’entrée est 10 cm plus bas que celui de la salle de bains. Le plafond en plâtre est 61,5 cm sous le plancher bois.</p></div>
 <div id="plan"><h2>Le plan</h2><button class="wide" id="enlarge-plan">Comparer les calques du plan</button><button class="wide" id="open-circuit">Prises et interrupteurs · 20.1</button><div class="metric-row"><div><b>90,55 <small>m²</small></b><span>Somme des surfaces indiquées</span></div></div><table><caption>Cotes principales du plan</caption><tr><th>Largeur de la chambre 1</th><td>2,915 m</td></tr><tr><th>Largeur de la chambre 2</th><td>2,735 m</td></tr><tr><th>Largeur du bureau</th><td>2,68 m</td></tr><tr><th>Largeur du séjour côté fenêtres</th><td>5,125 m</td></tr><tr><th>Cloisons</th><td>10 cm</td></tr><tr><th>Profondeur du plan de travail</th><td>64 cm</td></tr><tr><th>Îlot adossé</th><td>184 × 91 cm</td></tr><tr><th>Entrée / salle de bains</th><td>2,38 / 2,48 m</td></tr><tr><th>Menuiseries</th><td>2,55 m</td></tr><tr><th>Chambres, bureau, WC, couloir et salle d’eau</th><td>≈ 3,38 m</td></tr><tr><th>Séjour / cuisine sous solives</th><td>3,88 m</td></tr></table><details open><summary>À propos de la modélisation</summary><p>Données extérieures © IGN, BD TOPO, BD ORTHO, LiDAR HD et RGE ALTI, Licence Ouverte 2.0. Détails de façade indicatifs.</p><p>ASEPT DET ind. 1, 4 décembre 2026. La planche 00.3 indique les largeurs et surfaces. La planche 30.4 et les coupes 40.2–3 distinguent les plafonds finis du haut des placards. Ce tableau reprend les hauteurs du projet.</p><p>Fenêtres modélisées d’après une photo, de 0,90 à 2,90 m environ, à deux vantaux avec impostes et vitrages latéraux sur les plus larges. En cuisine, la fenêtre commence au-dessus du plan de travail. Section de poutre (30 × 52 cm), entraxe des solives, mobilier, personnage, éclairage et plancher à 4 m sont indicatifs. Hauteur libre estimée sous poutre de 3,48 m. Vérifiez les cotes sur place.</p></details></div></div>
-</div><div class="appbar-actions"><button class="icon-button" id="undo-top" disabled title="Annuler la dernière modification du mobilier (Ctrl+Z)" aria-label="Annuler la dernière modification du mobilier"><svg><use href="#i-undo"/></svg></button><button class="icon-button" id="export" title="Enregistrer cette vue au format PNG" aria-label="Enregistrer cette vue au format PNG"><svg><use href="#i-camera"/></svg></button><button id="save-share" class="primary">Projets</button></div></aside></main>
+</div><div class="appbar-actions"><button class="icon-button" id="undo-top" disabled title="Annuler la dernière modification du mobilier (Ctrl+Z)" aria-label="Annuler la dernière modification du mobilier"><svg><use href="#i-undo"/></svg></button><button class="icon-button" id="export" title="Enregistrer cette vue au format PNG" aria-label="Enregistrer cette vue au format PNG"><svg><use href="#i-camera"/></svg></button><button id="save-share" class="primary">Projet</button></div></aside></main>
 <dialog id="electrical" aria-labelledby="circuit-heading">
 <div id="circuit-view"><div id="circuit-map"><svg id="drawing-layers" role="img" aria-label="Plan de l’architecte avec calques des réseaux" viewBox="48.3871 122.5806 883.871 574.1935"></svg></div></div>
 <div class="circuit-tools map-controls">
@@ -878,38 +975,57 @@ body:not(.admin-mode) :is(#private-projects,#inspector,#panel-toggle,#selection-
  <template id="inventory-row"><div class="inventory-line"><span></span><input type="checkbox"><input type="text" inputmode="decimal" placeholder="—" maxlength="10"></div></template>
  <div class="inventory-footer"><small>Prix unitaires modifiables. Les liens indiquent les sources.</small><button id="inventory-save">Enregistrer</button></div>
 </dialog>
+<dialog id="cloud-login" aria-labelledby="login-title">
+<button type="button" id="login-close" aria-label="Fermer">✕</button>
+<h2 id="login-title">Connexion</h2>
+<p>Accès administrateur</p>
+<form id="cloud-form">
+<label>Adresse e-mail<input id="login-email" type="email" name="email" autocomplete="username" required autofocus></label>
+<label>Mot de passe<input id="login-password" type="password" name="password" autocomplete="current-password" required></label>
+<button class="primary" type="submit">Se connecter</button>
+<button type="button" id="login-link">Recevoir un lien par e-mail</button>
+<output id="login-message" role="status"></output>
+</form>
+</dialog>
+<dialog id="name-dialog" aria-labelledby="name-title">
+<form method="dialog" id="name-form">
+<h2 id="name-title">Enregistrer sous</h2>
+<label>Nom de la disposition<input id="cloud-name" maxlength="60" required autocomplete="off"></label>
+<div><button id="name-cancel" type="button">Annuler</button><button class="primary" value="save">Enregistrer</button></div>
+</form>
+</dialog>
 <dialog id="save-dialog" aria-labelledby="design-heading">
-<button id="close-save" class="quiet">× Fermer</button>
-<h2 id="design-heading">Projets</h2>
-<details id="visitor-sun"><summary>Lumière du jour</summary></details>
+<button id="close-save" class="quiet" aria-label="Fermer">✕</button>
+<h2 id="design-heading">Projet</h2>
+<nav id="project-plans" aria-label="Plans du projet">
+<button data-view="plan" aria-pressed="false"><svg><use href="#i-plan"/></svg><strong>Plan</strong><small>Vue de dessus</small></button>
+<button id="main-circuit"><svg><use href="#i-views"/></svg><strong>Calques</strong><small>Plans techniques</small></button>
+</nav>
+<h3 class="layouts-heading">Dispositions</h3>
 <section id="cloud">
-<p id="cloud-status" role="status">Projet initial · Consultation publique</p>
-<div id="cloud-list"></div>
+<div id="active-design">
+<div id="design-preview" title="Aperçu du séjour"></div>
+<div><small>EN COURS</small><strong id="active-name">Appartement initial</strong>
+<p id="cloud-status" role="status">Consultation publique</p>
 <div id="cloud-admin" hidden>
-<button id="cloud-new">＋ Nouvelle disposition</button>
-<button id="cloud-copy">Dupliquer la vue actuelle</button>
-<button id="cloud-save">Enregistrer maintenant</button>
-<details><summary>Importer mes anciennes sauvegardes</summary>
-<button id="cloud-migrate">Copier les dispositions locales</button>
-<button id="cloud-legacy">Copier l’ancien projet partagé</button></details>
-<button id="cloud-out">Déconnexion</button>
-</div>
-<details id="cloud-login" hidden><summary>Accès administrateur</summary>
-<form id="cloud-form"><input type="email" placeholder="Adresse e-mail" aria-label="Adresse e-mail" autocomplete="email" required><button>Recevoir un lien</button></form>
-<p class="hint">Ouvrez le lien dans le même navigateur.</p></details>
+<button id="cloud-save" class="primary">Enregistrer</button>
+<button id="cloud-copy">Enregistrer sous…</button>
+</div></div></div>
+<div id="gallery-tools"><h3>Mes dispositions</h3><button id="cloud-refresh" aria-label="Actualiser la liste" title="Actualiser">↻</button><button id="cloud-new">＋ Nouvelle</button></div>
+<div id="cloud-list"></div>
 </section>
+
 <div id="private-projects">
-<p class="hint">Le brouillon est enregistré automatiquement. Conservez une copie séparée pour y revenir plus tard.</p>
 <fieldset id="design-actions">
-<details id="layout-library" open>
-<summary>Dispositions du mobilier <span id="layout-count"></span></summary>
+<details id="layout-library">
+<summary>Suggestions et dispositions locales <span id="layout-count"></span></summary>
 <div id="living-presets" aria-label="Dispositions du séjour et de la salle à manger"></div>
-<p class="hint">Choisissez une disposition ou enregistrez la vôtre. La disposition initiale est conservée dans ce navigateur. Les couleurs, finitions et réglages de lumière restent inchangés.</p>
+<p class="hint">Ces variantes modifient seulement le mobilier de la disposition en cours.</p>
 <form id="layout-entry" class="layout-entry"><input id="layout-name" aria-label="Nom de la disposition" placeholder="Nom, par exemple Soirée cinéma" maxlength="60" autocomplete="off"><button id="save-layout-name">Enregistrer la disposition</button></form>
 <div id="layout-message" role="status"></div>
 <div id="named-layouts"></div>
 </details>
-<h3>Projet complet</h3>
+<details id="file-tools"><summary>Fichiers et sauvegardes locales</summary>
 <div class="save-buttons">
 <button id="save-local" class="wide">Enregistrer sur cet appareil</button>
 <button id="load-local" class="wide" disabled>Charger la copie locale</button>
@@ -920,11 +1036,13 @@ body:not(.admin-mode) :is(#private-projects,#inspector,#panel-toggle,#selection-
 <button id="import-design" class="wide">↑ Importer un JSON</button>
 <input id="design-file" type="file" accept="application/json,.json" hidden>
 </div>
+<button id="cloud-migrate" class="wide">Copier les dispositions locales vers le cloud</button>
+<button id="cloud-legacy" class="wide">Copier l’ancien projet partagé</button>
 <button id="load-default" class="wide"><svg><use href="#i-reset"/></svg>Recharger le projet initial</button>
 <p class="hint">Rétablir le mobilier, les couleurs, les textures et les hauteurs d’origine. La copie locale et les réglages de lumière sont conservés.</p>
-<button id="undo-design" class="wide" hidden>Annuler le remplacement</button>
+</details><button id="undo-design" class="wide" hidden>Annuler le remplacement</button>
 </fieldset>
-<p id="design-status" class="hint" role="status"></p>
+<button id="cloud-out" class="quiet">Déconnexion</button><p id="design-status" class="hint" role="status"></p>
 </div>
 </dialog>
 <script>var supabase=(function(e){function t(e,t){var n={};for(var r in e)Object.prototype.hasOwnProperty.call(e,r)&&t.indexOf(r)<0&&(n[r]=e[r]);if(e!=null&&typeof Object.getOwnPropertySymbols==`function`)for(var i=0,r=Object.getOwnPropertySymbols(e);i<r.length;i++)t.indexOf(r[i])<0&&Object.prototype.propertyIsEnumerable.call(e,r[i])&&(n[r[i]]=e[r[i]]);return n}function n(e,t,n,r){function i(e){return e instanceof n?e:new n(function(t){t(e)})}return new(n||=Promise)(function(n,a){function o(e){try{c(r.next(e))}catch(e){a(e)}}function s(e){try{c(r.throw(e))}catch(e){a(e)}}function c(e){e.done?n(e.value):i(e.value).then(o,s)}c((r=r.apply(e,t||[])).next())})}let r=e=>e?(...t)=>e(...t):(...e)=>fetch(...e);var i=class extends Error{constructor(e,t=`FunctionsError`,n){super(e),this.name=t,this.context=n}toJSON(){return{name:this.name,message:this.message,context:this.context}}},a=class extends i{constructor(e){super(`Failed to send a request to the Edge Function`,`FunctionsFetchError`,e)}},o=class extends i{constructor(e){super(`Relay Error invoking the Edge Function`,`FunctionsRelayError`,e)}},s=class extends i{constructor(e){super(`Edge Function returned a non-2xx status code`,`FunctionsHttpError`,e)}},c;(function(e){e.Any=`any`,e.ApNortheast1=`ap-northeast-1`,e.ApNortheast2=`ap-northeast-2`,e.ApSouth1=`ap-south-1`,e.ApSoutheast1=`ap-southeast-1`,e.ApSoutheast2=`ap-southeast-2`,e.CaCentral1=`ca-central-1`,e.EuCentral1=`eu-central-1`,e.EuWest1=`eu-west-1`,e.EuWest2=`eu-west-2`,e.EuWest3=`eu-west-3`,e.SaEast1=`sa-east-1`,e.UsEast1=`us-east-1`,e.UsWest1=`us-west-1`,e.UsWest2=`us-west-2`})(c||={});var l=class{constructor(e,{headers:t={},customFetch:n,region:i=c.Any}={}){this.url=e,this.headers=t,this.region=i,this.fetch=r(n)}setAuth(e){this.headers.Authorization=`Bearer ${e}`}invoke(e){return n(this,arguments,void 0,function*(e,t={}){var n;let r,i,c;try{let{headers:n,method:l,body:u,signal:d,timeout:f}=t,p={},{region:m}=t;m||=this.region;let h=new URL(`${this.url}/${e}`);m&&m!==`any`&&(p[`x-region`]=m,h.searchParams.set(`forceFunctionRegion`,m));let g,ee=!!n&&Object.keys(n).some(e=>e.toLowerCase()===`content-type`);u&&!ee?typeof Blob<`u`&&u instanceof Blob||u instanceof ArrayBuffer?(p[`Content-Type`]=u.type||`application/octet-stream`,g=u):typeof u==`string`?(p[`Content-Type`]=`text/plain`,g=u):typeof FormData<`u`&&u instanceof FormData?g=u:(p[`Content-Type`]=`application/json`,g=JSON.stringify(u)):g=u&&typeof u!=`string`&&!(typeof Blob<`u`&&u instanceof Blob)&&!(u instanceof ArrayBuffer)&&!(typeof FormData<`u`&&u instanceof FormData)?JSON.stringify(u):u;let te=d;f&&(i=new AbortController,r=setTimeout(()=>i.abort(),f),d?(te=i.signal,c=()=>i.abort(),d.addEventListener(`abort`,c)):te=i.signal);let _=yield this.fetch(h.toString(),{method:l||`POST`,headers:Object.assign(Object.assign(Object.assign({},p),this.headers),n),body:g,signal:te}).catch(e=>{throw new a(e)}),ne=_.headers.get(`x-relay-error`);if(ne&&ne===`true`)throw new o(_);if(!_.ok)throw new s(_);let re=(_.headers.get(`Content-Type`)??`text/plain`).split(`;`)[0].trim().toLowerCase(),ie;return ie=re===`application/json`?yield _.json():re===`application/octet-stream`||re===`application/pdf`?yield _.blob():re===`text/event-stream`?_:re===`multipart/form-data`?yield _.formData():yield _.text(),{data:ie,error:null,response:_}}catch(e){return{data:null,error:e,response:e instanceof s||e instanceof o?e.context:void 0}}finally{r&&clearTimeout(r),c&&((n=t.signal)==null||n.removeEventListener(`abort`,c))}})}},u=class extends Error{constructor(e){super(e.message),this.name=`PostgrestError`,this.details=e.details,this.hint=e.hint,this.code=e.code}toJSON(){return{name:this.name,message:this.message,details:this.details,hint:this.hint,code:this.code}}};let d=e=>Math.min(1e3*2**e,3e4),f=[520,503],p=[`GET`,`HEAD`,`OPTIONS`];function m(e){"@babel/helpers - typeof";return m=typeof Symbol==`function`&&typeof Symbol.iterator==`symbol`?function(e){return typeof e}:function(e){return e&&typeof Symbol==`function`&&e.constructor===Symbol&&e!==Symbol.prototype?`symbol`:typeof e},m(e)}function h(e,t){if(m(e)!=`object`||!e)return e;var n=e[Symbol.toPrimitive];if(n!==void 0){var r=n.call(e,t||`default`);if(m(r)!=`object`)return r;throw TypeError(`@@toPrimitive must return a primitive value.`)}return(t===`string`?String:Number)(e)}function g(e){var t=h(e,`string`);return m(t)==`symbol`?t:t+``}function ee(e,t,n){return(t=g(t))in e?Object.defineProperty(e,t,{value:n,enumerable:!0,configurable:!0,writable:!0}):e[t]=n,e}function te(e,t){var n=Object.keys(e);if(Object.getOwnPropertySymbols){var r=Object.getOwnPropertySymbols(e);t&&(r=r.filter(function(t){return Object.getOwnPropertyDescriptor(e,t).enumerable})),n.push.apply(n,r)}return n}function _(e){for(var t=1;t<arguments.length;t++){var n=arguments[t]==null?{}:arguments[t];t%2?te(Object(n),!0).forEach(function(t){ee(e,t,n[t])}):Object.getOwnPropertyDescriptors?Object.defineProperties(e,Object.getOwnPropertyDescriptors(n)):te(Object(n)).forEach(function(t){Object.defineProperty(e,t,Object.getOwnPropertyDescriptor(n,t))})}return e}function ne(e,t){return new Promise(n=>{if(t?.aborted){n();return}let r=setTimeout(()=>{t?.removeEventListener(`abort`,i),n()},e);function i(){clearTimeout(r),n()}t?.addEventListener(`abort`,i)})}function re(e,t,n,r){return!(!r||n>=3||!p.includes(e)||!f.includes(t))}async function ie(e,t,n,r){let i=0;for(;;){let a=_({},n.headers);i>0&&(a[`X-Retry-Count`]=String(i));let o;try{o=await e(t,{method:n.method,headers:a,body:n.body,signal:n.signal})}catch(e){if(e?.name===`AbortError`||e?.code===`ABORT_ERR`||e?.name===`TimeoutError`&&n.signal?.aborted||!p.includes(n.method))throw e;if(r&&i<3){let e=d(i);i++,await ne(e,n.signal);continue}throw e}if(re(n.method,o.status,i,r)){let e=o.headers?.get(`Retry-After`)??null,t=e===null?d(i):Math.max(0,parseInt(e,10)||0)*1e3;await o.text(),i++,await ne(t,n.signal);continue}return o}}var ae=class{constructor(e){this.shouldThrowOnError=!1,this.retryEnabled=!0,this.method=e.method,this.url=e.url,this.headers=new Headers(e.headers),this.schema=e.schema,this.body=e.body,this.shouldThrowOnError=e.shouldThrowOnError??!1,this.signal=e.signal,this.isMaybeSingle=e.isMaybeSingle??!1,this.shouldStripNulls=e.shouldStripNulls??!1,this.urlLengthLimit=e.urlLengthLimit??8e3,this.retryEnabled=e.retry??!0,e.fetch?this.fetch=e.fetch:this.fetch=fetch}throwOnError(){return this.shouldThrowOnError=!0,this}stripNulls(){if(this.headers.get(`Accept`)===`text/csv`)throw Error(`stripNulls() cannot be used with csv()`);return this.shouldStripNulls=!0,this}setHeader(e,t){return this.headers=new Headers(this.headers),this.headers.set(e,t),this}retry(e){return this.retryEnabled=e,this}then(e,t){var n=this;if(this.schema===void 0||([`GET`,`HEAD`].includes(this.method)?this.headers.set(`Accept-Profile`,this.schema):this.headers.set(`Content-Profile`,this.schema)),this.method!==`GET`&&this.method!==`HEAD`&&this.headers.set(`Content-Type`,`application/json`),this.shouldStripNulls){let e=this.headers.get(`Accept`);e===`application/vnd.pgrst.object+json`?this.headers.set(`Accept`,`application/vnd.pgrst.object+json;nulls=stripped`):(!e||e===`application/json`)&&this.headers.set(`Accept`,`application/vnd.pgrst.array+json;nulls=stripped`)}let r=this.fetch,i=(async()=>{let e={};n.headers.forEach((t,n)=>{e[n]=t});let t=await ie(r,n.url.toString(),{method:n.method,headers:e,body:JSON.stringify(n.body,(e,t)=>typeof t==`bigint`?t.toString():t),signal:n.signal},n.retryEnabled);return await n.processResponse(t)})();return this.shouldThrowOnError||(i=i.catch(e=>{let t=``,n=``,r=``,i=e?.cause;if(i){let n=i?.message??``,r=i?.code??``;t=`${e?.name??`FetchError`}: ${e?.message}`,t+=`\n\nCaused by: ${i?.name??`Error`}: ${n}`,r&&(t+=` (${r})`),i?.stack&&(t+=`\n${i.stack}`)}else t=e?.stack??``;let a=this.url.toString().length;return e?.name===`AbortError`||e?.code===`ABORT_ERR`?(r=``,n=`Request was aborted (timeout or manual cancellation)`,a>this.urlLengthLimit&&(n+=`. Note: Your request URL is ${a} characters, which may exceed server limits. If selecting many fields, consider using views. If filtering with large arrays (e.g., .in('id', [many IDs])), consider using an RPC function to pass values server-side.`)):(i?.name===`HeadersOverflowError`||i?.code===`UND_ERR_HEADERS_OVERFLOW`)&&(r=``,n=`HTTP headers exceeded server limits (typically 16KB)`,a>this.urlLengthLimit&&(n+=`. Your request URL is ${a} characters. If selecting many fields, consider using views. If filtering with large arrays (e.g., .in('id', [200+ IDs])), consider using an RPC function instead.`)),{success:!1,error:{message:`${e?.name??`FetchError`}: ${e?.message}`,details:t,hint:n,code:r},data:null,count:null,status:0,statusText:``}})),i.then(e,t)}async processResponse(e){var t=this;let n=null,r=null,i=null,a=e.status,o=e.statusText;if(e.ok){if(t.method!==`HEAD`){let i=await e.text();if(i!==``)if(t.headers.get(`Accept`)===`text/csv`)r=i;else if(t.headers.get(`Accept`)&&t.headers.get(`Accept`)?.includes(`application/vnd.pgrst.plan+text`))r=i;else try{r=JSON.parse(i)}catch{if(n={message:i},r=null,t.shouldThrowOnError)throw new u({message:i,details:``,hint:``,code:``})}}let s=t.headers.get(`Prefer`)?.match(/count=(exact|planned|estimated)/),c=e.headers.get(`content-range`)?.split(`/`);if(s&&c&&c.length>1&&(i=parseInt(c[1])),t.isMaybeSingle&&Array.isArray(r))if(r.length>1){if(n={code:`PGRST116`,details:`Results contain ${r.length} rows, application/vnd.pgrst.object+json requires 1 row`,hint:null,message:`JSON object requested, multiple (or no) rows returned`},r=null,i=null,a=406,o=`Not Acceptable`,t.shouldThrowOnError)throw new u(_(_({},n),{},{hint:n.hint??``}))}else r=r.length===1?r[0]:null}else{let i=await e.text();try{n=JSON.parse(i),Array.isArray(n)&&e.status===404&&(r=[],n=null,a=200,o=`OK`)}catch{e.status===404&&i===``?(a=204,o=`No Content`):n={message:i}}if(n&&t.shouldThrowOnError)throw new u(n)}return{success:n===null,error:n,data:r,count:i,status:a,statusText:o}}returns(){return this}overrideTypes(){return this}};function oe(e){let t=e.indexOf(`=`);return t===-1?null:e.slice(0,t)}function se(e){return(e??``).split(`,`).map(e=>e.trim()).filter(e=>e!==``)}function ce(e,t){if(t.length===0)return;let n=new Set(t.map(oe)),r=se(e.get(`Prefer`)).filter(e=>!n.has(oe(e)));e.set(`Prefer`,[...r,...t].join(`, `))}var le=class extends ae{throwOnError(){return super.throwOnError()}select(e){let t=!1,n=(e??`*`).split(``).map(e=>/\s/.test(e)&&!t?``:(e===`"`&&(t=!t),e)).join(``);return this.url.searchParams.set(`select`,n),this.headers.append(`Prefer`,`return=representation`),this}order(e,{ascending:t=!0,nullsFirst:n,foreignTable:r,referencedTable:i=r}={}){let a=i?`${i}.order`:`order`,o=this.url.searchParams.get(a);return this.url.searchParams.set(a,`${o?`${o},`:``}${e}.${t?`asc`:`desc`}${n===void 0?``:n?`.nullsfirst`:`.nullslast`}`),this}limit(e,{foreignTable:t,referencedTable:n=t}={}){let r=n===void 0?`limit`:`${n}.limit`;return this.url.searchParams.set(r,`${e}`),this}range(e,t,{foreignTable:n,referencedTable:r=n}={}){let i=r===void 0?`offset`:`${r}.offset`,a=r===void 0?`limit`:`${r}.limit`;return this.url.searchParams.set(i,`${e}`),this.url.searchParams.set(a,`${t-e+1}`),this}abortSignal(e){return this.signal=e,this}single(){return this.headers.set(`Accept`,`application/vnd.pgrst.object+json`),this}maybeSingle(){return this.isMaybeSingle=!0,this}csv(){return this.headers.set(`Accept`,`text/csv`),this}geojson(){return this.headers.set(`Accept`,`application/geo+json`),this}explain({analyze:e=!1,verbose:t=!1,settings:n=!1,buffers:r=!1,wal:i=!1,format:a=`text`}={}){let o=[e?`analyze`:null,t?`verbose`:null,n?`settings`:null,r?`buffers`:null,i?`wal`:null].filter(Boolean).join(`|`),s=this.headers.get(`Accept`)??`application/json`;return this.headers.set(`Accept`,`application/vnd.pgrst.plan+${a}; for="${s}"; options=${o};`),this}rollback(){return ce(this.headers,[`tx=rollback`]),this}returns(){return this}maxAffected(e){return ce(this.headers,[`handling=strict`,`max-affected=${e}`]),this}};let ue=RegExp(`[,()]`);var v=class extends le{throwOnError(){return super.throwOnError()}eq(e,t){return this.url.searchParams.append(e,`eq.${t}`),this}neq(e,t){return this.url.searchParams.append(e,`neq.${t}`),this}gt(e,t){return this.url.searchParams.append(e,`gt.${t}`),this}gte(e,t){return this.url.searchParams.append(e,`gte.${t}`),this}lt(e,t){return this.url.searchParams.append(e,`lt.${t}`),this}lte(e,t){return this.url.searchParams.append(e,`lte.${t}`),this}like(e,t){return this.url.searchParams.append(e,`like.${t}`),this}likeAllOf(e,t){return this.url.searchParams.append(e,`like(all).{${t.join(`,`)}}`),this}likeAnyOf(e,t){return this.url.searchParams.append(e,`like(any).{${t.join(`,`)}}`),this}ilike(e,t){return this.url.searchParams.append(e,`ilike.${t}`),this}ilikeAllOf(e,t){return this.url.searchParams.append(e,`ilike(all).{${t.join(`,`)}}`),this}ilikeAnyOf(e,t){return this.url.searchParams.append(e,`ilike(any).{${t.join(`,`)}}`),this}regexMatch(e,t){return this.url.searchParams.append(e,`match.${t}`),this}regexIMatch(e,t){return this.url.searchParams.append(e,`imatch.${t}`),this}is(e,t){return this.url.searchParams.append(e,`is.${t}`),this}isDistinct(e,t){return this.url.searchParams.append(e,`isdistinct.${t}`),this}in(e,t){let n=Array.from(new Set(t)).map(e=>typeof e==`string`&&ue.test(e)?`"${e}"`:`${e}`).join(`,`);return this.url.searchParams.append(e,`in.(${n})`),this}notIn(e,t){let n=Array.from(new Set(t)).map(e=>typeof e==`string`&&ue.test(e)?`"${e}"`:`${e}`).join(`,`);return this.url.searchParams.append(e,`not.in.(${n})`),this}contains(e,t){return typeof t==`string`?this.url.searchParams.append(e,`cs.${t}`):Array.isArray(t)?this.url.searchParams.append(e,`cs.{${t.join(`,`)}}`):this.url.searchParams.append(e,`cs.${JSON.stringify(t)}`),this}containedBy(e,t){return typeof t==`string`?this.url.searchParams.append(e,`cd.${t}`):Array.isArray(t)?this.url.searchParams.append(e,`cd.{${t.join(`,`)}}`):this.url.searchParams.append(e,`cd.${JSON.stringify(t)}`),this}rangeGt(e,t){return this.url.searchParams.append(e,`sr.${t}`),this}rangeGte(e,t){return this.url.searchParams.append(e,`nxl.${t}`),this}rangeLt(e,t){return this.url.searchParams.append(e,`sl.${t}`),this}rangeLte(e,t){return this.url.searchParams.append(e,`nxr.${t}`),this}rangeAdjacent(e,t){return this.url.searchParams.append(e,`adj.${t}`),this}overlaps(e,t){return typeof t==`string`?this.url.searchParams.append(e,`ov.${t}`):this.url.searchParams.append(e,`ov.{${t.join(`,`)}}`),this}textSearch(e,t,{config:n,type:r}={}){let i=``;r===`plain`?i=`pl`:r===`phrase`?i=`ph`:r===`websearch`&&(i=`w`);let a=n===void 0?``:`(${n})`;return this.url.searchParams.append(e,`${i}fts${a}.${t}`),this}match(e){return Object.entries(e).filter(([e,t])=>t!==void 0).forEach(([e,t])=>{this.url.searchParams.append(e,`eq.${t}`)}),this}not(e,t,n){return this.url.searchParams.append(e,`not.${t}.${n}`),this}or(e,{foreignTable:t,referencedTable:n=t}={}){let r=n?`${n}.or`:`or`;return this.url.searchParams.append(r,`(${e})`),this}filter(e,t,n){return this.url.searchParams.append(e,`${t}.${n}`),this}},de=class{constructor(e,{headers:t={},schema:n,fetch:r,urlLengthLimit:i=8e3,retry:a}){this.url=e,this.headers=new Headers(t),this.schema=n,this.fetch=r,this.urlLengthLimit=i,this.retry=a}cloneRequestState(){return{url:new URL(this.url.toString()),headers:new Headers(this.headers)}}select(e,t){let{head:n=!1,count:r}=t??{},i=n?`HEAD`:`GET`,a=!1,o=(e??`*`).split(``).map(e=>/\s/.test(e)&&!a?``:(e===`"`&&(a=!a),e)).join(``),{url:s,headers:c}=this.cloneRequestState();return s.searchParams.set(`select`,o),r&&c.append(`Prefer`,`count=${r}`),new v({method:i,url:s,headers:c,schema:this.schema,fetch:this.fetch,urlLengthLimit:this.urlLengthLimit,retry:this.retry})}insert(e,{count:t,defaultToNull:n=!0}={}){let{url:r,headers:i}=this.cloneRequestState();if(t&&i.append(`Prefer`,`count=${t}`),n||i.append(`Prefer`,`missing=default`),Array.isArray(e)){let t=e.reduce((e,t)=>e.concat(Object.keys(t)),[]);if(t.length>0){let e=[...new Set(t)].map(e=>`"${e}"`);r.searchParams.set(`columns`,e.join(`,`))}}return new v({method:`POST`,url:r,headers:i,schema:this.schema,body:e,fetch:this.fetch??fetch,urlLengthLimit:this.urlLengthLimit,retry:this.retry})}upsert(e,{onConflict:t,ignoreDuplicates:n=!1,count:r,defaultToNull:i=!0}={}){let{url:a,headers:o}=this.cloneRequestState();if(o.append(`Prefer`,`resolution=${n?`ignore`:`merge`}-duplicates`),t!==void 0&&a.searchParams.set(`on_conflict`,t),r&&o.append(`Prefer`,`count=${r}`),i||o.append(`Prefer`,`missing=default`),Array.isArray(e)){let t=e.reduce((e,t)=>e.concat(Object.keys(t)),[]);if(t.length>0){let e=[...new Set(t)].map(e=>`"${e}"`);a.searchParams.set(`columns`,e.join(`,`))}}return new v({method:`POST`,url:a,headers:o,schema:this.schema,body:e,fetch:this.fetch??fetch,urlLengthLimit:this.urlLengthLimit,retry:this.retry})}update(e,{count:t}={}){let{url:n,headers:r}=this.cloneRequestState();return t&&r.append(`Prefer`,`count=${t}`),new v({method:`PATCH`,url:n,headers:r,schema:this.schema,body:e,fetch:this.fetch??fetch,urlLengthLimit:this.urlLengthLimit,retry:this.retry})}delete({count:e}={}){let{url:t,headers:n}=this.cloneRequestState();return e&&n.append(`Prefer`,`count=${e}`),new v({method:`DELETE`,url:t,headers:n,schema:this.schema,fetch:this.fetch??fetch,urlLengthLimit:this.urlLengthLimit,retry:this.retry})}};function fe(e,t){try{let t=JSON.parse(e);if(t&&typeof t==`object`&&!Array.isArray(t))return new u({message:String(t.message??e),details:t.details??``,hint:t.hint??``,code:t.code??``})}catch{}return new u({message:e||t,details:``,hint:``,code:``})}function pe(e,t,n){let r=e;return{success:!1,error:new u({message:`${r?.name??`FetchError`}: ${r?.message}`,details:``,hint:``,code:``}),data:null,count:null,status:t,statusText:n}}function me(e,t){return t===void 0||t<=0?e:(n,r)=>{let i=new AbortController,a=setTimeout(()=>i.abort(),t),o=r?.signal;if(o){if(o.aborted)return clearTimeout(a),e(n,r);let t=()=>{clearTimeout(a),i.abort()};return o.addEventListener(`abort`,t,{once:!0}),e(n,_(_({},r),{},{signal:i.signal})).finally(()=>{clearTimeout(a),o.removeEventListener(`abort`,t)})}return e(n,_(_({},r),{},{signal:i.signal})).finally(()=>clearTimeout(a))}}var he=class e{constructor(e,{headers:t={},schema:n,fetch:r,timeout:i,urlLengthLimit:a=8e3,retry:o,wrapFetch:s}={}){this.url=e,this.headers=new Headers(t),this.schemaName=n,this.urlLengthLimit=a,this.timeout=i,this.wrapFetch=s,this.baseFetch=r??globalThis.fetch,this.fetch=this.baseFetch?this.decorateFetch(this.baseFetch):void 0,this.retry=o}decorateFetch(e){return me(this.wrapFetch?this.wrapFetch(e):e,this.timeout)}from(e,t){if(!e||typeof e!=`string`||e.trim()===``)throw Error(`Invalid relation name: relation must be a non-empty string.`);return new de(new URL(`${this.url}/${e}`),{headers:new Headers(this.headers),schema:this.schemaName,fetch:t?.fetch?this.decorateFetch(t.fetch):this.fetch,urlLengthLimit:t?.urlLengthLimit??this.urlLengthLimit,retry:t?.retry??this.retry})}schema(t){return new e(this.url,{headers:this.headers,schema:t,fetch:this.baseFetch,timeout:this.timeout,wrapFetch:this.wrapFetch,urlLengthLimit:this.urlLengthLimit,retry:this.retry})}async getOpenApiSpec(){var e=this;let t=new Headers(e.headers);t.set(`Accept`,`application/openapi+json`),e.schemaName&&t.set(`Accept-Profile`,e.schemaName);let n={};t.forEach((e,t)=>{n[t]=e});let r=e.fetch??globalThis.fetch,i;try{i=await ie(r,`${e.url}/`,{method:`GET`,headers:n},e.retry??!0)}catch(e){return pe(e,0,``)}let a;try{a=await i.text()}catch(e){return pe(e,i.status,i.statusText)}if(i.ok)try{return{success:!0,error:null,data:JSON.parse(a),count:null,status:i.status,statusText:i.statusText}}catch{}return{success:!1,error:fe(a,i.statusText),data:null,count:null,status:i.status,statusText:i.statusText}}rpc(e,t={},{head:n=!1,get:r=!1,count:i}={}){let a,o=new URL(`${this.url}/rpc/${e}`),s,c=e=>typeof e==`object`&&!!e&&(!Array.isArray(e)||e.some(c)),l=n&&Object.values(t).some(c);l?(a=`POST`,s=t):n||r?(a=n?`HEAD`:`GET`,Object.entries(t).filter(([e,t])=>t!==void 0).map(([e,t])=>[e,Array.isArray(t)?`{${t.join(`,`)}}`:`${t}`]).forEach(([e,t])=>{o.searchParams.append(e,t)})):(a=`POST`,s=t);let u=new Headers(this.headers),d=[];return i&&d.push(`count=${i}`),l&&d.push(`return=minimal`),ce(u,d),new v({method:a,url:o,headers:u,schema:this.schemaName,body:s,fetch:this.fetch??fetch,urlLengthLimit:this.urlLengthLimit,retry:this.retry})}},ge=class{constructor(){}static detectEnvironment(){if(typeof WebSocket<`u`)return{type:`native`,wsConstructor:WebSocket};let e=globalThis;if(typeof globalThis<`u`&&e.WebSocket!==void 0)return{type:`native`,wsConstructor:e.WebSocket};let t=typeof global<`u`?global:void 0;if(t&&t.WebSocket!==void 0)return{type:`native`,wsConstructor:t.WebSocket};if(typeof globalThis<`u`&&e.WebSocketPair!==void 0&&globalThis.WebSocket===void 0)return{type:`cloudflare`,error:`Cloudflare Workers detected. WebSocket clients are not supported in Cloudflare Workers.`,workaround:`Use Cloudflare Workers WebSocket API for server-side WebSocket handling, or deploy to a different runtime.`};if(typeof globalThis<`u`&&e.EdgeRuntime||typeof navigator<`u`&&navigator.userAgent?.includes(`Vercel-Edge`))return{type:`unsupported`,error:`Edge runtime detected (Vercel Edge/Netlify Edge). WebSockets are not supported in edge functions.`,workaround:`Use serverless functions or a different deployment target for WebSocket functionality.`};let n=globalThis.process;if(n){let e=n.versions;if(e&&e.node)return{type:`unsupported`,error:`Node.js detected but native WebSocket not found.`,workaround:`Ensure you are running Node.js 22+ or provide a WebSocket implementation via the transport option.`}}return{type:`unsupported`,error:`Unknown JavaScript runtime without WebSocket support.`,workaround:`Ensure you're running in a supported environment (browser, Node.js, Deno) or provide a custom WebSocket implementation.`}}static getWebSocketConstructor(){let e=this.detectEnvironment();if(e.wsConstructor)return e.wsConstructor;let t=e.error||`WebSocket not supported in this environment.`;throw e.workaround&&(t+=`\n\nSuggested solution: ${e.workaround}`),Error(t)}static isWebSocketSupported(){try{return this.detectEnvironment().type===`native`}catch{return!1}}};let _e=`1.0.0`,y={closed:`closed`,errored:`errored`,joined:`joined`,joining:`joining`,leaving:`leaving`},ve={close:`phx_close`,error:`phx_error`,join:`phx_join`,reply:`phx_reply`,leave:`phx_leave`,access_token:`access_token`},ye={connecting:`connecting`,open:`open`,closing:`closing`,closed:`closed`};var be=class e{constructor(t){this.HEADER_LENGTH=1,this.USER_BROADCAST_PUSH_META_LENGTH=6,this.KINDS={userBroadcastPush:3,userBroadcast:4},this.BINARY_ENCODING=0,this.JSON_ENCODING=1,this.BROADCAST_EVENT=`broadcast`,this.allowedMetadataKeys=e.DEFAULT_METADATA_KEYS,this.allowedMetadataKeys=t??e.DEFAULT_METADATA_KEYS}encode(e,t){if(e.event===this.BROADCAST_EVENT&&!(e.payload instanceof ArrayBuffer)&&typeof e.payload.event==`string`)return t(this._binaryEncodeUserBroadcastPush(e));let n=[e.join_ref,e.ref,e.topic,e.event,e.payload];return t(JSON.stringify(n))}_binaryEncodeUserBroadcastPush(e){return this._isArrayBuffer(e.payload?.payload)?this._encodeBinaryUserBroadcastPush(e):this._encodeJsonUserBroadcastPush(e)}_encodeBinaryUserBroadcastPush(e){let t=e.payload?.payload??new ArrayBuffer(0);return this._encodeUserBroadcastPush(e,this.BINARY_ENCODING,t)}_encodeJsonUserBroadcastPush(e){let t=e.payload?.payload??{},n=new TextEncoder().encode(JSON.stringify(t)).buffer;return this._encodeUserBroadcastPush(e,this.JSON_ENCODING,n)}_encodeUserBroadcastPush(e,t,n){let r=new TextEncoder,i=r.encode(e.topic),a=r.encode(e.ref??``),o=r.encode(e.join_ref??``),s=r.encode(e.payload.event),c=this.allowedMetadataKeys?this._pick(e.payload,this.allowedMetadataKeys):{},l=r.encode(Object.keys(c).length===0?``:JSON.stringify(c));if(o.length>255)throw Error(`joinRef length ${o.length} exceeds maximum of 255`);if(a.length>255)throw Error(`ref length ${a.length} exceeds maximum of 255`);if(i.length>255)throw Error(`topic length ${i.length} exceeds maximum of 255`);if(s.length>255)throw Error(`userEvent length ${s.length} exceeds maximum of 255`);if(l.length>255)throw Error(`metadata length ${l.length} exceeds maximum of 255`);let u=this.USER_BROADCAST_PUSH_META_LENGTH+o.length+a.length+i.length+s.length+l.length,d=new ArrayBuffer(this.HEADER_LENGTH+u),f=new DataView(d),p=new Uint8Array(d),m=0;f.setUint8(m++,this.KINDS.userBroadcastPush),f.setUint8(m++,o.length),f.setUint8(m++,a.length),f.setUint8(m++,i.length),f.setUint8(m++,s.length),f.setUint8(m++,l.length),f.setUint8(m++,t),p.set(o,m),m+=o.length,p.set(a,m),m+=a.length,p.set(i,m),m+=i.length,p.set(s,m),m+=s.length,p.set(l,m),m+=l.length;var h=new Uint8Array(d.byteLength+n.byteLength);return h.set(new Uint8Array(d),0),h.set(new Uint8Array(n),d.byteLength),h.buffer}decode(e,t){if(this._isArrayBuffer(e))return t(this._binaryDecode(e));if(typeof e==`string`){let[n,r,i,a,o]=JSON.parse(e);return t({join_ref:n,ref:r,topic:i,event:a,payload:o})}return t({})}_binaryDecode(e){let t=new DataView(e),n=t.getUint8(0),r=new TextDecoder;switch(n){case this.KINDS.userBroadcast:return this._decodeUserBroadcast(e,t,r)}}_decodeUserBroadcast(e,t,n){let r=t.getUint8(1),i=t.getUint8(2),a=t.getUint8(3),o=t.getUint8(4),s=this.HEADER_LENGTH+4,c=n.decode(e.slice(s,s+r));s+=r;let l=n.decode(e.slice(s,s+i));s+=i;let u=n.decode(e.slice(s,s+a));s+=a;let d=e.slice(s,e.byteLength),f=o===this.JSON_ENCODING?JSON.parse(n.decode(d)):d,p={type:this.BROADCAST_EVENT,event:l,payload:f};return a>0&&(p.meta=JSON.parse(u)),{join_ref:null,ref:null,topic:c,event:this.BROADCAST_EVENT,payload:p}}_isArrayBuffer(e){return e instanceof ArrayBuffer||e?.constructor?.name===`ArrayBuffer`}_pick(e,t){return!e||typeof e!=`object`?{}:Object.fromEntries(Object.entries(e).filter(([e])=>t.includes(e)))}};be.DEFAULT_METADATA_KEYS=[`persist`];var xe=be,b;(function(e){e.abstime=`abstime`,e.bool=`bool`,e.date=`date`,e.daterange=`daterange`,e.float4=`float4`,e.float8=`float8`,e.int2=`int2`,e.int4=`int4`,e.int4range=`int4range`,e.int8=`int8`,e.int8range=`int8range`,e.json=`json`,e.jsonb=`jsonb`,e.money=`money`,e.numeric=`numeric`,e.oid=`oid`,e.reltime=`reltime`,e.text=`text`,e.time=`time`,e.timestamp=`timestamp`,e.timestamptz=`timestamptz`,e.timetz=`timetz`,e.tsrange=`tsrange`,e.tstzrange=`tstzrange`})(b||={});let Se=(e,t,n={})=>{let r=n.skipTypes??[];return t?Object.keys(t).reduce((n,i)=>(n[i]=Ce(i,e,t,r),n),{}):{}},Ce=(e,t,n,r)=>{let i=t.find(t=>t.name===e)?.type,a=n[e];return i&&!r.includes(i)?we(i,a):Te(a)},we=(e,t)=>{if(e.charAt(0)===`_`)return ke(t,e.slice(1,e.length));switch(e){case b.bool:return Ee(t);case b.float4:case b.float8:case b.int2:case b.int4:case b.int8:case b.numeric:case b.oid:return De(t);case b.json:case b.jsonb:return Oe(t);case b.timestamp:return Ae(t);case b.abstime:case b.date:case b.daterange:case b.int4range:case b.int8range:case b.money:case b.reltime:case b.text:case b.time:case b.timestamptz:case b.timetz:case b.tsrange:case b.tstzrange:return Te(t);default:return Te(t)}},Te=e=>e,Ee=e=>{switch(e){case`t`:return!0;case`f`:return!1;default:return e}},De=e=>{if(typeof e==`string`){let t=parseFloat(e);if(!Number.isNaN(t))return t}return e},Oe=e=>{if(typeof e==`string`)try{return JSON.parse(e)}catch{return e}return e},ke=(e,t)=>{if(typeof e!=`string`)return e;let n=e.length-1,r=e[n];if(e[0]===`{`&&r===`}`){let r,i=e.slice(1,n);try{r=JSON.parse(`[`+i+`]`)}catch{r=i?i.split(`,`):[]}return r.map(e=>we(t,e))}return e},Ae=e=>typeof e==`string`?e.replace(` `,`T`):e,je=e=>{let t=new URL(e);return t.protocol=t.protocol.replace(/^ws/i,`http`),t.pathname=t.pathname.replace(/\/+$/,``).replace(/\/socket\/websocket$/i,``).replace(/\/socket$/i,``).replace(/\/websocket$/i,``),t.pathname===``||t.pathname===`/`?t.pathname=`/api/broadcast`:t.pathname+=`/api/broadcast`,t.href};var Me=e=>typeof e==`function`?e:function(){return e},Ne=typeof self<`u`?self:null,Pe=typeof window<`u`?window:null,x=Ne||Pe||globalThis,Fe=`2.0.0`,Ie=1e4,Le=1e3,Re=100,S={connecting:0,open:1,closing:2,closed:3},C={closed:`closed`,errored:`errored`,joined:`joined`,joining:`joining`,leaving:`leaving`},w={close:`phx_close`,error:`phx_error`,join:`phx_join`,reply:`phx_reply`,leave:`phx_leave`},ze={longpoll:`longpoll`,websocket:`websocket`},Be={complete:4},Ve=`base64url.bearer.phx.`,He=class{constructor(e,t,n,r){this.channel=e,this.event=t,this.payload=n||function(){return{}},this.receivedResp=null,this.timeout=r,this.timeoutTimer=null,this.recHooks=[],this.sent=!1,this.ref=void 0}resend(e){this.timeout=e,this.reset(),this.send()}send(){this.hasReceived(`timeout`)||(this.startTimeout(),this.sent=!0,this.channel.socket.push({topic:this.channel.topic,event:this.event,payload:this.payload(),ref:this.ref,join_ref:this.channel.joinRef()}))}receive(e,t){return this.hasReceived(e)&&t(this.receivedResp.response),this.recHooks.push({status:e,callback:t}),this}reset(){this.cancelRefEvent(),this.ref=null,this.refEvent=null,this.receivedResp=null,this.sent=!1}destroy(){this.cancelRefEvent(),this.cancelTimeout()}matchReceive({status:e,response:t,_ref:n}){this.recHooks.filter(t=>t.status===e).forEach(e=>e.callback(t))}cancelRefEvent(){this.refEvent&&this.channel.off(this.refEvent)}cancelTimeout(){clearTimeout(this.timeoutTimer),this.timeoutTimer=null}startTimeout(){this.timeoutTimer&&this.cancelTimeout(),this.ref=this.channel.socket.makeRef(),this.refEvent=this.channel.replyEventName(this.ref),this.channel.on(this.refEvent,e=>{this.cancelRefEvent(),this.cancelTimeout(),this.receivedResp=e,this.matchReceive(e)}),this.timeoutTimer=setTimeout(()=>{this.trigger(`timeout`,{})},this.timeout)}hasReceived(e){return this.receivedResp&&this.receivedResp.status===e}trigger(e,t){this.channel.trigger(this.refEvent,{status:e,response:t})}},Ue=class{constructor(e,t){this.callback=e,this.timerCalc=t,this.timer=void 0,this.tries=0}reset(){this.tries=0,clearTimeout(this.timer)}scheduleTimeout(){clearTimeout(this.timer),this.timer=setTimeout(()=>{this.tries+=1,this.callback()},this.timerCalc(this.tries+1))}},We=class{constructor(e,t,n){this.state=C.closed,this.topic=e,this.params=Me(t||{}),this.socket=n,this.bindings=[],this.bindingRef=0,this.timeout=this.socket.timeout,this.joinedOnce=!1,this.joinPush=new He(this,w.join,this.params,this.timeout),this.pushBuffer=[],this.stateChangeRefs=[],this.rejoinTimer=new Ue(()=>{this.socket.isConnected()&&this.rejoin()},this.socket.rejoinAfterMs),this.stateChangeRefs.push(this.socket.onError(()=>this.rejoinTimer.reset())),this.stateChangeRefs.push(this.socket.onOpen(()=>{this.rejoinTimer.reset(),this.isErrored()&&this.rejoin()})),this.joinPush.receive(`ok`,()=>{this.state=C.joined,this.rejoinTimer.reset(),this.pushBuffer.forEach(e=>e.send()),this.pushBuffer=[]}),this.joinPush.receive(`error`,e=>{this.state=C.errored,this.socket.hasLogger()&&this.socket.log(`channel`,`error ${this.topic}`,e),this.socket.isConnected()&&this.rejoinTimer.scheduleTimeout()}),this.onClose(()=>{this.rejoinTimer.reset(),this.socket.hasLogger()&&this.socket.log(`channel`,`close ${this.topic}`),this.state=C.closed,this.socket.remove(this)}),this.onError(e=>{this.socket.hasLogger()&&this.socket.log(`channel`,`error ${this.topic}`,e),this.isJoining()&&this.joinPush.reset(),this.state=C.errored,this.socket.isConnected()&&this.rejoinTimer.scheduleTimeout()}),this.joinPush.receive(`timeout`,()=>{this.socket.hasLogger()&&this.socket.log(`channel`,`timeout ${this.topic}`,this.joinPush.timeout),new He(this,w.leave,Me({}),this.timeout).send(),this.state=C.errored,this.joinPush.reset(),this.socket.isConnected()&&this.rejoinTimer.scheduleTimeout()}),this.on(w.reply,(e,t)=>{this.trigger(this.replyEventName(t),e)})}join(e=this.timeout){if(this.joinedOnce)throw Error(`tried to join multiple times. 'join' can only be called a single time per channel instance`);return this.timeout=e,this.joinedOnce=!0,this.rejoin(),this.joinPush}teardown(){this.pushBuffer.forEach(e=>e.destroy()),this.pushBuffer=[],this.rejoinTimer.reset(),this.joinPush.destroy(),this.state=C.closed,this.bindings=[]}onClose(e){this.on(w.close,e)}onError(e){return this.on(w.error,t=>e(t))}on(e,t){let n=this.bindingRef++;return this.bindings.push({event:e,ref:n,callback:t}),n}off(e,t){this.bindings=this.bindings.filter(n=>!(n.event===e&&(t===void 0||t===n.ref)))}canPush(){return this.socket.isConnected()&&this.isJoined()}push(e,t,n=this.timeout){if(t||={},!this.joinedOnce)throw Error(`tried to push '${e}' to '${this.topic}' before joining. Use channel.join() before pushing events`);let r=new He(this,e,function(){return t},n);return this.canPush()?r.send():(r.startTimeout(),this.pushBuffer.push(r)),r}leave(e=this.timeout){this.rejoinTimer.reset(),this.joinPush.cancelTimeout(),this.state=C.leaving;let t=()=>{this.socket.hasLogger()&&this.socket.log(`channel`,`leave ${this.topic}`),this.trigger(w.close,`leave`)},n=new He(this,w.leave,Me({}),e);return n.receive(`ok`,()=>t()).receive(`timeout`,()=>t()),n.send(),this.canPush()||n.trigger(`ok`,{}),n}onMessage(e,t,n){return t}filterBindings(e,t,n){return!0}isMember(e,t,n,r){return this.topic===e?r&&r!==this.joinRef()?(this.socket.hasLogger()&&this.socket.log(`channel`,`dropping outdated message`,{topic:e,event:t,payload:n,joinRef:r}),!1):!0:!1}joinRef(){return this.joinPush.ref}rejoin(e=this.timeout){this.isLeaving()||(this.socket.leaveOpenTopic(this.topic),this.state=C.joining,this.joinPush.resend(e))}trigger(e,t,n,r){let i=this.onMessage(e,t,n,r);if(t&&!i)throw Error(`channel onMessage callbacks must return the payload, modified or unmodified`);let a=this.bindings.filter(r=>r.event===e&&this.filterBindings(r,t,n));for(let e=0;e<a.length;e++)a[e].callback(i,n,r||this.joinRef())}replyEventName(e){return`chan_reply_${e}`}isClosed(){return this.state===C.closed}isErrored(){return this.state===C.errored}isJoined(){return this.state===C.joined}isJoining(){return this.state===C.joining}isLeaving(){return this.state===C.leaving}},Ge=class{static request(e,t,n,r,i,a,o){if(x.XDomainRequest){let n=new x.XDomainRequest;return this.xdomainRequest(n,e,t,r,i,a,o)}else if(x.XMLHttpRequest){let s=new x.XMLHttpRequest;return this.xhrRequest(s,e,t,n,r,i,a,o)}else if(x.fetch&&x.AbortController)return this.fetchRequest(e,t,n,r,i,a,o);else throw Error(`No suitable XMLHttpRequest implementation found`)}static fetchRequest(e,t,n,r,i,a,o){let s={method:e,headers:n,body:r},c=null;return i&&(c=new AbortController,setTimeout(()=>c.abort(),i),s.signal=c.signal),x.fetch(t,s).then(e=>e.text()).then(e=>this.parseJSON(e)).then(e=>o&&o(e)).catch(e=>{e.name===`AbortError`&&a?a():o&&o(null)}),c}static xdomainRequest(e,t,n,r,i,a,o){return e.timeout=i,e.open(t,n),e.onload=()=>{let t=this.parseJSON(e.responseText);o&&o(t)},a&&(e.ontimeout=a),e.onprogress=()=>{},e.send(r),e}static xhrRequest(e,t,n,r,i,a,o,s){e.open(t,n,!0),e.timeout=a;for(let[t,n]of Object.entries(r))e.setRequestHeader(t,n);return e.onerror=()=>s&&s(null),e.onreadystatechange=()=>{e.readyState===Be.complete&&s&&s(this.parseJSON(e.responseText))},o&&(e.ontimeout=o),e.send(i),e}static parseJSON(e){if(!e||e===``)return null;try{return JSON.parse(e)}catch{return console&&console.log(`failed to parse JSON response`,e),null}}static serialize(e,t){let n=[];for(var r in e){if(!Object.prototype.hasOwnProperty.call(e,r))continue;let i=t?`${t}[${r}]`:r,a=e[r];typeof a==`object`?n.push(this.serialize(a,i)):n.push(encodeURIComponent(i)+`=`+encodeURIComponent(a))}return n.join(`&`)}static appendParams(e,t){return Object.keys(t).length===0?e:`${e}${e.match(/\?/)?`&`:`?`}${this.serialize(t)}`}},Ke=e=>{let t=``,n=new Uint8Array(e),r=n.byteLength;for(let e=0;e<r;e++)t+=String.fromCharCode(n[e]);return btoa(t)},T=class{constructor(e,t){t&&t.length===2&&t[1].startsWith(Ve)&&(this.authToken=atob(t[1].slice(Ve.length))),this.endPoint=null,this.token=null,this.skipHeartbeat=!0,this.reqs=new Set,this.awaitingBatchAck=!1,this.currentBatch=null,this.currentBatchTimer=null,this.batchBuffer=[],this.onopen=function(){},this.onerror=function(){},this.onmessage=function(){},this.onclose=function(){},this.pollEndpoint=this.normalizeEndpoint(e),this.readyState=S.connecting,setTimeout(()=>this.poll(),0)}normalizeEndpoint(e){return e.replace(`ws://`,`http://`).replace(`wss://`,`https://`).replace(RegExp(`(.*)/`+ze.websocket),`$1/`+ze.longpoll)}endpointURL(){return Ge.appendParams(this.pollEndpoint,{token:this.token})}closeAndRetry(e,t,n){this.close(e,t,n),this.readyState=S.connecting}ontimeout(){this.onerror(`timeout`),this.closeAndRetry(1005,`timeout`,!1)}isActive(){return this.readyState===S.open||this.readyState===S.connecting}poll(){let e={Accept:`application/json`};this.authToken&&(e[`X-Phoenix-AuthToken`]=this.authToken),this.ajax(`GET`,e,null,()=>this.ontimeout(),e=>{if(e){var{status:t,token:n,messages:r}=e;if(t===410&&this.token!==null){this.onerror(410),this.closeAndRetry(3410,`session_gone`,!1);return}this.token=n}else t=0;switch(t){case 200:r.forEach(e=>{setTimeout(()=>this.onmessage({data:e}),0)}),this.poll();break;case 204:this.poll();break;case 410:this.readyState=S.open,this.onopen({}),this.poll();break;case 403:this.onerror(403),this.close(1008,`forbidden`,!1);break;case 0:case 500:this.onerror(500),this.closeAndRetry(1011,`internal server error`,500);break;default:throw Error(`unhandled poll status ${t}`)}})}send(e){typeof e!=`string`&&(e=Ke(e)),this.currentBatch?this.currentBatch.push(e):this.awaitingBatchAck?this.batchBuffer.push(e):(this.currentBatch=[e],this.currentBatchTimer=setTimeout(()=>{this.batchSend(this.currentBatch),this.currentBatch=null},0))}batchSend(e,t=0){this.awaitingBatchAck=!0;let n=t+Re,r=e.slice(t,n);this.ajax(`POST`,{"Content-Type":`application/x-ndjson`},r.join(`
@@ -64455,14 +64573,14 @@ async function startSharedDesign(unlock){
  async function run(action){
   if(busy)return;
   busy=true;
-  $('cloud-list').inert=$('cloud-admin').inert=true;
+  $('cloud').inert=true;
   try{await action();}
   catch(e){
    if(e.code==='40001')blocked=true;
    status(errorMessage(e));
   }finally{
    busy=false;
-   $('cloud-list').inert=$('cloud-admin').inert=false;
+   $('cloud').inert=false;
   }
  }
  function button(parent,title,action,primary=false){
@@ -64472,11 +64590,15 @@ async function startSharedDesign(unlock){
  }
  async function loadPublic(row){
   const {payload}=unwrap(await client.from('ivry_publications').select('payload').eq('id',row.id).single());
+  if(admin)return;
   await api.apply(payload,{markChanged:false});
-  status('Consultation · '+row.name);
+  $('active-name').textContent=row.name;
+  api.preview();
+  status(row.is_default?'Disposition par défaut':'Consultation publique');
  }
  async function publicList(){
   const rows=unwrap(await client.from('ivry_publications').select('id,name,is_default,published_at').order('published_at',{ascending:false}));
+  if(admin)return;
   list.replaceChildren();
   for(const row of rows){
    const card=node(list,'article','');
@@ -64525,8 +64647,18 @@ async function startSharedDesign(unlock){
  function mayLeave(){
   return !dirty||confirm('Quitter ce brouillon sans enregistrer ses modifications dans le cloud ?');
  }
+ $('name-cancel').onclick=()=>$('name-dialog').close('cancel');
+ function askName(heading,name){
+  const modal=$('name-dialog'),field=$('cloud-name');
+  $('name-title').textContent=heading;
+  field.value=name.slice(0,60);
+  modal.returnValue='cancel';
+  modal.showModal();
+  field.select();
+  return new Promise(resolve=>modal.addEventListener('close',()=>resolve(modal.returnValue==='save'?field.value.trim():null),{once:true}));
+ }
  async function create(design,name='Ma disposition'){
-  const title=prompt('Nom de la nouvelle disposition',name)?.trim();
+  const title=await askName('Nouvelle disposition',name);
   if(!title)return;
   const row=await rpc('create',{title,design:api.validate(design)});
   await select(row,design);
@@ -64537,11 +64669,11 @@ async function startSharedDesign(unlock){
   await select(row,design);
   $('save-dialog').close();
  }
- async function history(row,card){
-  const previous=card.querySelector('section');
+ async function history(row,more){
+  const previous=more.querySelector('section');
   if(previous){previous.remove();return;}
   const versions=await rpc('history',{target:row.id});
-  const box=node(card,'section','');
+  const box=node(more,'section','');
   for(const v of versions){
    button(box,'Restaurer v'+v.revision+' · '+when(v.saved_at),async()=>{
     if(!mayLeave()||!confirm('Restaurer cette version dans un nouveau brouillon de la même disposition ?'))return;
@@ -64556,7 +64688,7 @@ async function startSharedDesign(unlock){
   if(current&&dirty)throw Error('Enregistrez vos modifications avant cette opération.');
   const args=key(row);
   if(op==='rename'){
-   args.title=prompt('Nouveau nom',row.name)?.trim();
+   args.title=await askName('Renommer la disposition',row.name);
    if(!args.title)return;
   }
   if(op==='delete'&&!confirm('Supprimer définitivement « '+row.name+' » et son historique ?'))return;
@@ -64572,28 +64704,35 @@ async function startSharedDesign(unlock){
  async function refresh(rows){
   rows=rows||await rpc('list');
   list.replaceChildren();
-  button(list,'Actualiser la liste',()=>refresh());
+  $('active-name').textContent=active?.name||'Brouillon local';
+  $('cloud-copy').hidden=!active;
+  api.preview();
+  if(!rows.length)node(list,'p','Enregistrez votre première disposition pour la retrouver ici.');
   for(const row of rows){
    const card=node(list,'article','');
    if(row.id===active?.id)card.className='current';
    node(card,'strong',(row.is_default?'★ ':'')+row.name+(row.id===active?.id?' · En cours':''));
    node(card,'small','v'+row.revision+' · '+when(row.updated_at)+' · '+(row.published?'Publiée v'+row.published:'Privée'));
    button(card,'Ouvrir',()=>open(row),true);
-   if(row.published!==row.revision)button(card,'Publier',()=>update(row,'publish'));
+   const more=node(card,'details','');
+   node(more,'summary','Gérer');
+   if(row.published!==row.revision)button(more,'Publier',()=>update(row,'publish'));
    if(row.published&&!row.is_default){
-    button(card,'Définir par défaut',()=>update(row,'default'));
-    button(card,'Masquer',()=>update(row,'hide'));
+    button(more,'Définir par défaut',()=>update(row,'default'));
+    button(more,'Masquer',()=>update(row,'hide'));
    }
-   button(card,'Historique',()=>history(row,card));
-   button(card,'Renommer',()=>update(row,'rename'));
-   if(!row.is_default)button(card,'Supprimer',()=>update(row,'delete'));
+   button(more,'Historique',()=>history(row,more));
+   button(more,'Renommer',()=>update(row,'rename'));
+   if(!row.is_default)button(more,'Supprimer',()=>update(row,'delete'));
   }
  }
  async function enable(rows){
   const base=await unlock();
+  list.replaceChildren();
   admin=true;
   $('cloud-admin').hidden=false;
-  $('cloud-login').hidden=true;
+  $('login-open').hidden=true;
+  dialog.close();
   if(base?.url===config.url&&base.id){
    const row=rows.find(r=>r.id===base.id);
    if(row){
@@ -64606,6 +64745,7 @@ async function startSharedDesign(unlock){
   status(blocked?'Version distante plus récente. Dupliquez ou rouvrez la disposition.':label()+' · Administrateur');
   if(dirty)schedule();
   await refresh(rows);
+  $('cloud-refresh').onclick=()=>run(()=>refresh());
   $('cloud-new').onclick=()=>run(()=>mayLeave()&&create(api.initial(),'Appartement initial'));
   $('cloud-copy').onclick=()=>run(()=>create(api.capture(),(active?.name||'Appartement')+' · copie'));
   $('cloud-save').onclick=()=>run(()=>save());
@@ -64637,14 +64777,36 @@ async function startSharedDesign(unlock){
    if(admin&&(event==='SIGNED_OUT'||!session))location.reload();
   });
  }
- $('cloud-form').onsubmit=event=>{
-  event.preventDefault();
-  run(async()=>{
-   const email=event.target.querySelector('input').value.trim();
-   unwrap(await client.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:location.origin+location.pathname}}));
-   status('Consultez votre messagerie pour ouvrir le lien de connexion.');
-  });
- };
+ const dialog=$('cloud-login'),form=$('cloud-form'),message=$('login-message');
+ $('login-open').onclick=()=>dialog.showModal();
+ $('login-close').onclick=()=>dialog.close();
+ dialog.onclose=()=>{form.reset();message.textContent='';};
+ dialog.addEventListener('keydown',event=>event.stopPropagation());
+ async function login(link){
+  const email=$('login-email').value.trim();
+  if(form.inert||!$('login-email').reportValidity())return;
+  form.inert=true;
+  message.textContent=link?'Envoi en cours…':'Connexion en cours…';
+  try{
+   if(link){
+    unwrap(await client.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:location.origin+location.pathname}}));
+    message.textContent='Ouvrez le lien reçu dans ce même navigateur.';
+   }else{
+    unwrap(await client.auth.signInWithPassword({email,password:$('login-password').value}));
+    await enable(await rpc('list'));
+   }
+  }catch(error){
+   if(error.code==='42501')await client.auth.signOut({scope:'local'});
+   message.textContent=error.code==='invalid_credentials'?'E-mail ou mot de passe incorrect.':
+    error.code==='42501'?'Ce compte ne dispose pas des droits administrateur.':
+    'Connexion impossible. Réessayez dans quelques instants.';
+  }finally{
+   form.inert=false;
+   $('login-password').value='';
+  }
+ }
+ form.onsubmit=event=>{event.preventDefault();login(false);};
+ $('login-link').onclick=()=>login(true);
  await api.ready;
  const url=new URL(location.href);
  const code=url.searchParams.get('code');
@@ -64660,7 +64822,7 @@ async function startSharedDesign(unlock){
   if(e.code==='42501')await client.auth.signOut({scope:'local'});
   status('Accès administrateur indisponible. '+errorMessage(e));
  }
- $('cloud-login').hidden=false;
+ $('login-open').hidden=false;
  try{await publicList();}
  catch{status('Projet initial · Connexion au catalogue indisponible.');}
 }
@@ -66553,7 +66715,7 @@ function setupElectrical(onLocate,{lighting,operate,reset}){
   dialog.showModal();toggleLayers();refresh();fit();
  }
  get('open-circuit').onclick=()=>openLayers(true);
- get('main-circuit').onclick=get('drawing-shortcut').onclick=get('enlarge-plan').onclick=()=>openLayers(false);
+ get('main-circuit').onclick=get('enlarge-plan').onclick=()=>openLayers(false);
  get('circuit-3d').onclick=()=>{dialog.close();onLocate(chosen[0]);};
  get('close-circuit').onclick=()=>dialog.close();
 }
@@ -71865,7 +72027,7 @@ async function designStore(action,key,value){
 }
 function captureDesign(){const textures={},sources=new Map();for(const [key,texture]of Object.entries(customTextures)){if(!texture.userData.exportData)texture.userData.exportData=texture.image.toDataURL('image/webp',.86);const data=texture.userData.exportData;textures[key]=sources.has(data)?'@'+sources.get(data):data;if(!sources.has(data))sources.set(data,key);}return validateDesign({pax:paxStyle,format:DESIGN_FORMAT,version:1,units:'metres',materials:structuredClone(state),recentColours:[...recentColours],furnitureColours:structuredClone(Object.fromEntries(Object.entries(furnitureColours).filter(([id])=>furnitureParts.has(id)))),textures,furniture:layoutSnapshot(),ceilings:{box:boxH,main:mainH},...(sophia.userData.pose==='stand'?{}:{figure:{pose:sophia.userData.pose}}),diningTable:{extended:diningTable.userData.extending.extended}},designSpec);}
 function queueDesignSave(){if(!adminMode)return;if(applyingDesign)return;designEpoch++;if(!designReady)return;window.ivrySharing?.changed();clearTimeout(designSaveTimer);$('design-status').textContent='Création d’une copie de secours…';designSaveTimer=setTimeout(()=>saveCompleteDesign(false),650);}
-async function saveCompleteDesign(notify=true){if(!adminMode)return;clearTimeout(designSaveTimer);try{await designStore('readwrite','current',{design:captureDesign(),savedAt:new Date().toISOString(),sharedBase:window.ivrySharing?.base()||null});$('design-status').textContent='Brouillon enregistré à '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+'. Exportez un fichier pour conserver une copie.';if(notify)toast('Projet enregistré sur cet appareil');return true;}catch(error){$('design-status').textContent='Échec de l’enregistrement local · '+error.message+'. Exportez le projet pour conserver vos modifications.';if(notify)toast('Enregistrement local impossible. Exportez le projet.');return false;}}
+async function saveCompleteDesign(notify=true){if(!adminMode)return;clearTimeout(designSaveTimer);try{await designStore('readwrite','current',{design:captureDesign(),savedAt:new Date().toISOString(),sharedBase:window.ivrySharing?.base()||null});$('design-status').textContent='Copie locale · '+new Date().toLocaleTimeString('fr-FR', {hour:'2-digit',minute:'2-digit'});if(notify)toast('Projet enregistré sur cet appareil');return true;}catch(error){$('design-status').textContent='Échec de l’enregistrement local · '+error.message+'. Exportez le projet pour conserver vos modifications.';if(notify)toast('Enregistrement local impossible. Exportez le projet.');return false;}}
 function decodeDesignTexture(data){return new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>{if(image.width>4096||image.height>4096){reject(new Error('Une texture dépasse 4 096 pixels.'));return}const canvas=document.createElement('canvas');canvas.width=image.width;canvas.height=image.height;canvas.getContext('2d').drawImage(image,0,0);const texture=new THREE.CanvasTexture(canvas);texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=8;texture.userData.exportData=data;resolve(texture)};image.onerror=()=>reject(new Error('Une texture est illisible.'));image.src=data;});}
 async function applyCompleteDesign(input,{markChanged=true}={}){
 const design=validateDesign(input,designSpec),startEpoch=designEpoch,decoded=new Map();const entries=await Promise.all(Object.keys(design.textures).map(async key=>{const data=resolveDesignTexture(design.textures,key);if(!decoded.has(data))decoded.set(data,decodeDesignTexture(data));const source=await decoded.get(data);return[key,source.clone()];}));for(const promise of decoded.values())(await promise).dispose();
@@ -71878,6 +72040,12 @@ invalidate();if(markChanged)queueDesignSave();
 function downloadDesign(){try{const file={...captureDesign(),exportedAt:new Date().toISOString()};const blob=new Blob([JSON.stringify(file,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ivry-design-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('design-status').textContent='Projet exporté avec mobilier, finitions, textures et hauteurs sous plafond.';}catch(error){$('design-status').textContent='Échec de l’export · '+error.message;}}
 // The manual save is independent of the draft that autosave and shared sync update.
 const designDialog=$('save-dialog');
+$('project-plans').addEventListener('click',event=>{
+ if(event.target.closest('button'))designDialog.close();
+},true);
+designDialog.addEventListener('click',event=>{
+ if(event.target===designDialog&&event.clientX<designDialog.getBoundingClientRect().left)designDialog.close();
+});
 // One IndexedDB key per layout keeps saves independent across tabs.
 const layoutPrefix='layout:';
 const layoutName=$('layout-name'),layoutList=$('named-layouts');
@@ -71906,7 +72074,7 @@ function loadArrangement(record,preset=false){
  designDialog.close();
  toast('Chargement effectué · '+record.name+' · Annuler pour revenir en arrière');
 }
-function presetPreview(preset){
+function presetPreview(preset,layout){
  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
  svg.setAttribute('viewBox','8.53 3.25 5.55 5.55');
  svg.setAttribute('aria-hidden','true');
@@ -71923,9 +72091,14 @@ function presetPreview(preset){
   'coffee-table':[.555,1.105,'#afc6c3'],'dining-table':[.9,preset.extended?2.4:1.2,'#ac7948'],
   chair:[.49,.54,'#635042']
  };
- const {furniture}=livingArrangement(preset,[]);
+ const furniture=layout||livingArrangement(preset,[]).furniture;
  for(const [key,[w,d,fill]] of Object.entries(shapes))for(const item of furniture){
-  if(!item.removed&&item.id.startsWith(key))rect(item.x,item.z,w,d,item.angle,fill);
+  if(item.removed||!item.id.startsWith(key))continue;
+  if(item.id.startsWith('sofa-carmo-chaise')){
+   const offset=(x,z,w,d)=>rect(item.x+x*Math.cos(item.angle)+z*Math.sin(item.angle),item.z-x*Math.sin(item.angle)+z*Math.cos(item.angle),w,d,item.angle,fill);
+   offset(0,-.395,2.88,.91);
+   offset(.985,.435,.91,.83);
+  }else rect(item.x,item.z,w,d,item.angle,fill);
  }
  return svg;
 }
@@ -71989,17 +72162,18 @@ function showLocalSave(record){
  $('load-local').disabled=!record;
  $('local-stamp').textContent=record?'Enregistré dans ce navigateur · '+new Date(record.savedAt).toLocaleString('fr-FR'):'Aucune sauvegarde locale.';
 }
+function previewLivingRoom(){
+ $('design-preview').replaceChildren(presetPreview({extended:diningTable.userData.extending.extended},layoutSnapshot()));
+}
 async function openDesigns(){
+ previewLivingRoom();
+ $('file-tools').open=false;
  closeMenus();
  endTool();
  $('layout-message').textContent='';
  designDialog.showModal();
  designDialog.scrollTop=0;
- if(!adminMode){
-  $('visitor-sun').append($('sunlight'));
-  $('sunlight').hidden=false;
-  return;
- }
+ if(!adminMode)return;
  $('design-actions').disabled=true;
  try{
   await designRecovery;
@@ -72071,12 +72245,13 @@ $('design-file').onchange=()=>designAction(async()=>{
 });
 // Keep editor shortcuts from moving or deleting a selected piece behind the dialog.
 window.addEventListener('keydown',event=>{
- if($('inventory').open)event.stopImmediatePropagation();
+ if($('inventory').open||$('name-dialog').open)event.stopImmediatePropagation();
  else if(designDialog.open||$('electrical').open)event.stopPropagation();
 },true);
 window.addEventListener('beforeunload',()=>{if(designReady&&!applyingDesign)saveCompleteDesign(false);});
 window.ivryDesign={capture:captureDesign,apply:applyCompleteDesign,saveLocal:saveCompleteDesign,validate:input=>validateDesign(input,designSpec),fingerprint:designFingerprint,get epoch(){return designEpoch},get busy(){return !!furnitureDrag||applyingDesign||$('inventory').open||$('design-actions').disabled}};
 window.ivryDesign.initial=defaultDesign;
+window.ivryDesign.preview=previewLivingRoom;
 window.ivryDesign.localLayouts=async()=>{
  if(!adminMode)return [];
  const records=await designStore('list',IDBKeyRange.bound(layoutPrefix,layoutPrefix+'\uffff'));
@@ -72095,9 +72270,6 @@ async function unlockEditor(){
  }catch{/* Leave the original keys intact. */}
  if(saved?.design)await applyCompleteDesign(saved.design,{markChanged:false});
  else await applyCompleteDesign(defaultDesign(),{markChanged:false});
- $('visitor-sun').hidden=true;
- $('sunlight').hidden=true;
- $('space').before($('sunlight'));
  adminMode=true;
  document.body.classList.add('admin-mode');
  designReady=true;
