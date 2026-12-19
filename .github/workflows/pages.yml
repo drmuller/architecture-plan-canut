@@ -30,11 +30,31 @@ jobs:
       - name: Test grants, publication and versioning on disposable PostgreSQL
         run: |
           psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f tests/auth-stub.sql -f supabase/schema.sql -f supabase/schema.sql -f supabase/verify.sql -f supabase/integration.sql
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - name: Build only the public application
         env:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
         run: |
+          : "${SUPABASE_URL:?Set SUPABASE_URL in github-pages environment variables}"
+          : "${SUPABASE_PUBLISHABLE_KEY:?Set SUPABASE_PUBLISHABLE_KEY in github-pages environment variables}"
           npm run supabase:configure
           npm run supabase:check
           npm run build
@@ -43,16 +63,5 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
-  deploy:
-    if: github.ref == 'refs/heads/main'
-    needs: verify
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
       - id: deployment
         uses: actions/deploy-pages@v4

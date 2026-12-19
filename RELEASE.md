@@ -19,7 +19,7 @@ Vérifier que `select count(*) from app_private.admins` renvoie 1. Pour révoque
 
 ## 2. Déploiement
 
-- GitHub → Settings → Secrets and variables → Actions → Variables. Créer **SUPABASE_URL** et **SUPABASE_PUBLISHABLE_KEY** avec les valeurs publiques du projet (clé sb_publishable_ uniquement). Elles sont visibles dans le navigateur. Ne saisir aucun mot de passe, clé secrète, service_role ou jeton personnel dans le dépôt ou le chat.
+- GitHub → Settings → Environments → github-pages → Environment variables. Créer **SUPABASE_URL** et **SUPABASE_PUBLISHABLE_KEY** avec les valeurs publiques du projet (clé sb_publishable_ uniquement). Elles sont visibles dans le navigateur. Ne saisir aucun mot de passe, clé secrète, service_role ou jeton personnel dans le dépôt ou le chat.
 - GitHub → Settings → Pages → Source → GitHub Actions. Activer HTTPS et limiter les déploiements à main. Le workflow Pages teste le schéma sur PostgreSQL jetable, vérifie la lecture distante des métadonnées et publie uniquement la page, les modèles et la licence. Il ne migre jamais la base distante. Lancer **Actions → Ivry Pages → Run workflow** sur main ou pousser sur main.
 - Pour tester localement avec les mêmes variables publiques, utiliser `npm run supabase:configure`, `npm run supabase:check`, `npm test`, `npm run build`, puis servir la racine en HTTP sur localhost. Ajouter uniquement cette URL exacte aux redirections de test. La révision 0 indique qu’aucun défaut n’est publié.
 
