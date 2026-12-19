@@ -85,17 +85,18 @@ button.room-label:hover{background:#fff;color:var(--green);box-shadow:0 3px 14px
 .joystick.active{cursor:grabbing}
 .joystick canvas{width:116px;height:116px}
 .camera-guide{font-size:12px;line-height:1.55;padding:4px 12px 10px;color:#516254}
-.camera-cluster .zoom{display:grid;grid-template-columns:repeat(3,40px)}
+body:not(.playing):not(.walkthrough) #joystick-mount{display:none}
+.camera-cluster .zoom{display:grid;grid-auto-flow:column;grid-auto-columns:40px;padding:3px;border-radius:14px}
+.camera-cluster .zoom button{border-radius:11px}
+.camera-cluster .zoom #zoom-in{border-left:1px solid var(--line);border-radius:0}
 .camera-cluster .zoom button{border:0}
-.camera-cluster .zoom #drag-tool[aria-pressed=true]{background:#e5eee4;color:#315d42}
 #camera-home path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-.plan-view .zoom .camera-turn,.walkthrough .zoom .camera-turn,.walkthrough #camera-home,.walkthrough #drag-tool{display:none}
+.plan-view .zoom .camera-turn,.walkthrough .zoom .camera-turn,.walkthrough #camera-home{display:none}
 .walkthrough .camera-cluster .zoom{grid-template-columns:repeat(2,40px)}
 .zoom{overflow:hidden;border-radius:10px;background:#fff;box-shadow:0 4px 18px rgba(31,46,27,.14)}
 .zoom button{width:40px;height:38px;display:grid;place-items:center;border:0;border-bottom:1px solid var(--line);background:none;font-size:20px;line-height:1}
 .zoom button:last-child{border:0}
 .zoom button:hover{background:#f1f4ee}
-#drag-tool[aria-pressed="true"]{background:var(--green);color:#fff}
 .handle{position:absolute;z-index:6;width:40px;height:40px;transform:translate(-50%,-50%);display:grid;place-items:center;padding:0;border:2px solid var(--accent);border-radius:50%;background:#fff;color:var(--accent);box-shadow:0 4px 14px rgba(20,50,110,.28);pointer-events:auto;touch-action:none;cursor:grab}
 .handle.active{cursor:grabbing;background:var(--accent);color:#fff}
 .float-bar{position:absolute;z-index:7;display:flex;align-items:center;gap:4px;padding:5px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);max-width:calc(100% - 24px)}
@@ -341,7 +342,7 @@ main{display:block;overflow:hidden;overflow:clip}
 #space .menu-form{width:auto;padding:8px 0}
 #space>details{margin-bottom:14px}
 #light-label{float:right;color:var(--muted)}
-body.panel-hidden #inspector,body.playing .zoom,.plan-view #joystick-mount,.plan-view #drag-tool{display:none}
+body.panel-hidden #inspector,body.playing .zoom,.plan-view #joystick-mount{display:none}
 body.playing #play-switch{left:16px}
 .plan-view .zoom{flex-direction:row}
 @media(max-width:850px){
@@ -855,12 +856,12 @@ body:not(.admin-mode) #gallery-tools,#cloud-list:empty{display:none}
 <nav class="toolbar" aria-label="Outils de visualisation">
 <button class="tool" id="play-start" aria-pressed="false" title="Déplacement ZQSD ou flèches · Cliquez pour capturer la souris · E pour interagir · Échap pour libérer"><svg><use href="#i-person"/></svg><span>Jouer</span></button>
 <div class="menu-anchor"><button class="tool" id="views-button" data-menu="views-menu" aria-haspopup="true" aria-expanded="false"><svg><use href="#i-camera"/></svg><span id="views-label">Caméra</span><svg class="chevron"><use href="#i-chevron"/></svg></button>
-<div class="menu" id="views-menu" hidden><div class="menu-title">Caméra</div><details id="room-menu" open><summary>Vue par pièce</summary><div id="room-list"></div></details><div class="camera-guide">Glisser pour déplacer · Clic droit pour pivoter<br>Molette ou pincement pour zoomer · Double appui pour centrer<br>Flèches pour avancer · Q / E pour pivoter</div><button class="menu-item active" data-view="overview"><span>Vue d’ensemble</span><kbd>Début</kbd></button><button class="menu-item" data-view="living"><span>Pièce de vie</span></button><button class="menu-item" data-view="inside"><span>À hauteur des yeux</span></button><button class="menu-item" data-view="skyline"><span>Part-Dieu depuis le séjour</span></button><div class="menu-title">L’immeuble</div><button class="menu-item" id="intro-replay"><span>Voir l’introduction</span></button></div></div>
+<div class="menu" id="views-menu" hidden><div class="menu-title">Caméra</div><details id="room-menu" open><summary>Vue par pièce</summary><div id="room-list"></div></details><div class="camera-guide" id="camera-guide"></div><button class="menu-item active" data-view="overview"><span>Vue d’ensemble</span><kbd>Début</kbd></button><button class="menu-item" data-view="living"><span>Pièce de vie</span></button><button class="menu-item" data-view="inside"><span>À hauteur des yeux</span></button><button class="menu-item" data-view="skyline"><span>Part-Dieu depuis le séjour</span></button><div class="menu-title">L’immeuble</div><button class="menu-item" id="intro-replay"><span>Voir l’introduction</span></button></div></div>
 <button class="tool" aria-label="Visite guidée" id="present-start" aria-pressed="false" title="Visite guidée pièce par pièce · Échap pour arrêter"><svg><use href="#i-present"/></svg><span>Visite guidée</span></button><button class="tool" id="walk-start" hidden aria-pressed="false" title="Visite à hauteur des yeux"><svg><use href="#i-walk"/></svg><span>Visiter</span></button><div class="menu-anchor"><button class="tool" id="light-button" data-menu="sunlight" aria-controls="sunlight" aria-expanded="false" aria-label="Lumière"><svg><use href="#i-sun"/></svg><span>Lumière</span></button><div id="sunlight" class="menu" hidden><h2>Lumière <output id="light-label"></output></h2><div class="menu-form"><div class="chip-row" id="day-presets"><button id="day-now" title="Suivre la date et l’heure de Lyon">Maintenant</button><button data-moment="morning">Matin</button><button data-moment="midday">Midi</button><button data-moment="golden">Heure dorée</button><button data-moment="evening">Soir</button></div><label class="menu-label range-label" for="day-hour">Heure à Lyon <output id="day-hour-value">12:00</output></label><input id="day-hour" type="range" min="0" max="23.75" step="0.25" value="12"><label class="menu-label" for="day-date">Date</label><div class="date-row"><input id="day-date" type="date"><div class="chip-row" id="day-seasons"><button data-day="03-20" title="Équinoxe de printemps">Mars</button><button data-day="06-21" title="Solstice d’été">Juin</button><button data-day="09-22" title="Équinoxe d’automne">Sept.</button><button data-day="12-21" title="Solstice d’hiver">Déc.</button></div></div><p class="menu-note" id="sun-info"></p><details class="menu-details"><summary>Orientation</summary><label class="menu-label range-label" for="facade-bearing">Orientation des fenêtres <output id="facade-bearing-value">182° · S</output></label><input id="facade-bearing" type="range" min="0" max="359" step="1" value="182"><p class="menu-note">Estimation d’après le plan de l’IGN. Ajustez si nécessaire.</p></details><label class="menu-label" for="quality">Rendu</label><select id="quality" data-segmented><option value="high">Réaliste</option><option value="standard">Rapide</option></select><p class="menu-note" id="quality-note">Ombres de contact douces et lumière détaillée.</p></div></div></div>
 </nav>
 <div class="design-tools"><button id="login-open" hidden aria-label="Connexion" title="Connexion" aria-haspopup="dialog" aria-controls="cloud-login"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="12" r="5"/><path d="M12.5 12H22v4m-4-4v3"/></svg><span>Connexion</span></button><button id="open-designs" aria-label="Projet" title="Projet" aria-controls="save-dialog" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-views"/></svg><span>Projet</span></button><button id="panel-toggle" aria-pressed="false" aria-controls="inspector"><svg><use href="#i-chair"/></svg><span>Aménager</span></button></div></header>
 <main><section id="viewport" aria-label="Maquette interactive de l’appartement"><div id="canvas-wrap"></div><div id="labels"></div><div id="handles"><button id="rotate-handle" class="handle" hidden aria-label="Glisser pour pivoter le meuble sélectionné" title="Glisser pour pivoter · Maj pour la rotation libre"><svg><use href="#i-rotate-right"/></svg></button></div><div id="loading">Chargement de l’appartement…</div><div id="intro" class="intro" hidden><div class="intro-card"><span class="intro-eyebrow">LYON · CROIX-ROUSSE</span><b id="intro-caption" role="status"></b></div><button id="intro-skip">Passer l’introduction</button></div>
-<div id="presentation" hidden><div id="presentation-caption"><i></i><b></b><span></span></div><div id="presentation-bar"><span id="presentation-step"></span><button id="presentation-stop"><svg><use href="#i-close"/></svg><span>Arrêter</span></button></div></div><div id="play-hud" hidden><i id="play-target" hidden aria-hidden="true"></i><button id="play-pov" aria-pressed="false" aria-keyshortcuts="V" title="Voir à travers les yeux du personnage (V)"><svg><use href="#i-eye"/></svg>Vue subjective</button><div id="move-stick" aria-label="Visiter"><b></b></div><button id="play-action" hidden><kbd>E</kbd><span id="play-action-label"></span></button><button id="play-switch" hidden title="Changer de personnage (C)"><svg><use href="#i-person"/></svg><span id="play-switch-label">Changer de personnage</span></button></div><div class="camera-cluster"><div id="joystick-mount"></div><div class="zoom" role="group" aria-label="Outils de visualisation"><button class="camera-turn" id="camera-left" title="Pivoter de 45° à gauche" aria-label="Tourner de 45° à gauche"><svg><use href="#i-rotate-left"/></svg></button><button id="camera-home" title="Cadrer l’appartement (Début)" aria-label="Cadrer l’appartement"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button><button class="camera-turn" id="camera-right" title="Pivoter de 45° à droite" aria-label="Tourner de 45° à droite"><svg><use href="#i-rotate-right"/></svg></button><button id="drag-tool" aria-pressed="false" aria-label="Alterner entre rotation et déplacement de la vue"><svg><use href="#i-rotate-right"/></svg></button><button id="zoom-in" aria-label="Zoom avant">+</button><button id="zoom-out" aria-label="Zoom arrière">−</button></div></div>
+<div id="presentation" hidden><div id="presentation-caption"><i></i><b></b><span></span></div><div id="presentation-bar"><span id="presentation-step"></span><button id="presentation-stop"><svg><use href="#i-close"/></svg><span>Arrêter</span></button></div></div><div id="play-hud" hidden><i id="play-target" hidden aria-hidden="true"></i><button id="play-pov" aria-pressed="false" aria-keyshortcuts="V" title="Voir à travers les yeux du personnage (V)"><svg><use href="#i-eye"/></svg>Vue subjective</button><div id="move-stick" aria-label="Visiter"><b></b></div><button id="play-action" hidden><kbd>E</kbd><span id="play-action-label"></span></button><button id="play-switch" hidden title="Changer de personnage (C)"><svg><use href="#i-person"/></svg><span id="play-switch-label">Changer de personnage</span></button></div><div class="camera-cluster"><div id="joystick-mount"></div><div class="zoom" role="group" aria-label="Outils de visualisation"><button class="camera-turn" id="camera-left" title="Pivoter de 45° à gauche" aria-label="Tourner de 45° à gauche"><svg><use href="#i-rotate-left"/></svg></button><button id="camera-home" title="Cadrer l’appartement (Début)" aria-label="Cadrer l’appartement"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button><button class="camera-turn" id="camera-right" title="Pivoter de 45° à droite" aria-label="Tourner de 45° à droite"><svg><use href="#i-rotate-right"/></svg></button><button id="zoom-in" aria-label="Zoom avant">+</button><button id="zoom-out" aria-label="Zoom arrière">−</button></div></div>
 <div id="selection-bar" class="float-bar" role="toolbar" aria-label="Mobilier sélectionné" hidden><b id="selection-bar-name"></b><button id="bar-rotate-left" aria-label="Pivoter de 15° à gauche" title="Pivoter de 15° à gauche (Maj+R)"><svg><use href="#i-rotate-left"/></svg><span class="side-label">15°</span></button><button id="bar-rotate-right" aria-label="Pivoter de 15° à droite" title="Pivoter de 15° à droite (R)"><svg><use href="#i-rotate-right"/></svg><span class="side-label">15°</span></button><input id="projector-file" type="file" accept="image/jpeg,image/png,image/webp" hidden><button id="projector-image" title="Choisir une image ou la coller avec Ctrl+V ou ⌘V pour cette session" hidden>Choisir une image</button><button id="bar-cover" hidden>Ouvrir le capot</button><button id="bar-projector" hidden>Allumer le projecteur</button><button id="bar-pose" hidden title="Se lever ou s’asseoir"><svg><use href="#i-chair"/></svg><span id="bar-pose-label">S’asseoir</span></button><button id="bar-extend" hidden title="Passer de 120 à 240 cm ou inversement"><svg><use href="#i-ruler"/></svg><span id="bar-extend-label">Réduire à 120 cm</span></button><button id="bar-edit" title="Couleurs et position exacte"><svg><use href="#i-palette"/></svg><span>Modifier<span class="side-label"> couleurs et position</span></span></button><button id="bar-group" title="Grouper les meubles en les touchant pour les ajouter ou les retirer"><svg><use href="#i-group"/></svg><span id="bar-group-label">Grouper</span></button><button id="bar-ungroup" hidden title="Défaire ce groupe"><svg><use href="#i-close"/></svg><span>Dissocier</span></button><button id="bar-duplicate" aria-label="Dupliquer ce meuble" title="Dupliquer (Ctrl+D)"><svg><use href="#i-copy"/></svg><span class="side-label">Dupliquer</span></button><button id="bar-delete" aria-label="Supprimer ce meuble" title="Supprimer (Suppr)"><svg><use href="#i-trash"/></svg><span class="side-label">Supprimer</span></button><button id="bar-reset" aria-label="Remettre à sa place initiale" title="Remettre à sa place initiale"><svg><use href="#i-reset"/></svg><span class="side-label">Place initiale</span></button><button id="bar-close" aria-label="Désélectionner" title="Désélectionner (Échap)"><svg><use href="#i-close"/></svg><span class="side-label">Désélectionner</span></button></div>
 <div id="surface-bar" class="float-bar" role="toolbar" aria-label="Surfaces sélectionnées" hidden><b id="surface-bar-name"></b><div id="surface-bar-colours" class="quick-colours"></div><label class="quick-custom" title="Choisir une couleur"><input type="color" id="surface-bar-tint" value="#ffffff" aria-label="Couleur de la sélection"></label><button id="surface-bar-edit" title="Toutes les finitions"><svg><use href="#i-palette"/></svg><span>Finitions</span></button><button id="surface-bar-close" aria-label="Désélectionner" title="Désélectionner (Échap)"><svg><use href="#i-close"/></svg><span class="side-label">Désélectionner</span></button></div>
 <div id="build-tools">
@@ -67831,7 +67832,7 @@ function cityMaterials(){
 }
 
 return {SITE,INTRO_SECONDS,introStage,introCaption,introCamera,createBuildingIntro,cityMaterials};})();
-const {stickVector,orbitOffset,compassDirections,createViewJoystick,cameraMotion,roomForeground,roomPose}=(()=>{// A small ball that works as a thumbstick for the camera and doubles as a compass.
+const {stickVector,orbitOffset,compassDirections,createViewJoystick,cameraMotion,roomForeground,roomPose,setCameraGestures}=(()=>{// A small ball that works as a thumbstick for the camera and doubles as a compass.
 // Push it and the view keeps turning that way; let go and it springs back. The
 // markers on the ball follow the real camera, and tapping one brings that side to the front.
 
@@ -67950,7 +67951,20 @@ function roomPose([x,z,width,depth,angle,elevation],aspect,fov=40){
  return {p:eye.multiplyScalar(distance).add(target).toArray(),t:target.toArray()};
 }
 
-return {stickVector,orbitOffset,compassDirections,createViewJoystick,cameraMotion,roomForeground,roomPose};})();
+// Keep gestures predictable across room presets, editing and the floor plan.
+function setCameraGestures(controls,plan){
+ controls.enableRotate=!plan;
+ controls.enableDamping=false;
+ controls.rotateSpeed=.42;
+ controls.mouseButtons={
+  LEFT:plan?THREE.MOUSE.PAN:THREE.MOUSE.ROTATE,
+  MIDDLE:THREE.MOUSE.PAN,
+  RIGHT:THREE.MOUSE.PAN
+ };
+ controls.touches={ONE:plan?THREE.TOUCH.PAN:THREE.TOUCH.ROTATE,TWO:THREE.TOUCH.DOLLY_PAN};
+}
+
+return {stickVector,orbitOffset,compassDirections,createViewJoystick,cameraMotion,roomForeground,roomPose,setCameraGestures};})();
 const {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,insidePolygon,wellInside,reachInside,distanceToSegment,segmentsCross,wallSightBoxes,sightLevel,needsClearance,limitBoom,turnPlayCamera,gameStick,walkVector,actionScore,cutawayBoxes}=(()=>{// Contact for the walking figure. Every solid in the model is reduced to an upright box
 // (centre, half sizes, heading, bottom and top); the figure is a circle on the plan that
 // is pushed out of any box standing in its way, and steps onto anything low.
@@ -70259,7 +70273,7 @@ const scene=new THREE.Scene(),overlay=new THREE.Scene();
 const perspective=new THREE.PerspectiveCamera(40,1,.04,180);const orthographic=new THREE.OrthographicCamera(-10,10,6.7,-6.7,.04,180);let camera=perspective;
 const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});wrap.append(renderer.domElement);
 let walkthrough=null,walkReturnView='overview';
-const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.21;controls.rotateSpeed=.56;controls.minZoom=.4;controls.maxZoom=8;controls.minDistance=.35;controls.maxDistance=60;controls.maxPolarAngle=Math.PI*.49;controls.zoomSpeed=.8;controls.panSpeed=1;
+const controls=new OrbitControls(camera,renderer.domElement);controls.minZoom=.4;controls.maxZoom=8;controls.minDistance=.35;controls.maxDistance=60;controls.maxPolarAngle=Math.PI*.49;controls.zoomSpeed=.8;controls.panSpeed=1;
 // Zoom toward the pointer and pan across the floor rather than up into the sky.
 controls.zoomToCursor=true;controls.screenSpacePanning=false;
 const touchFirst=matchMedia('(pointer:coarse)').matches;
@@ -71063,7 +71077,7 @@ const pinnedTime=/^(\d{1,2}):(\d{2})$/.exec(query.get('time')||''),pinnedHour=Nu
 if(isDate(query.get('date'))){view.live=false;view.date=query.get('date');}
 if(pinnedTime){view.live=false;view.minutes=Math.min(1439,Number(pinnedTime[1])*60+Number(pinnedTime[2]));}else if(query.get('hour')&&Number.isFinite(pinnedHour)){view.live=false;view.minutes=Math.max(0,Math.min(1439,Math.round(pinnedHour*60)));}
 function saveView(){try{localStorage.setItem('ivry-view-v2',JSON.stringify(view));}catch{}}
-let joystick=null,daylight=null,dragMoves=true;
+let joystick=null,daylight=null;
 // The sun stands where it really is over the building at that moment.
 function applyDaylight(){
 if(view.live)Object.assign(view,localTime(Date.now()));
@@ -71113,12 +71127,11 @@ function presetPose(name){if(roomViews.has(name))return frameRoom(name);const so
 function markView(name){
  const plan=name==='plan';
 
- controls.enableRotate=!plan;
- if(plan){
-   controls.mouseButtons.MIDDLE=controls.mouseButtons.LEFT=controls.mouseButtons.RIGHT=THREE.MOUSE.PAN;
-   controls.touches.ONE=THREE.TOUCH.PAN;
-   controls.touches.TWO=THREE.TOUCH.DOLLY_PAN;
- }else setDragTool(dragMoves,false);
+ setCameraGestures(controls,plan);
+ $('camera-guide').textContent=plan
+  ?'Glissez pour déplacer le plan. Zoomez avec la molette ou en pinçant.'
+  :touchFirst?'Un doigt pour tourner et incliner, deux pour déplacer. Pincez pour zoomer. Touchez deux fois pour centrer.'
+   :'Glissez pour tourner et incliner. Glissez avec le bouton droit pour déplacer. Molette pour zoomer, double-clic pour centrer.';
  document.body.classList.toggle('plan-view',plan);
  $('views-button').classList.toggle('active',!plan&&name!=='play');
  document.querySelectorAll('[data-view]').forEach(button=>{
@@ -71296,7 +71309,7 @@ function frame(t){requestAnimationFrame(frame);if(filming)return;const dt=Math.m
 if(transition){let p=THREE.MathUtils.clamp((t-transition.start)/550,0,1);p=1-Math.pow(1-p,3);camera.position.lerpVectors(transition.from,transition.to,p);controls.target.lerpVectors(transition.ft,transition.tt,p);if(p>=1)transition=null}
 if(spin){let p=THREE.MathUtils.clamp((t-spin.start)/(spin.duration||520),0,1);p=p*p*(3-2*p);const next=new THREE.Vector3().setFromSphericalCoords(spin.radius,spin.phi0+(spin.phi1-spin.phi0)*p,spin.theta0+(spin.theta1-spin.theta0)*p);camera.position.copy(controls.target).add(next);if(p>=1)spin=null;}
 if(intro)stepIntro(t);
-const steering=joystick.update(dt,camera.quaternion);
+const steering=roaming()&&joystick.update(dt,camera.quaternion);
 stepAnimations(dt);if(walkthrough?.active)walkthrough.update(t);else if(play.active)stepPlay(dt,t/1000);else if(!intro){stepCamera(dt);controls.update();keepTargetInside();}
 const easing=updateCutaway(dt);
 const relight=lightingPending;lightingPending=false;
@@ -72787,13 +72800,6 @@ pad.addEventListener('pointerdown',event=>{event.preventDefault();id=event.point
 for(const type of ['pointerup','pointercancel','lostpointercapture'])pad.addEventListener(type,event=>{if(event.pointerId!==id)return;id=null;knob.style.transform='';play.stick.x=play.stick.y=0;});}
 
 
-// ---------- Drag tool, as in most 3D viewers: a one-finger (or left-button) drag either
-// turns the view or moves it across the floor. The other action stays on two fingers
-// (or the right button), so both are always to hand.
-function setDragTool(moves,announce=true){dragMoves=moves;controls.mouseButtons={LEFT:moves?THREE.MOUSE.PAN:THREE.MOUSE.ROTATE,MIDDLE:THREE.MOUSE.ROTATE,RIGHT:moves?THREE.MOUSE.ROTATE:THREE.MOUSE.PAN};controls.touches={ONE:moves?THREE.TOUCH.PAN:THREE.TOUCH.ROTATE,TWO:moves?THREE.TOUCH.DOLLY_ROTATE:THREE.TOUCH.DOLLY_PAN};
-const button=$('drag-tool');button.setAttribute('aria-pressed',String(moves));button.title=moves?'Glisser déplace la vue · Touchez pour passer à la rotation':'Glisser tourne la vue · Touchez pour passer au déplacement';button.querySelector('use').setAttribute('href',moves?'#i-move':'#i-rotate-right');
-if(announce)toast(moves?(touchFirst?'Glissez pour déplacer · Deux doigts pour tourner':'Glissez pour déplacer · Clic droit pour tourner'):(touchFirst?'Glissez pour tourner · Deux doigts pour déplacer':'Glissez pour tourner · Clic droit pour déplacer'));}
-$('drag-tool').onclick=()=>setDragTool(!dragMoves);
 function turnCamera(sign){
  if(!controls.enabled||activeView==='plan'||roaming())return;
  const {radius,theta,phi}=new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target));

@@ -47,3 +47,18 @@ test('Room cutaway keeps the back wall and follows the camera around the room',a
  assert.ok(!roomForeground(eye,focus,[4,0],[4,4]));
  assert.ok(roomForeground({x:8,z:2},focus,[4,0],[4,4]));
 });
+
+test('Primary drag orbits in 3D, pans in plan and restores orbit after leaving plan',async()=>{
+ const {setCameraGestures}=await import('../dist/view-joystick.js');
+ const {MOUSE,TOUCH}=await import('../dist/vendor/three.module.js');
+ const controls={};
+ for(const plan of [false,true,false]){
+  setCameraGestures(controls,plan);
+  assert.equal(controls.enableRotate,!plan);
+  assert.equal(controls.mouseButtons.LEFT,plan?MOUSE.PAN:MOUSE.ROTATE);
+  assert.equal(controls.mouseButtons.RIGHT,MOUSE.PAN);
+  assert.equal(controls.mouseButtons.MIDDLE,MOUSE.PAN);
+  assert.equal(controls.touches.ONE,plan?TOUCH.PAN:TOUCH.ROTATE);
+  assert.equal(controls.touches.TWO,TOUCH.DOLLY_PAN);
+ }
+});

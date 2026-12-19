@@ -38,13 +38,13 @@ Choose **Furnish** to open the editor. Choose **Done** to return to browsing.
 - **Daylight** keeps the live Lyon sun, time slider, date, seasons and orientation. **More** includes display options, ceiling height and the original drawing.
 - **Restore all furniture** loads the December 15 layout, including both living room sofas. Saved layouts take priority on startup. Undo restores the previous arrangement.
 
-- **Drag the selected piece** to move it across the floor. Drag the round handle around it to turn it (5° steps; hold Shift for free rotation). **Press and hold on touch** over a piece to grab it without selecting it first. Other drags pan by default.
+- **Drag the selected piece** to move it across the floor. Drag the round handle around it to turn it (5° steps; hold Shift for free rotation). **Press and hold on touch** over a piece to grab it without selecting it first. Other primary drags orbit in 3D and pan in plan view.
 - Arrow keys nudge 10 cm (Shift: 1 cm), R turns 15°, Ctrl/⌘+Z undoes, Esc deselects. Furniture movement is freeform; compare the floor plan when checking clearances.
 - **Double-click** a point to fly there. Room labels are buttons too.
 
-### Camera ball
+### Camera controls
 
-The ball at the bottom right is a thumbstick: push it and the view keeps orbiting that way, release and it springs back. It also works as a compass. The N, E, S and W markers and the ▲ top marker follow the real camera, and tapping one brings that side to the front (▲ gives a top view). In walkthrough the ball turns your head instead. When it has keyboard focus, the arrow keys steer it.
+Drag with the left button or one finger to orbit and tilt around the current focus. Right or middle drag and two-finger drags pan. Pinch or scroll to zoom. Double-click or double-tap to focus. The two curved arrows turn 45° at a time and the framing button returns to the overview. The floor plan keeps its original orientation and pans with one finger. The thumbstick remains available in play mode.
 
 ### Plan and kitchen (DET ind. 1)
 

@@ -117,3 +117,16 @@ export function roomPose([x,z,width,depth,angle,elevation],aspect,fov=40){
  const target=new THREE.Vector3(x,.78,z);
  return {p:eye.multiplyScalar(distance).add(target).toArray(),t:target.toArray()};
 }
+
+// Keep gestures predictable across room presets, editing and the floor plan.
+export function setCameraGestures(controls,plan){
+ controls.enableRotate=!plan;
+ controls.enableDamping=false;
+ controls.rotateSpeed=.42;
+ controls.mouseButtons={
+  LEFT:plan?THREE.MOUSE.PAN:THREE.MOUSE.ROTATE,
+  MIDDLE:THREE.MOUSE.PAN,
+  RIGHT:THREE.MOUSE.PAN
+ };
+ controls.touches={ONE:plan?THREE.TOUCH.PAN:THREE.TOUCH.ROTATE,TWO:THREE.TOUCH.DOLLY_PAN};
+}

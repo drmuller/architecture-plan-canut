@@ -1,30 +1,30 @@
-import {startSharedDesign} from './shared-sync.js?v=1b7801d3b21f';
-import {homeDesign} from './home-design.js?v=1b7801d3b21f';
-import {projectionTarget,tabletopSupport} from './projector.js?v=1b7801d3b21f';
-import {setupInventory} from './inventory.js?v=1b7801d3b21f';
-import {planLabel,setupElectrical,electricalMounts,createLighting} from './electrical.js?v=1b7801d3b21f';
-import {dressBookcase} from './shelf-details.js?v=1b7801d3b21f';
-import {stepPaxDoor,paxBuilder,paxFrames,paxFinishes,paxDoors,narrowFronts,defaultPax,quarterFront} from './pax.js?v=1b7801d3b21f';
-import {library,registerLibrary,fitsFloor,measureFloor} from './furnish.js?v=1b7801d3b21f';
-import {createCity} from './city.js?v=1b7801d3b21f';
-import {cityMaterials} from './building-intro.js?v=1b7801d3b21f';
-import {softBoxGeometry,livingPresets,livingArrangement,diningChairPlaces,tidyDiningLayout,createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=1b7801d3b21f';
-import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=1b7801d3b21f';
-import {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,reachInside,distanceToSegment,wallSightBoxes,cutawayBoxes,sightLevel,needsClearance,limitBoom,turnPlayCamera,gameStick,walkVector,actionScore} from './play-physics.js?v=1b7801d3b21f';
-import {createScannedPerson} from './scanned-person.js?v=1b7801d3b21f';
+import {startSharedDesign} from './shared-sync.js?v=c7c84d45c393';
+import {homeDesign} from './home-design.js?v=c7c84d45c393';
+import {projectionTarget,tabletopSupport} from './projector.js?v=c7c84d45c393';
+import {setupInventory} from './inventory.js?v=c7c84d45c393';
+import {planLabel,setupElectrical,electricalMounts,createLighting} from './electrical.js?v=c7c84d45c393';
+import {dressBookcase} from './shelf-details.js?v=c7c84d45c393';
+import {stepPaxDoor,paxBuilder,paxFrames,paxFinishes,paxDoors,narrowFronts,defaultPax,quarterFront} from './pax.js?v=c7c84d45c393';
+import {library,registerLibrary,fitsFloor,measureFloor} from './furnish.js?v=c7c84d45c393';
+import {createCity} from './city.js?v=c7c84d45c393';
+import {cityMaterials} from './building-intro.js?v=c7c84d45c393';
+import {softBoxGeometry,livingPresets,livingArrangement,diningChairPlaces,tidyDiningLayout,createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=c7c84d45c393';
+import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=c7c84d45c393';
+import {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,reachInside,distanceToSegment,wallSightBoxes,cutawayBoxes,sightLevel,needsClearance,limitBoom,turnPlayCamera,gameStick,walkVector,actionScore} from './play-physics.js?v=c7c84d45c393';
+import {createScannedPerson} from './scanned-person.js?v=c7c84d45c393';
 import {GLTFLoader} from './vendor/addons/GLTFLoader.js';
-import {paintTargets,nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=1b7801d3b21f';
-import {configureTiles,boxProject} from './surface-materials.js?v=1b7801d3b21f';
-import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=1b7801d3b21f';
-import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=1b7801d3b21f';
-import {createPipeline,createContactShadows,installShadowGeometry} from './render-pipeline.js?v=1b7801d3b21f';
-import {daylightFor,formatTime,compassPoint} from './daylight.js?v=1b7801d3b21f';
-import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=1b7801d3b21f';
-import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=1b7801d3b21f';
-import {roomForeground,roomPose,cameraMotion,createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=1b7801d3b21f';
-import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=1b7801d3b21f';
-import {TOUR_SHOTS,tourFrame,tourCaptionAlpha} from './tour.js?v=1b7801d3b21f';
-import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=1b7801d3b21f';
+import {paintTargets,nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=c7c84d45c393';
+import {configureTiles,boxProject} from './surface-materials.js?v=c7c84d45c393';
+import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=c7c84d45c393';
+import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=c7c84d45c393';
+import {createPipeline,createContactShadows,installShadowGeometry} from './render-pipeline.js?v=c7c84d45c393';
+import {daylightFor,formatTime,compassPoint} from './daylight.js?v=c7c84d45c393';
+import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=c7c84d45c393';
+import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=c7c84d45c393';
+import {setCameraGestures,roomForeground,roomPose,cameraMotion,createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=c7c84d45c393';
+import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=c7c84d45c393';
+import {TOUR_SHOTS,tourFrame,tourCaptionAlpha} from './tour.js?v=c7c84d45c393';
+import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=c7c84d45c393';
 import * as THREE from 'three';
 import {OrbitControls} from './vendor/OrbitControls.js';
 const $=id=>document.getElementById(id), wrap=$('canvas-wrap'),query=new URLSearchParams(location.search);
@@ -32,7 +32,7 @@ const scene=new THREE.Scene(),overlay=new THREE.Scene();
 const perspective=new THREE.PerspectiveCamera(40,1,.04,180);const orthographic=new THREE.OrthographicCamera(-10,10,6.7,-6.7,.04,180);let camera=perspective;
 const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});wrap.append(renderer.domElement);
 let walkthrough=null,walkReturnView='overview';
-const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.21;controls.rotateSpeed=.56;controls.minZoom=.4;controls.maxZoom=8;controls.minDistance=.35;controls.maxDistance=60;controls.maxPolarAngle=Math.PI*.49;controls.zoomSpeed=.8;controls.panSpeed=1;
+const controls=new OrbitControls(camera,renderer.domElement);controls.minZoom=.4;controls.maxZoom=8;controls.minDistance=.35;controls.maxDistance=60;controls.maxPolarAngle=Math.PI*.49;controls.zoomSpeed=.8;controls.panSpeed=1;
 // Zoom toward the pointer and pan across the floor rather than up into the sky.
 controls.zoomToCursor=true;controls.screenSpacePanning=false;
 const touchFirst=matchMedia('(pointer:coarse)').matches;
@@ -836,7 +836,7 @@ const pinnedTime=/^(\d{1,2}):(\d{2})$/.exec(query.get('time')||''),pinnedHour=Nu
 if(isDate(query.get('date'))){view.live=false;view.date=query.get('date');}
 if(pinnedTime){view.live=false;view.minutes=Math.min(1439,Number(pinnedTime[1])*60+Number(pinnedTime[2]));}else if(query.get('hour')&&Number.isFinite(pinnedHour)){view.live=false;view.minutes=Math.max(0,Math.min(1439,Math.round(pinnedHour*60)));}
 function saveView(){try{localStorage.setItem('ivry-view-v2',JSON.stringify(view));}catch{}}
-let joystick=null,daylight=null,dragMoves=true;
+let joystick=null,daylight=null;
 // The sun stands where it really is over the building at that moment.
 function applyDaylight(){
 if(view.live)Object.assign(view,localTime(Date.now()));
@@ -886,12 +886,11 @@ function presetPose(name){if(roomViews.has(name))return frameRoom(name);const so
 function markView(name){
  const plan=name==='plan';
 
- controls.enableRotate=!plan;
- if(plan){
-   controls.mouseButtons.MIDDLE=controls.mouseButtons.LEFT=controls.mouseButtons.RIGHT=THREE.MOUSE.PAN;
-   controls.touches.ONE=THREE.TOUCH.PAN;
-   controls.touches.TWO=THREE.TOUCH.DOLLY_PAN;
- }else setDragTool(dragMoves,false);
+ setCameraGestures(controls,plan);
+ $('camera-guide').textContent=plan
+  ?'Glissez pour déplacer le plan. Zoomez avec la molette ou en pinçant.'
+  :touchFirst?'Un doigt pour tourner et incliner, deux pour déplacer. Pincez pour zoomer. Touchez deux fois pour centrer.'
+   :'Glissez pour tourner et incliner. Glissez avec le bouton droit pour déplacer. Molette pour zoomer, double-clic pour centrer.';
  document.body.classList.toggle('plan-view',plan);
  $('views-button').classList.toggle('active',!plan&&name!=='play');
  document.querySelectorAll('[data-view]').forEach(button=>{
@@ -1069,7 +1068,7 @@ function frame(t){requestAnimationFrame(frame);if(filming)return;const dt=Math.m
 if(transition){let p=THREE.MathUtils.clamp((t-transition.start)/550,0,1);p=1-Math.pow(1-p,3);camera.position.lerpVectors(transition.from,transition.to,p);controls.target.lerpVectors(transition.ft,transition.tt,p);if(p>=1)transition=null}
 if(spin){let p=THREE.MathUtils.clamp((t-spin.start)/(spin.duration||520),0,1);p=p*p*(3-2*p);const next=new THREE.Vector3().setFromSphericalCoords(spin.radius,spin.phi0+(spin.phi1-spin.phi0)*p,spin.theta0+(spin.theta1-spin.theta0)*p);camera.position.copy(controls.target).add(next);if(p>=1)spin=null;}
 if(intro)stepIntro(t);
-const steering=joystick.update(dt,camera.quaternion);
+const steering=roaming()&&joystick.update(dt,camera.quaternion);
 stepAnimations(dt);if(walkthrough?.active)walkthrough.update(t);else if(play.active)stepPlay(dt,t/1000);else if(!intro){stepCamera(dt);controls.update();keepTargetInside();}
 const easing=updateCutaway(dt);
 const relight=lightingPending;lightingPending=false;
@@ -2560,13 +2559,6 @@ pad.addEventListener('pointerdown',event=>{event.preventDefault();id=event.point
 for(const type of ['pointerup','pointercancel','lostpointercapture'])pad.addEventListener(type,event=>{if(event.pointerId!==id)return;id=null;knob.style.transform='';play.stick.x=play.stick.y=0;});}
 
 
-// ---------- Drag tool, as in most 3D viewers: a one-finger (or left-button) drag either
-// turns the view or moves it across the floor. The other action stays on two fingers
-// (or the right button), so both are always to hand.
-function setDragTool(moves,announce=true){dragMoves=moves;controls.mouseButtons={LEFT:moves?THREE.MOUSE.PAN:THREE.MOUSE.ROTATE,MIDDLE:THREE.MOUSE.ROTATE,RIGHT:moves?THREE.MOUSE.ROTATE:THREE.MOUSE.PAN};controls.touches={ONE:moves?THREE.TOUCH.PAN:THREE.TOUCH.ROTATE,TWO:moves?THREE.TOUCH.DOLLY_ROTATE:THREE.TOUCH.DOLLY_PAN};
-const button=$('drag-tool');button.setAttribute('aria-pressed',String(moves));button.title=moves?'Glisser déplace la vue · Touchez pour passer à la rotation':'Glisser tourne la vue · Touchez pour passer au déplacement';button.querySelector('use').setAttribute('href',moves?'#i-move':'#i-rotate-right');
-if(announce)toast(moves?(touchFirst?'Glissez pour déplacer · Deux doigts pour tourner':'Glissez pour déplacer · Clic droit pour tourner'):(touchFirst?'Glissez pour tourner · Deux doigts pour déplacer':'Glissez pour tourner · Clic droit pour déplacer'));}
-$('drag-tool').onclick=()=>setDragTool(!dragMoves);
 function turnCamera(sign){
  if(!controls.enabled||activeView==='plan'||roaming())return;
  const {radius,theta,phi}=new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target));

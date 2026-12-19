@@ -86,17 +86,18 @@ button.room-label:hover{background:#fff;color:var(--green);box-shadow:0 3px 14px
 .joystick.active{cursor:grabbing}
 .joystick canvas{width:116px;height:116px}
 .camera-guide{font-size:12px;line-height:1.55;padding:4px 12px 10px;color:#516254}
-.camera-cluster .zoom{display:grid;grid-template-columns:repeat(3,40px)}
+body:not(.playing):not(.walkthrough) #joystick-mount{display:none}
+.camera-cluster .zoom{display:grid;grid-auto-flow:column;grid-auto-columns:40px;padding:3px;border-radius:14px}
+.camera-cluster .zoom button{border-radius:11px}
+.camera-cluster .zoom #zoom-in{border-left:1px solid var(--line);border-radius:0}
 .camera-cluster .zoom button{border:0}
-.camera-cluster .zoom #drag-tool[aria-pressed=true]{background:#e5eee4;color:#315d42}
 #camera-home path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-.plan-view .zoom .camera-turn,.walkthrough .zoom .camera-turn,.walkthrough #camera-home,.walkthrough #drag-tool{display:none}
+.plan-view .zoom .camera-turn,.walkthrough .zoom .camera-turn,.walkthrough #camera-home{display:none}
 .walkthrough .camera-cluster .zoom{grid-template-columns:repeat(2,40px)}
 .zoom{overflow:hidden;border-radius:10px;background:#fff;box-shadow:0 4px 18px rgba(31,46,27,.14)}
 .zoom button{width:40px;height:38px;display:grid;place-items:center;border:0;border-bottom:1px solid var(--line);background:none;font-size:20px;line-height:1}
 .zoom button:last-child{border:0}
 .zoom button:hover{background:#f1f4ee}
-#drag-tool[aria-pressed="true"]{background:var(--green);color:#fff}
 .handle{position:absolute;z-index:6;width:40px;height:40px;transform:translate(-50%,-50%);display:grid;place-items:center;padding:0;border:2px solid var(--accent);border-radius:50%;background:#fff;color:var(--accent);box-shadow:0 4px 14px rgba(20,50,110,.28);pointer-events:auto;touch-action:none;cursor:grab}
 .handle.active{cursor:grabbing;background:var(--accent);color:#fff}
 .float-bar{position:absolute;z-index:7;display:flex;align-items:center;gap:4px;padding:5px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);max-width:calc(100% - 24px)}
@@ -342,7 +343,7 @@ main{display:block;overflow:hidden;overflow:clip}
 #space .menu-form{width:auto;padding:8px 0}
 #space>details{margin-bottom:14px}
 #light-label{float:right;color:var(--muted)}
-body.panel-hidden #inspector,body.playing .zoom,.plan-view #joystick-mount,.plan-view #drag-tool{display:none}
+body.panel-hidden #inspector,body.playing .zoom,.plan-view #joystick-mount{display:none}
 body.playing #play-switch{left:16px}
 .plan-view .zoom{flex-direction:row}
 @media(max-width:850px){
