@@ -1,30 +1,30 @@
-import {startSharedDesign} from './shared-sync.js?v=c515787553ab';
-import {homeDesign} from './home-design.js?v=c515787553ab';
-import {projectionTarget,tabletopSupport} from './projector.js?v=c515787553ab';
-import {setupInventory} from './inventory.js?v=c515787553ab';
-import {planLabel,setupElectrical,electricalMounts,createLighting} from './electrical.js?v=c515787553ab';
-import {dressBookcase} from './shelf-details.js?v=c515787553ab';
-import {stepPaxDoor,paxBuilder,paxFrames,paxFinishes,paxDoors,narrowFronts,defaultPax,quarterFront} from './pax.js?v=c515787553ab';
-import {library,registerLibrary,fitsFloor,measureFloor} from './furnish.js?v=c515787553ab';
-import {createCity} from './city.js?v=c515787553ab';
-import {cityMaterials} from './building-intro.js?v=c515787553ab';
-import {softBoxGeometry,livingPresets,livingArrangement,diningChairPlaces,tidyDiningLayout,createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=c515787553ab';
-import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=c515787553ab';
-import {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,reachInside,distanceToSegment,wallSightBoxes,cutawayBoxes,sightLevel,needsClearance,limitBoom,turnPlayCamera,gameStick,walkVector,actionScore} from './play-physics.js?v=c515787553ab';
-import {createScannedPerson} from './scanned-person.js?v=c515787553ab';
+import {startSharedDesign} from './shared-sync.js?v=72cf5b32286e';
+import {homeDesign} from './home-design.js?v=72cf5b32286e';
+import {projectionTarget,tabletopSupport,tabletopDevice} from './projector.js?v=72cf5b32286e';
+import {setupInventory} from './inventory.js?v=72cf5b32286e';
+import {planLabel,setupElectrical,electricalMounts,createLighting} from './electrical.js?v=72cf5b32286e';
+import {dressBookcase} from './shelf-details.js?v=72cf5b32286e';
+import {stepPaxDoor,paxBuilder,paxFrames,paxFinishes,paxDoors,narrowFronts,defaultPax,quarterFront} from './pax.js?v=72cf5b32286e';
+import {library,registerLibrary,fitsFloor,measureFloor} from './furnish.js?v=72cf5b32286e';
+import {createCity} from './city.js?v=72cf5b32286e';
+import {cityMaterials} from './building-intro.js?v=72cf5b32286e';
+import {softBoxGeometry,livingPresets,livingArrangement,diningChairPlaces,tidyDiningLayout,createFurnitureMaterials,furnitureBuilder,isolateFurnitureMaterials,applyFurnitureColours,setTableExtended,EXTENDING_TABLE,GLASS_COFFEE_TABLE} from './furniture-models.js?v=72cf5b32286e';
+import {buildCharacter,createCharacterMaterials,setCharacterPose,animateCharacter} from './character-model.js?v=72cf5b32286e';
+import {footprintOf,sortBoxes,resolveCircle,overlap,freeSpot,floorHeight,turnToward,chaseCamera,reachInside,distanceToSegment,wallSightBoxes,cutawayBoxes,sightLevel,needsClearance,limitBoom,turnPlayCamera,gameStick,walkVector,actionScore} from './play-physics.js?v=72cf5b32286e';
+import {createScannedPerson} from './scanned-person.js?v=72cf5b32286e';
 import {GLTFLoader} from './vendor/addons/GLTFLoader.js';
-import {paintTargets,nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=c515787553ab';
-import {configureTiles,boxProject} from './surface-materials.js?v=c515787553ab';
-import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=c515787553ab';
-import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=c515787553ab';
-import {createPipeline,createContactShadows,installShadowGeometry} from './render-pipeline.js?v=c515787553ab';
-import {daylightFor,formatTime,compassPoint} from './daylight.js?v=c515787553ab';
-import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=c515787553ab';
-import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=c515787553ab';
-import {setCameraGestures,roomForeground,roomPose,cameraMotion,createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=c515787553ab';
-import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=c515787553ab';
-import {TOUR_SHOTS,tourFrame,tourCaptionAlpha,planTourPeople} from './tour.js?v=c515787553ab';
-import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=c515787553ab';
+import {paintTargets,nextSurfaceSelection,rememberColour,selectionGeometry} from './surface-editor.js?v=72cf5b32286e';
+import {configureTiles,boxProject} from './surface-materials.js?v=72cf5b32286e';
+import {casementBars,WINDOW_SILL,WINDOW_HEAD,KITCHEN_SILL} from './window-pattern.js?v=72cf5b32286e';
+import {finishMap,reliefMap,RELIEF_DEPTH,PLANK_TILE} from './textures.js?v=72cf5b32286e';
+import {createPipeline,createContactShadows,installShadowGeometry} from './render-pipeline.js?v=72cf5b32286e';
+import {daylightFor,formatTime,compassPoint} from './daylight.js?v=72cf5b32286e';
+import {sunPosition,sunTimes,toInstant,localTime,isDate} from './solar.js?v=72cf5b32286e';
+import {createBuildingIntro,introStage,introCamera,introCaption,INTRO_SECONDS,SITE} from './building-intro.js?v=72cf5b32286e';
+import {setCameraGestures,roomForeground,roomPose,cameraMotion,createViewJoystick,orbitOffset,compassDirections} from './view-joystick.js?v=72cf5b32286e';
+import {createWalkthrough,buildWalkPoints} from './walkthrough.js?v=72cf5b32286e';
+import {TOUR_SHOTS,tourFrame,tourCaptionAlpha,planTourPeople} from './tour.js?v=72cf5b32286e';
+import {DESIGN_FORMAT,MAX_DESIGN_BYTES,MAX_FURNITURE_COPIES,validateDesign,designFingerprint,resolveDesignTexture} from './design-format.js?v=72cf5b32286e';
 import * as THREE from 'three';
 import {OrbitControls} from './vendor/OrbitControls.js';
 const $=id=>document.getElementById(id), wrap=$('canvas-wrap'),query=new URLSearchParams(location.search);
@@ -455,6 +455,7 @@ addSurface('kitchen-uppers','Cuisine · placards hauts',{parent:'joinery',initia
 addSurface('kitchen-splash','Cuisine · crédence',{tile:true,axis:'x',group:'Cuisine · carreaux de 5 × 5 cm'});
 const kitchen={west:X(1076)+.035+.64,depth:.64,plinth:.10,carcassTop:.87,top:.90,upperBottom:1.45,upperTop:2.20,upperDepth:.35,gap:.004},kitchenRun=eastFace(kitchen.depth/2)-kitchen.west;
 const ply=new THREE.MeshStandardMaterial({color:'#dcc7a3',roughness:.6}),ovenGlass=new THREE.MeshStandardMaterial({color:'#121414',roughness:.12,metalness:.4}),hobGlass=new THREE.MeshStandardMaterial({color:'#0d0f10',roughness:.08,metalness:.2}),hobRing=new THREE.MeshStandardMaterial({color:'#7c2a22',roughness:.4,emissive:'#3a0d08'});
+const worktopSpans=[];
 // Swap the cap without moving the sink or hob. The steel lip projects past the ply.
 function worktop(parent,x0,x1,z0,z1,y){
  const w=x1-x0,d=z1-z0,x=(x0+x1)/2,z=(z0+z1)/2;
@@ -482,6 +483,7 @@ box(furn,hobX,k.plinth,.6095,ovenW-k.gap,.115,.019,mats.joinery);
 kitchen.oven={x:hobX,width:ovenW,door:[box(furn,hobX,.22,.612,ovenW-.01,.49,.012,ovenGlass),box(furn,hobX,.665,.635,.46,.016,.016,metal)]};box(furn,hobX,.71,.613,ovenW-.01,.10,.014,metal);
 for(const dx of[-.12,0,.12])cyl(furn,hobX+dx+.12,.75,.62,.016,.02,metal).rotation.x=Math.PI/2;
 worktop(furn,x0,x1,0,k.depth,k.top);
+worktopSpans.push([x0,sinkX-.25,.012,k.depth],[sinkX+.25,hobX-.29,.012,k.depth],[hobX+.29,x1,.012,k.depth]);
 // A 4 cm linoleum upstand, then 5 cm tiles to the wall cupboards.
 box(furn,(x0+x1)/2,k.top,.006,kitchenRun,.04,.012,mats.countertop);
 const splash=wall([x0,.002],[x1,.002],.004,k.upperBottom-k.top-.04,[],null,mats['kitchen-splash'],false,false);splash.position.y=k.top+.04;
@@ -499,7 +501,7 @@ fronts(furn,x0,Array(upperCount).fill(kitchenRun/upperCount),k.upperBottom,k.upp
 const p0=1.64,p1=2.55,pz=(p0+p1)/2,pe=eastFace(pz),pw=pe-1.84;kitchen.peninsula={x:(pw+pe)/2,z:pz,west:pw,east:pe,front:p1};
 box(furn,(pw+pe)/2+.01,0,p0+.34,pe-pw-.06,k.plinth,.56,dark);
 box(furn,(pw+pe)/2+.01,k.plinth,p0+.34,pe-pw-.02,k.carcassTop-k.plinth,.64,mats.joinery);
-worktop(furn,pw,pe,p0,p1,k.top);
+worktop(furn,pw,pe,p0,p1,k.top);worktopSpans.push([pw,pe,p0,p1]);
 }
 makeCeilings();
 // Built-in furniture is separate from the plaster partitions, with its own
@@ -670,6 +672,10 @@ piece(()=>detailedFurniture.wallDesk(X(924)-X(673)),(X(673)+X(924))/2,Z(1049)-.3
 piece(()=>detailedFurniture.proDisplay(),6.45,Z(1049)-.20,Math.PI,'display-pro','Bureau · Pro Display XDR');
 piece(()=>detailedFurniture.macbook(),7.55,Z(1049)-.32,Math.PI,'macbook-pro','Bureau · MacBook Pro');
 piece(()=>detailedFurniture.drawerUnit(),7.45,Z(1049)-.27,Math.PI,'drawer-unit','Bureau · caisson');
+// Toaster on the worktop beside the sink, leaving its far left end free, and the pushchair
+// along the corridor wall between the office door and the living room.
+piece(()=>detailedFurniture.toaster(),kitchen.west+.53,.17,0,'toaster','Grille-pain');
+piece(()=>detailedFurniture.yoyo(),7.95,Z(710)-.05-.24,Math.PI/2,'stroller-yoyo','Poussette YOYO');
 // Lights are ordinary pieces, so they can be selected and dragged like furniture. A pendant
 // is built round the spot on the floor below it; a wall lamp round the foot of its wall.
 function light(make,x,z,rotation,id,label){return piece(()=>{const g=new THREE.Group(),lamp=make(g);g.add(lamp);g.userData.lamp=lamp.userData.lamp;return g;},x,z,rotation,id,label);}
@@ -1360,11 +1366,14 @@ function dropCopy(object){stopProjection(object);slides.get(object)?.dispose();i
 // Bring the model to a saved layout: drop copies it does not list, build the ones it
 // does, and restore each piece's place and whether it is shown.
 const tabletopSupports=new WeakMap();
-const tabletopDevice=id=>id==='projector'||id==='turntable';
+// The fitted worktops hold small appliances too, on the stretches clear of the sink and hob.
+const worktopSupports=worktopSpans.map(([x0,x1,z0,z1])=>({position:{x:(x0+x1)/2,z:(z0+z1)/2},rotation:{y:0},userData:{furniture:{id:'worktop'},projectorTop:kitchen.top,
+ bounds:{min:{x:(x0-x1)/2,z:(z0-z1)/2},max:{x:(x1-x0)/2,z:(z1-z0)/2,y:kitchen.top}}}}));
+const deviceId=root=>root.userData.furniture.of||root.userData.furniture.id;
 function seatDevices(){
  for(const root of movableObjects){
-  if(!tabletopDevice(root.userData.furniture.of))continue;
-  const top=tabletopSupport(movableObjects,localBounds,root.position,null,root.userData.furniture.of,root.rotation.y);
+  if(!tabletopDevice(deviceId(root)))continue;
+  const top=tabletopSupport([...worktopSupports,...movableObjects],localBounds,root.position,null,deviceId(root),root.rotation.y);
   if(top){
    root.position.set(top.x,top.height,top.z);
    tabletopSupports.set(root,top.root);
@@ -1375,7 +1384,7 @@ function seatDevices(){
  }
 }
 function devicePoint(point,ray,id,angle){
- const top=tabletopSupport(movableObjects,localBounds,point,ray,id,angle);
+ const top=tabletopSupport([...worktopSupports,...movableObjects],localBounds,point,ray,id,angle);
  if(top)point.set(top.x,top.height,top.z);
  return point;
 }
@@ -1589,7 +1598,7 @@ f.group=joining?a.group:null;if(!groupMembers(anchor).length)a.group=null;rememb
 function ungroupSelected(){const o=selectedFurniture;if(!o)return;const g=o.userData.furniture.group;if(!g)return;rememberLayout();for(const m of movableObjects)if(m.userData.furniture.group===g)m.userData.furniture.group=null;setGrouping(false);syncSelectionBar();saveLayout();toast('Groupe dissocié');}
 // Browsable furniture list, grouped by room.
 const listGroups=new Map();
-const groupOf=id=>/^person/.test(id)?'Personnages':/^(wardrobe-1|bed-1|rug-bedroom|light-rania)/.test(id)?'Chambre 1':/^(wardrobe-2|bed-2|baby-|cot-mokee|rug-birds|chest-storklinta|print-kusama)/.test(id)?'Chambre 2':/office|desk|display-pro|macbook|drawer-unit/.test(id)?'Bureau':/^stool/.test(id)?'Cuisine':/^cupboard-entry/.test(id)?'Entrée':/^(chair|dining)/.test(id)?'Coin repas':'Séjour';
+const groupOf=id=>/^person/.test(id)?'Personnages':/^(wardrobe-1|bed-1|rug-bedroom|light-rania)/.test(id)?'Chambre 1':/^(wardrobe-2|bed-2|baby-|cot-mokee|rug-birds|chest-storklinta|print-kusama)/.test(id)?'Chambre 2':/office|desk|display-pro|macbook|drawer-unit/.test(id)?'Bureau':/^(stool|toaster)/.test(id)?'Cuisine':/^(cupboard-entry|stroller)/.test(id)?'Entrée':/^(chair|dining)/.test(id)?'Coin repas':'Séjour';
 for(const title of ['Personnages','Séjour','Coin repas','Cuisine','Entrée','Chambre 1','Chambre 2','Bureau','Retirés']){const heading=document.createElement('h4');heading.textContent=title;const box=document.createElement('div');box.className='object-group';box.append(heading);listGroups.set(title,box);}
 function inventoryItems(){
  return movableObjects.filter(o=>!people.includes(o)&&!o.userData.furniture.removed).map(o=>o.userData.furniture);
@@ -1723,12 +1732,12 @@ if(furnitureDrag&&event.pointerId===furnitureDrag.pointerId&&!furnitureDrag.turn
 const drag=furnitureDrag;if(!drag.late){event.preventDefault();event.stopImmediatePropagation();}if(!drag.moved&&Math.hypot(event.clientX-drag.startX,event.clientY-drag.startY)<4)return;
 rayFromPointer(event);const point=pickRay.ray.intersectPlane(drag.plane,new THREE.Vector3());if(!point)return;
 let x=drag.origin.x+point.x-drag.point.x,z=drag.origin.z+point.z-drag.point.z;
-if(tabletopDevice(drag.object.userData.furniture.of)){
+if(tabletopDevice(deviceId(drag.object))){
  const ray=pickRay.ray.clone();
  ray.origin.sub(drag.point).add(drag.origin);
  const floor=ray.intersectPlane(floorPlane,new THREE.Vector3());
  if(!floor)return;
- ({x,z}=devicePoint(floor,ray,drag.object.userData.furniture.of,drag.object.rotation.y));
+ ({x,z}=devicePoint(floor,ray,deviceId(drag.object),drag.object.rotation.y));
 }else if($('object-snap').checked){x=Math.round(x/.05)*.05;z=Math.round(z/.05)*.05;}
 drag.object.position.set(THREE.MathUtils.clamp(x,-2,16),0,THREE.MathUtils.clamp(z,-2,11));drag.moved=true;drag.travelled=true;syncObjectFields();invalidate();return;}
 if(press&&event.pointerId===press.id){press.moved=Math.max(press.moved,Math.hypot(event.clientX-press.x,event.clientY-press.y));if(press.moved>8)clearTimeout(press.timer);

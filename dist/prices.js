@@ -5,6 +5,8 @@ function offer(ids,cents,description,url,estimated=false){
 }
 
 offer("turntable", 29900, "Argon Audio · TT MK2 BT", "https://argonaudio.com/fr-fr/products/tt-mk2-bt");
+offer("toaster", 3125, "Tefal · Express 2 fentes inox", "https://www.auchan.fr/tefal-grille-pain-grille-pain-express-2-fentes-inox-noir/pr-C1114583", true);
+offer("stroller-yoyo", 46900, "Stokke · YOYO³ dès 6 mois, châssis noir", "https://www.stokke.com/FRA/fr-fr/last-chance/yoyo-strollers-last-chance/yoyo-stroller-6-months.html", true);
 offer("projector", 49900, "XGIMI · MoGo 4", "https://fr.xgimi.com/products/mogo-4", true);
 offer("tikamoon-magda", 179900, "Tikamoon · Magda", "https://www.tikamoon.com/art-buffet-en-acajou-magda-50s-200-cm-2212.htm");
 offer("chair-viola", 9249, "The Masie · 369,95 € les 4", "https://www.themasie.com/fr/acheter-lot-de-4-chaises/225832-pack-4-chaises-de-salle-a-manger-en-metal-et-tissu-viola.html?id_c=790439");

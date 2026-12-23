@@ -1,4 +1,4 @@
-import {insidePolygon} from './play-physics.js?v=c515787553ab';
+import {insidePolygon} from './play-physics.js?v=72cf5b32286e';
 
 // Stable factory keys are also used by saved layouts and the design importer.
 export const library=[
@@ -38,11 +38,15 @@ export const library=[
  ['plant-office','Plante en pot','Decor','138×117'],['oak-side','Table d’appoint','Tables','52×52'],
  ['oak-console','Console','Tables','120×36'],['cupboard-low','Meuble bas','Storage','135×42'],
  ['pax100','PAX 100','Storage','100×61','Hauteur 236 cm'],
- ['ikea-angsjon','IKEA ÄNGSJÖN / BACKSJÖN','Storage','60×48','Meuble vasque suspendu en chêne · Bord à 85 cm']
+ ['ikea-angsjon','IKEA ÄNGSJÖN / BACKSJÖN','Storage','60×48','Meuble vasque suspendu en chêne · Bord à 85 cm'],
+ ['toaster','Grille-pain','Decor','30×17','H 19 cm · 2 fentes · Inox · Sur un plan de travail'],
+ ['stroller-yoyo','Poussette Babyzen YOYO 6+','Decor','44×86','H 106 cm · Taupe · Châssis noir']
 ];
 export function registerLibrary(factories,builder){
  const extra={
   turntable:builder.turntable,
+  toaster:builder.toaster,
+  'stroller-yoyo':builder.yoyo,
   projector:builder.projector,
   'tikamoon-magda':builder.magda,
   'vintage-sideboard':builder.vintageSideboard,

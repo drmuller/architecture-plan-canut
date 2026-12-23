@@ -545,7 +545,7 @@ body.presenting #viewport>*:not(#canvas-wrap):not(#presentation),body.presenting
 #living-presets svg{stroke:none;width:60px;height:60px;flex-shrink:0}
 #living-presets strong{display:block;color:var(--green);font-size:14px;margin-bottom:2px}
 /* Generated furniture previews */
-#products i{background:url(furniture.webp?v=83429df9ce9b) no-repeat;background-size:400% 1300%}
+#products i{background:url(furniture.webp?v=64f31281ef2f) no-repeat;background-size:400% 1300%}
 #products [data-product="turntable"] i{background-position:0.000000% 0.000000%}
 #products [data-product="projector"] i{background-position:33.333333% 0.000000%}
 #products [data-product="tikamoon-magda"] i{background-position:66.666667% 0.000000%}
@@ -595,6 +595,8 @@ body.presenting #viewport>*:not(#canvas-wrap):not(#presentation),body.presenting
 #products [data-product="cupboard-low"] i{background-position:66.666667% 91.666667%}
 #products [data-product="pax100"] i{background-position:100.000000% 91.666667%}
 #products [data-product="ikea-angsjon"] i{background-position:0.000000% 100.000000%}
+#products [data-product="toaster"] i{background-position:33.333333% 100.000000%}
+#products [data-product="stroller-yoyo"] i{background-position:66.666667% 100.000000%}
 /* End furniture previews */
 .paint-modes{display:flex;padding:4px;background:var(--green-soft);border-radius:12px;margin:12px 0}
 .paint-modes button{flex:1;padding:9px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-weight:600}

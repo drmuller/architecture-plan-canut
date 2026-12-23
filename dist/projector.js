@@ -35,7 +35,10 @@ export function projectionTarget(position,angle,walls){
 // the existing horizontal coordinates. Avoid counting decorations as the top.
 const supports=new Set(['oak-table','oak-side','oak-console','cupboard-low','desk','desk-wall',
  'drawer-unit','chest-storklinta','tikamoon-magda','vintage-sideboard','coffee-table',
- 'side-table-lamp','dining-table']);
+ 'side-table-lamp','dining-table','worktop']);
+// Devices whose whole base must rest on the support: half width and half depth.
+const bases={turntable:[.21,.18],toaster:[.15,.085]};
+export const tabletopDevice=id=>id==='projector'||id in bases;
 export function tabletopSupport(objects,bounds,point,ray=null,device='projector',angle=0){
  let best=null;
  for(const root of objects){
@@ -55,11 +58,12 @@ export function tabletopSupport(objects,bounds,point,ray=null,device='projector'
   const c=Math.cos(root.rotation.y),s=Math.sin(root.rotation.y);
   const u=(x-root.position.x)*c-(z-root.position.z)*s;
   const v=(x-root.position.x)*s+(z-root.position.z)*c;
-  if(device==='turntable'){
+  if(bases[device]){
+   const [halfWidth,halfDepth]=bases[device];
    if(id==='side-table-lamp'||u<box.min.x||u>box.max.x||v<box.min.z||v>box.max.z)continue;
-   // Fit the rotated plinth on the support. Snap to centre on shallow buffets.
+   // Fit the rotated base on the support. Snap to centre on shallow buffets.
    const a=angle-root.rotation.y,ca=Math.abs(Math.cos(a)),sa=Math.abs(Math.sin(a));
-   const w=.21*ca+.18*sa,d=.21*sa+.18*ca;
+   const w=halfWidth*ca+halfDepth*sa,d=halfWidth*sa+halfDepth*ca;
    const left=box.min.x+w,right=box.max.x-w,back=box.min.z+d,front=box.max.z-d;
    if(left>right+.00001||back>front+.00001)continue;
    const px=Math.max(left,Math.min(right,u));

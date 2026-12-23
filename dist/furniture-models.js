@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import {boxProject,cloneProjected} from './surface-materials.js?v=c515787553ab';
+import {boxProject,cloneProjected} from './surface-materials.js?v=72cf5b32286e';
 
 // Dimensions are metres. Bevels stay within the specified furniture envelope.
 export function softBoxGeometry(w,h,d,r=.03){
@@ -1184,7 +1184,105 @@ export function furnitureBuilder(materials){
   for(let i=0;i<6;i++)soft(head,0,.0799,.007+i*.0045,.063-i*.005,.0006,.0023,black,null,.0003);
   return g;
  }
- return {turntable,projector,magda,vintageSideboard,viola,angsjon,stacker,teddies,babyGym,toyTrain,stripedBed,classica,kusama,kusamaPrint,auron,wallDesk,proDisplay,macbook,drawerUnit,lantern,wallLamp,curtain,cot,birds,storklinta,carmo,togo,beads,lacquerWardrobe,woodWardrobe,sofa,loungeSofa,foldingArmchair,tableLamp,sideTableWithLamp,chair,armDiningChair,bed,table,extendingTable,glassCoffeeTable,wardrobe,stool,rug,plant,floorLamp,pendant,vase,books,bowl};
+ // A two-slot toaster in brushed steel, 30 x 17 x 19 cm, its long side to the room.
+ function toaster(){
+  const g=new THREE.Group(),finish=(color,roughness,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+  const steel=finish('#d3d6d7',.32,.45),black=finish('#1b1b1c',.45),slot=finish('#0b0b0b',.9),light=finish('#e9e9e6',.5);
+  for(const x of [-.115,.115])for(const z of [-.055,.055])mesh(g,new THREE.CylinderGeometry(.009,.009,.008,20),black,[x,.004,z]);
+  // Dark end caps and base, with the steel shell between them.
+  soft(g,0,.008,0,.29,.018,.166,black,null,.008);
+  soft(g,-.0025,.02,0,.255,.166,.17,steel,'metal',.03);
+  for(const x of [-.137,.132])soft(g,x,.018,0,.026,.168,.164,black,null,.012);
+  for(const z of [-.034,.034]){
+   soft(g,-.0025,.184,z,.205,.004,.034,black,null,.001);
+   soft(g,-.0025,.187,z,.195,.003,.025,slot,null,.0008);
+  }
+  // Lever in its track, browning dial and three buttons on the right-hand end.
+  mesh(g,new THREE.BoxGeometry(.0015,.085,.007),slot,[.1452,.125,0]);
+  soft(g,.1455,.148,0,.009,.012,.036,steel,'metal',.003);
+  const dial=mesh(g,new THREE.CylinderGeometry(.015,.016,.004,32),steel,[.147,.05,.035],'metal');dial.rotation.z=-Math.PI/2;
+  mesh(g,new THREE.BoxGeometry(.0006,.011,.002),black,[.1494,.055,.035]);
+  for(const y of [.038,.052,.066])mesh(g,new THREE.BoxGeometry(.002,.007,.018),light,[.1455,y,-.035]);
+  return g;
+ }
+ // Babyzen YOYO 6+ on the black frame, 86 x 44 x 106 cm open. The side view is traced from
+ // the maker's profile photo: at() turns its pixels into metres, the child facing +z.
+ function yoyo(){
+  const g=new THREE.Group(),body=new THREE.Group(),at=(px,py)=>[(988-py)*.0010816,(px-408)*.0010816];
+  const finish=(color,roughness,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+  const frame=finish('#17181a',.42,.35),grip=finish('#0f0f10',.85),white=finish('#e8e9ea',.45),strap=finish('#3b3634',.9),grey=finish('#6b6d70',.8);
+  const cloth=color=>{const m=finish(color,.92);m.side=THREE.DoubleSide;if(materials.rug?.bumpMap){m.bumpMap=materials.rug.bumpMap;m.bumpScale=.5;}return m;};
+  const taupe=cloth('#9d8b7b'),seam=finish('#bdada0',.9),black=cloth('#1c1c1e');
+  const tube=(points,r,material,part)=>mesh(body,new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points.map(([x,px,py])=>new THREE.Vector3(x,...at(px,py)))),72,r,12,false),material,[0,0,0],part);
+  // A side profile given in photo pixels, extruded across the pushchair.
+  const panel=(points,width,material,part,x=0,bevel=.008,smooth=false)=>{
+   let outline=points.map(([px,py])=>{const [y,z]=at(px,py);return new THREE.Vector2(-z,y);});
+   if(smooth)outline=new THREE.CatmullRomCurve3(outline.map(v=>new THREE.Vector3(v.x,v.y,0)),true).getPoints(64).slice(0,-1).map(v=>new THREE.Vector2(v.x,v.y));
+   const shape=new THREE.Shape(outline);
+   const geometry=new THREE.ExtrudeGeometry(shape,{depth:width-2*bevel,bevelThickness:bevel,bevelSize:bevel,bevelOffset:-bevel,bevelSegments:4});
+   geometry.translate(0,0,-(width-2*bevel)/2);geometry.rotateY(Math.PI/2);
+   return mesh(body,geometry,material,[x,0,0],part);
+  };
+  for(const s of [-1,1]){
+   tube([[s*.176,345,610],[s*.176,250,405],[s*.174,200,310],[s*.168,112,130]],.0125,frame);
+   // Armrest running down into the front leg, and the arched rear leg behind it.
+   tube([[s*.186,335,556],[s*.190,450,556],[s*.190,560,588],[s*.188,645,650],[s*.182,710,735],[s*.173,758,812]],.0135,frame);
+   soft(body,s*.188,at(450,570)[0],at(450,570)[1],.024,.026,.20,frame,null,.012).rotation.x=.10;
+   tube([[s*.180,600,625],[s*.184,480,632],[s*.188,370,665],[s*.190,300,718],[s*.188,258,790],[s*.186,250,880]],.0125,frame);
+   const joint=mesh(body,new THREE.CylinderGeometry(.027,.027,.03,32),frame,[s*.192,...at(320,698)]);joint.rotation.z=Math.PI/2;
+   const badge=mesh(body,new THREE.CylinderGeometry(.008,.008,.0315,20),white,[s*.192,...at(320,690)]);badge.rotation.z=Math.PI/2;
+   const hub=mesh(body,new THREE.CylinderGeometry(.021,.021,.034,28),frame,[s*.180,...at(207,318)]);hub.rotation.z=Math.PI/2;
+   // Swivel housing and fork of the front wheel.
+   mesh(body,new THREE.CylinderGeometry(.0165,.021,.075,24),frame,[s*.172,...at(764,825)]);
+   rod(body,[s*.172,...at(778,852)],[s*.172,...at(730,925)],.02,.014,frame,null);
+   for(const [px,py,x] of [[235,923,.203],[730,926,.172]]){
+    const tyre=mesh(body,new THREE.CylinderGeometry(.067,.067,.032,48),grip,[s*x,...at(px,py)]);tyre.rotation.z=Math.PI/2;
+    const disc=mesh(body,new THREE.CylinderGeometry(.054,.054,.0335,48),white,[s*x,...at(px,py)]);disc.rotation.z=Math.PI/2;
+   }
+   // Black mesh side of the seat, and the elastic edge up to the canopy.
+   panel([[262,345],[300,385],[570,585],[540,625],[380,625],[330,545]],.006,black,null,s*.168,.002);
+  }
+  // One-piece handle: foam grip over the arch, a central post and the wrist loop.
+  tube([[-.168,112,130],[-.162,72,72],[-.128,46,32],[-.06,34,20],[.06,34,20],[.128,46,32],[.162,72,72],[.168,112,130]],.0165,grip);
+  tube([[0,36,22],[0,80,75],[0,140,150]],.009,frame);
+  tube([[0,36,40],[.004,26,110],[.012,14,190],[.010,28,222],[-.004,42,190],[-.004,36,110],[0,34,40]],.0035,grey);
+  for(const [px,py,w] of [[250,870,.36],[318,700,.36],[690,735,.34],[250,400,.34]])rod(body,[-w/2,...at(px,py)],[w/2,...at(px,py)],.009,.009,frame,null);
+  // Shopping basket, slung between the legs.
+  panel([[430,682],[560,702],[672,740],[738,792],[700,830],[620,868],[520,892],[420,896],[320,878],[268,835],[285,775],[345,712]],.325,black,null,0,.03,true);
+  // Seat: a black shell, the padded taupe liner with its cross seams, and the footrest lip.
+  panel([[262,352],[430,612],[560,618],[600,640],[400,645],[340,600],[250,400]],.32,black,null,0,.006);
+  panel([[272,345],[290,342],[432,585],[455,600],[560,578],[600,580],[630,605],[618,624],[560,622],[425,628]],.285,taupe,'upholstery',0,.009);
+  for(const [a,b] of [[330,424],[362,480],[394,535]])rod(body,[-.135,...at(a-6,b-15)],[.135,...at(a-6,b-15)],.0022,.0022,seam,null);
+  // Five-point harness and its buckle.
+  for(const s of [-1,1]){
+   tube([[s*.055,303,372],[s*.052,350,452],[s*.038,398,535],[s*.012,436,574]],.012,strap);
+   tube([[s*.13,425,584],[s*.07,442,580],[s*.012,446,578]],.010,strap);
+  }
+  tube([[0,440,574],[0,470,580],[0,505,586]],.012,strap);
+  soft(body,0,at(446,590)[0],at(446,590)[1],.05,.022,.04,grip,null,.009);
+  // The 6+ canopy: fabric stretched over bows that all start at the side hinges.
+  const bows=[[132,130,232,318,.166],[305,82,235,318,.182],[504,178,262,320,.188],[497,290,290,322,.186]];
+  const bowAt=(k,t,out=0)=>{
+   const i=Math.min(bows.length-2,Math.floor(k)),f=k-i,a=bows[i],b=bows[i+1],mix=j=>a[j]*(1-f)+b[j]*f;
+   const across=-Math.sign(Math.cos(t))*Math.abs(Math.cos(t))**.62,up=Math.sin(t)**.72*(1-(i<2?.055:.0)*Math.sin(Math.PI*f)*Math.sin(t));
+   return new THREE.Vector3(across*(mix(4)+out),...at(mix(2)+(mix(0)-mix(2))*up,mix(3)+(mix(1)-mix(3))*up));
+  };
+  const rows=36,columns=40,positions=[],index=[];
+  for(let r=0;r<=rows;r++)for(let c=0;c<=columns;c++)positions.push(...bowAt(r/rows*3,Math.PI*c/columns).toArray());
+  for(let r=0;r<rows;r++)for(let c=0;c<columns;c++){const i=r*(columns+1)+c;index.push(i,i+1,i+columns+1,i+1,i+columns+2,i+columns+1);}
+  const canopy=new THREE.BufferGeometry();canopy.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+  canopy.setAttribute('uv',new THREE.Float32BufferAttribute(positions.filter((_,i)=>i%3!==2).map(v=>v*4),2));canopy.setIndex(index);canopy.computeVertexNormals();
+  mesh(body,canopy,taupe,[0,0,0],'upholstery').name='canopy';
+  for(const k of [1,2,3]){const line=Array.from({length:41},(_,i)=>bowAt(k,Math.PI*i/40,.0008));mesh(body,new THREE.TubeGeometry(new THREE.CatmullRomCurve3(line),80,.0021,8,false),k===3?black:seam,[0,0,0]);}
+  // The back flap hanging behind the frame.
+  panel([[134,132],[112,182],[78,325],[86,385],[196,450],[232,424],[222,375],[196,310]],.33,taupe,'upholstery',0,.022,true);
+  // Seat the traced model exactly in its published envelope.
+  g.add(body);const box=new THREE.Box3().setFromObject(body,true),size=box.getSize(new THREE.Vector3());
+  body.scale.set(.44/size.x,1.06/size.y,.86/size.z);
+  body.position.set(-(box.min.x+box.max.x)/2*body.scale.x,-box.min.y*body.scale.y,-(box.min.z+box.max.z)/2*body.scale.z);
+  return g;
+ }
+ return {toaster,yoyo,turntable,projector,magda,vintageSideboard,viola,angsjon,stacker,teddies,babyGym,toyTrain,stripedBed,classica,kusama,kusamaPrint,auron,wallDesk,proDisplay,macbook,drawerUnit,lantern,wallLamp,curtain,cot,birds,storklinta,carmo,togo,beads,lacquerWardrobe,woodWardrobe,sofa,loungeSofa,foldingArmchair,tableLamp,sideTableWithLamp,chair,armDiningChair,bed,table,extendingTable,glassCoffeeTable,wardrobe,stool,rug,plant,floorLamp,pendant,vase,books,bowl};
 }
 // Each editable part gets private material instances; adjacent chairs never share tint.
 export function isolateFurnitureMaterials(object){const clones=new Map(),parts={};object.traverse(mesh=>{const part=mesh.userData.furniturePart;if(!mesh.isMesh||!part)return;const key=part+':'+mesh.material.uuid;if(!clones.has(key)){const m=cloneProjected(mesh.material);

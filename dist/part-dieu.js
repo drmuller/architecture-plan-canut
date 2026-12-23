@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import {FLOOR_ALTITUDE} from './lyon-data.js?v=c515787553ab';
+import {FLOOR_ALTITUDE} from './lyon-data.js?v=72cf5b32286e';
 
 // East and south offsets from SITE in metres, then roof altitude (NGF).
 // IGN LiDAR HD for the older towers, MNS for To-Lyon. Incity's mast
